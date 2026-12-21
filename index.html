@@ -496,7 +496,18 @@ body.manage #fest-tree{bottom:calc(12px + env(safe-area-inset-bottom))}
 .fbadge.bd{background:linear-gradient(90deg,#f48fb1,#ce93d8);color:#4a0e2e}
 #fest-greet .conf{position:absolute;top:-10px;width:7px;height:12px;border-radius:2px;opacity:.9;animation:fest-conf 2.6s ease-in infinite}
 @keyframes fest-conf{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(560px) rotate(540deg)}}
-@media (prefers-reduced-motion:reduce){ #fest-layer{display:none} #fest-greet .conf{display:none} .xtree .lt,#fest-greet .fg .bob,.fw b{animation:none} .fw b{opacity:1;transform:rotate(var(--a)) translateX(30px)} }
+/* 標題列正中間：今天的特別日（冬至、情人節…） */
+header.top .wrap{position:relative}
+#fest-lab{position:absolute;left:50%;top:calc(50% + env(safe-area-inset-top)/2);transform:translate(-50%,-50%);font-size:14px;font-weight:800;letter-spacing:2px;color:#fff;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px 12px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+#fest-lab.sm{font-size:12px;letter-spacing:1px;padding:1px 8px}
+#fest-lab2{text-align:center;font-size:13px;font-weight:800;letter-spacing:2px;color:#fff;background:var(--fest-head,var(--navy));opacity:.92;padding:3px 8px}
+/* 冬至的湯圓碗：熱氣 */
+.tybowl .stm{animation:fest-stm 2.4s ease-in-out infinite}
+.tybowl .stm:nth-child(2){animation-delay:.8s}.tybowl .stm:nth-child(3){animation-delay:1.6s}
+@keyframes fest-stm{0%{opacity:0;transform:translateY(4px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-6px)}}
+body.fest header.top h1 .fi svg.tybowl{vertical-align:-3px}
+@media (prefers-reduced-motion:reduce){ #fest-layer{display:none} #fest-greet .conf{display:none} .xtree .lt,#fest-greet .fg .bob,.fw b,.tybowl .stm{animation:none} .fw b{opacity:1;transform:rotate(var(--a)) translateX(30px)} }
 </style>
 </head>
 <body>
@@ -512,7 +523,7 @@ body.manage #fest-tree{bottom:calc(12px + env(safe-area-inset-bottom))}
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.20.1';
+const VERSION='3.21.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3421,6 +3432,19 @@ const FEST=(()=>{
     <circle class="lt" cx="12" cy="44" r="2.2" fill="#42a5f5"/><circle class="lt" cx="22" cy="44" r="2" fill="#ffd54f"/>
     <circle class="lt" cx="25" cy="17" r="1.8" fill="#e53935"/>
     <polygon points="22,0 23.8,4.6 28.6,4.8 24.8,7.8 26.2,12.4 22,9.7 17.8,12.4 19.2,7.8 15.4,4.8 20.2,4.6" fill="#ffd54f"/></svg>`;
+  // 冬至：湯圓裝在碗裡
+  const tyBowl=(w,h)=>`<svg class="tybowl" viewBox="0 0 64 60" width="${w}" height="${h}" aria-hidden="true">
+    <path class="stm" d="M23 14c-3-4 3-6 0-11" stroke="#b0bec5" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path class="stm" d="M32 12c-3-4 3-6 0-11" stroke="#b0bec5" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path class="stm" d="M41 14c-3-4 3-6 0-11" stroke="#b0bec5" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="32" cy="28" rx="27" ry="6" fill="#fff3e0"/>
+    <circle cx="21" cy="25" r="7.5" fill="#ffffff" stroke="#f0e0d0"/><circle cx="34" cy="22.5" r="7.5" fill="#f8bbd0"/>
+    <circle cx="45" cy="26.5" r="6.8" fill="#ffffff" stroke="#f0e0d0"/><circle cx="29" cy="29" r="6.5" fill="#fce4ec"/>
+    <circle cx="18.5" cy="22.5" r="1.8" fill="#fff" opacity=".9"/><circle cx="31.5" cy="20" r="1.8" fill="#fff" opacity=".8"/>
+    <path d="M4 28h56c0 14-12 26-28 26S4 42 4 28z" fill="#c62828"/>
+    <path d="M4 28h56c-.4 3-1.2 5.5-2.4 8H6.4C5.2 33.5 4.4 31 4 28z" fill="#e53935"/>
+    <path d="M13 41c6 3.5 32 3.5 38 0" stroke="#ffd54f" stroke-width="1.8" fill="none"/>
+    <rect x="23" y="53" width="18" height="5" rx="2" fill="#b71c1c"/></svg>`;
   const fireworks=()=>{ const C=['#f6c445','#e53935','#42a5f5','#ab47bc','#2eb872','#ff7043'], P=[[50,40,0],[22,62,.5],[78,58,1]];
     return P.map(([x,y,dl],j)=>`<div class="fw" style="left:${x}%;top:${y}%">${Array.from({length:12},(_,i)=>`<b style="--a:${i*30}deg;--c:${C[(i+j*2)%C.length]};--dl:${dl}s;--r:${38+j*8}px"></b>`).join('')}</div>`).join('')+'<span class="bob" style="position:relative">🎆</span>'; };
   // key：主題；t：標題；s：副標（{n}＝名字）；art：卡片上的大圖；icon：標題列小圖；p：飄的東西；up：往上飄；head：標題列底色；c：字色
@@ -3431,7 +3455,7 @@ const FEST=(()=>{
     xmas:{t:'聖誕快樂！',s:['{n}寶，聖誕快樂鴨！🎄<br>你是急診最閃亮的那顆星，愛了愛了 ❤️', 'Merry Christmas！{n}絕絕子 🎅<br>聖誕老人說今年的禮物就是你本人 🎁<br>麼麼噠～', '聖誕限定 buff 已加上：<br>{n}今天病人乖乖、交班準時、<br>好運 +100 🎄', '叮叮噹～{n}的快樂已送達 🔔<br>聖誕快樂，記得給自己一個擁抱！','{n}，今年的聖誕願望清單：<br>不塞床、不加班、天天開心 📝🎄', '聖誕老人偷偷說：<br>{n}今年是乖寶寶名單第一名 🎅'],art:tree,icon:()=>xmasTree('xtree',22,26),tree:1,p:['❄️','❄️','❄️','⛄','🎁','✨'],head:'linear-gradient(90deg,#b71c1c,#1b5e20)',c:'#c62828'},
     ny:{t:'新年快樂！',s:['{y}，{n}衝鴨！🎉<br>新的一年暴富暴美、準時下班，<br>好運直接拉滿！', '{n}寶子新年快樂！<br>{y} 主打一個平安喜樂、錦鯉附體 🐟✨<br>愛你麼麼噠 😘', '{y} 新年 flag：<br>{n}不加班、不被罵、<br>只被誇！🚩', '新的一年，{n}的煩惱清零，<br>好運、薪水、假期全部 +1 🎉','{y}，{n}的年度關鍵字：<br>好運、發財、準時下班 🔑', '新年新氣象，<br>{n}新的一年要更愛自己 💖'],art:fireworks,icon:()=>'🎉',p:['🎊','✨','🎉','⭐'],head:'linear-gradient(90deg,#b71c1c,#e65100)',c:'#c62828'},
     nye:{t:'跨年快樂！',s:['{n}，{y} 辛苦啦，打工人真的破防了 😭<br>{y1} 我們一起遙遙領先！🎆', '{y} 最後一天，{n}還在急診顧大家，<br>{y1} 好運暴擊、天天躺贏 ✨', '{y} 年度最佳隊友頒給：<br>{n}！👏 明年繼續一起扛！', '今年所有的累都留在 {y}，<br>{n}，{y1} 只剩好事等你 🎆'],art:fireworks,icon:()=>'🎆',p:['✨','🎊','⭐'],head:'linear-gradient(90deg,#283593,#6a1b9a)',c:'#4527a0'},
-    nyn:{t:'跨年＆新年快樂！',s:['{n}寶，跨年夜在急診陪大家倒數，<br>這也太暖了吧！🎆<br>{y1} 暴富暴美，愛你麼麼噠 😘', '家人們，{n}大夜直接跨年，<br>主打一個陪伴，狠狠感動住了 😭<br>{y1} 好運拉滿！', '別人在看煙火，{n}在守護城市，<br>今晚最帥的就是你 🎆<br>{y1} 快樂！', '10、9、8…倒數完記得許願：<br>{n}{y1} 心想事成、天天開心 ✨'],art:fireworks,icon:()=>'🎆',p:['🎊','✨','🎉','⭐'],head:'linear-gradient(90deg,#283593,#b71c1c)',c:'#c62828'},
+    nyn:{t:'跨年＆新年快樂！',s:['{n}寶，跨年夜在急診陪大家倒數，<br>這也太暖了吧！🎆<br>{y1} 暴富暴美，愛你麼麼噠 😘', 'N|家人們，{n}大夜直接跨年，<br>主打一個陪伴，狠狠感動住了 😭<br>{y1} 好運拉滿！', '別人在看煙火，{n}在守護城市，<br>今晚最帥的就是你 🎆<br>{y1} 快樂！', '10、9、8…倒數完記得許願：<br>{n}{y1} 心想事成、天天開心 ✨'],art:fireworks,icon:()=>'🎆',p:['🎊','✨','🎉','⭐'],head:'linear-gradient(90deg,#283593,#b71c1c)',c:'#c62828'},
     eve:{t:'除夕快樂',s:['{n}寶子除夕快樂！🧧<br>年夜飯記得吃，紅包拿到手軟，<br>新年歐氣滿滿！', '圍爐夜還在急診的{n}，<br>你就是最暖的那個崽 🥹<br>新年一定暴富！🧧', '除夕限定：今晚急診的年夜飯<br>是泡麵也沒關係，<br>{n}的心最暖 🍜❤️', '{n}，舊年的煩惱今晚全部清空，<br>明天開始只裝好運 🧨'],art:bob('🧧'),icon:()=>'🏮',p:['🧧','🏮','✨','🧨'],head:'linear-gradient(90deg,#b71c1c,#c62828)',c:'#c62828'},
     cny:{t:'新春快樂',s:['恭喜發財，{n}紅包拿來 🧧<br>新年值班的你絕絕子，<br>祝你暴富又暴美！', '{n}寶子新年好！<br>今年主打一個錦鯉附體、好運暴擊，<br>愛你麼麼噠 😘', '過年還在急診的{n}，<br>財神爺已經記住你了 💰<br>今年一定發！', '新春限定祝福：<br>{n}馬到成功、錢包鼓鼓、<br>班表順順 🧧','新年快樂！祝{n}年年有餘、<br>天天有假 🐟', '{n}，過年不打烊的你，<br>是急診最大的紅包 🧧'],art:bob('🧧'),icon:()=>'🏮',p:['🧧','🏮','🍊','✨'],head:'linear-gradient(90deg,#b71c1c,#c62828)',c:'#c62828'},
     lantern:{t:'元宵節快樂',s:['{n}寶，元宵節快樂！🍡<br>湯圓甜甜、你更甜，<br>今天也是被愛包圍的一天 ❤️', '{n}，今天記得吃湯圓 🍡<br>團團圓圓、甜到心裡，愛了愛了！', '元宵猜燈謎：<br>急診最可靠的人是誰？<br>答案：{n} 🏮', '{n}，今晚的燈籠都為你亮，<br>願你圓圓滿滿、事事順心 🏮'],art:bob('🏮'),icon:()=>'🏮',p:['🏮','✨','🏮'],up:1,head:'linear-gradient(90deg,#c62828,#ef6c00)',c:'#d84315'},
@@ -3443,14 +3467,14 @@ const FEST=(()=>{
     nurse:{t:'護師節快樂！',s:['{n}，你就是急診的天使本使 😇<br>沒有你真的不行，<br>謝謝你，愛了愛了 💐', '家人們，{n}今天必須被誇爆！<br>救人這件事，你真的 YYDS 💪<br>護師節快樂 💐', '護師節限定：<br>今天{n}說什麼都對，<br>主打一個寵你 👑', '白衣不只是制服，是你的超能力，<br>{n}，謝謝你守護每一個人 🩺','{n}，謝謝你的每一次溫柔與堅持，<br>護理是你最美的樣子 🌷', '護師節快樂！<br>今天全急診的愛都給{n} 💌'],art:bob('🩺'),icon:()=>'💐',p:['💐','🌷','🌸','✨'],head:'linear-gradient(90deg,#00838f,#2e7d32)',c:'#00838f'},
     mom:{t:'母親節快樂',s:['{n}寶，母親節快樂 💐<br>照顧病人又照顧家人，<br>你真的是神仙姐姐本仙！', '致每一位超人媽媽和{n}：<br>你們真的太頂了，狠狠愛住 ❤️', '母親節限定：<br>今天{n}有權利偷懶五分鐘，<br>我們都不會說 🤫', '{n}，記得打通電話給媽媽，<br>也記得給自己一個擁抱 💐'],art:bob('💐'),icon:()=>'💐',p:['🌸','💐','🌷'],head:'linear-gradient(90deg,#ad1457,#6a1b9a)',c:'#ad1457'},
     dad:{t:'父親節快樂',s:['{n}，88 節快樂 👔<br>扛起急診也扛起一個家，<br>太頂了吧！', '致每一位超人爸爸和{n}：<br>辛苦了，今天主打一個被寵 💙', '父親節限定：<br>今天{n}講的冷笑話，<br>大家都要笑 😂', '{n}，記得打通電話給爸爸，<br>說一句「爸，辛苦了」💙'],art:bob('👔'),icon:()=>'👔',p:['💙','⭐','👔'],head:'linear-gradient(90deg,#1565c0,#0c4651)',c:'#1565c0'},
-    dz:{t:'冬至快樂',s:['{n}寶子冬至快樂！🥣<br>吃了湯圓又長一歲，<br>但顏值永遠十八 😎', '冬至限定：今天是一年最長的夜，<br>值大夜的{n}辛苦了，<br>湯圓多吃兩顆 🍡', '{n}，冬天再冷，<br>急診有你就是暖的 ☕', '冬至吃湯圓，團團又圓圓，<br>{n}今天也要被溫暖包圍 🤗', '冬至限定冷知識：<br>今天白天最短，所以{n}下班<br>天一定已經黑了…抱抱 🫂'],art:()=>'<span class="bob">🍡</span>',icon:()=>'🥣',p:['❄️','🍡','☕','✨'],head:'linear-gradient(90deg,#4e342e,#0c4651)',c:'#6d4c41'},
+    dz:{t:'冬至快樂',s:['{n}寶子冬至快樂！🥣<br>吃了湯圓又長一歲，<br>但顏值永遠十八 😎','N|冬至限定：今天是一年最長的夜，<br>值大夜的{n}辛苦了，<br>湯圓多吃兩顆 🥣','DE|冬至限定：下班回家記得煮一碗湯圓，<br>{n}今天辛苦了 🥣','{n}，冬天再冷，<br>急診有你就是暖的 ☕','冬至吃湯圓，團團又圓圓，<br>{n}今天也要被溫暖包圍 🤗','冬至限定冷知識：<br>今天白天最短、夜晚最長，<br>{n}不管上哪一班都抱抱 🫂'],art:()=>`<span class="bob">${tyBowl(120,112)}</span>`,icon:()=>tyBowl(24,22),p:['❄️',tyBowl('1.4em','1.3em'),'☕','✨',tyBowl('1.4em','1.3em')],head:'linear-gradient(90deg,#4e342e,#0c4651)',c:'#6d4c41'},
     dbl:{t:'雙十節快樂',s:['{n}，雙十節快樂！🎆<br>放假的人看煙火，<br>值班的你最閃亮 ✨', '雙十限定：今天是 10/10，<br>{n}的表現也是 10 分滿分 💯', '連假還在急診的{n}，<br>大家都看在眼裡，<br>狠狠感謝住了 🙏', '{n}，煙火是給大家看的，<br>掌聲是留給你的 👏', '雙十節快樂！<br>祝{n}十全十美、<br>好運連連 🎉'],art:fireworks,icon:()=>'🎆',p:['🎆','✨','🎉','⭐'],head:'linear-gradient(90deg,#b71c1c,#1a237e)',c:'#c62828'},
     hw:{t:'萬聖節快樂',s:['Trick or Treat，{n}！🎃<br>今晚急診不要太熱鬧，<br>你是最可愛的小南瓜 🍬', '{n}寶子萬聖節快樂 👻<br>今天的你可愛到嚇人，<br>愛了愛了 🎃', '萬聖節限定：<br>今晚急診最可怕的不是鬼，<br>是滿床的通知 😱 {n}加油！', '{n}，糖果先給你，<br>搗蛋就交給病人吧 🍬👻'],art:bob('🎃'),icon:()=>'🎃',p:['🎃','🦇','👻','🍬'],head:'linear-gradient(90deg,#4a148c,#e65100)',c:'#e65100'}
   };
   // 通用金句（每個節日都可能抽到，約三成機率）；上面每個節日自己的是節日限定金句
   const GEN=['{n}，今天也是被急診需要的一天，<br>你在，大家就安心 🫶', '打工人打工魂，{n}最強打工人 💪<br>下班記得對自己好一點！', '{n}寶子，你的努力大家都看在眼裡，<br>今天也狠狠被誇了 👏', '家人們，{n}今天的工作狀態：<br>穩、準、狠，主打一個專業 😎', '{n}，願你今天病人都乖、<br>檢驗都正常、交班都準時 🙏', '{n}是急診的寶藏，<br>誰能不愛呢？愛了愛了 ❤️', '今天的{n}：顏值在線、技術在線、<br>脾氣也在線，太可以了 ✨', '{n}，累了就喝口水，<br>你不是一個人在戰鬥 🤝','{n}，今天也要元氣滿滿！<br>急診有你，穩了 💯', '你負責救人，<br>好運負責找{n} 🍀', '{n}的專業度：已拉滿 📈<br>今天繼續閃閃發光！', '別人是打工，<br>{n}是在拯救世界 🦸', '{n}寶子，今天也被你帥到／美到了 😍', '給{n}點讚 👍👍👍<br>按讚數已破表！', '今天的{n}：情緒穩定，<br>成年人的天花板 🧘', '{n}，你是急診的定海神針，<br>有你在大家都不慌 ⚓', '心疼{n}一秒鐘，<br>然後繼續崇拜你一整天 🥺', '{n}，記得吃飯、記得喝水、<br>記得你很棒 💧', '病人說謝謝的時候，<br>{n}的光環亮了一下 😇', '急診人的浪漫：<br>交班時一句「都穩了」，{n}做到了 ✅', '{n}，今天的你也太能打了吧 🥊', '人間值得，<br>因為有{n}這樣的同事 🌈', '{n}，你的溫柔病人都感受得到 🤍', '今日運勢：大吉 🎯<br>{n}所到之處，床位自動清空', '{n}，你就是那道光 ✨<br>照亮整個急診', '來自全急診的認證：<br>{n}，靠譜！🏅', '{n}的戰鬥力：999+ ⚡<br>今天也辛苦了', '好的同事是什麼樣子？<br>就是{n}這個樣子 🫡', '{n}，別忘了今天也要寵自己一下 🧋', '今天的急診因為{n}，<br>多了一點溫度 ☀️', '辛苦了{n}，<br>下班的路上，風都是甜的 🍃', '{n}寶子，你超棒，<br>不接受反駁 🙅', '一點小確幸送給{n}：<br>今天交班一定準時 ⏰', '{n}，你的存在<br>本身就是一種安心 🫶', '願{n}今天遇到的都是好病人、<br>好家屬、好同事 🍀', '{n}一出手，就知道有沒有 👌<br>專業本業！', '{n}，快樂加倍、煩惱減半，<br>今天也一起加油 ➕', '急診不能沒有{n}，<br>就像西方不能沒有耶路撒冷 😂'];
   // 12/31 小夜、大夜（在醫院跨年）專屬：跨年守護者徽章、倒數計時、00:00 全螢幕煙火
-  T.nyshift={t:'跨年值班快樂！',s:['{n}，今晚在急診跨年，<br>你就是 {y1} 第一道守護的光 ✨', '跨年值班限定：<br>別人在倒數，{n}在救人，<br>這才是真正的跨年英雄 🦸', '{y} 的最後一班＋{y1} 的第一班，<br>{n}一次包辦，太狠了 😭👏', '外面的煙火很美，<br>但急診裡的{n}更閃亮 🎆', '跨年夜的急診有你，<br>全城都可以安心倒數 ⏰', '{n}，零點那一刻記得許個願：<br>{y1} 平安、暴富、準時下班 🙏', '家人們，{n}今晚陪急診跨年，<br>狠狠感動住了，愛你 ❤️'].concat(T.nyn.s),art:fireworks,icon:()=>'🎆',p:['🎆','✨','🎊','⭐','🥂'],head:'linear-gradient(90deg,#1a1a2e,#6a1b9a)',c:'#6a1b9a',badge:1};
+  T.nyshift={t:'跨年值班快樂！',s:['{n}，今晚在急診跨年，<br>你就是 {y1} 第一道守護的光 ✨', '跨年值班限定：<br>別人在倒數，{n}在救人，<br>這才是真正的跨年英雄 🦸', 'N|{y} 的最後一班＋{y1} 的第一班，<br>{n}一次包辦，太狠了 😭👏', '外面的煙火很美，<br>但急診裡的{n}更閃亮 🎆', '跨年夜的急診有你，<br>全城都可以安心倒數 ⏰', '{n}，零點那一刻記得許個願：<br>{y1} 平安、暴富、準時下班 🙏', '家人們，{n}今晚陪急診跨年，<br>狠狠感動住了，愛你 ❤️'].concat(T.nyn.s),art:fireworks,icon:()=>'🎆',p:['🎆','✨','🎊','⭐','🥂'],head:'linear-gradient(90deg,#1a1a2e,#6a1b9a)',c:'#6a1b9a',badge:1};
   const ALIAS={christmas:'xmas',newyear:'ny'};
   function lunar(d){ try{ const p=new Intl.DateTimeFormat('en-u-ca-chinese',{timeZone:TZ,month:'numeric',day:'numeric'}).formatToParts(d);
       const m=(p.find(x=>x.type==='month')||{}).value, dd=+(p.find(x=>x.type==='day')||{}).value;
@@ -3511,6 +3535,26 @@ const FEST=(()=>{
     if(m) return {d:new Date(`${m[1]||tw(now).y}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}T12:00:00+08:00`),q:1};
     return {d:now};
   }
+  // 標題列正中間顯示今天的特別日
+  const SHORT={xeve:'平安夜',xnight:'平安夜・聖誕',xmas:'聖誕節',ny:'元旦',nye:'跨年',nyn:'跨年夜',nyshift:'跨年夜',eve:'除夕',cny:'春節',lantern:'元宵節',dragon:'端午節',qx:'七夕',qxdad:'七夕・父親節',moon:'中秋節',val:'情人節',nurse:'護師節',mom:'母親節',dad:'父親節',dbl:'雙十節',hw:'萬聖節',dz:'冬至'};
+  let labBase='';
+  function dayName(k,d){
+    if(k==='cny'){ const L=lunar(d); return '春節・'+(['大年初一','初二','初三','初四','初五'][(L?L.d:1)-1]||'新春'); }
+    return k.split('+').map(x=>SHORT[x]||NM[x]||x).join('・');
+  }
+  function setLab(txt){
+    const wrap=document.querySelector('header.top .wrap'); if(!wrap) return;
+    let el=$('fest-lab'); if(!el){ el=document.createElement('div'); el.id='fest-lab'; wrap.appendChild(el); }
+    el.textContent=txt; fitLab();
+  }
+  function fitLab(){
+    const el=$('fest-lab'), h1=$('ttl'), hi=$('hinfo'); if(!el||!h1) return;
+    const row=$('fest-lab2'); el.style.display=''; el.classList.remove('sm'); if(row) row.remove();
+    const clash=()=>{ const r=el.getBoundingClientRect(), a=h1.getBoundingClientRect(); let L=Infinity; if(hi) for(const c of hi.children){ const b=c.getBoundingClientRect(); if(b.width) L=Math.min(L,b.left); }
+      return r.left<a.right+6||r.right>L-6; };
+    if(!clash()) return; el.classList.add('sm'); if(!clash()) return;
+    el.style.display='none'; const top=document.querySelector('header.top'); if(top){ const r2=document.createElement('div'); r2.id='fest-lab2'; r2.textContent=el.textContent; top.after(r2); }
+  }
   let cur=null, curY=0, bdNames=[], bdY=0;
   function boot(){
     const P=pickDate(); let k=P.k, kd=P.d;
@@ -3533,13 +3577,14 @@ const FEST=(()=>{
     if(MANAGE) document.body.classList.add('manage');
     document.body.style.setProperty('--fest-head',cur.head);
     document.body.style.setProperty('--fest-c',cur.c);
+    labBase=dayName(k,kd); setLab(labBase); window.addEventListener('resize',fitLab); { const hi=$('hinfo'); if(hi) new MutationObserver(()=>fitLab()).observe(hi,{childList:true,subtree:true,characterData:true}); }
     const h1=$('ttl'); if(h1&&!h1.querySelector('.fi')){ const s=document.createElement('span'); s.className='fi'; s.innerHTML=cur.icon(); h1.appendChild(s); }
     const keepIcon=()=>{ if(h1&&!h1.querySelector('.fi')){ const s=document.createElement('span'); s.className='fi'; s.innerHTML=cur.icon(); h1.appendChild(s); } };
     if(h1) new MutationObserver(keepIcon).observe(h1,{childList:true});   // 管理頁會改標題文字，圖示要補回去
     // 飄落的小東西（數量少、半透明，不擋點擊）
     if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
       const L=document.createElement('div'); L.id='fest-layer'; const N=window.innerWidth>700?22:16;   // 在卡片後面會被擋掉一部分，數量多一點
-      for(let i=0;i<N;i++){ const e=document.createElement('i'); e.textContent=cur.p[i%cur.p.length]; if(cur.up) e.className='up';
+      for(let i=0;i<N;i++){ const e=document.createElement('i'), it=cur.p[i%cur.p.length]; if(String(it).charAt(0)==='<') e.innerHTML=it; else e.textContent=it; if(cur.up) e.className='up';
         const sz=12+Math.random()*12, dur=9+Math.random()*9;
         e.style.cssText=`left:${(i+Math.random())/N*100}%;font-size:${sz.toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s;--dx:${(Math.random()*60-30).toFixed(0)}px;--rt:${(Math.random()*360-180).toFixed(0)}deg;opacity:${(.55+Math.random()*.35).toFixed(2)}`;
         L.appendChild(e); }
@@ -3599,6 +3644,7 @@ const FEST=(()=>{
     // 壽星本人才看得到的粉紅色祝福條（換人登入就拿掉）
     let bar=$('fest-bd'); if(!bar){ const top=document.querySelector('header.top'); if(top){ bar=document.createElement('div'); bar.id='fest-bd'; (($('fest-cd'))||top).after(bar); } }
     if(bar) bar.innerHTML=`🎂 ${esc(name)} 生日快樂！今天全急診都為你慶生 🎉`;
+    setLab((labBase?labBase+'・':'')+'🎂生日');
     // 壽星登入後背景多飄幾顆氣球
     if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
       let Ly=$('fest-layer'); if(!Ly){ Ly=document.createElement('div'); Ly.id='fest-layer'; document.body.appendChild(Ly); }
@@ -3611,10 +3657,11 @@ const FEST=(()=>{
   // 登入成功時呼叫：有節日就跳祝賀卡，回傳 true（就不用再跳「你好」）
   function greet(n,vi){
     if(bdHit(n)) return bdGreet(n);
-    { const b=$('fest-bd'); if(b) b.remove(); document.querySelectorAll('#fest-layer i.bdb').forEach(e=>e.remove()); }
+    { const b=$('fest-bd'); if(b) b.remove(); document.querySelectorAll('#fest-layer i.bdb').forEach(e=>e.remove()); if(labBase) setLab(labBase); else { const l=$('fest-lab'); if(l) l.remove(); const l2=$('fest-lab2'); if(l2) l2.remove(); } }
     if(!cur) return false;
     const old=$('fest-greet'); if(old) old.remove();
-    const S=[].concat(cur.s), pool=vi!=null||Math.random()>=.3||cur.k.includes('+')?S:GEN, s=(vi!=null?S[vi%S.length]:pool[Math.floor(Math.random()*pool.length)]).replace(/\{n\}/g,esc(n||'大家')).replace(/\{y\}/g,curY).replace(/\{y1\}/g,curY+1);
+    let sh=''; try{ sh=nowShift().s; }catch(e){}
+    const tag=l=>{ const m=String(l).match(/^([A-Z]+)\|/); return m?m[1]:''; }, S0=[].concat(cur.s), S1=S0.filter(l=>!tag(l)||tag(l).includes(sh)), S=(S1.length?S1:S0).map(l=>String(l).replace(/^[A-Z]+\|/,'')), pool=vi!=null||Math.random()>=.3||cur.k.includes('+')?S:GEN, s=(vi!=null?S[vi%S.length]:pool[Math.floor(Math.random()*pool.length)]).replace(/\{n\}/g,esc(n||'大家')).replace(/\{y\}/g,curY).replace(/\{y1\}/g,curY+1);
     const w=document.createElement('div'); w.id='fest-greet';
     w.innerHTML=`<div class="fg"><div class="art">${cur.art()}</div><h3>${cur.t}</h3><p>${s}</p>${cur.badge?`<div class="fbadge">🏅 ${curY}→${curY+1} 跨年守護者</div>`:''}<small>點一下關閉</small></div>`;
     document.body.appendChild(w);
