@@ -224,7 +224,7 @@ button.note{display:block;width:100%;text-align:left;cursor:pointer;font:inherit
 .done.bad{background:var(--warnbg);border-color:#f3d9a4;color:var(--warn)}
 .done b{font-size:15px}
 .done .acts{margin-left:auto;display:flex;gap:6px}
-details.notes{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:12px;font-size:13.5px}
+details.notes{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:12px 0;font-size:13.5px}
 details.notes summary{cursor:pointer;color:var(--navy-dark);font-weight:700}
 details.notes ol{margin:6px 0 0;padding-left:20px}
 .pgt{display:grid;gap:6px;margin:0 0 10px}
@@ -1630,7 +1630,6 @@ function renderForm(top){
     const fut=shiftStart(d,SLOT[k]&&SHIFT[SLOT[k].sh]?SLOT[k].sh:'D')-EARLY_MIN*60e3>Date.now();
     if(fut) h+=`<div class="note warn">這一班還沒開始。</div>`;
   }
-  if(f.notes&&f.notes.length) h+=`<details class="notes"><summary>說明</summary><ol>${f.notes.map(n=>`<li>${esc(String(n).replace(/ˇ/g,'✓'))}</li>`).join('')}</ol></details>`;
   if(f.kind==='clock') h+=`<div class="clock"><small>電腦時間（這支手機）</small><b id="clk">--:--:--</b><small>${dayLabel(ymd(new Date()))}</small></div>`;
   if(f.kind==='virus') h+=virusHtml(f,dr,ro);
   if(!dr){ h+='<div class="empty">讀取中…</div>'; }
@@ -1641,6 +1640,7 @@ function renderForm(top){
     h+=`<div class="secb"><div class="sh2"><b>${esc(g.s)}<small>${g.items.length} 項</small></b>${okBtn}</div>${g.items.map(it=>itemHtml(f,it,dr,ro)).join('')}</div>`;
   }); }
   if(f.kind==='narc'&&dr) h+=giverHtml(f,dr,ro);
+  if(f.notes&&f.notes.length) h+=`<details class="notes"><summary>說明</summary><ol>${f.notes.map(n=>`<li>${esc(String(n).replace(/ˇ/g,'✓'))}</li>`).join('')}</ol></details>`;   // 說明一律放在頁面最下面（主任 12/21）
   h+=`</div></div>`;
   if(!ro){ const p=progressOf(f,dr), paged=isPaged(f), nG=secs(f).length, last=!paged||fvs.pg>=nG-1;
     h+=`<div class="fs2"><div class="in"><span class="cnt" id="fv-cnt">已點 <b>${p.ans}</b>／${p.tot}</span>${paged&&fvs.pg>0?'<button class="btn outline" data-act="pgstep" data-d="-1">‹ 上一區</button>':''}${last?`<button class="btn" data-act="submit">送出・簽名 ${esc(me())}</button>`:'<button class="btn" data-act="pgstep" data-d="1">下一區 ›</button>'}</div></div>`; }
