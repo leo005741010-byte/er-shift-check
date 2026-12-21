@@ -120,9 +120,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid #8fc4cb;outline-offset
 .fv.on{display:flex}
 .fv .fh{background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px}
 .fv .fh .back{background:none;border:none;color:#fff;font-size:26px;width:40px;height:40px;cursor:pointer;line-height:1}
-.fv .fh .ft{flex:1;min-width:0}
+.fv .fh .ft{flex:1;min-width:0;min-height:46px;display:flex;flex-direction:column;justify-content:center}   /* 只有標題一行（衛材點班、高貴衛材使用）也跟點班單一樣高（主任 12/21） */
 .fv .fh .ft b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fv .fh .ft small{font-size:12.5px;opacity:.85}
+.fv .fh .ft small{display:block;font-size:12.5px;opacity:.85}
 .fv .fb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 24px}
 .fv .fb>.in{max-width:760px;margin:0 auto}
 .fv .fs2{background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(12,70,81,.08)}
