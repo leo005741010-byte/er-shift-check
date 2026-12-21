@@ -503,6 +503,23 @@ body.fest .fv,body.fest .fv iframe.supf{background:transparent}
 #fest-fvbg{position:fixed;inset:0;z-index:39;display:none;background:inherit;pointer-events:none;overflow:hidden}
 #fest-fvbg .fest-parts{position:absolute;inset:0;overflow:hidden}
 body.fest:has(#fv.on) #fest-fvbg{display:block}
+/* 2026-12-21 主任：節日時下面的日期列、送出鍵也換色 */
+body.fest .mb-cur{background:var(--fest-head,var(--navy))}
+body.fest .fv .fs2 .btn:not(.outline){background:var(--fest-head,var(--navy));border-color:transparent}
+/* 隱藏大獎（機率很低、3 秒就關） */
+#fest-prize{position:fixed;inset:0;z-index:98;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,10,0,.55)}
+#fest-prize .pz{width:100%;max-width:330px;border-radius:22px;padding:18px 18px 14px;text-align:center;color:#4a2c00;
+  background:linear-gradient(160deg,#fff8e1 0%,#ffe082 45%,#ffca28 100%);box-shadow:0 0 0 4px #fff3,0 18px 60px rgba(0,0,0,.45);animation:fest-pz .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fest-pz{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+#fest-prize .t{font-size:15px;font-weight:800;letter-spacing:3px;color:#b71c1c}
+#fest-prize .m{font-size:72px;line-height:1.1;margin:4px 0}
+#fest-prize h3{margin:0;font-size:24px}
+#fest-prize p{margin:6px 0 0;font-size:18px;line-height:1.55;font-weight:700}
+#fest-prize p b{font-size:30px;color:#b71c1c}
+#fest-prize .inf{margin-top:10px;font-size:12.5px;background:#fff8;border-radius:10px;padding:5px 8px;font-variant-numeric:tabular-nums}
+#fest-prize .tm{height:6px;border-radius:3px;background:#0002;margin-top:10px;overflow:hidden}
+#fest-prize .tm i{display:block;height:100%;background:#b71c1c;animation:fest-tm linear forwards}
+@keyframes fest-tm{from{width:100%}to{width:0}}
 /* 標題列正中間：今天的特別日（冬至、情人節…） */
 header.top .wrap{position:relative}
 #fest-lab{position:absolute;left:50%;top:calc(50% + env(safe-area-inset-top)/2);transform:translate(-50%,-50%);font-size:14px;font-weight:800;letter-spacing:2px;color:#fff;
@@ -530,7 +547,7 @@ body.fest header.top h1 .fi svg.tybowl{vertical-align:-3px}
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.22.0';
+const VERSION='3.23.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3670,8 +3687,25 @@ const FEST=(()=>{
     w.addEventListener('click',close); setTimeout(close,6500);
     return true;
   }
+  // 隱藏大獎：節日登入時 1% 機率跳出「憑此截圖跟急診主任兌換 200 元獎金」，3 秒就自動關（故意的），點了也關不掉；
+  // 同一支手機一年最多中一次。卡上有名字、時間和驗證碼，主任兌獎時對照用（驗證碼請 Claude 幫忙核對）。
+  const PRIZE={p:0.01, sec:3, amt:200};
+  function prize(n){
+    const y=new Date().getFullYear(), K='erPrize_'+y; let won=''; try{ won=localStorage.getItem(K)||''; }catch(e){}
+    if(!n||won||Math.random()>=PRIZE.p) return false;
+    const now=new Date(), ts=now.getTime(), pad=x=>String(x).padStart(2,'0');
+    const when=`${now.getMonth()+1}/${now.getDate()} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    const code=nh(n+'|'+Math.floor(ts/1000)+'|tsed').toUpperCase().slice(-6);
+    try{ localStorage.setItem(K,JSON.stringify({n,ts,code})); }catch(e){}
+    const w=document.createElement('div'); w.id='fest-prize';
+    w.innerHTML=`<div class="pz"><div class="t">🎰 隱藏大獎 🎰</div><div class="m">💰</div><h3>恭喜 ${esc(n)}！</h3><p>憑此截圖跟急診主任<br>兌換 <b>${PRIZE.amt}</b> 元獎金</p><div class="inf">${esc(labBase||'')}・${when}・驗證碼 ${code}</div><div class="tm"><i style="animation-duration:${PRIZE.sec}s"></i></div></div>`;
+    document.body.appendChild(w);
+    setTimeout(()=>{ w.remove(); greet(n,null,true); },PRIZE.sec*1000);   // 關掉後接著跳一般的祝賀卡
+    return true;
+  }
   // 登入成功時呼叫：有節日就跳祝賀卡，回傳 true（就不用再跳「你好」）
-  function greet(n,vi){
+  function greet(n,vi,noPrize){
+    if(cur&&!noPrize&&vi==null&&prize(n)) return true;
     if(bdHit(n)) return bdGreet(n);
     { const b=$('fest-bd'); if(b) b.remove(); document.querySelectorAll('#fest-layer i.bdb').forEach(e=>e.remove()); if(labBase) setLab(labBase); else { const l=$('fest-lab'); if(l) l.remove(); const l2=$('fest-lab2'); if(l2) l2.remove(); } }
     if(!cur) return false;
