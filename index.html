@@ -434,9 +434,9 @@ header.top,#bar,.pick,.fv .fh,.fv .fs2{-webkit-transform:translateZ(0);transform
 /* ===== 節日彩蛋：聖誕、新年、春節、護師節…（每年自動） ===== */
 /* 2026-12-21 主任：飄的東西放在卡片後面，只在空隙看得到，不蓋到字 */
 #fest-layer{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;contain:strict}
-#fest-layer i{position:absolute;top:-8vh;font-style:normal;line-height:1;will-change:transform;opacity:.85;
+#fest-layer i,.fest-parts i{position:absolute;top:-8vh;font-style:normal;line-height:1;will-change:transform;opacity:.85;
   animation:fest-fall linear infinite}
-#fest-layer i.up{top:auto;bottom:-8vh;animation-name:fest-rise}
+#fest-layer i.up,.fest-parts i.up{top:auto;bottom:-8vh;animation-name:fest-rise}
 @keyframes fest-fall{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(var(--dx,20px),118vh,0) rotate(var(--rt,200deg))}}
 @keyframes fest-rise{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx,20px),-118vh,0)}}
 body.fest header.top{background:var(--fest-head,var(--navy))}
@@ -496,6 +496,13 @@ body.manage #fest-tree{bottom:calc(12px + env(safe-area-inset-bottom))}
 .fbadge.bd{background:linear-gradient(90deg,#f48fb1,#ce93d8);color:#4a0e2e}
 #fest-greet .conf{position:absolute;top:-10px;width:7px;height:12px;border-radius:2px;opacity:.9;animation:fest-conf 2.6s ease-in infinite}
 @keyframes fest-conf{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(560px) rotate(540deg)}}
+/* 2026-12-21 主任：節日時子畫面（點班單、補貨、浸泡、衛材）上方綠色也換色，背後也有雪花 */
+body.fest .fv .fh{background:var(--fest-head,var(--navy));position:relative;isolation:isolate;overflow:hidden}
+body.fest .fv .fh::after{content:var(--fest-deco,'');position:absolute;right:10px;top:calc(env(safe-area-inset-top) + 6px);z-index:-1;font-size:17px;letter-spacing:5px;opacity:.5;pointer-events:none;white-space:nowrap}
+body.fest .fv,body.fest .fv iframe.supf{background:transparent}
+#fest-fvbg{position:fixed;inset:0;z-index:39;display:none;background:inherit;pointer-events:none;overflow:hidden}
+#fest-fvbg .fest-parts{position:absolute;inset:0;overflow:hidden}
+body.fest:has(#fv.on) #fest-fvbg{display:block}
 /* 標題列正中間：今天的特別日（冬至、情人節…） */
 header.top .wrap{position:relative}
 #fest-lab{position:absolute;left:50%;top:calc(50% + env(safe-area-inset-top)/2);transform:translate(-50%,-50%);font-size:14px;font-weight:800;letter-spacing:2px;color:#fff;
@@ -507,7 +514,7 @@ header.top .wrap{position:relative}
 .tybowl .stm:nth-child(2){animation-delay:.8s}.tybowl .stm:nth-child(3){animation-delay:1.6s}
 @keyframes fest-stm{0%{opacity:0;transform:translateY(4px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-6px)}}
 body.fest header.top h1 .fi svg.tybowl{vertical-align:-3px}
-@media (prefers-reduced-motion:reduce){ #fest-layer{display:none} #fest-greet .conf{display:none} .xtree .lt,#fest-greet .fg .bob,.fw b,.tybowl .stm{animation:none} .fw b{opacity:1;transform:rotate(var(--a)) translateX(30px)} }
+@media (prefers-reduced-motion:reduce){ #fest-layer,.fest-parts{display:none} #fest-greet .conf{display:none} .xtree .lt,#fest-greet .fg .bob,.fw b,.tybowl .stm{animation:none} .fw b{opacity:1;transform:rotate(var(--a)) translateX(30px)} }
 </style>
 </head>
 <body>
@@ -523,7 +530,7 @@ body.fest header.top h1 .fi svg.tybowl{vertical-align:-3px}
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.21.0';
+const VERSION='3.21.1';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3577,6 +3584,7 @@ const FEST=(()=>{
     if(MANAGE) document.body.classList.add('manage');
     document.body.style.setProperty('--fest-head',cur.head);
     document.body.style.setProperty('--fest-c',cur.c);
+    { const D=cur.p.filter(x=>String(x).charAt(0)!=='<'); document.body.style.setProperty('--fest-deco','"'+[D[0],D[1]||D[0],D[2]||D[0]].join(' ')+'"'); }   // 子畫面標題列右邊的小裝飾
     labBase=dayName(k,kd); setLab(labBase); window.addEventListener('resize',fitLab); { const hi=$('hinfo'); if(hi) new MutationObserver(()=>fitLab()).observe(hi,{childList:true,subtree:true,characterData:true}); }
     const h1=$('ttl'); if(h1&&!h1.querySelector('.fi')){ const s=document.createElement('span'); s.className='fi'; s.innerHTML=cur.icon(); h1.appendChild(s); }
     const keepIcon=()=>{ if(h1&&!h1.querySelector('.fi')){ const s=document.createElement('span'); s.className='fi'; s.innerHTML=cur.icon(); h1.appendChild(s); } };
@@ -3590,6 +3598,10 @@ const FEST=(()=>{
         L.appendChild(e); }
       document.body.appendChild(L);
     }
+    { const bg=document.createElement('div'); bg.id='fest-fvbg'; const L0=$('fest-layer'); if(L0){ const pp=document.createElement('div'); pp.className='fest-parts'; pp.innerHTML=L0.innerHTML; bg.appendChild(pp); } document.body.appendChild(bg); }
+    // 衛材頁（iframe）也跟著換色、透出背景
+    document.addEventListener('load',e=>{ const f=e.target; if(!f||!f.matches||!f.matches('.fv iframe.supf')) return;
+      try{ const d=f.contentDocument, st=d.createElement('style'); st.textContent=`html,body{background:transparent!important} header.top{background:${cur.head}!important}`; d.head.appendChild(st); }catch(err){} },true);
     if(cur.tree){ const t=document.createElement('div'); t.id='fest-tree'; t.innerHTML=xmasTree('xtree',58,74).replace('class="xtree"','class="xtree" style="width:58px;height:74px"'); document.body.appendChild(t); }
     if(k==='nyshift') countdown(P.cd);
     if(MANAGE){ let s=''; try{ s=sessionStorage.getItem('erFestGreet')||''; }catch(e){} const id=k+curY; if(s!==id){ try{ sessionStorage.setItem('erFestGreet',id); }catch(e){} setTimeout(()=>greet(''),600); } }
