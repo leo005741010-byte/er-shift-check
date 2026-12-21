@@ -487,7 +487,16 @@ body.manage #fest-tree{bottom:calc(12px + env(safe-area-inset-bottom))}
 #fest-cel small{position:relative;z-index:1;margin-top:18px;color:#b8b4d0;font-size:13px}
 #fest-cel .fw b{width:8px;height:8px}
 .fbadge{display:inline-block;margin-top:12px;background:linear-gradient(90deg,#ffd54f,#ffb300);color:#4a2c00;font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px;position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){ #fest-layer{display:none} .xtree .lt,#fest-greet .fg .bob,.fw b{animation:none} .fw b{opacity:1;transform:rotate(var(--a)) translateX(30px)} }
+/* 同事生日 */
+#fest-bd{background:linear-gradient(90deg,#ec407a,#ab47bc);color:#fff;text-align:center;font-weight:700;font-size:14.5px;padding:6px 10px;-webkit-transform:translateZ(0);transform:translateZ(0)}
+#fest-greet.bday .fg{background:linear-gradient(180deg,#fff 0%,#fff 62%,#fdeef5 100%)}
+#fest-greet.bday .fg .art{font-size:96px;gap:4px}
+#fest-greet.bday .fg .art .xs{font-size:56px;align-self:flex-end}
+#fest-greet.bday .fg .art .xtree{width:58px;height:72px;align-self:flex-end}
+.fbadge.bd{background:linear-gradient(90deg,#f48fb1,#ce93d8);color:#4a0e2e}
+#fest-greet .conf{position:absolute;top:-10px;width:7px;height:12px;border-radius:2px;opacity:.9;animation:fest-conf 2.6s ease-in infinite}
+@keyframes fest-conf{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(560px) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){ #fest-layer{display:none} #fest-greet .conf{display:none} .xtree .lt,#fest-greet .fg .bob,.fw b{animation:none} .fw b{opacity:1;transform:rotate(var(--a)) translateX(30px)} }
 </style>
 </head>
 <body>
@@ -503,7 +512,7 @@ body.manage #fest-tree{bottom:calc(12px + env(safe-area-inset-bottom))}
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.19.0';
+const VERSION='3.20.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3398,6 +3407,8 @@ document.addEventListener('keydown',e=>{ if(e.key==='Enter'){ if(e.target.id==='
 // 祝福語：每個節日 4～6 句限定金句＋38 句通用金句（共 100 多句），隨機出現一句。想先看效果：網址後面加 ?fest=12-25（或 ?fest=2027-01-01、?fest=xmas、?fest=xnight）
 const FEST=(()=>{
   const TZ='Asia/Taipei';
+  // 同事生日名單（2026-12-21 主任）：'名字':'月-日'。當天標題下有粉紅色提醒，壽星本人登入時跳生日卡（撞節日就一起祝）
+  const BDAY={'黃思敏':'12-25'};
   const xmasTree=(cls,w,h)=>`<svg class="${cls}" viewBox="0 0 44 56" width="${w}" height="${h}" aria-hidden="true">
     <rect x="19" y="46" width="6" height="8" rx="1" fill="#7a4a2a"/>
     <polygon points="22,6 36,24 29,24 40,38 30,38 42,48 2,48 14,38 4,38 15,24 8,24" fill="#1f8a4c"/>
@@ -3498,7 +3509,7 @@ const FEST=(()=>{
     if(m) return {d:new Date(`${m[1]||tw(now).y}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}T12:00:00+08:00`),q:1};
     return {d:now};
   }
-  let cur=null, curY=0;
+  let cur=null, curY=0, bdNames=[], bdY=0;
   function boot(){
     const P=pickDate(); let k=P.k, kd=P.d;
     // 大夜算隔天：12/24 大夜＝12/25 00–08，所以 12/24 晚上 23:00 接大夜起就是聖誕節；沒有預覽時才這樣算
@@ -3511,6 +3522,11 @@ const FEST=(()=>{
     // 2026-12-21 主任：12/31 小夜、大夜在醫院跨年 → 特別待遇
     { let c=null; try{ c=nowShift(); }catch(e){}
       if(k==='nyshift'||(!P.q&&c&&c.d.slice(5)==='12-31'&&(c.s==='E'||c.s==='N'))){ k='nyshift'; kd=P.q?P.d:new Date(c.d+'T12:00:00+08:00'); } }
+    // 今天誰生日（大夜算隔天：12/24 大夜就是 12/25）
+    { let bd=P.d; if(!P.q){ try{ const c=nowShift(); bd=new Date((c.s==='N'?addDays(c.d,1):c.d)+'T12:00:00+08:00'); }catch(e){} }
+      const g=tw(bd), md=String(g.m).padStart(2,'0')+'-'+String(g.d).padStart(2,'0'); bdNames=Object.keys(BDAY).filter(n=>BDAY[n]===md); bdY=g.y;
+      if(bdNames.length){ const top=document.querySelector('header.top'); if(top){ const b=document.createElement('div'); b.id='fest-bd';
+        b.innerHTML=`🎂 今天是 ${bdNames.map(esc).join('、')} 的生日，見到記得說生日快樂！🎉`; top.after(b); } } }
     if(!k) return;
     cur=T[k]; curY=tw(kd).y; cur.k=k;
     document.body.classList.add('fest','fest-'+k, ...(k==='cny'||k==='eve'?['fest-cny']:[]));
@@ -3566,8 +3582,33 @@ const FEST=(()=>{
     let closed=false; const close=()=>{ if(closed) return; closed=true; w.classList.remove('on'); setTimeout(()=>w.remove(),500); };
     w.addEventListener('click',close); setTimeout(close,12000);
   }
+  const bdHit=n=>n?bdNames.find(b=>b===n||(n.length>=2&&b.endsWith(n))):null;
+  function bdGreet(n){
+    const name=bdHit(n)||n, xm=cur&&/^(xmas|xnight)$/.test(cur.k), ft=cur?cur.t.replace(/[！!]$/,''):'';
+    const XL=['{n}寶子生日快樂！🎂<br>全世界都在幫你慶生，<br>連聖誕老人都特地來了 🎅','聖誕節出生的{n}，<br>根本是老天送給急診的禮物 🎁<br>生日快樂，愛你麼麼噠 😘','{n}，今天的蠟燭和聖誕燈<br>都只為你一個人亮 🕯️✨','生日撞上聖誕，<br>{n}的快樂直接雙倍暴擊！🎂🎄<br>今天你最大 👑','許願時間到！🎂<br>祝{n}暴富暴美、天天準時下班，<br>聖誕老人負責幫你實現 🎅'];
+    const GL=['{n}生日快樂！🎂<br>今天你最大，說什麼都對 👑','壽星{n}駕到 🎉<br>全急診為你歡呼，愛你愛你 ❤️','{n}，又長大一歲啦！<br>但顏值和技術都永遠十八 😎','許願時間到！🎂<br>祝{n}暴富暴美、天天準時下班，<br>今年所有願望都成真 ✨'];
+    const L=xm?XL:GL, line=L[Math.floor(Math.random()*L.length)].replace(/\{n\}/g,esc(name));
+    const t=xm?'聖誕快樂＆生日快樂！':(cur?ft+'＆生日快樂！':'生日快樂！');
+    const art=xm?`<span class="bob">🎂</span>${xmasTree('xtree',58,72)}`:`<span class="bob">🎂</span>${cur?`<span class="xs">${cur.icon()}</span>`:''}`;
+    const CC=['#f06292','#ffd54f','#4fc3f7','#81c784','#ba68c8','#ff8a65'];
+    const conf=Array.from({length:18},(_,i)=>`<i class="conf" style="left:${(i*5.5+Math.random()*4).toFixed(0)}%;background:${CC[i%CC.length]};animation-delay:${(Math.random()*2.6).toFixed(2)}s;animation-duration:${(2.2+Math.random()*1.4).toFixed(2)}s"></i>`).join('');
+    const old=$('fest-greet'); if(old) old.remove();
+    const w=document.createElement('div'); w.id='fest-greet'; w.className='bday';
+    w.innerHTML=`<div class="fg" style="--fest-c:#d81b60">${conf}<div class="art">${art}</div><h3>${t}</h3><p>${line}</p><div class="fbadge bd">🎂 ${bdY} 今天的壽星</div><small>點一下關閉</small></div>`;
+    document.body.appendChild(w); requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('on')));
+    const bar=$('fest-bd'); if(bar) bar.innerHTML=`🎂 ${esc(name)} 生日快樂！今天全急診都為你慶生 🎉`;
+    // 壽星登入後背景多飄幾顆氣球
+    if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+      let Ly=$('fest-layer'); if(!Ly){ Ly=document.createElement('div'); Ly.id='fest-layer'; document.body.appendChild(Ly); }
+      for(let i=0;i<8;i++){ const e=document.createElement('i'); e.className='up'; e.textContent=i%3?'🎈':'🎂'; const dur=10+Math.random()*8;
+        e.style.cssText=`left:${(i+Math.random())/8*100}%;font-size:${(18+Math.random()*10).toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s;--dx:${(Math.random()*40-20).toFixed(0)}px`; Ly.appendChild(e); } }
+    let done=false; const close=()=>{ if(done) return; done=true; w.classList.remove('on'); setTimeout(()=>w.remove(),400); };
+    w.addEventListener('click',close); setTimeout(close,6500);
+    return true;
+  }
   // 登入成功時呼叫：有節日就跳祝賀卡，回傳 true（就不用再跳「你好」）
   function greet(n,vi){
+    if(bdHit(n)) return bdGreet(n);
     if(!cur) return false;
     const old=$('fest-greet'); if(old) old.remove();
     const S=[].concat(cur.s), pool=vi!=null||Math.random()>=.3||cur.k.includes('+')?S:GEN, s=(vi!=null?S[vi%S.length]:pool[Math.floor(Math.random()*pool.length)]).replace(/\{n\}/g,esc(n||'大家')).replace(/\{y\}/g,curY).replace(/\{y1\}/g,curY+1);
