@@ -432,7 +432,8 @@ button,summary,.frow,.chip,.tile,.cell,.names button,.pinpad button,#bar,#bar *,
 header.top,#bar,.pick,.fv .fh,.fv .fs2{-webkit-transform:translateZ(0);transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
 
 /* ===== 節日彩蛋：聖誕、新年、春節、護師節…（每年自動） ===== */
-#fest-layer{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden;contain:strict}
+/* 2026-12-21 主任：飄的東西放在卡片後面，只在空隙看得到，不蓋到字 */
+#fest-layer{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;contain:strict}
 #fest-layer i{position:absolute;top:-8vh;font-style:normal;line-height:1;will-change:transform;opacity:.85;
   animation:fest-fall linear infinite}
 #fest-layer i.up{top:auto;bottom:-8vh;animation-name:fest-rise}
@@ -450,7 +451,7 @@ body.fest-ny header.top,body.fest-cny header.top{box-shadow:0 2px 8px rgba(0,0,0
 .xtree .lt:nth-child(2n){animation-delay:.5s}.xtree .lt:nth-child(3n){animation-delay:1s}
 @keyframes fest-tw{0%,100%{opacity:1}50%{opacity:.25}}
 /* 右下角的大聖誕樹（在日期列上方，不擋按鍵） */
-#fest-tree{position:fixed;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));width:58px;height:74px;z-index:26;pointer-events:none;
+#fest-tree{position:fixed;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));width:58px;height:74px;z-index:-1;pointer-events:none;
   filter:drop-shadow(0 3px 5px rgba(0,0,0,.18))}
 body.manage #fest-tree{bottom:calc(12px + env(safe-area-inset-bottom))}
 /* 登入時的祝賀卡 */
@@ -488,7 +489,7 @@ body.manage #fest-tree{bottom:calc(12px + env(safe-area-inset-bottom))}
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.18.8';
+const VERSION='3.18.9';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3499,7 +3500,7 @@ const FEST=(()=>{
     if(h1) new MutationObserver(keepIcon).observe(h1,{childList:true});   // 管理頁會改標題文字，圖示要補回去
     // 飄落的小東西（數量少、半透明，不擋點擊）
     if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
-      const L=document.createElement('div'); L.id='fest-layer'; const N=window.innerWidth>700?18:12;
+      const L=document.createElement('div'); L.id='fest-layer'; const N=window.innerWidth>700?22:16;   // 在卡片後面會被擋掉一部分，數量多一點
       for(let i=0;i<N;i++){ const e=document.createElement('i'); e.textContent=cur.p[i%cur.p.length]; if(cur.up) e.className='up';
         const sz=12+Math.random()*12, dur=9+Math.random()*9;
         e.style.cssText=`left:${(i+Math.random())/N*100}%;font-size:${sz.toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s;--dx:${(Math.random()*60-30).toFixed(0)}px;--rt:${(Math.random()*360-180).toFixed(0)}deg;opacity:${(.55+Math.random()*.35).toFixed(2)}`;
