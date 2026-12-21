@@ -488,7 +488,7 @@ body.manage #fest-tree{bottom:calc(12px + env(safe-area-inset-bottom))}
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.18.2';
+const VERSION='3.18.3';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3380,7 +3380,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Enter'){ if(e.target.id==='
 // 每年自動：國曆節日看月日；春節／元宵／端午／中秋用農曆（瀏覽器內建農曆換算，不用每年改）。
 // 大夜算隔天（12/24 大夜上 12/25 00–08，從 12/24 23:00 接班起就是聖誕節）。
 // 當天：標題列換顏色＋小圖示、背景飄雪／彩帶等；登入（輸入密碼成功）時跳出祝賀卡，約 4 秒自動關，點一下也關。
-// 祝福語每個節日兩句，隨機出現一句。想先看效果：網址後面加 ?fest=12-25（或 ?fest=2027-01-01、?fest=xmas、?fest=xnight）
+// 祝福語：每個節日 4 句限定金句＋8 句通用金句，隨機出現一句。想先看效果：網址後面加 ?fest=12-25（或 ?fest=2027-01-01、?fest=xmas、?fest=xnight）
 const FEST=(()=>{
   const TZ='Asia/Taipei';
   const xmasTree=(cls,w,h)=>`<svg class="${cls}" viewBox="0 0 44 56" width="${w}" height="${h}" aria-hidden="true">
@@ -3398,23 +3398,25 @@ const FEST=(()=>{
   // key：主題；t：標題；s：副標（{n}＝名字）；art：卡片上的大圖；icon：標題列小圖；p：飄的東西；up：往上飄；head：標題列底色；c：字色
   const tree=()=>`<span class="bob">${xmasTree('big',110,130)}</span>`, bob=e=>()=>`<span class="bob">${e}</span>`;
   const T={
-    xeve:{t:'平安夜快樂！',s:['{n}寶子，平安夜還在急診發光發熱，<br>天選打工人就是你，YYDS！🍎','家人們誰懂啊😭 {n}平安夜還在守護全世界，<br>狠狠愛住了！今晚平平安安 🍎✨'],art:tree,icon:()=>xmasTree('xtree',22,26),tree:1,p:['❄️','❄️','🍎','✨','🌟'],head:'linear-gradient(90deg,#1b5e20,#0c4651)',c:'#1b5e20'},
-    xnight:{t:'平安夜＆聖誕快樂！',s:['{n}寶子，平安夜接大夜，<br>一路陪聖誕老人上班到天亮 🎅<br>這波操作直接拿捏，愛你愛你 ❤️','大夜跨聖誕，{n}你真的太頂了 😭<br>聖誕老人說今年的禮物就是你本人 🎁<br>麼麼噠～'],art:tree,icon:()=>xmasTree('xtree',22,26),tree:1,p:['❄️','❄️','⛄','🎁','🍎','✨'],head:'linear-gradient(90deg,#b71c1c,#1b5e20)',c:'#c62828'},
-    xmas:{t:'聖誕快樂！',s:['{n}寶，聖誕快樂鴨！🎄<br>你是急診最閃亮的那顆星，愛了愛了 ❤️','Merry Christmas！{n}絕絕子 🎅<br>聖誕老人說今年的禮物就是你本人 🎁<br>麼麼噠～'],art:tree,icon:()=>xmasTree('xtree',22,26),tree:1,p:['❄️','❄️','❄️','⛄','🎁','✨'],head:'linear-gradient(90deg,#b71c1c,#1b5e20)',c:'#c62828'},
-    ny:{t:'新年快樂！',s:['{y}，{n}衝鴨！🎉<br>新的一年暴富暴美、準時下班，<br>好運直接拉滿！','{n}寶子新年快樂！<br>{y} 主打一個平安喜樂、錦鯉附體 🐟✨<br>愛你麼麼噠 😘'],art:fireworks,icon:()=>'🎉',p:['🎊','✨','🎉','⭐'],head:'linear-gradient(90deg,#b71c1c,#e65100)',c:'#c62828'},
-    nye:{t:'跨年快樂！',s:['{n}，{y} 辛苦啦，打工人真的破防了 😭<br>{y1} 我們一起遙遙領先！🎆','{y} 最後一天，{n}還在急診 YYDS！<br>{y1} 好運暴擊、天天躺贏 ✨'],art:fireworks,icon:()=>'🎆',p:['✨','🎊','⭐'],head:'linear-gradient(90deg,#283593,#6a1b9a)',c:'#4527a0'},
-    nyn:{t:'跨年＆新年快樂！',s:['{n}寶，跨年夜在急診陪大家倒數，<br>這也太 YYDS 了吧！🎆<br>{y1} 暴富暴美，愛你麼麼噠 😘','家人們，{n}大夜直接跨年，<br>主打一個陪伴，狠狠感動住了 😭<br>{y1} 好運拉滿！'],art:fireworks,icon:()=>'🎆',p:['🎊','✨','🎉','⭐'],head:'linear-gradient(90deg,#283593,#b71c1c)',c:'#c62828'},
-    eve:{t:'除夕快樂',s:['{n}寶子除夕快樂！🧧<br>年夜飯記得吃，紅包拿到手軟，<br>新年歐氣滿滿！','圍爐夜還在急診的{n}，<br>你就是最暖的那個崽 🥹<br>新年一定暴富！🧧'],art:bob('🧧'),icon:()=>'🏮',p:['🧧','🏮','✨','🧨'],head:'linear-gradient(90deg,#b71c1c,#c62828)',c:'#c62828'},
-    cny:{t:'新春快樂',s:['恭喜發財，{n}紅包拿來 🧧<br>新年值班的你絕絕子，<br>祝你暴富又暴美！','{n}寶子新年好！🐉<br>今年主打一個錦鯉附體、好運暴擊，<br>愛你麼麼噠 😘'],art:bob('🧧'),icon:()=>'🏮',p:['🧧','🏮','🍊','✨'],head:'linear-gradient(90deg,#b71c1c,#c62828)',c:'#c62828'},
-    lantern:{t:'元宵節快樂',s:['{n}寶，元宵節快樂！🍡<br>湯圓甜甜、你更甜，<br>今天也是被愛包圍的一天 ❤️','{n}，今天記得吃湯圓 🍡<br>團團圓圓、甜到心裡，愛了愛了！'],art:bob('🏮'),icon:()=>'🏮',p:['🏮','✨','🏮'],up:1,head:'linear-gradient(90deg,#c62828,#ef6c00)',c:'#d84315'},
-    dragon:{t:'端午安康',s:['{n}，粽子吃起來！🐉<br>今天也是遙遙領先的打工人 💪','{n}寶子端午快樂～<br>划龍舟都沒你衝得快，YYDS！🐉'],art:bob('🐉'),icon:()=>'🐉',p:['🌿','🐉','💧'],head:'linear-gradient(90deg,#2e7d32,#00838f)',c:'#2e7d32'},
-    moon:{t:'中秋節快樂',s:['{n}寶子中秋快樂 🌕<br>月亮代表我的心，<br>今晚的你比月亮還閃亮 ✨','{n}，月圓人團圓 🥮<br>值班也要記得吃月餅，<br>狠狠愛住你了！'],art:bob('🥮'),icon:()=>'🌕',p:['🌕','🥮','✨','🐇'],head:'linear-gradient(90deg,#283593,#0c4651)',c:'#283593'},
-    val:{t:'情人節快樂',s:['{n}，情人節快樂 💝<br>家人們，這位護理師也太會了，<br>全急診都狠狠愛住！','今天的{n}甜度超標 🍫<br>單身也好脫單也罷，<br>我們都愛你，麼麼噠 💕'],art:bob('💝'),icon:()=>'💝',p:['❤️','💕','💗'],up:1,head:'linear-gradient(90deg,#ad1457,#c2185b)',c:'#ad1457'},
-    nurse:{t:'護師節快樂！',s:['{n}，你就是急診的天使本使 😇<br>沒有你真的不行，<br>謝謝你，愛了愛了 💐','家人們，{n}今天必須被誇爆！<br>救人如喝水，YYDS 💪<br>護師節快樂 💐'],art:bob('🩺'),icon:()=>'💐',p:['💐','🌷','🌸','✨'],head:'linear-gradient(90deg,#00838f,#2e7d32)',c:'#00838f'},
-    mom:{t:'母親節快樂',s:['{n}寶，母親節快樂 💐<br>照顧病人又照顧家人，<br>你真的是神仙姐姐本仙！','致每一位超人媽媽和{n}：<br>你們真的太頂了，狠狠愛住 ❤️'],art:bob('💐'),icon:()=>'💐',p:['🌸','💐','🌷'],head:'linear-gradient(90deg,#ad1457,#6a1b9a)',c:'#ad1457'},
-    dad:{t:'父親節快樂',s:['{n}，88 節快樂 👔<br>扛起急診也扛起一個家，<br>太頂了吧 YYDS！','致每一位超人爸爸和{n}：<br>辛苦了，今天主打一個被寵 💙'],art:bob('👔'),icon:()=>'👔',p:['💙','⭐','👔'],head:'linear-gradient(90deg,#1565c0,#0c4651)',c:'#1565c0'},
-    hw:{t:'萬聖節快樂',s:['Trick or Treat，{n}！🎃<br>今晚急診不要太熱鬧，<br>你是最可愛的小南瓜 🍬','{n}寶子萬聖節快樂 👻<br>今天的你可愛到嚇人，<br>愛了愛了 🎃'],art:bob('🎃'),icon:()=>'🎃',p:['🎃','🦇','👻','🍬'],head:'linear-gradient(90deg,#4a148c,#e65100)',c:'#e65100'}
+    xeve:{t:'平安夜快樂！',s:['{n}寶子，平安夜還在急診發光發熱，<br>天選打工人就是你！🍎', '家人們誰懂啊😭 {n}平安夜還在守護全世界，<br>狠狠愛住了！今晚平平安安 🍎✨', '平安夜限定：{n}今晚吃的每一顆蘋果，<br>都會變成一整年的平安 🍎', '{n}，今晚聖誕老人路過急診，<br>第一個要送禮物的就是你 🎅'],art:tree,icon:()=>xmasTree('xtree',22,26),tree:1,p:['❄️','❄️','🍎','✨','🌟'],head:'linear-gradient(90deg,#1b5e20,#0c4651)',c:'#1b5e20'},
+    xnight:{t:'平安夜＆聖誕快樂！',s:['{n}寶子，平安夜接大夜，<br>一路陪聖誕老人上班到天亮 🎅<br>這波操作直接拿捏，愛你愛你 ❤️', '大夜跨聖誕，{n}你真的太頂了 😭<br>聖誕老人說今年的禮物就是你本人 🎁<br>麼麼噠～', '聖誕老人送禮跑一整晚，<br>{n}顧病人也跑一整晚，<br>你們倆是同事吧？🎅', '今晚急診最亮的不是聖誕燈，<br>是還在值大夜的{n} ✨<br>天亮就是聖誕節啦！'],art:tree,icon:()=>xmasTree('xtree',22,26),tree:1,p:['❄️','❄️','⛄','🎁','🍎','✨'],head:'linear-gradient(90deg,#b71c1c,#1b5e20)',c:'#c62828'},
+    xmas:{t:'聖誕快樂！',s:['{n}寶，聖誕快樂鴨！🎄<br>你是急診最閃亮的那顆星，愛了愛了 ❤️', 'Merry Christmas！{n}絕絕子 🎅<br>聖誕老人說今年的禮物就是你本人 🎁<br>麼麼噠～', '聖誕限定 buff 已加上：<br>{n}今天病人乖乖、交班準時、<br>好運 +100 🎄', '叮叮噹～{n}的快樂已送達 🔔<br>聖誕快樂，記得給自己一個擁抱！'],art:tree,icon:()=>xmasTree('xtree',22,26),tree:1,p:['❄️','❄️','❄️','⛄','🎁','✨'],head:'linear-gradient(90deg,#b71c1c,#1b5e20)',c:'#c62828'},
+    ny:{t:'新年快樂！',s:['{y}，{n}衝鴨！🎉<br>新的一年暴富暴美、準時下班，<br>好運直接拉滿！', '{n}寶子新年快樂！<br>{y} 主打一個平安喜樂、錦鯉附體 🐟✨<br>愛你麼麼噠 😘', '{y} 新年 flag：<br>{n}不加班、不被罵、<br>只被誇！🚩', '新的一年，{n}的煩惱清零，<br>好運、薪水、假期全部 +1 🎉'],art:fireworks,icon:()=>'🎉',p:['🎊','✨','🎉','⭐'],head:'linear-gradient(90deg,#b71c1c,#e65100)',c:'#c62828'},
+    nye:{t:'跨年快樂！',s:['{n}，{y} 辛苦啦，打工人真的破防了 😭<br>{y1} 我們一起遙遙領先！🎆', '{y} 最後一天，{n}還在急診顧大家，<br>{y1} 好運暴擊、天天躺贏 ✨', '{y} 年度最佳隊友頒給：<br>{n}！👏 明年繼續一起扛！', '今年所有的累都留在 {y}，<br>{n}，{y1} 只剩好事等你 🎆'],art:fireworks,icon:()=>'🎆',p:['✨','🎊','⭐'],head:'linear-gradient(90deg,#283593,#6a1b9a)',c:'#4527a0'},
+    nyn:{t:'跨年＆新年快樂！',s:['{n}寶，跨年夜在急診陪大家倒數，<br>這也太暖了吧！🎆<br>{y1} 暴富暴美，愛你麼麼噠 😘', '家人們，{n}大夜直接跨年，<br>主打一個陪伴，狠狠感動住了 😭<br>{y1} 好運拉滿！', '別人在看煙火，{n}在守護城市，<br>今晚最帥的就是你 🎆<br>{y1} 快樂！', '10、9、8…倒數完記得許願：<br>{n}{y1} 心想事成、天天開心 ✨'],art:fireworks,icon:()=>'🎆',p:['🎊','✨','🎉','⭐'],head:'linear-gradient(90deg,#283593,#b71c1c)',c:'#c62828'},
+    eve:{t:'除夕快樂',s:['{n}寶子除夕快樂！🧧<br>年夜飯記得吃，紅包拿到手軟，<br>新年歐氣滿滿！', '圍爐夜還在急診的{n}，<br>你就是最暖的那個崽 🥹<br>新年一定暴富！🧧', '除夕限定：今晚急診的年夜飯<br>是泡麵也沒關係，<br>{n}的心最暖 🍜❤️', '{n}，舊年的煩惱今晚全部清空，<br>明天開始只裝好運 🧨'],art:bob('🧧'),icon:()=>'🏮',p:['🧧','🏮','✨','🧨'],head:'linear-gradient(90deg,#b71c1c,#c62828)',c:'#c62828'},
+    cny:{t:'新春快樂',s:['恭喜發財，{n}紅包拿來 🧧<br>新年值班的你絕絕子，<br>祝你暴富又暴美！', '{n}寶子新年好！<br>今年主打一個錦鯉附體、好運暴擊，<br>愛你麼麼噠 😘', '過年還在急診的{n}，<br>財神爺已經記住你了 💰<br>今年一定發！', '新春限定祝福：<br>{n}馬到成功、錢包鼓鼓、<br>班表順順 🧧'],art:bob('🧧'),icon:()=>'🏮',p:['🧧','🏮','🍊','✨'],head:'linear-gradient(90deg,#b71c1c,#c62828)',c:'#c62828'},
+    lantern:{t:'元宵節快樂',s:['{n}寶，元宵節快樂！🍡<br>湯圓甜甜、你更甜，<br>今天也是被愛包圍的一天 ❤️', '{n}，今天記得吃湯圓 🍡<br>團團圓圓、甜到心裡，愛了愛了！', '元宵猜燈謎：<br>急診最可靠的人是誰？<br>答案：{n} 🏮', '{n}，今晚的燈籠都為你亮，<br>願你圓圓滿滿、事事順心 🏮'],art:bob('🏮'),icon:()=>'🏮',p:['🏮','✨','🏮'],up:1,head:'linear-gradient(90deg,#c62828,#ef6c00)',c:'#d84315'},
+    dragon:{t:'端午安康',s:['{n}，粽子吃起來！🐉<br>今天也是遙遙領先的打工人 💪', '{n}寶子端午安康～<br>划龍舟都沒你衝得快！🐉', '端午限定：{n}今天立蛋成功率 100%，<br>病人也一樣穩穩的 🥚', '{n}，願你像粽子一樣<br>被滿滿的好運包起來 🎋'],art:bob('🐉'),icon:()=>'🐉',p:['🌿','🐉','💧'],head:'linear-gradient(90deg,#2e7d32,#00838f)',c:'#2e7d32'},
+    moon:{t:'中秋節快樂',s:['{n}寶子中秋快樂 🌕<br>月亮代表我的心，<br>今晚的你比月亮還閃亮 ✨', '{n}，月圓人團圓 🥮<br>值班也要記得吃月餅，<br>狠狠愛住你了！', '中秋限定：嫦娥今晚也值班，<br>但她說{n}比她辛苦多了 🐇', '烤肉可以晚點吃，<br>{n}的快樂一秒都不能少 🍖🌕'],art:bob('🥮'),icon:()=>'🌕',p:['🌕','🥮','✨','🐇'],head:'linear-gradient(90deg,#283593,#0c4651)',c:'#283593'},
+    val:{t:'情人節快樂',s:['{n}，情人節快樂 💝<br>家人們，這位護理師也太會了，<br>全急診都狠狠愛住！', '今天的{n}甜度超標 🍫<br>單身也好脫單也罷，<br>我們都愛你，麼麼噠 💕', '情人節限定：<br>{n}今天的心跳一定是竇性心律，<br>但大家看到你都心動過速 💓', '玫瑰會謝，巧克力會吃完，<br>但大家對{n}的愛不會 🌹'],art:bob('💝'),icon:()=>'💝',p:['❤️','💕','💗'],up:1,head:'linear-gradient(90deg,#ad1457,#c2185b)',c:'#ad1457'},
+    nurse:{t:'護師節快樂！',s:['{n}，你就是急診的天使本使 😇<br>沒有你真的不行，<br>謝謝你，愛了愛了 💐', '家人們，{n}今天必須被誇爆！<br>救人這件事，你真的 YYDS 💪<br>護師節快樂 💐', '護師節限定：<br>今天{n}說什麼都對，<br>主打一個寵你 👑', '白衣不只是制服，是你的超能力，<br>{n}，謝謝你守護每一個人 🩺'],art:bob('🩺'),icon:()=>'💐',p:['💐','🌷','🌸','✨'],head:'linear-gradient(90deg,#00838f,#2e7d32)',c:'#00838f'},
+    mom:{t:'母親節快樂',s:['{n}寶，母親節快樂 💐<br>照顧病人又照顧家人，<br>你真的是神仙姐姐本仙！', '致每一位超人媽媽和{n}：<br>你們真的太頂了，狠狠愛住 ❤️', '母親節限定：<br>今天{n}有權利偷懶五分鐘，<br>我們都不會說 🤫', '{n}，記得打通電話給媽媽，<br>也記得給自己一個擁抱 💐'],art:bob('💐'),icon:()=>'💐',p:['🌸','💐','🌷'],head:'linear-gradient(90deg,#ad1457,#6a1b9a)',c:'#ad1457'},
+    dad:{t:'父親節快樂',s:['{n}，88 節快樂 👔<br>扛起急診也扛起一個家，<br>太頂了吧！', '致每一位超人爸爸和{n}：<br>辛苦了，今天主打一個被寵 💙', '父親節限定：<br>今天{n}講的冷笑話，<br>大家都要笑 😂', '{n}，記得打通電話給爸爸，<br>說一句「爸，辛苦了」💙'],art:bob('👔'),icon:()=>'👔',p:['💙','⭐','👔'],head:'linear-gradient(90deg,#1565c0,#0c4651)',c:'#1565c0'},
+    hw:{t:'萬聖節快樂',s:['Trick or Treat，{n}！🎃<br>今晚急診不要太熱鬧，<br>你是最可愛的小南瓜 🍬', '{n}寶子萬聖節快樂 👻<br>今天的你可愛到嚇人，<br>愛了愛了 🎃', '萬聖節限定：<br>今晚急診最可怕的不是鬼，<br>是滿床的通知 😱 {n}加油！', '{n}，糖果先給你，<br>搗蛋就交給病人吧 🍬👻'],art:bob('🎃'),icon:()=>'🎃',p:['🎃','🦇','👻','🍬'],head:'linear-gradient(90deg,#4a148c,#e65100)',c:'#e65100'}
   };
+  // 通用金句（每個節日都可能抽到，約三成機率）；上面每個節日自己的是節日限定金句
+  const GEN=['{n}，今天也是被急診需要的一天，<br>你在，大家就安心 🫶', '打工人打工魂，{n}最強打工人 💪<br>下班記得對自己好一點！', '{n}寶子，你的努力大家都看在眼裡，<br>今天也狠狠被誇了 👏', '家人們，{n}今天的工作狀態：<br>穩、準、狠，主打一個專業 😎', '{n}，願你今天病人都乖、<br>檢驗都正常、交班都準時 🙏', '{n}是急診的寶藏，<br>誰能不愛呢？愛了愛了 ❤️', '今天的{n}：顏值在線、技術在線、<br>脾氣也在線，太可以了 ✨', '{n}，累了就喝口水，<br>你不是一個人在戰鬥 🤝'];
   const ALIAS={christmas:'xmas',newyear:'ny'};
   function lunar(d){ try{ const p=new Intl.DateTimeFormat('en-u-ca-chinese',{timeZone:TZ,month:'numeric',day:'numeric'}).formatToParts(d);
       const m=(p.find(x=>x.type==='month')||{}).value, dd=+(p.find(x=>x.type==='day')||{}).value;
@@ -3482,7 +3484,7 @@ const FEST=(()=>{
   function greet(n,vi){
     if(!cur) return false;
     const old=$('fest-greet'); if(old) old.remove();
-    const S=[].concat(cur.s), s=S[vi!=null?vi%S.length:Math.floor(Math.random()*S.length)].replace(/\{n\}/g,esc(n||'大家')).replace(/\{y\}/g,curY).replace(/\{y1\}/g,curY+1);
+    const S=[].concat(cur.s), pool=vi!=null||Math.random()>=.3?S:GEN, s=(vi!=null?S[vi%S.length]:pool[Math.floor(Math.random()*pool.length)]).replace(/\{n\}/g,esc(n||'大家')).replace(/\{y\}/g,curY).replace(/\{y1\}/g,curY+1);
     const w=document.createElement('div'); w.id='fest-greet';
     w.innerHTML=`<div class="fg"><div class="art">${cur.art()}</div><h3>${cur.t}</h3><p>${s}</p><small>點一下關閉</small></div>`;
     document.body.appendChild(w);
