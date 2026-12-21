@@ -232,6 +232,10 @@ body.emb header.top{display:none}
 .mgfm input.tx{max-width:520px}
 .trend{width:100%;height:auto;display:block;margin:2px 0 8px}
 .mrow .h .r b{font-size:15px}
+/* 2026-12-21 主任：不要可以下拉、按鍵不要閃 */
+html,body{overscroll-behavior:none}
+*{-webkit-tap-highlight-color:transparent}
+button,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>

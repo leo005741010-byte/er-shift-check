@@ -421,6 +421,58 @@ table.tt .l{text-align:left}
   .tile .v{font-size:22px}.tile.big .v{font-size:27px}.tile.big{padding:12px 8px}
   .mb-cur{min-width:0;padding:10px 14px}
 }
+/* ===== 2026-12-21 主任：不要可以下拉、按鍵不要閃（跟急診班表一樣） =====
+   1. 整頁不能往下拉（iOS 橡皮筋回彈、Android 下拉重新整理）；點班單、對話框裡面捲到底也不會帶動整頁
+   2. iPhone 點按鍵時的灰色閃光拿掉；連點／按久不會選到字（藍色反白、放大鏡、拷貝選單看起來也像閃一下）
+   3. 固定在上下的列（標題列、最下面日期列、點班單的標題和送出列）各自獨立一層，下面內容重畫時不會被連帶重畫而閃 */
+html,body{overscroll-behavior:none}
+.fv .fb,.mask,.rnl,.tw,.fv iframe.supf{overscroll-behavior:none}
+*{-webkit-tap-highlight-color:transparent}
+button,summary,.frow,.chip,.tile,.cell,.names button,.pinpad button,#bar,#bar *,.pick,.mtabs,header.top{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+header.top,#bar,.pick,.fv .fh,.fv .fs2{-webkit-transform:translateZ(0);transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+
+/* ===== 節日彩蛋：聖誕、新年、春節、護師節…（每年自動） ===== */
+#fest-layer{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden;contain:strict}
+#fest-layer i{position:absolute;top:-8vh;font-style:normal;line-height:1;will-change:transform;opacity:.85;
+  animation:fest-fall linear infinite}
+#fest-layer i.up{top:auto;bottom:-8vh;animation-name:fest-rise}
+@keyframes fest-fall{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(var(--dx,20px),118vh,0) rotate(var(--rt,200deg))}}
+@keyframes fest-rise{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx,20px),-118vh,0)}}
+body.fest header.top{background:var(--fest-head,var(--navy))}
+body.fest header.top h1 .fi{display:inline-block;margin-left:4px;vertical-align:-2px}
+body.fest-xmas{background:linear-gradient(180deg,#fdf1f1 0%,#eef6ef 60%,#e6f2e8 100%) fixed}
+body.fest-ny,body.fest-nye,body.fest-cny{background:linear-gradient(180deg,#fff6e6 0%,#fdf0ef 100%) fixed}
+body.fest-xmas header.top{box-shadow:0 2px 8px rgba(0,0,0,.15),inset 0 -4px 0 #c62828}
+body.fest-ny header.top,body.fest-cny header.top{box-shadow:0 2px 8px rgba(0,0,0,.15),inset 0 -3px 0 #f6c445}
+/* 標題旁的小聖誕樹 */
+.xtree{display:inline-block;width:22px;height:26px;vertical-align:-4px}
+.xtree .lt{animation:fest-tw 1.6s ease-in-out infinite}
+.xtree .lt:nth-child(2n){animation-delay:.5s}.xtree .lt:nth-child(3n){animation-delay:1s}
+@keyframes fest-tw{0%,100%{opacity:1}50%{opacity:.25}}
+/* 右下角的大聖誕樹（在日期列上方，不擋按鍵） */
+#fest-tree{position:fixed;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));width:58px;height:74px;z-index:26;pointer-events:none;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.18))}
+body.manage #fest-tree{bottom:calc(12px + env(safe-area-inset-bottom))}
+/* 登入時的祝賀卡 */
+#fest-greet{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(12,40,50,.45);opacity:0;transition:opacity .35s}
+#fest-greet.on{opacity:1}
+#fest-greet .fg{position:relative;background:#fff;border-radius:22px;padding:22px 22px 18px;max-width:340px;width:100%;text-align:center;
+  box-shadow:0 14px 50px rgba(0,0,0,.35);transform:scale(.7);transition:transform .45s cubic-bezier(.2,1.6,.4,1);overflow:hidden}
+#fest-greet.on .fg{transform:scale(1)}
+#fest-greet .fg .art{height:130px;display:flex;align-items:center;justify-content:center;font-size:84px;line-height:1;margin-bottom:6px;position:relative}
+#fest-greet .fg .art svg.big{width:110px;height:130px}
+#fest-greet .fg h3{margin:0;font-size:27px;letter-spacing:2px;color:var(--fest-c,#13606e)}
+#fest-greet .fg p{margin:8px 0 0;font-size:16px;color:#3b4a57;line-height:1.6}
+#fest-greet .fg small{display:block;margin-top:12px;font-size:12.5px;color:#9aa8b0}
+#fest-greet .fg .bob{animation:fest-bob 1.8s ease-in-out infinite}
+@keyframes fest-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* 新年煙火 */
+.fw{position:absolute;width:6px;height:6px;left:50%;top:50%}
+.fw b{position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;background:var(--c);opacity:0;
+  animation:fest-burst 1.6s ease-out infinite;animation-delay:var(--dl,0s)}
+@keyframes fest-burst{0%{transform:rotate(var(--a)) translateX(0);opacity:1}70%{opacity:1}100%{transform:rotate(var(--a)) translateX(var(--r,52px));opacity:0}}
+@media (prefers-reduced-motion:reduce){ #fest-layer{display:none} .xtree .lt,#fest-greet .fg .bob,.fw b{animation:none} .fw b{opacity:1;transform:rotate(var(--a)) translateX(30px)} }
 </style>
 </head>
 <body>
@@ -436,7 +488,7 @@ table.tt .l{text-align:left}
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.17.0';
+const VERSION='3.18.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1069,7 +1121,7 @@ async function authLoad(){ if(await pull('auth')){ authLoaded=true; authSync(); 
 function authReset(m){ Object.assign(authUI,{m:m||'',n:'',buf:'',p1:'',err:'',busy:false}); }
 function authDone(n,P){
   myAuth={n,pin:P}; lsSet(AUTH_LS,myAuth);   // 這支手機下次打開直接問這個人
-  authReset(); ME=n; renderNurse(); window.scrollTo({top:0}); toast('你好，'+n); checkMisSign(n);
+  authReset(); ME=n; renderNurse(); window.scrollTo({top:0}); let fg=false; try{ fg=FEST.greet(n); }catch(e){} if(!fg) toast('你好，'+n); checkMisSign(n);
   pushSub(false).catch(()=>{});
 }
 // 點了名單上的名字：設定過的→輸入密碼；第一次→先確認名字再設定
@@ -3324,8 +3376,118 @@ document.addEventListener('toggle',e=>{ const t=e.target; if(t.dataset&&t.datase
 window.addEventListener('beforeunload',e=>{ if(MANAGE&&edDirty){ e.preventDefault(); e.returnValue=''; } });
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'){ if(e.target.id==='tk-in'||e.target.id==='tk-time') document.querySelector('[data-act="tkok"]')?.click(); if(e.target.id==='who-in') document.querySelector('[data-act="setme-in"]')?.click(); if(e.target.id==='pk-in') document.querySelector('[data-act="pkok"]')?.click(); if(e.target.id==='fx-in') document.querySelector('[data-act="fxok"]')?.click(); } });
 
+// ---------- 節日彩蛋（2026-12-21 主任：讓大家覺得點班系統很好玩）----------
+// 每年自動：國曆節日看月日；春節／元宵／端午／中秋用農曆（瀏覽器內建農曆換算，不用每年改）。
+// 當天：標題列換顏色＋小圖示、背景飄雪／彩帶等；登入（輸入密碼成功）時跳出祝賀卡，約 4 秒自動關，點一下也關。
+// 想先看效果：網址後面加 ?fest=12-25（或 ?fest=2027-01-01、?fest=xmas）
+const FEST=(()=>{
+  const TZ='Asia/Taipei';
+  const xmasTree=(cls,w,h)=>`<svg class="${cls}" viewBox="0 0 44 56" width="${w}" height="${h}" aria-hidden="true">
+    <rect x="19" y="46" width="6" height="8" rx="1" fill="#7a4a2a"/>
+    <polygon points="22,6 36,24 29,24 40,38 30,38 42,48 2,48 14,38 4,38 15,24 8,24" fill="#1f8a4c"/>
+    <polygon points="22,6 36,24 29,24 40,38 30,38 42,48 22,48" fill="#17703d"/>
+    <path d="M10 31 Q22 36 34 29 M7 43 Q22 48 37 41" stroke="#f6c445" stroke-width="1.6" fill="none"/>
+    <circle class="lt" cx="14" cy="32" r="2.2" fill="#e53935"/><circle class="lt" cx="26" cy="33" r="2.2" fill="#ffd54f"/>
+    <circle class="lt" cx="20" cy="22" r="2" fill="#42a5f5"/><circle class="lt" cx="31" cy="42" r="2.2" fill="#e53935"/>
+    <circle class="lt" cx="12" cy="44" r="2.2" fill="#42a5f5"/><circle class="lt" cx="22" cy="44" r="2" fill="#ffd54f"/>
+    <circle class="lt" cx="25" cy="17" r="1.8" fill="#e53935"/>
+    <polygon points="22,0 23.8,4.6 28.6,4.8 24.8,7.8 26.2,12.4 22,9.7 17.8,12.4 19.2,7.8 15.4,4.8 20.2,4.6" fill="#ffd54f"/></svg>`;
+  const fireworks=()=>{ const C=['#f6c445','#e53935','#42a5f5','#ab47bc','#2eb872','#ff7043'], P=[[50,40,0],[22,62,.5],[78,58,1]];
+    return P.map(([x,y,dl],j)=>`<div class="fw" style="left:${x}%;top:${y}%">${Array.from({length:12},(_,i)=>`<b style="--a:${i*30}deg;--c:${C[(i+j*2)%C.length]};--dl:${dl}s;--r:${38+j*8}px"></b>`).join('')}</div>`).join('')+'<span class="bob" style="position:relative">🎆</span>'; };
+  // key：主題；t：標題；s：副標（{n}＝名字）；art：卡片上的大圖；icon：標題列小圖；p：飄的東西；up：往上飄；head：標題列底色；c：字色
+  const T={
+    xmas:{t:'聖誕快樂！',s:'Merry Christmas，{n}！<br>今天也辛苦了，願你平安喜樂 🎁',art:()=>`<span class="bob">${xmasTree('big',110,130)}</span>`,icon:()=>xmasTree('xtree',22,26),tree:1,p:['❄️','❄️','❄️','⛄','🎁','✨'],head:'linear-gradient(90deg,#b71c1c,#1b5e20)',c:'#c62828'},
+    xeve:{t:'平安夜快樂',s:'{n}，平安夜也在守護病人，<br>願你一整晚都平安 ✨',art:()=>`<span class="bob">${xmasTree('big',110,130)}</span>`,icon:()=>xmasTree('xtree',22,26),tree:1,p:['❄️','❄️','✨','🌟'],head:'linear-gradient(90deg,#1b5e20,#0c4651)',c:'#1b5e20'},
+    ny:{t:'新年快樂！',s:'{y} 新的一年，{n}<br>祝你平安順心、天天準時下班 🎉',art:fireworks,icon:()=>'🎉',p:['🎊','✨','🎉','⭐'],head:'linear-gradient(90deg,#b71c1c,#e65100)',c:'#c62828'},
+    nye:{t:'跨年快樂！',s:'{n}，這一年辛苦了！<br>明天見，{y1} 🎆',art:fireworks,icon:()=>'🎆',p:['✨','🎊','⭐'],head:'linear-gradient(90deg,#283593,#6a1b9a)',c:'#4527a0'},
+    eve:{t:'除夕快樂',s:'{n}，圍爐夜也在急診顧大家，<br>年夜飯記得吃 🧧',art:()=>'<span class="bob">🧧</span>',icon:()=>'🏮',p:['🧧','🏮','✨','🧨'],head:'linear-gradient(90deg,#b71c1c,#c62828)',c:'#c62828'},
+    cny:{t:'新春快樂',s:'恭喜發財，{n}！<br>新年值班辛苦了，紅包拿來 🧧',art:()=>'<span class="bob">🧧</span>',icon:()=>'🏮',p:['🧧','🏮','🍊','✨'],head:'linear-gradient(90deg,#b71c1c,#c62828)',c:'#c62828'},
+    lantern:{t:'元宵節快樂',s:'{n}，今天記得吃湯圓 🍡<br>團團圓圓、平平安安',art:()=>'<span class="bob">🏮</span>',icon:()=>'🏮',p:['🏮','✨','🏮'],up:1,head:'linear-gradient(90deg,#c62828,#ef6c00)',c:'#d84315'},
+    dragon:{t:'端午節快樂',s:'{n}，粽子吃了沒？<br>祝你平安健康、一路順風 🐉',art:()=>'<span class="bob">🐉</span>',icon:()=>'🐉',p:['🌿','🐉','💧'],head:'linear-gradient(90deg,#2e7d32,#00838f)',c:'#2e7d32'},
+    moon:{t:'中秋節快樂',s:'{n}，月圓人團圓 🌕<br>值班之餘記得吃顆月餅',art:()=>'<span class="bob">🥮</span>',icon:()=>'🌕',p:['🌕','🥮','✨','🐇'],head:'linear-gradient(90deg,#283593,#0c4651)',c:'#283593'},
+    val:{t:'情人節快樂',s:'{n}，今天也被大家愛著 💝',art:()=>'<span class="bob">💝</span>',icon:()=>'💝',p:['❤️','💕','💗'],up:1,head:'linear-gradient(90deg,#ad1457,#c2185b)',c:'#ad1457'},
+    nurse:{t:'護師節快樂！',s:'謝謝你，{n}！<br>每一位病人都因為你更安心 💐',art:()=>'<span class="bob">🩺</span>',icon:()=>'💐',p:['💐','🌷','🌸','✨'],head:'linear-gradient(90deg,#00838f,#2e7d32)',c:'#00838f'},
+    mom:{t:'母親節快樂',s:'{n}，祝天下的媽媽<br>和照顧大家的你都幸福 💐',art:()=>'<span class="bob">💐</span>',icon:()=>'💐',p:['🌸','💐','🌷'],head:'linear-gradient(90deg,#ad1457,#6a1b9a)',c:'#ad1457'},
+    dad:{t:'父親節快樂',s:'{n}，88 節快樂！<br>祝爸爸們和你都身體健康 👔',art:()=>'<span class="bob">👔</span>',icon:()=>'👔',p:['💙','⭐','👔'],head:'linear-gradient(90deg,#1565c0,#0c4651)',c:'#1565c0'},
+    hw:{t:'萬聖節快樂',s:'Trick or Treat，{n}！<br>今晚急診不要太熱鬧 🎃',art:()=>'<span class="bob">🎃</span>',icon:()=>'🎃',p:['🎃','🦇','👻','🍬'],head:'linear-gradient(90deg,#4a148c,#e65100)',c:'#e65100'}
+  };
+  const ALIAS={christmas:'xmas',newyear:'ny'};
+  function lunar(d){ try{ const p=new Intl.DateTimeFormat('en-u-ca-chinese',{timeZone:TZ,month:'numeric',day:'numeric'}).formatToParts(d);
+      const m=(p.find(x=>x.type==='month')||{}).value, dd=+(p.find(x=>x.type==='day')||{}).value;
+      return /^\d+$/.test(m||'')&&dd?{m:+m,d:dd}:null;   // 閏月不算
+    }catch(e){ return null; } }
+  function tw(d){ const p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d).split('-'); return {y:+p[0],m:+p[1],d:+p[2]}; }
+  function keyOf(d){
+    const g=tw(d), L=lunar(d), Ln=lunar(new Date(d.getTime()+864e5)), md=g.m*100+g.d;
+    if(Ln&&Ln.m===1&&Ln.d===1) return 'eve';
+    if(L&&L.m===1&&L.d<=5) return 'cny';
+    if(L&&L.m===1&&L.d===15) return 'lantern';
+    if(L&&L.m===5&&L.d===5) return 'dragon';
+    if(L&&L.m===8&&L.d===15) return 'moon';
+    if(md===101) return 'ny';
+    if(md===214) return 'val';
+    if(md===512) return 'nurse';
+    if(g.m===5&&new Date(Date.UTC(g.y,4,g.d)).getUTCDay()===0&&g.d>=8&&g.d<=14) return 'mom';   // 五月第二個星期日
+    if(md===808) return 'dad';
+    if(md===1031) return 'hw';
+    if(md===1224) return 'xeve';
+    if(md===1225) return 'xmas';
+    if(md===1231) return 'nye';
+    return null;
+  }
+  // 預覽：?fest=12-25／2027-01-01／xmas
+  function pickDate(){
+    let q=''; try{ q=new URLSearchParams(location.search).get('fest')||''; }catch(e){}
+    q=q.trim().toLowerCase(); const now=new Date();
+    if(!q) return {d:now};
+    if(T[q]||ALIAS[q]) return {d:now,k:T[q]?q:ALIAS[q]};
+    const m=q.match(/^(?:(\d{4})[-\/])?(\d{1,2})[-\/](\d{1,2})$/);
+    if(m) return {d:new Date(`${m[1]||tw(now).y}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}T12:00:00+08:00`)};
+    return {d:now};
+  }
+  let cur=null, curY=0;
+  function boot(){
+    const P=pickDate(), k=P.k||keyOf(P.d);
+    if(!k) return;
+    cur=T[k]; curY=tw(P.d).y; cur.k=k;
+    document.body.classList.add('fest','fest-'+k, ...(k==='cny'||k==='eve'?['fest-cny']:[]));
+    if(MANAGE) document.body.classList.add('manage');
+    document.body.style.setProperty('--fest-head',cur.head);
+    document.body.style.setProperty('--fest-c',cur.c);
+    const h1=$('ttl'); if(h1&&!h1.querySelector('.fi')){ const s=document.createElement('span'); s.className='fi'; s.innerHTML=cur.icon(); h1.appendChild(s); }
+    const keepIcon=()=>{ if(h1&&!h1.querySelector('.fi')){ const s=document.createElement('span'); s.className='fi'; s.innerHTML=cur.icon(); h1.appendChild(s); } };
+    if(h1) new MutationObserver(keepIcon).observe(h1,{childList:true});   // 管理頁會改標題文字，圖示要補回去
+    // 飄落的小東西（數量少、半透明，不擋點擊）
+    if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+      const L=document.createElement('div'); L.id='fest-layer'; const N=window.innerWidth>700?18:12;
+      for(let i=0;i<N;i++){ const e=document.createElement('i'); e.textContent=cur.p[i%cur.p.length]; if(cur.up) e.className='up';
+        const sz=12+Math.random()*12, dur=9+Math.random()*9;
+        e.style.cssText=`left:${(i+Math.random())/N*100}%;font-size:${sz.toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s;--dx:${(Math.random()*60-30).toFixed(0)}px;--rt:${(Math.random()*360-180).toFixed(0)}deg;opacity:${(.55+Math.random()*.35).toFixed(2)}`;
+        L.appendChild(e); }
+      document.body.appendChild(L);
+    }
+    if(cur.tree){ const t=document.createElement('div'); t.id='fest-tree'; t.innerHTML=xmasTree('xtree',58,74).replace('class="xtree"','class="xtree" style="width:58px;height:74px"'); document.body.appendChild(t); }
+    if(MANAGE){ let s=''; try{ s=sessionStorage.getItem('erFestGreet')||''; }catch(e){} const id=k+curY; if(s!==id){ try{ sessionStorage.setItem('erFestGreet',id); }catch(e){} setTimeout(()=>greet(''),600); } }
+  }
+  // 登入成功時呼叫：有節日就跳祝賀卡，回傳 true（就不用再跳「你好」）
+  function greet(n){
+    if(!cur) return false;
+    const old=$('fest-greet'); if(old) old.remove();
+    const s=cur.s.replace(/\{n\}/g,esc(n||'大家')).replace(/\{y\}/g,curY).replace(/\{y1\}/g,curY+1);
+    const w=document.createElement('div'); w.id='fest-greet';
+    w.innerHTML=`<div class="fg"><div class="art">${cur.art()}</div><h3>${cur.t}</h3><p>${s}</p><small>點一下關閉</small></div>`;
+    document.body.appendChild(w);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('on')));
+    let done=false; const close=()=>{ if(done) return; done=true; w.classList.remove('on'); setTimeout(()=>w.remove(),400); };
+    w.addEventListener('click',close); setTimeout(close,4500);
+    return true;
+  }
+  return {boot,greet,keyOf};
+})();
+
 // ---------- 啟動 ----------
 applyCfg();
+try{ FEST.boot(); }catch(e){}
 if(MANAGE){
   $('bar').style.display='none';
   manageInit().catch(e=>{ $('main').innerHTML=`<div class="note bad">載入失敗：${esc(e.message)}</div>`; });
