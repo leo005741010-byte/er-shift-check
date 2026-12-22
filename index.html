@@ -553,7 +553,7 @@ body.fest header.top h1 .fi svg.tybowl{vertical-align:-3px}
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.27.1';
+const VERSION='3.27.2';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3724,7 +3724,7 @@ const FEST=(()=>{
     return true;
   }
   // 登入成功時呼叫：有節日就跳祝賀卡，回傳 true（就不用再跳「你好」）
-  // 2026-12-22 主任：有人一直重複登入刷金句，就跳「抓到你了」；同一班第 3 次起算、不冷卻，越刷越嗆。刷的時候隱藏大獎也抽不到。
+  // 2026-12-22 主任：有人一直重複登入刷金句，就跳「抓到你了」；同一班每刷 5 次出現一次（第 5、10、15…次），其他次照常出金句；越刷越嗆、不冷卻。刷的時候隱藏大獎也抽不到。
   const SPAM={L1:["🕵️ 抓到了！<br>{n}，這是你這班<br>第 {c} 次登入 😏", "{n}，你是不是在刷金句？👀<br>被我發現了喔～", "又是你！{n} 😂<br>金句還很多，慢慢看不要急", "{n}，系統偷偷記下來了：<br>第 {c} 次 📝", "我看到你了，{n} 👁️👁️<br>點班單點完了嗎？", "{n}，剛剛不是才登入過嗎？🤨<br>我記性很好的", "嘿嘿，{n}<br>刷金句被我抓包了吧 😎", "{n}，你的心思我都懂 😏<br>想再看一句對吧？", "叮咚～{n}又來了 🔔<br>系統：你好，又見面了", "{n}，你今天特別想我喔？🥰", "偷偷登入也沒用，<br>{n}我都看得到 🫣", "{n}，是金句太好看，<br>還是點班單太難點？🤔", "{n}，第 {c} 次登入，<br>是不是忘了什麼東西？🔑", "系統小聲說：<br>{n}又來刷了 🤫", "{n}，這次的金句是：<br>「你被抓到了」😂", "收到！{n}的第 {c} 次報到 ✅", "{n}，再看一句就要去上班喔 ☝️", "我猜{n}現在正在偷笑 😏"], L2:["{n}！第 {c} 次了 😤<br>你的點班單在哭 📋😭", "🚨 偵測到異常刷金句行為 🚨<br>嫌疑人：{n}", "{n}，隱藏大獎不是這樣抽的啦 😂<br>一直刷反而抽不到喔", "第 {c} 次登入！<br>{n}，叫人鈴響了你聽到了嗎？🔔", "{n}，2000 句金句<br>你要刷到天荒地老嗎？🌏", "急診禁止連續刷金句，<br>{n}罰你去喝一杯水 💧", "{n}，你的手指頭<br>今天運動量好大 👆😂", "📢 廣播：{n}請回到工作崗位 📢<br>重複一次，{n}請回到工作崗位", "{n}，你這樣刷，<br>系統要叫保全了 👮😂", "第 {c} 次！<br>{n}，學姊在看你喔 👀", "{n}，刷金句會上癮，<br>建議掛號身心科 😂（開玩笑）", "系統警告：<br>{n}的刷新次數已超標 ⚠️", "{n}，你是不是把登入<br>當成在點班單打勾？✅✅✅", "{n}，再刷我就要<br>把你的名字寫在交班本上了 📓", "🚩 {n}，紅旗警告<br>第 {c} 次了", "{n}，你知道嗎？<br>刷太多次金句會變不靈驗 🔮", "病人在等你，<br>金句不會跑掉的，{n} 🏃", "{n}，你的好奇心<br>已經滿出來了 🫗"], L3:["{n}…第 {c} 次了 😑<br>主任已經收到通知了<br>（騙你的 😂）", "🏆 恭喜{n}獲得<br>「今日刷金句王」稱號 👑", "{n}，你再刷下去，<br>金句都要被你刷完了 😱", "好啦好啦，{n}最認真了 🙄<br>現在去上班好嗎？", "系統累了，<br>{n}你不累嗎？😴", "{n}，你這個手速<br>不去打電動可惜了 🎮", "第 {c} 次！<br>{n}，你是來上班<br>還是來抽籤的？🎋😂", "{n}，系統決定頒發<br>「刷新終身成就獎」給你 🏅", "第 {c} 次……<br>系統已經不想說話了 🫠", "{n}，這是最後一句了<br>（才怪 😂）", "🧾 本班刷金句排行榜<br>第一名：{n}（{c} 次）", "{n}，你已經解鎖<br>隱藏成就：「金句收藏家」🗝️", "系統：我投降 🏳️<br>{n}你贏了", "{n}，你的毅力<br>拿去讀研究所都考上了 🎓", "第 {c} 次！<br>{n}，你這樣刷，<br>手機會發燙的 📱🔥", "{n}，再刷下去，<br>系統要收你掛號費了 💰😂", "{n}，你知道你已經<br>登入第 {c} 次了嗎？<br>我都替你累了 😮‍💨", "{n}，系統宣布：<br>你是急診刷金句世界冠軍 🌍🥇"]};
   function spamCount(n){   // 同一班累計，不冷卻（換到下一班才重算）
     let sk=''; try{ const c=nowShift(); sk=c.d+c.s; }catch(e){ sk=new Date().toDateString(); }
@@ -3733,7 +3733,7 @@ const FEST=(()=>{
     return o.c;
   }
   function caught(n,c){
-    const lv=c>=8?3:c>=5?2:1, L=SPAM['L'+lv], t=['抓到了！👀','又是你！😤','刷金句王 👑'][lv-1], art=['🕵️','🚨','👑'][lv-1];
+    const lv=c>=15?3:c>=10?2:1, L=SPAM['L'+lv], t=['抓到了！👀','又是你！😤','刷金句王 👑'][lv-1], art=['🕵️','🚨','👑'][lv-1];
     const K2='erFestCaught_'+lv; let seen=[]; try{ seen=JSON.parse(localStorage.getItem(K2)||'[]'); }catch(e){} let cand=L.map((x,i)=>i).filter(i=>!seen.includes(i)); if(!cand.length){ seen=[]; cand=L.map((x,i)=>i); } const pick=cand[Math.floor(Math.random()*cand.length)]; seen.push(pick); try{ localStorage.setItem(K2,JSON.stringify(seen)); }catch(e){}
     const line=L[pick].replace(/\{n\}/g,esc(n)).replace(/\{c\}/g,c);
     const old=$('fest-greet'); if(old) old.remove();
@@ -3745,8 +3745,9 @@ const FEST=(()=>{
     return true;
   }
   function greet(n,vi,noPrize){
-    if((cur||bdHit(n))&&!noPrize&&vi==null&&n){ const c=spamCount(n); if(c>=3) return caught(n,c); }
-    if(cur&&!noPrize&&vi==null&&prize(n)) return true;
+    let tapN=0;
+    if((cur||bdHit(n))&&!noPrize&&vi==null&&n){ tapN=spamCount(n); if(tapN%5===0) return caught(n,tapN); }   // 2026-12-22 主任：每刷 5 次出現一次抓包，其他照常出金句
+    if(cur&&!noPrize&&vi==null&&tapN<5&&prize(n)) return true;   // 同一班第 5 次以後就抽不到隱藏大獎
     if(bdHit(n)) return bdGreet(n);
     { const b=$('fest-bd'); if(b) b.remove(); document.querySelectorAll('#fest-layer i.bdb').forEach(e=>e.remove()); if(labBase) setLab(labBase); else { const l=$('fest-lab'); if(l) l.remove(); const l2=$('fest-lab2'); if(l2) l2.remove(); } }
     if(!cur) return false;
