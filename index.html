@@ -553,7 +553,7 @@ body.fest header.top h1 .fi svg.tybowl{vertical-align:-3px}
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.28.0';
+const VERSION='3.28.1';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3651,6 +3651,10 @@ const FEST=(()=>{
       try{ const d=f.contentDocument, st=d.createElement('style'); st.textContent=`html,body{background:transparent!important} header.top{background:${cur.head}!important}`; d.head.appendChild(st); }catch(err){} },true);
     if(cur.tree){ const t=document.createElement('div'); t.id='fest-tree'; t.innerHTML=xmasTree('xtree',58,74).replace('class="xtree"','class="xtree" style="width:58px;height:74px"'); document.body.appendChild(t); }
     if(k==='nyshift') countdown(P.cd);
+    if(MANAGE){ let tries=0; const show=()=>{ let d=''; try{ d=nowShift().d; }catch(e){} if(!PRIZE_DAYS[d]) return; const w=dayWinners(d);
+      if(!w.length){ if(++tries<20) setTimeout(show,1500); return; }
+      const top=document.querySelector('header.top'); if(top&&!$('fest-pzw')){ const b=document.createElement('div'); b.id='fest-pzw'; b.style.cssText='background:#ffca28;color:#4a2c00;text-align:center;font-weight:800;font-size:14px;padding:6px 10px';
+        b.textContent=`🎰 今天的 200 元大獎得主：${w.join('、')}（只有管理頁看得到；得主今天前 3 次登入會跳大獎卡）`; top.after(b); } }; setTimeout(show,800); }
     if(MANAGE){ let s=''; try{ s=sessionStorage.getItem('erFestGreet')||''; }catch(e){} const id=k+curY; if(s!==id){ try{ sessionStorage.setItem('erFestGreet',id); }catch(e){} setTimeout(()=>greet(''),600); } }
   }
   // 倒數計時：標題列下面一條「距離 2027 還有 hh:mm:ss」；最後 10 秒大數字；00:00 全螢幕煙火（過了 00:00 才打開 App，5 分鐘內也會放）
@@ -3719,15 +3723,35 @@ const FEST=(()=>{
   function prize(n){
     const y=new Date().getFullYear(), K='erPrize_'+y; let won=''; try{ won=localStorage.getItem(K)||''; }catch(e){}
     if(!n||won||Math.random()>=PRIZE.p) return false;
+    return prizeCard(n,K);
+  }
+  function prizeCard(n,K){
     const now=new Date(), ts=now.getTime(), pad=x=>String(x).padStart(2,'0');
     const when=`${now.getMonth()+1}/${now.getDate()} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
     const code=nh(n+'|'+Math.floor(ts/1000)+'|tsed').toUpperCase().slice(-6);
-    try{ localStorage.setItem(K,JSON.stringify({n,ts,code})); }catch(e){}
+    if(K) try{ localStorage.setItem(K,JSON.stringify({n,ts,code})); }catch(e){}
     const w=document.createElement('div'); w.id='fest-prize';
     w.innerHTML=`<div class="pz"><div class="t">🎰 隱藏大獎 🎰</div><div class="m">💰</div><h3>恭喜 ${esc(n)}！</h3><p>憑此截圖跟急診主任<br>兌換 <b>${PRIZE.amt}</b> 元獎金</p><div class="inf">${esc(labBase||'')}・${when}・驗證碼 ${code}</div><div class="tm"><i style="animation-duration:${PRIZE.sec}s"></i></div></div>`;
     document.body.appendChild(w);
     setTimeout(()=>{ w.remove(); greet(n,null,true); },PRIZE.sec*1000);   // 關掉後接著跳一般的祝賀卡
     return true;
+  }
+  // 2026-12-22 主任：指定日子「隨機一個人」一定中 200 元。從那天（白班＋小夜＋大夜）班表上的人隨機抽一位，
+  // 每支手機算出來都是同一個人；得主那天前 3 次登入都會跳大獎卡（一樣 3 秒就關）。管理頁會顯示今天是誰。
+  const PRIZE_DAYS={'2026-12-22':{n:1,salt:'dz26'}};
+  function dayWinners(d){
+    const c=PRIZE_DAYS[d]; if(!c) return [];
+    const pool=[...new Set(['D','E','N'].flatMap(s=>onDuty(d,s)))].sort(); if(!pool.length) return [];
+    let h=parseInt(nh(d+'|'+c.salt+'|'+pool.length),36)||7; const out=[];
+    for(let i=0;i<c.n&&pool.length;i++){ out.push(pool.splice(h%pool.length,1)[0]); h=Math.floor(h/3)+11; }
+    return out;
+  }
+  function dayPrize(n){
+    let d=''; try{ d=nowShift().d; }catch(e){ return false; }
+    if(!n||!dayWinners(d).includes(n)) return false;
+    const K='erPrizeDay_'+d+'_'+nh(n), c=+(localStorage.getItem(K)||0); if(c>=3) return false;
+    try{ localStorage.setItem(K,String(c+1)); }catch(e){}
+    return prizeCard(n,null);
   }
   // 登入成功時呼叫：有節日就跳祝賀卡，回傳 true（就不用再跳「你好」）
   // 2026-12-22 主任：有人一直重複登入刷金句，就跳「抓到你了」；同一班每刷 10 次出現一次（第 10、20、30…次），其他次照常出金句；越刷越嗆、不冷卻。刷的時候隱藏大獎也抽不到。
@@ -3751,6 +3775,7 @@ const FEST=(()=>{
     return true;
   }
   function greet(n,vi,noPrize){
+    if(!noPrize&&vi==null&&dayPrize(n)) return true;
     let tapN=0;
     if((cur||bdHit(n))&&!noPrize&&vi==null&&n){ tapN=spamCount(n); if(tapN%10===0) return caught(n,tapN); }   // 2026-12-22 主任：每刷 10 次出現一次抓包，其他照常出金句
     if(cur&&!noPrize&&vi==null&&tapN<5&&prize(n)) return true;   // 同一班第 5 次以後就抽不到隱藏大獎（防狂刷）
