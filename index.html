@@ -577,7 +577,7 @@ body.fest header.top h1 .fi svg.tybowl{vertical-align:-3px}
 .pact small{display:block;font-size:12px;opacity:.9}
 .pgrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.pgrow span{font-size:13px;color:var(--mut)}
 .plock{background:#f4f6f7;border-color:var(--line);color:var(--mut);cursor:default}
-.pegg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.pegg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
 .pegg button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 8px 6px;cursor:pointer;color:var(--txt)}
 .pegg .psvg{height:auto}
 .pegg button:active{background:#eef6f7}
@@ -706,7 +706,7 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 .nos .pvb{margin-top:10px}.nos .pvb .btn{padding:5px 2px}
 .nos .pbub{margin:8px 0 2px;padding:6px 14px}
 .nos .phl{margin-top:4px;font-size:14px}.nos .phl td{padding:5px 0}.phl td:last-child{font-variant-numeric:tabular-nums}.phl.pq tr:first-child td{border-top:0}.phl.pq td:last-child{width:1%;padding-left:0}.phl.pq td:nth-child(2){width:1%;white-space:nowrap;color:var(--mut);padding-right:8px}.nos .phq li{margin:7px 0}
-.nos .pegg{margin-bottom:0}.nos .pegg .psvg{height:min(96px,13vh)}.nos .pegg button{padding:6px}
+.nos .pegg{margin-bottom:0}.nos .pegg .psvg{height:min(86px,11.5vh)}.nos .pegg button{padding:6px 2px}@media (max-height:700px){.nos .pegg .psvg{height:9vh}.nos .pegg{gap:6px}.nos .pegg button{padding:4px 2px}}
 .nos .pvg{padding:7px 0}
 .pgr{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px;font-size:14px;color:var(--mut)}
 /* 跳舞：手（xal、xar）、腳（xfl、xfr）和身體分開動 */
@@ -778,7 +778,7 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.40.0';
+const VERSION='3.41.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2388,7 +2388,9 @@ function svCard(){
 // 每天第一次登入 +10；準時點班（上班前 2 小時內就送出）每班一次 +15，只看第一張，後面的不用趕（主任 12/24）。助理上班時間不固定，送出就算準時。
 // 休假好幾天沒來也不會生病、不會死，最多肚子餓（最低停在 20）；不發通知、不排名。
 const PET_KIND={cat:{n:'貓咪',b:'#f6b26b',d:'#d98a3d',l:'#fff1df'},dog:{n:'狗狗',b:'#d9b08c',d:'#8d6242',l:'#fff6ea'},bun:{n:'兔兔',b:'#f3e9ee',d:'#e3a9bd',l:'#ffffff'},
-  bear:{n:'小熊',b:'#a9795a',d:'#7d543b',l:'#ecd3bb'},pen:{n:'企鵝',b:'#4d6b8a',d:'#35506b',l:'#ffffff'},dino:{n:'小恐龍',b:'#7cc08a',d:'#4b9560',l:'#e9f7dc'}};
+  bear:{n:'小熊',b:'#a9795a',d:'#7d543b',l:'#ecd3bb'},pen:{n:'企鵝',b:'#4d6b8a',d:'#35506b',l:'#ffffff'},dino:{n:'小恐龍',b:'#7cc08a',d:'#4b9560',l:'#e9f7dc'},
+  pand:{n:'熊貓',b:'#fdfdfd',d:'#3a3d45',l:'#ffffff',y:'#3a3d45',a:'#3a3d45'},fox:{n:'狐狸',b:'#ee8644',d:'#b5561f',l:'#fff5ea'},pig:{n:'小豬',b:'#f9bcc9',d:'#e58ca2',l:'#ffe6ec'},
+  koal:{n:'無尾熊',b:'#abb6c1',d:'#7c8995',l:'#f0f3f6'},lion:{n:'獅子',b:'#f8c964',d:'#b96c2c',l:'#fff4d9'},hams:{n:'倉鼠',b:'#f0bd7a',d:'#c78a45',l:'#fffaf0'}};
 const PET_STG=[{x:0,n:'寶寶',s:.74},{x:80,n:'小朋友',s:.83},{x:300,n:'青少年',s:.91},{x:800,n:'大寶貝',s:1},{x:2000,n:'急診之寶',s:1}];
 // 每一類的數量都要是 4 的倍數（一列 4 個，不要留空白；主任 12/24），衣服、鞋子也一樣；背景一列 3 個，要 3 的倍數
 // 配件：t＝戴在哪（h 頭上、f 臉上、n 脖子、d 手上或背後），同一個地方只能戴一樣，不同地方可以一起戴。g＝長到第幾階段免費送、$＝用點數買
@@ -2477,19 +2479,34 @@ function petSvg(p,o){
     bun:`<g fill="${K.b}" stroke="${K.d}" stroke-width="2"><ellipse cx="76" cy="26" rx="13" ry="34" transform="rotate(-8 76 26)"/><ellipse cx="124" cy="26" rx="13" ry="34" transform="rotate(8 124 26)"/></g><ellipse cx="76" cy="28" rx="6" ry="23" fill="${K.d}" opacity=".6" transform="rotate(-8 76 28)"/><ellipse cx="124" cy="28" rx="6" ry="23" fill="${K.d}" opacity=".6" transform="rotate(8 124 28)"/>`,
     bear:`<circle cx="58" cy="42" r="17" fill="${K.b}"/><circle cx="142" cy="42" r="17" fill="${K.b}"/><circle cx="58" cy="43" r="9" fill="${K.l}"/><circle cx="142" cy="43" r="9" fill="${K.l}"/>`,
     pen:`<path d="M94 30 Q92 12 104 14 Q100 20 108 28Z" fill="${K.b}"/>`,
-    dino:`<path d="M72 34 L78 14 L92 28 L100 8 L108 28 L122 14 L128 34Z" fill="${K.d}" stroke="${K.d}" stroke-width="4" stroke-linejoin="round"/>`}[p.k];
+    dino:`<path d="M72 34 L78 14 L92 28 L100 8 L108 28 L122 14 L128 34Z" fill="${K.d}" stroke="${K.d}" stroke-width="4" stroke-linejoin="round"/>`,
+    pand:`<circle cx="57" cy="40" r="18" fill="${K.d}"/><circle cx="143" cy="40" r="18" fill="${K.d}"/>`,
+    fox:`<path d="M58 52 L52 10 L88 36Z M142 52 L148 10 L112 36Z" fill="${K.b}" stroke="${K.b}" stroke-width="6" stroke-linejoin="round"/><path d="M52 10 L55 26 L67 21Z M148 10 L145 26 L133 21Z" fill="${L}" stroke="${L}" stroke-width="5" stroke-linejoin="round"/><path d="M63 44 L61 32 L73 37Z M137 44 L139 32 L127 37Z" fill="${K.l}"/>`,
+    pig:`<path d="M50 60 Q42 22 60 22 Q78 26 88 44Z M150 60 Q158 22 140 22 Q122 26 112 44Z" fill="${K.b}" stroke="${K.d}" stroke-width="2"/><path d="M56 48 Q52 30 62 31 Q72 34 77 44Z M144 48 Q148 30 138 31 Q128 34 123 44Z" fill="${K.d}" opacity=".7"/>`,
+    koal:`<g fill="${K.b}"><circle cx="44" cy="54" r="27"/><circle cx="156" cy="54" r="27"/></g><g fill="${K.l}"><circle cx="42" cy="56" r="16"/><circle cx="158" cy="56" r="16"/></g>`,
+    lion:`<g fill="${K.d}">${[...Array(14)].map((_,i)=>{ const a=i/14*Math.PI*2; return `<circle cx="${(100+58*Math.cos(a)).toFixed(1)}" cy="${(74+50*Math.sin(a)).toFixed(1)}" r="17"/>`; }).join('')}</g><g fill="${K.b}"><circle cx="62" cy="36" r="13"/><circle cx="138" cy="36" r="13"/></g><g fill="${K.l}"><circle cx="62" cy="37" r="6.5"/><circle cx="138" cy="37" r="6.5"/></g>`,
+    hams:`<circle cx="64" cy="36" r="15" fill="${K.b}" stroke="${K.d}" stroke-width="2"/><circle cx="136" cy="36" r="15" fill="${K.b}" stroke="${K.d}" stroke-width="2"/><circle cx="64" cy="37" r="8" fill="#f4a9a0"/><circle cx="136" cy="37" r="8" fill="#f4a9a0"/>`}[p.k];
   const tail={cat:`<path d="M142 160 Q178 160 170 126" fill="none" stroke="${K.d}" stroke-width="12" stroke-linecap="round"/>`,dog:`<path d="M140 158 Q166 152 166 134" fill="none" stroke="${K.d}" stroke-width="13" stroke-linecap="round"/>`,
-    bun:`<circle cx="146" cy="164" r="12" fill="${K.l}" stroke="${K.d}" stroke-width="2"/>`,bear:'',pen:'',dino:`<path d="M134 146 Q170 150 184 176 Q156 184 126 176Z" fill="${K.b}"/>`}[p.k];
-  const arm=p.k==='pen'?`<g class="xal"><path d="M60 124 Q36 138 44 162 Q58 156 66 142Z" fill="${K.d}"/></g><g class="xar"><path d="M140 124 Q164 138 156 162 Q142 156 134 142Z" fill="${K.d}"/></g>`:`<g class="xal"><ellipse cx="62" cy="142" rx="10" ry="16" fill="${K.b}" stroke="${K.d}" stroke-width="2" transform="rotate(24 62 142)"/></g><g class="xar"><ellipse cx="138" cy="142" rx="10" ry="16" fill="${K.b}" stroke="${K.d}" stroke-width="2" transform="rotate(-24 138 142)"/></g>`;
+    bun:`<circle cx="146" cy="164" r="12" fill="${K.l}" stroke="${K.d}" stroke-width="2"/>`,bear:'',pen:'',dino:`<path d="M134 146 Q170 150 184 176 Q156 184 126 176Z" fill="${K.b}"/>`,
+    pand:'',koal:'',hams:'',fox:`<path d="M134 168 Q160 176 170 150 Q172 128 186 122 Q198 150 182 172 Q160 194 130 182Z" fill="${K.b}"/><path d="M186 122 Q198 150 184 168 Q172 156 172 138 Q176 126 186 122Z" fill="${K.l}"/>`,
+    pig:`<path d="M140 158 q14 2 14 -8 q-2 -8 -9 -4 q-4 7 6 10 q10 2 15 -7" fill="none" stroke="${K.d}" stroke-width="5" stroke-linecap="round"/>`,
+    lion:`<path d="M140 162 Q170 164 170 138" fill="none" stroke="${K.b}" stroke-width="8" stroke-linecap="round"/><path d="M170 144 Q156 134 170 116 Q184 134 170 144Z" fill="${K.d}"/>`}[p.k];
+  const arm=p.k==='pen'?`<g class="xal"><path d="M60 124 Q36 138 44 162 Q58 156 66 142Z" fill="${K.d}"/></g><g class="xar"><path d="M140 124 Q164 138 156 162 Q142 156 134 142Z" fill="${K.d}"/></g>`:`<g class="xal"><ellipse cx="62" cy="142" rx="10" ry="16" fill="${K.a||K.b}" stroke="${K.d}" stroke-width="2" transform="rotate(24 62 142)"/></g><g class="xar"><ellipse cx="138" cy="142" rx="10" ry="16" fill="${K.a||K.b}" stroke="${K.d}" stroke-width="2" transform="rotate(-24 138 142)"/></g>`;
   const fc=p.k==='pen'?'#f4a63a':K.d, foot=`<g class="xfl"><ellipse cx="80" cy="182" rx="17" ry="9" fill="${fc}"/></g><g class="xfr"><ellipse cx="120" cy="182" rx="17" ry="9" fill="${fc}"/></g>`;
-  const face=p.k==='pen'?`<path d="M100 48 Q80 40 65 60 Q56 88 78 104 Q100 112 122 104 Q144 88 135 60 Q120 40 100 48Z" fill="${K.l}"/>`:p.k==='dog'?`<ellipse cx="122" cy="72" rx="19" ry="21" fill="${K.d}" opacity=".45"/>`:'';
+  const face=p.k==='pen'?`<path d="M100 48 Q80 40 65 60 Q56 88 78 104 Q100 112 122 104 Q144 88 135 60 Q120 40 100 48Z" fill="${K.l}"/>`:p.k==='dog'?`<ellipse cx="122" cy="72" rx="19" ry="21" fill="${K.d}" opacity=".45"/>`
+    :p.k==='pand'?`<ellipse cx="74" cy="76" rx="18" ry="20" fill="${md==='love'||md==='joy'?'#8b8f99':K.d}" transform="rotate(24 74 76)"/><ellipse cx="126" cy="76" rx="18" ry="20" fill="${md==='love'||md==='joy'?'#8b8f99':K.d}" transform="rotate(-24 126 76)"/>`
+    :p.k==='fox'?`<path d="M47 82 Q66 78 82 88 Q92 96 100 82 Q108 96 118 88 Q134 78 153 82 Q146 119 100 120 Q54 119 47 82Z" fill="${K.l}"/>`
+    :p.k==='hams'?`<path d="M100 60 Q108 88 134 82 Q152 82 151 92 Q140 119 100 120 Q60 119 49 92 Q48 82 66 82 Q92 88 100 60Z" fill="${K.l}"/><path d="M90 29 Q100 48 110 29 Q100 26 90 29Z" fill="${K.d}"/>`:'';
   const muz=p.k==='pen'?`<path d="M89 84 L111 84 L100 97Z" fill="#f4a63a" stroke="#f4a63a" stroke-width="3" stroke-linejoin="round"/>`
     :p.k==='dino'?`<circle cx="94" cy="84" r="2" fill="${L}"/><circle cx="106" cy="84" r="2" fill="${L}"/>`
+    :p.k==='pig'?`<ellipse cx="100" cy="88" rx="19" ry="13" fill="#f294aa" stroke="${K.d}" stroke-width="2"/><ellipse cx="93" cy="88" rx="3.5" ry="5" fill="#b9566e"/><ellipse cx="107" cy="88" rx="3.5" ry="5" fill="#b9566e"/>`
+    :p.k==='koal'?`<ellipse cx="100" cy="82" rx="11" ry="15" fill="#4a515a"/><ellipse cx="96.5" cy="75" rx="3" ry="4.5" fill="#fff" opacity=".45"/>`
     :`<ellipse cx="100" cy="92" rx="21" ry="15" fill="${K.l}"/><path d="M94 83 h12 l-6 7Z" fill="${p.k==='bun'?K.d:L}" stroke="${p.k==='bun'?K.d:L}" stroke-width="2" stroke-linejoin="round"/>`;
-  const wh=p.k==='cat'?`<path d="M48 84 l16 3 M48 96 l16 -2 M152 84 l-16 3 M152 96 l-16 -2" stroke="${K.d}" stroke-width="2.5" stroke-linecap="round"/>`:'';
+  const wh=['cat','lion','hams'].includes(p.k)?`<path d="M48 84 l16 3 M48 96 l16 -2 M152 84 l-16 3 M152 96 l-16 -2" stroke="${K.d}" stroke-width="2.5" stroke-linecap="round"/>`:'';
   const eye=md==='love'?`<path d="M66 74 q9 9 18 0 M116 74 q9 9 18 0" fill="none" stroke="${L}" stroke-width="4.5" stroke-linecap="round"/>`:md==='joy'?`<path d="M68 76 q8 -10 16 0 M116 76 q8 -10 16 0" fill="none" stroke="${L}" stroke-width="4.5" stroke-linecap="round"/>`
-    :`<g class="peye"><ellipse cx="75" cy="75" rx="10.5" ry="12" fill="${L}"/><ellipse cx="125" cy="75" rx="10.5" ry="12" fill="${L}"/><g fill="#fff"><circle cx="79" cy="70" r="4.2"/><circle cx="129" cy="70" r="4.2"/><circle cx="71.5" cy="80" r="2.2"/><circle cx="121.5" cy="80" r="2.2"/></g></g>${md==='low'?`<path d="M64 57 l13 -5 M136 57 l-13 -5" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`:''}`;
-  const mouth=p.k==='pen'?'':md==='low'?`<path d="M92 101 q8 -7 16 0" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`:md==='joy'||md==='love'?`<path d="M90 94 q10 16 20 0Z" fill="#c8505a" stroke="${L}" stroke-width="2.5" stroke-linejoin="round"/>`:`<path d="M90 95 q5 6 10 0 q5 6 10 0" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`;
+    :`<g class="peye">${p.k==='pand'?'<g fill="#fff"><ellipse cx="75" cy="75" rx="12.5" ry="14"/><ellipse cx="125" cy="75" rx="12.5" ry="14"/></g>':''}<ellipse cx="75" cy="75" rx="10.5" ry="12" fill="${L}"/><ellipse cx="125" cy="75" rx="10.5" ry="12" fill="${L}"/><g fill="#fff"><circle cx="79" cy="70" r="4.2"/><circle cx="129" cy="70" r="4.2"/><circle cx="71.5" cy="80" r="2.2"/><circle cx="121.5" cy="80" r="2.2"/></g></g>${md==='low'?`<path d="M64 57 l13 -5 M136 57 l-13 -5" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`:''}`;
+  const mouth0=p.k==='pen'?'':md==='low'?`<path d="M92 101 q8 -7 16 0" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`:md==='joy'||md==='love'?`<path d="M90 94 q10 16 20 0Z" fill="#c8505a" stroke="${L}" stroke-width="2.5" stroke-linejoin="round"/>`:`<path d="M90 95 q5 6 10 0 q5 6 10 0" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`;
+  const mouth=['pig','koal'].includes(p.k)?`<g transform="translate(0 8)">${mouth0}</g>`:mouth0;
   const dogEar=p.k==='dog'?`<path d="M58 40 Q32 44 36 88 Q50 98 60 72Z M142 40 Q168 44 164 88 Q150 98 140 72Z" fill="${K.d}"/>`:'';
   const W=petWear(p), C=petClo[p.cl]||{};
   const AC={
@@ -2533,9 +2550,9 @@ function petSvg(p,o){
   const acc=W.map(k=>AC[k]||'').join('');
   const dirt=o.dirty?`<g fill="#8a6f55" opacity=".5"><ellipse cx="82" cy="152" rx="8" ry="5"/><ellipse cx="116" cy="136" rx="6" ry="4"/><ellipse cx="60" cy="96" rx="6" ry="4"/></g>`:'';
   const arm2=C.s&&p.k!=='pen'?arm.replace(/fill="[^"]+" stroke="[^"]+"/g,`fill="${C.s}" stroke="${C.s==='#fff'?'#c9d6dd':'#0003'}"`):arm;   // 跳舞時手畫在最前面，舉起來才看得到
-  return `<svg class="psvg" viewBox="0 -10 200 204" aria-hidden="true"><g transform="translate(${100-100*s} ${190-190*s}) scale(${s})">${C.k||''}${W.map(k=>PET_ACB[k]||'').join('')}${tail}${foot}<ellipse cx="100" cy="146" rx="43" ry="40" fill="${K.b}"/><ellipse cx="100" cy="152" rx="28" ry="29" fill="${K.l}"/>${C.x||''}${petShoes(p.sh)}${o.dz?'':arm2}${p.k==='dino'?ear:''}${p.k!=='dino'?ear:''}<ellipse cx="100" cy="74" rx="54" ry="46" fill="${K.b}"${p.k==='bun'?` stroke="${K.d}" stroke-width="2"`:''}/>${face}${dogEar}<g fill="#f08a8a" opacity="${md==='love'?.85:.5}"><ellipse cx="60" cy="92" rx="9.5" ry="6"/><ellipse cx="140" cy="92" rx="9.5" ry="6"/></g>${muz}${wh}${eye}${mouth}${dirt}${acc}${o.dz?arm2:''}</g></svg>`;
+  return `<svg class="psvg" viewBox="0 -10 200 204" aria-hidden="true"><g transform="translate(${100-100*s} ${190-190*s}) scale(${s})">${C.k||''}${W.map(k=>PET_ACB[k]||'').join('')}${tail}${foot}<ellipse cx="100" cy="146" rx="43" ry="40" fill="${K.y||K.b}"/><ellipse cx="100" cy="152" rx="28" ry="29" fill="${K.l}"/>${C.x||''}${petShoes(p.sh)}${o.dz?'':arm2}${p.k==='dino'?ear:''}${p.k!=='dino'?ear:''}<ellipse cx="100" cy="74" rx="54" ry="46" fill="${K.b}"${p.k==='bun'?` stroke="${K.d}" stroke-width="2"`:p.k==='pand'?' stroke="#c3cad0" stroke-width="2"':''}/>${face}${dogEar}<g fill="#f08a8a" opacity="${md==='love'?.85:.5}"><ellipse cx="60" cy="92" rx="9.5" ry="6"/><ellipse cx="140" cy="92" rx="9.5" ry="6"/></g>${muz}${wh}${eye}${mouth}${dirt}${acc}${o.dz?arm2:''}</g></svg>`;
 }
-function petEgg(k,cr){ const K=PET_KIND[k]; return `<svg class="psvg" viewBox="0 -10 200 204" aria-hidden="true"><path d="M100 24 C142 24 158 86 158 122 C158 162 132 184 100 184 C68 184 42 162 42 122 C42 86 58 24 100 24Z" fill="${K.l}" stroke="${K.d}" stroke-width="4"/><g fill="${K.b}"><circle cx="78" cy="72" r="11"/><circle cx="126" cy="96" r="14"/><circle cx="82" cy="134" r="16"/><circle cx="128" cy="150" r="9"/></g>${cr?`<path d="${['M100 52 l-9 14 l12 9','M100 52 l-9 14 l12 9 l-14 14','M100 52 l-9 14 l12 9 l-14 14 M64 108 l14 9 l12 -11','M100 52 l-9 14 l12 9 l-14 14 M46 112 l18 -4 l14 9 l12 -11 l16 13 l14 -12 l16 10 l18 -6'][Math.min(cr,4)-1]}" fill="none" stroke="#5a4a42" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`:''}</svg>`; }
+function petEgg(k,cr){ const K=PET_KIND[k]; return `<svg class="psvg" viewBox="0 -10 200 204" aria-hidden="true"><path d="M100 24 C142 24 158 86 158 122 C158 162 132 184 100 184 C68 184 42 162 42 122 C42 86 58 24 100 24Z" fill="${K.l}" stroke="${K.d}" stroke-width="4"/><g fill="${K.y||K.b}"><circle cx="78" cy="72" r="11"/><circle cx="126" cy="96" r="14"/><circle cx="82" cy="134" r="16"/><circle cx="128" cy="150" r="9"/></g>${cr?`<path d="${['M100 52 l-9 14 l12 9','M100 52 l-9 14 l12 9 l-14 14','M100 52 l-9 14 l12 9 l-14 14 M64 108 l14 9 l12 -11','M100 52 l-9 14 l12 9 l-14 14 M46 112 l18 -4 l14 9 l12 -11 l16 13 l14 -12 l16 10 l18 -6'][Math.min(cr,4)-1]}" fill="none" stroke="#5a4a42" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`:''}</svg>`; }
 // 背景：可愛的急診大門（主任 12/24）。白天／傍晚／晚上天色不同；招牌的字編碼存（公開檔不放院名），執行時才換上
 const PET_SIGN=(()=>{ try{ return decodeURIComponent(escape(atob('5aSp5pmf5oCl6Ki6'))); }catch(e){ return '急診'; } })();
 let _psk=0;
@@ -2688,7 +2705,7 @@ const petFam=p=>toArr(p.fam).filter(q=>q&&PET_KIND[q.k]).map(q=>Object.assign({}
 const PET_MV={}, PET_WD=[50,44,38,34,30,28,26,25];   // 隻數越多、每隻越小，才站得下
 const PET_MOVE={walk:7,run:17,hop:10,roll:13};   // 每秒走百分之幾
 const PET_ACTW={walk:34,run:8,hop:9,roll:3,idle:9,jump:7,spin:5,dance:7,nap:5,love:6,wave:6};
-const PET_LIKE={cat:{nap:9,roll:5},dog:{run:14,spin:7},bun:{hop:30,walk:-22},bear:{dance:8,nap:5},pen:{walk:12,wave:6},dino:{jump:10,run:6}};
+const PET_LIKE={cat:{nap:9,roll:5},dog:{run:14,spin:7},bun:{hop:30,walk:-22},bear:{dance:8,nap:5},pen:{walk:12,wave:6},dino:{jump:10,run:6},pand:{nap:8,roll:10},fox:{run:10,spin:6},pig:{nap:6,dance:8},koal:{nap:16,run:-6,love:5},lion:{jump:7,wave:7},hams:{run:12,hop:8}};
 const petScl=q=>q.sz!=null?PET_SZ[q.sz]||1:PET_STG[petStage(q.x)].s;
 const petCur=(s,now)=>{ const r=s.d?Math.min(1,Math.max(0,(now-s.t)/s.d)):1; return {x:s.x0+(s.x1-s.x0)*r,y:s.y0+(s.y1-s.y0)*r}; };
 // 找空位：和別隻（現在的位置、正要去的位置）左右都錯開；真的太擠就挑最空的
@@ -2949,7 +2966,7 @@ function renderPet(){
   else if(petUI.load) h+='<div class="empty">讀取中…</div>';
   else if(petUI.off) h+='<div class="empty">現在連不上網路，寵物在雲端睡覺。<br>連上網路後再來看牠。</div>';
   else if(!p||petUI.sw) h+=`<div class="card"><b>${petUI.sw?'換成哪一種？':'選一顆蛋領養'}</b><div class="hint">${petUI.sw?'名字和成長都會留著':`每人一隻，領養就送 ${PET_BASE} 點。點數可以買點心、背景、配件，還能幫牠蓋房子`}</div>
-    <div class="pegg">${Object.keys(PET_KIND).map(k=>`<button data-act="pet-k" data-k="${k}">${petUI.sw?petSvg({k,x:0},{icon:1}):petEgg(k,0)}<span>${PET_KIND[k].n}</span></button>`).join('')}</div>${petUI.sw?'<button class="btn ghost" data-act="pet-swx" style="width:100%">不換了</button>':''}</div>`;
+    <div class="pegg">${Object.keys(PET_KIND).map(k=>`<button data-act="pet-k" data-k="${k}">${petUI.sw?petSvg({k,x:0},{icon:1}):petEgg(k,0)}<span>${PET_KIND[k].n}</span></button>`).join('')}</div>${petUI.sw?'<button class="btn ghost" data-act="pet-swx" style="width:100%;margin-top:10px">不換了</button>':''}</div>`;
   else if(!p.h) h+=`<div class="card pcard pgw"><div class="pbub">${petUI.tap?'裡面有動靜！再點幾下':'點一點蛋，幫牠出來'}</div><button class="pstage" data-act="pet-tap" aria-label="點蛋">${petScene()}${petEgg(p.k,petUI.tap||0)}</button></div>`;
   else if(!p.nm||petUI.ren) h+=`<div class="card pcard pgw"><b>${p.nm?'改名字':`孵出來了，是${PET_KIND[p.k].n}！幫牠取個名字`}</b>
     <div class="edrow"><input type="text" id="pet-nm" maxlength="8" placeholder="最多 8 個字" value="${esc(p.nm||'')}" style="flex:1;min-width:0"><button class="btn" data-act="pet-nm">確定</button></div><div class="pstage">${petSceneOf(p)}${petSvg(p,{mood:'joy'})}</div></div>`;
