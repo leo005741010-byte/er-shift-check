@@ -705,7 +705,7 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 .nos .pfm{grid-template-columns:repeat(5,1fr);gap:6px}.pfm>button>svg{height:44px}.pfm .padd{min-height:0}
 .nos .pvb{margin-top:10px}.nos .pvb .btn{padding:5px 2px}
 .nos .pbub{margin:8px 0 2px;padding:6px 14px}
-.nos .phl{margin-top:4px;font-size:14px}.nos .phl td{padding:5px 2px}.nos .phq li{margin:7px 0}
+.nos .phl{margin-top:4px;font-size:14px}.nos .phl td{padding:5px 0}.phl td:last-child{font-variant-numeric:tabular-nums}.phl.pq tr:first-child td{border-top:0}.phl.pq td:last-child{width:1%;padding-left:0}.phl.pq td:nth-child(2){width:1%;white-space:nowrap;color:var(--mut);padding-right:8px}.nos .phq li{margin:7px 0}
 .nos .pegg{margin-bottom:0}.nos .pegg .psvg{height:min(96px,13vh)}.nos .pegg button{padding:6px}
 .nos .pvg{padding:7px 0}
 .pgr{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px;font-size:14px;color:var(--mut)}
@@ -725,7 +725,7 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.36.0';
+const VERSION='3.37.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2741,8 +2741,8 @@ const petBeen=(p,k)=>toArr(p.g).includes(`v|${ymd(new Date())}|${k}`);
 // 點數說明：數字都讀上面的設定，改了設定說明會跟著改
 function petHelpHtml(){
   const T=R=>`<table class="phl">${R.map(([a,b,c])=>`<tr><td>${a}${c?`<small>${c}</small>`:''}</td><td>${b}</td></tr>`).join('')}</table>`, rng=o=>{ const v=Object.values(o).map(x=>x.$).filter(Boolean); return `${Math.min(...v)}～${Math.max(...v)} 點`; };
-  const hp=petUI.hp||0, C=[`<div class="card"><b>怎麼拿到點數</b>${T([['第一次領養寵物','+'+PET_BASE,'每人一次'],['每天第一次登入','+'+PET_DAY,'密碼登入後自動給'],['送出一張點班單','+'+PET_ONE,`✓ 或 ✗ 都一樣，每天最多算 ${PET_SHEETS} 張`],['準時點班','+'+PET_OT,`上班前 2 小時內送出第一張，每班一次；助理有點就算`],['去同事家串門','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['留言鼓勵同事','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['同事來我家串門','+'+PET_VPT,`每天前 ${PET_VHOST} 位`],['收到同事送的點心','+'+PET_VGIFT,'下次打開時自動入帳']])}</div>`,`<div class="card"><b>點數可以做什麼</b>${T([['餵點心','1 點','飽足 +30，也會長大'],['衣服、鞋子',rng(Object.assign({},PET_CL,{_:PET_SH.sock},PET_SH)),'買一次，全家都能穿'],['配件',rng(PET_ACC),'頭上、臉上、脖子、手上或背後可以一起戴'],['背景',rng(PET_BG),''],['家具',rng(PET_FUR),'買過的可以隨時搬到別間'],['加蓋房間',`${PET_LVP[1]}～${PET_LVP[PET_ROOMS-1]} 點`,`最多 ${PET_ROOMS} 間，越蓋越貴`],['添加家人',PET_FAM+' 點',`第 2 間以後，每多一間可以多一位`],['送點心給同事',PET_VGIFT+' 點','每家每天一次']])}</div>`,`<div class="card"><b>這些情況沒有點數</b><ul class="phq"><li>過了那一班才補點的單子</li><li>修改紀錄，或取消以後重點同一張</li><li>別人已經點過的單子，再蓋過去</li></ul></div>
-  <div class="card"><b>小提醒</b><ul class="phq"><li>請照實點班。打 ✗ 不會少拿點數。</li><li>玩球、洗澡、摸摸不用點數。</li><li>休假沒來看牠也沒關係，寵物不會生病。</li><li>沒有網路時點班，點數會在連上網路後補給你。</li><li>點數和寵物存在雲端，換手機登入也在。</li></ul></div>`];
+  const hp=petUI.hp||0, C=[`<div class="card"><b>怎麼拿到點數</b>${T([['第一次領養寵物','+'+PET_BASE,'每人一次'],['每天第一次登入','+'+PET_DAY,'密碼登入後自動給'],['送出一張點班單','+'+PET_ONE,`✓ 或 ✗ 都一樣，每天最多算 ${PET_SHEETS} 張`],['準時點班','+'+PET_OT,`每班一次，上班前 2 小時內送出第一張`],['去同事家串門','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['留言鼓勵同事','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['同事來我家串門','+'+PET_VPT,`每天前 ${PET_VHOST} 位`],['收到同事送的點心','+'+PET_VGIFT,'下次打開時自動入帳']])}</div>`,`<div class="card"><b>點數可以做什麼</b>${T([['餵點心','1 點','飽足 +30，也會長大'],['衣服、鞋子',rng(Object.assign({},PET_CL,{_:PET_SH.sock},PET_SH)),'買一次，全家都能穿'],['配件',rng(PET_ACC),'頭上、臉上、脖子、手上或背後可以一起戴'],['背景',rng(PET_BG),''],['家具',rng(PET_FUR),'買過的可以隨時搬到別間'],['加蓋房間',`${PET_LVP[1]}～${PET_LVP[PET_ROOMS-1]} 點`,`最多 ${PET_ROOMS} 間，越蓋越貴`],['添加家人',PET_FAM+' 點',`第 2 間以後，每多一間可以多一位`],['送點心給同事',PET_VGIFT+' 點','每家每天一次']])}</div>`,`<div class="card"><b>這些情況沒有點數</b><ul class="phq"><li>過了那一班才補點的單子</li><li>修改紀錄，或取消以後重點同一張</li><li>別人已經點過的單子，再蓋過去</li></ul></div>
+  <div class="card"><b>小提醒</b><ul class="phq"><li>請照實點班。打 ✗ 不會少拿點數。</li><li>助理上班時間不固定，有點班就算準時。</li><li>玩球、洗澡、摸摸不用點數。</li><li>休假沒來看牠也沒關係，寵物不會生病。</li><li>沒有網路時點班，點數會在連上網路後補給你。</li><li>點數和寵物存在雲端，換手機登入也在。</li></ul></div>`];
   return `<div class="chips" style="margin-bottom:10px">${['怎麼拿','怎麼用','注意事項'].map((n,i)=>`<button class="chip${hp===i?' on':''}" data-act="pet-hp" data-i="${i}">${n}</button>`).join('')}</div>${C[hp]}`;
 }
 function petVisitHtml(p){
@@ -2755,7 +2755,7 @@ function petVisitHtml(p){
     else if(!L) h+='<div class="empty" style="padding:16px">看看誰在家…</div>';
     else if(!L.length) h+='<div class="empty" style="padding:16px">還沒有其他同事領養寵物。<br>邀大家一起來養，就可以互相串門了。</div>';
     else h+=`<div class="pshop phs pvl" data-hs="v" style="--r:${Math.min(Math.ceil(L.length/3),3-petLv())}">${L.map(q=>`<button data-act="pet-vgo" data-k="${esc(q._k)}">${petSvg(q,{icon:1})}<span>${esc(q._k)}</span><small${petBeen(p,q._k)?' class="ok"':''}>${petBeen(p,q._k)?'今天去過':`${esc(q.nm)}・${petHome(q).n} 間`}</small></button>`).join('')}</div>${L.length>6?'<div class="hint" style="margin:6px 0 0;text-align:center">左右滑，看更多同事</div>':''}`;
-    return h+`</div><div class="card"><table class="phl" style="margin:0"><tr><td>串門一家 +${PET_VPT} 點</td><td>今天 ${cnt('v')}／${PET_VMAX}</td></tr><tr><td>留言鼓勵一家 +${PET_VPT} 點</td><td>今天 ${cnt('m')}／${PET_VMAX}</td></tr></table></div>`;
+    return h+`</div><div class="card"><table class="phl pq" style="margin:0"><tr><td>串門一家 +${PET_VPT} 點</td><td>今天</td><td>${cnt('v')}／${PET_VMAX}</td></tr><tr><td>留言鼓勵一家 +${PET_VPT} 點</td><td>今天</td><td>${cnt('m')}／${PET_VMAX}</td></tr></table></div>`;
   }
   const per=[7,5,3][petLv()], pages=Math.max(1,Math.ceil(G.length/per)), pg=Math.min(petUI.gp||0,pages-1);
   return h+`<div class="card"><div class="pgrow"><b>誰來過我家</b><span>最近 ${PET_VDAYS} 天</span></div>${G.length?G.slice(pg*per,pg*per+per).map(v=>`<div class="pvg"><span class="pva">${petSvg(v.p,{icon:1})}</span><div><b>${esc(v.n)}</b>帶${esc(v.p.nm)}來玩<small>${whenLabel(v.t)}${['hi','hug','play','gift'].filter(a=>v[a]).map(a=>' '+PET_VACT[a].e).join('')}${PET_VMSG[v.msg]?`・「${PET_VMSG[v.msg]}」`:''}</small></div>${L&&L.some(q=>q._k===v.id.slice(11))?`<button class="btn mini outline" data-act="pet-vgo" data-k="${esc(v.id.slice(11))}">回訪</button>`:''}</div>`).join(''):'<div class="hint" style="margin:8px 0 0">還沒有人來。先去別人家打個招呼吧</div>'}
