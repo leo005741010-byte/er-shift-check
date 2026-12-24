@@ -778,7 +778,7 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.41.0';
+const VERSION='3.42.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2453,7 +2453,7 @@ const petStage=x=>{ let i=0; PET_STG.forEach((s,j)=>{ if((+x||0)>=s.x) i=j; }); 
 function petNow(p){ const h=Math.max(0,Date.now()-(+p.t||0))/3600e3, dn=(v,r)=>{ v=+v||0; return Math.min(100,v<=PET_LOW?v:Math.max(PET_LOW,v-h*r)); }; return {f:dn(p.f,1.5),m:dn(p.m,1.2),c:dn(p.c,1)}; }
 function petSave(ch){ const p=petRaw()||{}, s=petNow(p), q=Object.assign({},p,s,{t:Date.now()},ch);
   ['f','m','c'].forEach(k=>{ q[k]=Math.round(Math.max(0,Math.min(100,q[k]))*10)/10; }); write('PUT',petPath(me()),q); }
-async function petLoad(){ const n=me(); if(!n) return false; if(!await pull(petPath(n))) return false; if(me()!==n) return false; petOK=n; petQueue(); petDaily(); petInbox().catch(()=>{}); return true; }
+async function petLoad(){ const n=me(); if(!n) return false; if(!await pull(petPath(n))) return false; if(me()!==n) return false; petOK=n; petQueue(); petDaily(); petOwnFix(); petInbox().catch(()=>{}); return true; }
 const petVal=k=>String(k).startsWith('ot|')?PET_OT:/^[vm]\|/.test(k)?PET_VPT:PET_ONE;
 function petGive(keys){ const p=petRaw(); if(!p) return 0; const g=toArr(p.g), add=[]; [...new Set(keys)].forEach(k=>{ if(g.includes(k)) return;
     if(/^[vm]\|/.test(k)){ if([...g,...add].filter(x=>String(x).startsWith(k.slice(0,13))).length>=PET_VMAX) return; }
@@ -2697,7 +2697,16 @@ const PET_FAM=30, PET_SZ=[.6,.76,.92], PET_SZN=['寶寶','小朋友','大人'];
 const PET_SLOT=[['w','左牆'],['v','右牆'],['a','左邊'],['m','中間'],['b','右邊'],['r','地毯']];
 const petSlotOk=(sl,F)=>sl==='w'||sl==='v'?!!F.w:sl==='r'?!!F.r:!F.w&&!F.r;
 const petOwn=p=>new Set(toArr(p.own));
-const petHasAcc=(p,k)=>{ const A=PET_ACC[k]; return !!A&&(petOwn(p).has('a:'+k)||A.g!=null&&A.g<=petStage(p.x)); };
+// 衣服、鞋子、配件一件只能一位穿（主任 12/24：全家共用點數就不值錢了）；own 裡同一個 id 有幾個就是有幾件，長大送的配件算 1 件
+const petIds=q=>[q.cl&&'c:'+q.cl,q.sh&&'s:'+q.sh,...petWear(q).map(k=>'a:'+k)].filter(Boolean);
+const petGift=(p,id)=>{ const A=id.startsWith('a:')?PET_ACC[id.slice(2)]:null; return A&&A.g!=null&&A.g<=petStage(p.x)?1:0; };
+const petCnt=(p,id)=>toArr(p.own).filter(x=>x===id).length+petGift(p,id);
+// 還有沒有空著的一件可以給第 who 位（0＝主角）穿
+const petSpare=(p,id,who)=>petCnt(p,id)-[p,...petFam(p)].filter((q,i)=>i!==who&&petIds(q).includes(id)).length>0;
+const petTag=(p,id,who,cost,put)=>petSpare(p,id,who)?put:petCnt(p,id)?`再買 ${cost} 點`:`${cost} 點`;
+// 改規則以前已經讓好幾位一起穿的：照正在穿的件數補齊，不收回（只做一次，ow＝做過了）
+function petOwnFix(){ const p=petRaw(); if(!p||!p.h||p.ow) return; const own=toArr(p.own).slice(), all=[p,...petFam(p)].flatMap(petIds);
+  new Set(all).forEach(id=>{ let n=all.filter(x=>x===id).length-own.filter(x=>x===id).length-petGift(p,id); while(n-->0) own.push(id); }); petSave({own,ow:1}); }
 const petHasBg=(p,k)=>!!PET_BG[k]&&(!PET_BG[k].$||petOwn(p).has('b:'+k));
 const petHome=p=>{ const H=p.home&&typeof p.home==='object'?p.home:{}, n=Math.max(1,Math.min(PET_ROOMS,+H.n||1)), o={n}; for(let i=0;i<PET_ROOMS;i++) o['r'+i]=Object.assign({c:i%PET_WALL.length,w:'',v:'',a:'',m:'',b:'',r:''},H['r'+i]); return o; };
 const petFam=p=>toArr(p.fam).filter(q=>q&&PET_KIND[q.k]).map(q=>Object.assign({},q));   // 家人：每多一間房可以多一位
@@ -2794,10 +2803,10 @@ function petShopHtml(p){
   const bg=petHasBg(p,p.bg)?p.bg:'er', sc=petUI.sc||'cl', fam=petFam(p), who=Math.min(petUI.who||0,fam.length), q=who?fam[who-1]:p, own=petOwn(p), W=petWear(q), base={k:q.k,x:0};
   let h=`<div class="chips" style="margin-bottom:10px">${[['cl','衣服'],['sh','鞋子'],['acc','配件'],['bg','背景']].map(([k,l])=>`<button class="chip${sc===k?' on':''}" data-act="pet-sc" data-k="${k}">${l}</button>`).join('')}</div>`;
   if(sc==='bg') return h+`<div class="card"><b>背景</b><div class="pshop pbg">${Object.keys(PET_BG).map(k=>`<button class="${bg===k?'on':''}" data-act="pet-bg" data-k="${k}"><span class="pth">${petScene(k)}</span><span>${PET_BG[k].n}</span><small>${bg===k?'使用中':petHasBg(p,k)?'換這個':PET_BG[k].$+' 點'}</small></button>`).join('')}</div></div>`;
-  h+=`<div class="card ptry"><div class="ptv">${petSvg(q,{icon:1,mood:'joy'})}</div><div><b>${esc(q.nm)}</b>${fam.length?`<div class="chips" style="margin-top:6px">${[p,...fam].map((x,j)=>`<button class="chip${who===j?' on':''}" data-act="pet-who" data-i="${j}">${esc(x.nm)}</button>`).join('')}</div>`:''}<div class="hint" style="margin:6px 0 0">買一次，全家都能穿</div></div></div>`;
-  if(sc==='cl'||sc==='sh'){ const T=sc==='cl'?PET_CL:PET_SH, pf=sc==='cl'?'c:':'s:'; return h+`<div class="card"><b>${sc==='cl'?'衣服':'鞋子'}</b><div class="pshop">${Object.keys(T).map(k=>{ const on=q[sc]===k; return `<button class="${on?'on':''}" data-act="pet-${sc}" data-k="${k}">${petSvg(Object.assign({},base,{[sc]:k}),{icon:1})}<span>${T[k].n}</span><small>${on?'脫下來':own.has(pf+k)?'穿上':T[k].$+' 點'}</small></button>`; }).join('')}</div></div>`; }
+  h+=`<div class="card ptry"><div class="ptv">${petSvg(q,{icon:1,mood:'joy'})}</div><div><b>${esc(q.nm)}</b>${fam.length?`<div class="chips" style="margin-top:6px">${[p,...fam].map((x,j)=>`<button class="chip${who===j?' on':''}" data-act="pet-who" data-i="${j}">${esc(x.nm)}</button>`).join('')}</div>`:''}<div class="hint" style="margin:6px 0 0">一件只能一位穿，想一起穿要再買一件</div></div></div>`;
+  if(sc==='cl'||sc==='sh'){ const T=sc==='cl'?PET_CL:PET_SH, pf=sc==='cl'?'c:':'s:'; return h+`<div class="card"><b>${sc==='cl'?'衣服':'鞋子'}</b><div class="pshop">${Object.keys(T).map(k=>{ const on=q[sc]===k; return `<button class="${on?'on':''}" data-act="pet-${sc}" data-k="${k}">${petSvg(Object.assign({},base,{[sc]:k}),{icon:1})}<span>${T[k].n}</span><small>${on?'脫下來':petTag(p,pf+k,who,T[k].$,'穿上')}</small></button>`; }).join('')}</div></div>`; }
   return h+[['h','頭上'],['f','臉上'],['n','脖子'],['d','手上、背後']].map(([t,l])=>`<div class="card"><b>${l}</b><div class="pshop">${Object.keys(PET_ACC).filter(k=>PET_ACC[k].t===t).map(k=>{ const A=PET_ACC[k], on=W.includes(k);
-    return `<button class="${on?'on':''}" data-act="pet-acc" data-k="${k}">${petSvg(Object.assign({},base,{wr:[k]}),{icon:1})}<span>${A.n}</span><small>${on?'拿下來':petHasAcc(p,k)?'戴上':A.$+' 點'}</small></button>`; }).join('')}</div></div>`).join('')+'<div class="hint" style="text-align:center">不同地方的配件可以一起戴。<br>蝴蝶結、聽診器、墨鏡、皇冠，寵物長大也會免費送。</div>';
+    return `<button class="${on?'on':''}" data-act="pet-acc" data-k="${k}">${petSvg(Object.assign({},base,{wr:[k]}),{icon:1})}<span>${A.n}</span><small>${on?'拿下來':petTag(p,'a:'+k,who,A.$,'戴上')}</small></button>`; }).join('')}</div></div>`).join('')+'<div class="hint" style="text-align:center">不同地方的配件可以一起戴。<br>蝴蝶結、聽診器、墨鏡、皇冠，寵物長大也會免費送。</div>';
 }
 function petShopAct(a,ds,p){
   const own=toArr(p.own), save=ch=>{ petSave(ch); renderPet(); }, top=()=>{ $('fv').querySelector('.fb').scrollTop=0; };
@@ -2809,9 +2818,9 @@ function petShopAct(a,ds,p){
   if(a==='pet-bg'){ const k=ds.k, B=PET_BG[k]; if(!B) return; if(petHasBg(p,k)){ save({bg:k}); return; }
     const c=petPay(p,B.$,`買「${B.n}」`); if(!c) return; save(Object.assign(c,{own:[...own,'b:'+k],bg:k})); toast(`買到了：${B.n}`); return; }
   if(a==='pet-cl'||a==='pet-sh'){ const F=a.slice(4), k=ds.k, C=(F==='cl'?PET_CL:PET_SH)[k], id=(F==='cl'?'c:':'s:')+k, q=who?fam[who-1]:p; if(!C) return; if(q[F]===k){ wear({},{[F]:null}); return; }
-    let c={}; if(!own.includes(id)){ c=petPay(p,C.$,`買「${C.n}」`); if(!c) return; c.own=[...own,id]; toast(`買到了：${C.n}`); } wear(c,{[F]:k}); return; }
+    let c={}; if(!petSpare(p,id,who)){ c=petPay(p,C.$,`${petCnt(p,id)?'再買一件':'買'}「${C.n}」`); if(!c) return; c.own=[...own,id]; toast(`買到了：${C.n}`); } wear(c,{[F]:k}); return; }
   if(a==='pet-acc'){ const k=ds.k, A=PET_ACC[k], q=who?fam[who-1]:p; if(!A) return; const W=petWear(q); if(W.includes(k)){ wear({},{a:null,wr:W.filter(x=>x!==k)}); return; }
-    let c={}; if(!petHasAcc(p,k)){ c=petPay(p,A.$,`買「${A.n}」`); if(!c) return; c.own=[...own,'a:'+k]; toast(`買到了：${A.n}`); } wear(c,{a:null,wr:[...W.filter(x=>PET_ACC[x].t!==A.t),k]}); return; }
+    let c={}; if(!petSpare(p,'a:'+k,who)){ c=petPay(p,A.$,`${petCnt(p,'a:'+k)?'再買一件':'買'}「${A.n}」`); if(!c) return; c.own=[...own,'a:'+k]; toast(`買到了：${A.n}`); } wear(c,{a:null,wr:[...W.filter(x=>PET_ACC[x].t!==A.t),k]}); return; }
   const H=petHome(p);
   if(a.startsWith('pet-f')&&a!=='pet-fur'){ const E=petUI.fe, el=$('pet-fnm'); if(E&&el) E.nm=el.value;
     if(a==='pet-fe'){ const i=+ds.i, q=fam[i]; if(i<0&&fam.length>=H.n-1) return; petUI.fe=q?{i,k:q.k,sz:+q.sz||0,nm:q.nm}:{i:-1,k:'bun',sz:0,nm:''}; renderPet(); top(); }
@@ -2865,7 +2874,7 @@ const petBeen=(p,k)=>toArr(p.g).includes(`v|${ymd(new Date())}|${k}`);
 // 點數說明：數字都讀上面的設定，改了設定說明會跟著改
 function petHelpHtml(){
   const T=R=>`<table class="phl">${R.map(([a,b,c])=>`<tr><td>${a}${c?`<small>${c}</small>`:''}</td><td>${b}</td></tr>`).join('')}</table>`, rng=o=>{ const v=Object.values(o).map(x=>x.$).filter(Boolean); return `${Math.min(...v)}～${Math.max(...v)} 點`; };
-  const hp=petUI.hp||0, C=[`<div class="card"><b>怎麼拿到點數</b>${T([['第一次領養寵物','+'+PET_BASE,'每人一次'],['每天第一次登入','+'+PET_DAY,'密碼登入後自動給'],['送出一張點班單','+'+PET_ONE,`✓ 或 ✗ 都一樣，每天最多算 ${PET_SHEETS} 張`],['準時點班','+'+PET_OT,`每班一次，上班前 2 小時內送出第一張`],['去同事家串門','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['留言鼓勵同事','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['同事來我家串門','+'+PET_VPT,`每天前 ${PET_VHOST} 位`],['收到同事送的點心','+'+PET_VGIFT,'下次打開時自動入帳']])}</div>`,`<div class="card"><b>點數可以做什麼</b>${T([['餵點心','1 點','飽足 +30，也會長大'],['衣服、鞋子',rng(Object.assign({},PET_CL,{_:PET_SH.sock},PET_SH)),'買一次，全家都能穿'],['配件',rng(PET_ACC),'頭上、臉上、脖子、手上或背後可以一起戴'],['背景',rng(PET_BG),''],['家具',rng(PET_FUR),'買過的可以隨時搬到別間'],['加蓋房間',`${PET_LVP[1]}～${PET_LVP[PET_ROOMS-1]} 點`,`最多 ${PET_ROOMS} 間，越蓋越貴`],['添加家人',PET_FAM+' 點',`第 2 間以後，每多一間可以多一位`],['送點心給同事',PET_VGIFT+' 點','每家每天一次']])}</div>`,`<div class="card"><b>這些情況沒有點數</b><ul class="phq"><li>過了那一班才補點的單子</li><li>修改紀錄，或取消以後重點同一張</li><li>別人已經點過的單子，再蓋過去</li></ul></div>
+  const hp=petUI.hp||0, C=[`<div class="card"><b>怎麼拿到點數</b>${T([['第一次領養寵物','+'+PET_BASE,'每人一次'],['每天第一次登入','+'+PET_DAY,'密碼登入後自動給'],['送出一張點班單','+'+PET_ONE,`✓ 或 ✗ 都一樣，每天最多算 ${PET_SHEETS} 張`],['準時點班','+'+PET_OT,`每班一次，上班前 2 小時內送出第一張`],['去同事家串門','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['留言鼓勵同事','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['同事來我家串門','+'+PET_VPT,`每天前 ${PET_VHOST} 位`],['收到同事送的點心','+'+PET_VGIFT,'下次打開時自動入帳']])}</div>`,`<div class="card"><b>點數可以做什麼</b>${T([['餵點心','1 點','飽足 +30，也會長大'],['衣服、鞋子',rng(Object.assign({},PET_CL,{_:PET_SH.sock},PET_SH)),'一件只能一位穿，想一起穿要再買一件'],['配件',rng(PET_ACC),'也是一件只能一位戴，不同地方可以一起戴'],['背景',rng(PET_BG),''],['家具',rng(PET_FUR),'買過的可以隨時搬到別間'],['加蓋房間',`${PET_LVP[1]}～${PET_LVP[PET_ROOMS-1]} 點`,`最多 ${PET_ROOMS} 間，越蓋越貴`],['添加家人',PET_FAM+' 點',`第 2 間以後，每多一間可以多一位`],['送點心給同事',PET_VGIFT+' 點','每家每天一次']])}</div>`,`<div class="card"><b>這些情況沒有點數</b><ul class="phq"><li>過了那一班才補點的單子</li><li>修改紀錄，或取消以後重點同一張</li><li>別人已經點過的單子，再蓋過去</li></ul></div>
   <div class="card"><b>小提醒</b><ul class="phq"><li>請照實點班。打 ✗ 不會少拿點數。</li><li>助理上班時間不固定，有點班就算準時。</li><li>玩球、洗澡、摸摸、跳舞不用點數。</li><li>留言會顯示你的名字，請不要寫病人資料。</li><li>休假沒來看牠也沒關係，寵物不會生病。</li><li>沒有網路時點班，點數會在連上網路後補給你。</li><li>點數和寵物存在雲端，換手機登入也在。</li><li>背景會跟著時間和天氣變。天氣資料：Open-Meteo.com（CC BY 4.0）</li></ul></div>`];
   return `<div class="chips" style="margin-bottom:10px">${['怎麼拿','怎麼用','注意事項'].map((n,i)=>`<button class="chip${hp===i?' on':''}" data-act="pet-hp" data-i="${i}">${n}</button>`).join('')}</div>${C[hp]}`;
 }
@@ -3003,7 +3012,7 @@ function petAct(a,ds){
   if(a==='pet-help'){ petUI.help=!petUI.help; if(petUI.help){ petUI.hs=$('fv').querySelector('.fb').scrollTop; clearTimeout(_petT); petUI.fx=petUI.say=''; } renderPet(); $('fv').querySelector('.fb').scrollTop=petUI.help?0:petUI.hs||0; return; }
   if(petUI.load||petOK!==me()) return;
   const p=petRaw(), now=Date.now();
-  if(a==='pet-k'){ if(!PET_KIND[ds.k]) return; if(petUI.sw){ petUI.sw=0; if(p) petSave({k:ds.k}); } else if(!p) write('PUT',petPath(me()),{k:ds.k,h:0,x:0,fd:PET_BASE+PET_DAY,b0:2,f:60,m:70,c:90,t:now,at:now,ld:ymd(new Date())}); renderPet(); return; }
+  if(a==='pet-k'){ if(!PET_KIND[ds.k]) return; if(petUI.sw){ petUI.sw=0; if(p) petSave({k:ds.k}); } else if(!p) write('PUT',petPath(me()),{k:ds.k,h:0,x:0,fd:PET_BASE+PET_DAY,b0:2,ow:1,f:60,m:70,c:90,t:now,at:now,ld:ymd(new Date())}); renderPet(); return; }
   if(!p) return;
   if(/^pet-(tab|bg|acc|cl|sh|sc|who|room|zx|slot|wall|build|fur|fe|fx|fk|fz|fok)$/.test(a)){ if(p.h) petShopAct(a,ds,p); return; }
   if(a==='pet-gp'){ petUI.gp=Math.max(0,+ds.i); renderPet(); return; }
