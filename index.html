@@ -103,7 +103,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #8fc4cb;outline-offset
 .mb-cur .cal em{display:block;background:#e53935;color:#fff;font-size:8.5px;font-style:normal;font-weight:700;padding:2px 0 1.5px;text-align:center;letter-spacing:0;white-space:nowrap}
 .mb-cur .cal strong{display:block;color:#263238;font-size:14px;font-weight:800;text-align:center;padding-top:2px;letter-spacing:-.5px}
 .mb-cur i{width:9px;height:9px;border-radius:50%;display:inline-block;background:#c5ced9}
-.mb-cur i.done{background:#2eb872}.mb-cur i.part{background:#f2a541}.mb-cur i.none{background:#e2574c}
+.mb-cur i.done,.mb-cur i.part,.mb-cur i.none{padding:0;margin:0;border:0;flex:none}.mb-cur i.done{background:#2eb872}.mb-cur i.part{background:#f2a541}.mb-cur i.none{background:#e2574c}
 .pick{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:31;display:none;justify-content:center;padding:0 12px}
 .pick.on{display:flex}
 .pick .box{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 34px rgba(12,70,81,.25);padding:14px;width:100%;max-width:380px}
@@ -549,11 +549,12 @@ body.fest header.top h1 .fi svg.tybowl{vertical-align:-3px}
 .pbub{display:inline-block;margin:10px 0 4px;background:#eef6f7;color:var(--navy-dark);border-radius:14px;padding:7px 14px;font-size:14.5px}
 .pstage{position:relative;display:block;width:100%;height:240px;overflow:hidden;border-radius:14px;margin:6px 0 12px;padding:0;background:none;border:0;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
 .pscene{position:absolute;inset:0;width:100%;height:100%}
-.pstage .psvg{position:absolute;left:50%;bottom:8px;width:172px;height:176px;margin-left:-86px;transform-origin:50% 95%;animation:pet-br 3.2s ease-in-out infinite}
+.pstage>.psvg,.pwk.wm .psvg{position:absolute;left:50%;bottom:8px;width:172px;height:176px;margin-left:-86px;transform-origin:50% 95%}
+.pstage>.psvg{animation:pet-br 3.2s ease-in-out infinite}
 .pstage.wob .psvg{animation:pet-wob .4s}
-.pstage.fx-play .psvg,.pstage.fx-up .psvg{animation:pet-jp .55s ease-out 3}
-.pstage.fx-feed .psvg,.pstage.fx-wash .psvg{animation:pet-wob .45s 3}
-.pstage.fx-pat .psvg{animation:pet-cud 1.4s ease-in-out 2}
+.pstage.fx-play .wm .psvg,.pstage.fx-up .wm .psvg{animation:pet-jp .55s ease-out 3}
+.pstage.fx-feed .wm .psvg,.pstage.fx-wash .wm .psvg{animation:pet-wob .45s 3}
+.pstage.fx-pat .wm .psvg{animation:pet-cud 1.4s ease-in-out 2}
 .peye{transform-origin:100px 74px;animation:pet-bl 4.5s infinite}
 .pfx{position:absolute;top:36px;bottom:0;left:50%;width:200px;margin-left:-100px;pointer-events:none}
 .pfx i{position:absolute;left:50%;top:38%;margin-left:-18px;font-style:normal;font-size:34px;line-height:1.1;opacity:0;animation:pet-up 1.7s ease-out}
@@ -568,10 +569,10 @@ body.fest header.top h1 .fi svg.tybowl{vertical-align:-3px}
 @keyframes pet-up{0%{opacity:0;transform:translateY(20px)}25%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
 @keyframes pet-eat{0%{opacity:0;transform:translateY(90px)}30%{opacity:1;transform:translateY(38px)}70%{opacity:1;transform:translateY(38px) scale(.6)}100%{opacity:0;transform:translateY(38px) scale(.1)}}
 @keyframes pet-ball{0%{opacity:1;transform:translate(-90px,60px)}30%{opacity:1;transform:translate(-20px,-40px)}55%{opacity:1;transform:translate(60px,70px)}80%{opacity:1;transform:translate(10px,-20px)}100%{opacity:0;transform:translate(-40px,60px)}}
-.pbar{display:flex;align-items:center;gap:10px;font-size:13.5px;margin:7px 0}
-.pbar>div{flex:1;height:10px;border-radius:5px;background:#e3eaed;overflow:hidden}
-.pbar i{display:block;height:100%;border-radius:5px}
-.pbar b{width:28px;text-align:right;font-variant-numeric:tabular-nums}
+.ptb{display:flex;align-items:center;gap:10px;font-size:13.5px;margin:7px 0}
+.ptb>div{flex:1;height:10px;border-radius:5px;background:#e3eaed;overflow:hidden}
+.ptb i{display:block;height:100%;border-radius:5px}
+.ptb b{width:28px;text-align:right;font-variant-numeric:tabular-nums}
 .pact{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:14px}
 .pact .btn{min-height:50px;font-size:15.5px;border-radius:12px;padding:6px 4px;line-height:1.25}
 .pact small{display:block;font-size:12px;opacity:.9}
@@ -607,7 +608,28 @@ body.fest header.top h1 .fi svg.tybowl{vertical-align:-3px}
 .pshop small{display:block;font-size:12px;color:var(--mut)}
 .pshop.pbg{grid-template-columns:repeat(3,1fr)}
 .pshop .pth{position:relative;height:66px;border-radius:7px;overflow:hidden;margin-bottom:3px}
-@media (prefers-reduced-motion:reduce){ .pstage .psvg,.peye,.pstage.wob .psvg{animation:none!important} .pfx i{animation:none;opacity:1} }
+/* 走來走去 */
+.pwk{position:absolute;inset:0;pointer-events:none;animation:pet-walk 17s ease-in-out infinite}
+@keyframes pet-walk{0%,100%{transform:translateX(0) scaleX(1)}18%,26%{transform:translateX(calc(var(--w)*-1)) scaleX(1)}27.5%{transform:translateX(calc(var(--w)*-1)) scaleX(-1)}60%,69%{transform:translateX(var(--w)) scaleX(-1)}70.5%{transform:translateX(var(--w)) scaleX(1)}}
+.pwk .psvg{position:absolute;left:50%;height:auto;transform-origin:50% 95%;animation:pet-wad .9s ease-in-out infinite;overflow:visible}
+@keyframes pet-wad{0%,100%{transform:rotate(-2.6deg)}25%,75%{transform:translateY(-2.5%)}50%{transform:rotate(2.6deg)}}
+.pwk.wfm .psvg{bottom:24px;width:172px;margin-left:-86px}
+.pwk.wr .psvg{bottom:1%;width:46%;margin-left:-23%}
+.pwk.wb .psvg{bottom:6%;width:44%;margin-left:-22%}
+.pwk.wz .psvg{bottom:1%;width:46%;margin-left:-23%}
+.pwk.ws .psvg{bottom:5%;width:38%;margin-left:-19%}
+.pstg{display:flex;justify-content:space-between;gap:8px}.pstg span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pstg b{white-space:nowrap}
+.pstrip{position:relative;display:block;width:100%;aspect-ratio:340/240;max-height:330px;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;margin-bottom:12px;-webkit-tap-highlight-color:transparent}
+.pstp{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.93);color:var(--navy-dark);border-radius:999px;padding:3px 12px;font-size:13.5px;font-weight:700}
+.prs{display:block;width:100%;height:100%}
+.pzoom{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:12px;border:4px solid #b98452;margin-top:10px}
+.pzh{display:flex;align-items:center;justify-content:space-between;gap:8px}.pzh .btn{padding:6px 12px;font-size:14px}
+.psl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.psl .chip{border-radius:10px;padding:6px 4px;line-height:1.3}.psl small{display:block;font-size:12px;opacity:.8}
+.pshop .padd{display:flex;flex-direction:column;align-items:center;justify-content:center;border-style:dashed;min-height:96px}.padd b{font-size:24px;line-height:1.2}
+.pegg button.on{border-color:var(--navy);background:#eef6f7;box-shadow:0 0 0 1px var(--navy)}
+.ptry{display:flex;align-items:center;gap:14px}.ptv{flex:0 0 110px;height:112px}
+@media (prefers-reduced-motion:reduce){ .pwk,.pwk .psvg{animation:none!important} .pwk:not(:last-of-type){display:none} .pstage .psvg,.peye,.pstage.wob .psvg{animation:none!important} .pfx i{animation:none;opacity:1} }
 </style>
 </head>
 <body>
@@ -623,7 +645,7 @@ body.fest header.top h1 .fi svg.tybowl{vertical-align:-3px}
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.31.0';
+const VERSION='3.32.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1144,6 +1166,7 @@ function renderPosPick(){
     <div class="names">${posOn(s).map(p=>`<button class="${p===last?'duty':''}" data-act="setpos" data-p="${esc(p)}">${esc(posLab(p,s))}</button>`).join('')}</div>
     <div class="edrow"><button class="btn ghost mini" data-act="setpos" data-p="*">先看全部的單子</button></div></div>`;
   if(supAcc().includes(me())) h+=`<div class="flist">${supInvRow()}</div>`;
+  h+=petStrip();
   h+=pushRow();
   h+=`<div class="foot">點班者：<b>${esc(me())}</b> <button class="lk" data-act="who">換人</button></div>`;
   $('main').innerHTML=h;
@@ -1867,7 +1890,7 @@ async function submitForm(){
   let npet=0, ot=''; if(!old) try{ ot=petOnTime(d,f,k,now); if(now<=slotEnd(d,k)+3600e3) npet=petAward([recP,ot].filter(Boolean)); }catch(e){}   // 第一次送出、而且還在那一班才有點數；改紀錄、取消重點不重複給
   closeForm();
   const rr=Object.assign({_path:recP},rec), nOpen=openCount(rr,f), nHold=holdIds(rr,f,'rep').length+holdIds(rr,f,'ster').length, nWarn=bad-nOpen-nHold;   // 送修中、送消中不算異常
-  toast((bad?`已送出，${[nOpen?`${nOpen} 項異常`:'',holdTxt(rr,f),nWarn?`${nWarn} 項警示`:''].filter(Boolean).join('、')}`:'已送出 ✓')+(nrep?`；${nrep} 件列到「送修簽收」`:'')+(ncy?`；上一班的 ${ncy} 項 ✗ 改成已處理`:'')+(npet?`；🪙 +${npet} 點${ot&&npet>1?'（準時點班加碼）':''}`:''));
+  toast((bad?`已送出，${[nOpen?`${nOpen} 項異常`:'',holdTxt(rr,f),nWarn?`${nWarn} 項警示`:''].filter(Boolean).join('、')}`:'已送出 ✓')+(nrep?`；${nrep} 件列到「送修簽收」`:'')+(ncy?`；上一班的 ${ncy} 項 ✗ 改成已處理`:'')+(npet?`；🪙 +${npet} 點${ot&&npet>PET_ONE?'（準時點班加碼）':''}`:''));
   try{ FEST.afterSubmit(me()); }catch(e){}   // 2026-12-22 主任：指定日子的大獎，得主送出點班後才跳
 }
 
@@ -2221,15 +2244,36 @@ function svCard(){
 }
 
 // ---------- 點班寵物（2026-12-24 主任：養電子寵物的小遊戲）----------
-// 每人一隻，存在雲端 pet/<名字>，換手機也在。每張單第一次送出＝1 點，✓ 和 ✗ 都一樣（不要讓人為了點數少報異常）；過了那一班才補點的沒有點數（不要鼓勵補登）。
-// 每天第一次登入 +2；準時點班（上班前 2 小時內就送出）每班一次 +3，只看第一張，後面的不用趕（主任 12/24）。助理上班時間不固定，送出就算準時。
+// 每人一隻，存在雲端 pet/<名字>，換手機也在。每張單第一次送出＝5 點，✓ 和 ✗ 都一樣（不要讓人為了點數少報異常）；過了那一班才補點的沒有點數（不要鼓勵補登）。
+// 每天第一次登入 +10；準時點班（上班前 2 小時內就送出）每班一次 +15，只看第一張，後面的不用趕（主任 12/24）。助理上班時間不固定，送出就算準時。
 // 休假好幾天沒來也不會生病、不會死，最多肚子餓（最低停在 20）；不發通知、不排名。
 const PET_KIND={cat:{n:'貓咪',b:'#f6b26b',d:'#d98a3d',l:'#fff1df'},dog:{n:'狗狗',b:'#d9b08c',d:'#8d6242',l:'#fff6ea'},bun:{n:'兔兔',b:'#f3e9ee',d:'#e3a9bd',l:'#ffffff'},
   bear:{n:'小熊',b:'#a9795a',d:'#7d543b',l:'#ecd3bb'},pen:{n:'企鵝',b:'#4d6b8a',d:'#35506b',l:'#ffffff'},dino:{n:'小恐龍',b:'#7cc08a',d:'#4b9560',l:'#e9f7dc'}};
 const PET_STG=[{x:0,n:'寶寶',s:.74},{x:80,n:'小朋友',s:.83},{x:300,n:'青少年',s:.91},{x:800,n:'大寶貝',s:1},{x:2000,n:'急診之寶',s:1}];
-const PET_ACC={flow:{n:'小花',$:10},scar:{n:'圍巾',$:15},glas:{n:'圓眼鏡',$:15},sant:{n:'聖誕帽',$:20},part:{n:'派對帽',$:20},halo:{n:'天使光環',$:40},
-  bow:{n:'蝴蝶結',g:1,$:15},ste:{n:'聽診器',g:2,$:30},sun:{n:'墨鏡',g:3,$:40},crown:{n:'皇冠',g:4,$:80}};   // g＝長到第幾階段免費送、$＝用點數買
-const PET_LOW=20, PET_FULL=95, LS_PETQ='erCheck_petq', PET_DAY=2, PET_OT=3;
+// 配件：t＝戴在哪（h 頭上、f 臉上、n 脖子、d 手上或背後），同一個地方只能戴一樣，不同地方可以一起戴。g＝長到第幾階段免費送、$＝用點數買
+const PET_ACC={flow:{t:'h',n:'小花',$:10},wrea:{t:'h',n:'花圈',$:20},cap:{t:'h',n:'棒球帽',$:18},bean:{t:'h',n:'毛帽',$:18},stra:{t:'h',n:'草帽',$:18},chef:{t:'h',n:'廚師帽',$:20},ncap:{t:'h',n:'護理帽',$:20},ear:{t:'h',n:'耳機',$:25},
+  sant:{t:'h',n:'聖誕帽',$:20},ant:{t:'h',n:'麋鹿角',$:25},part:{t:'h',n:'派對帽',$:20},halo:{t:'h',n:'天使光環',$:40},crown:{t:'h',n:'皇冠',g:4,$:80},
+  glas:{t:'f',n:'圓眼鏡',$:15},hart:{t:'f',n:'愛心眼鏡',$:25},sun:{t:'f',n:'墨鏡',g:3,$:40},mask:{t:'f',n:'口罩',$:12},
+  scar:{t:'n',n:'圍巾',$:15},bow:{t:'n',n:'蝴蝶結',g:1,$:15},bell:{t:'n',n:'鈴鐺項圈',$:15},badg:{t:'n',n:'識別證',$:20},ste:{t:'n',n:'聽診器',g:2,$:30},
+  ball:{t:'d',n:'氣球',$:18},wand:{t:'d',n:'仙女棒',$:25},wing:{t:'d',n:'小翅膀',$:45}};
+const PET_CL={tee:{n:'條紋衫',$:20},nur:{n:'護理服',$:35},coat:{n:'醫師袍',$:45},knit:{n:'毛衣',$:28},over:{n:'吊帶褲',$:28},dres:{n:'洋裝',$:32},pj:{n:'睡衣',$:25},rain:{n:'雨衣',$:28},xmas:{n:'聖誕裝',$:35},tux:{n:'西裝',$:45},cape:{n:'英雄披風',$:50}};
+const petWear=q=>q.wr!=null?toArr(q.wr).filter(k=>PET_ACC[k]):PET_ACC[q.a]?[q.a]:[];
+const petClo=(()=>{ const B=c=>`<ellipse cx="100" cy="147" rx="45" ry="39" fill="${c}"/>`, H='c-9 -6 -7 -12 -3 -12 q2 0 3 3 q1 -3 3 -3 c4 0 6 6 -3 12Z';
+  return {   // s＝袖子顏色、x＝身體前面、k＝身體後面
+  tee:{s:'#fff',x:B('#fff')+'<path d="M58 132h84M55 147h90M58 162h84" stroke="#4aa3d8" stroke-width="7"/>'},
+  nur:{s:'#8fd0d8',x:B('#8fd0d8')+`<path d="M84 112l16 20 16 -20Z" fill="#fff"/><rect x="112" y="142" width="18" height="16" rx="3" fill="#7bbfc8"/><path d="M121 154${H}" fill="#fff"/><path d="M58 170q42 14 84 0" stroke="#7bbfc8" stroke-width="3" fill="none"/>`},
+  coat:{s:'#fff',x:B('#fff')+'<path d="M82 112l18 26 18 -26Z" fill="#7fb6e6"/><path d="M82 112l-6 18 24 14 24 -14 -6 -18 -18 26Z" fill="#fff" stroke="#c9d6dd" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 144v42" stroke="#c9d6dd" stroke-width="2.5"/><path d="M114 156h18v13h-18Z" fill="none" stroke="#c9d6dd" stroke-width="2.5"/><path d="M119 160v-9" stroke="#e8604f" stroke-width="3"/><ellipse cx="100" cy="147" rx="45" ry="39" fill="none" stroke="#c9d6dd" stroke-width="2"/>'},
+  knit:{s:'#c9473a',x:B('#c9473a')+'<path d="M57 146l8 -8 8 8 8 -8 8 8 8 -8 8 8 8 -8 8 8 8 -8 8 8 7 -7" fill="none" stroke="#fff" stroke-width="4"/><path d="M62 163h76" stroke="#ffe0a3" stroke-width="5" stroke-dasharray="6 6"/>'},
+  over:{s:'',x:'<path d="M56 146h88q0 38 -44 40 -44 -2 -44 -40Z" fill="#4a78b5"/><path d="M76 124h48v26H76Z" fill="#4a78b5"/><path d="M78 126l-8 -14M122 126l8 -14" stroke="#4a78b5" stroke-width="8"/><rect x="88" y="136" width="24" height="15" rx="3" fill="#5f90d0"/><circle cx="80" cy="128" r="3.5" fill="#ffc93c"/><circle cx="120" cy="128" r="3.5" fill="#ffc93c"/>'},
+  dres:{s:'#ff9fbd',x:'<path d="M66 114h68l24 58q-58 20 -116 0Z" fill="#ff9fbd"/><path d="M42 172q58 20 116 0l-4 -9q-54 18 -108 0Z" fill="#fff"/><g fill="#fff"><circle cx="78" cy="142" r="4"/><circle cx="100" cy="150" r="4"/><circle cx="122" cy="142" r="4"/></g>'},
+  pj:{s:'#a9b8ee',x:B('#a9b8ee')+'<path d="M100 114v70" stroke="#8a9be0" stroke-width="3"/><g fill="#ffe27a"><path d="M76 136l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1Z"/><path d="M124 148l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1Z"/></g><g fill="#fff"><circle cx="100" cy="136" r="3"/><circle cx="100" cy="152" r="3"/><circle cx="100" cy="168" r="3"/></g>'},
+  rain:{s:'#ffd23c',x:'<path d="M64 112h72l14 58q-50 20 -100 0Z" fill="#ffd23c"/><path d="M100 114v66" stroke="#e0a800" stroke-width="3"/><g fill="#fff"><circle cx="108" cy="136" r="3.5"/><circle cx="108" cy="153" r="3.5"/><circle cx="108" cy="170" r="3.5"/></g><path d="M66 158h18M118 158h18" stroke="#e0a800" stroke-width="4"/>'},
+  xmas:{s:'#e0433b',x:B('#e0433b')+'<path d="M100 112v40" stroke="#fff" stroke-width="9"/><path d="M56 154h88v11H56Z" fill="#3a2c2a"/><rect x="90" y="151" width="20" height="17" rx="3" fill="none" stroke="#ffd24a" stroke-width="4"/>'},
+  tux:{s:'#38405a',x:B('#38405a')+'<path d="M80 112h40l-20 46Z" fill="#fff"/><path d="M97 122h6l4 24 -7 8 -7 -8Z" fill="#e8604f"/><path d="M80 112l20 46 20 -46" fill="none" stroke="#242a3d" stroke-width="3"/><circle cx="100" cy="168" r="3" fill="#ffd24a"/>'},
+  cape:{s:'',k:'<path d="M66 108Q30 150 22 186 60 176 100 186 140 176 178 186 170 150 134 108Z" fill="#e0433b"/>',x:'<path d="M66 112Q100 130 134 112" fill="none" stroke="#e0433b" stroke-width="8" stroke-linecap="round"/><path d="M100 128l8 10 -8 11 -8 -11Z" fill="#ffd24a" stroke="#d99a12" stroke-width="2"/>'}
+};})();
+const PET_ACB={wing:'<g fill="#fff" stroke="#bcd3ea" stroke-width="3" stroke-linejoin="round"><path d="M66 136Q30 84 6 100 4 124 22 130 10 142 28 152 40 164 68 154Z"/><path d="M134 136Q170 84 194 100 196 124 178 130 190 142 172 152 160 164 132 154Z"/></g>'};   // 畫在身體後面的
+const PET_LOW=20, PET_FULL=95, LS_PETQ='erCheck_petq', PET_DAY=10, PET_ONE=5, PET_OT=15;
 const petPath=n=>'pet/'+authKey(n);
 let petOK='', petUI={}, _petT=null;   // petOK＝這次已經從雲端讀到誰的寵物（沒讀到以前不寫入，免得蓋掉雲端那一隻）
 const petRaw=()=>{ const p=me()&&getAt(petPath(me())); return p&&typeof p==='object'&&PET_KIND[p.k]?p:null; };
@@ -2239,14 +2283,14 @@ function petNow(p){ const h=Math.max(0,Date.now()-(+p.t||0))/3600e3, dn=(v,r)=>{
 function petSave(ch){ const p=petRaw()||{}, s=petNow(p), q=Object.assign({},p,s,{t:Date.now()},ch);
   ['f','m','c'].forEach(k=>{ q[k]=Math.round(Math.max(0,Math.min(100,q[k]))*10)/10; }); write('PUT',petPath(me()),q); }
 async function petLoad(){ const n=me(); if(!n) return false; if(!await pull(petPath(n))) return false; if(me()!==n) return false; petOK=n; petQueue(); petDaily(); return true; }
-const petVal=k=>String(k).startsWith('ot|')?PET_OT:1;
+const petVal=k=>String(k).startsWith('ot|')?PET_OT:PET_ONE;
 function petGive(keys){ const p=petRaw(); if(!p) return 0; const g=toArr(p.g), add=[]; [...new Set(keys)].forEach(k=>{ if(g.includes(k)) return;
     if(!String(k).startsWith('ot|')){ const day=String(k).split('/').slice(0,3).join('/')+'/'; if([...g,...add].filter(x=>String(x).startsWith(day)).length>=PET_SHEETS) return; } add.push(k); }); if(!add.length) return 0;
   const n=add.reduce((a,k)=>a+petVal(k),0); petSave({fd:Math.min(9999,(+p.fd||0)+n),g:[...g,...add].slice(-80)}); return n; }
 // 每天第一次登入的獎勵（孵出來以後才有）
-function petDaily(){ const p=petRaw(), t=ymd(new Date()); if(!p||!p.h) return; const base=!p.b0, day=p.ld!==t; if(!base&&!day) return;   // b0＝已經送過基本點數
-  petSave({b0:1,ld:t,fd:Math.min(9999,(+p.fd||0)+(day?PET_DAY:0)+(base?PET_BASE:0))});
-  setTimeout(()=>{ if(!fvs&&me()&&!$('fest-greet')) toast(base?`🪙 送你 ${PET_BASE} 點基本點數，去幫寵物布置家`:`🪙 今天的登入獎勵：+${PET_DAY} 點`); },2800); }
+function petDaily(){ const p=petRaw(), t=ymd(new Date()); if(!p||!p.h) return; const base=p.b0===2?0:p.b0?PET_BASE-30:PET_BASE, day=p.ld!==t; if(!base&&!day) return;   // b0＝基本點數送過了：1＝舊版的 30 點（補到 100）、2＝100 點
+  petSave({b0:2,ld:t,fd:Math.min(9999,(+p.fd||0)+(day?PET_DAY:0)+base)});
+  setTimeout(()=>{ if(!fvs&&me()&&!$('fest-greet')) toast(base?`🪙 送你 ${base} 點基本點數，去幫寵物布置家`:`🪙 今天的登入獎勵：+${PET_DAY} 點`); },2800); }
 // 準時點班：這一班的單子在上班前送出（太早的不算，跟「過早」同一個標準）
 function petOnTime(d,f,k,now){ if(!['D','E','N'].includes(k)) return ''; const st=slotStart(d,k);
   return FREE_POS.has(f._part||'')||(now<=st&&now>=st-EARLY_MIN*60e3)?`ot|${d}|${k}`:''; }
@@ -2256,7 +2300,7 @@ function petAward(keys){ if(petOK===me()) return petGive(keys);
   lsSet(LS_PETQ,[...(lsGet(LS_PETQ,[])||[]),...keys.map(k=>({n:me(),k}))].slice(-60)); petLoad().catch(()=>{}); return 0; }
 
 function petSvg(p,o){
-  o=o||{}; const K=PET_KIND[p.k], st=petStage(p.x), s=o.icon?1:PET_STG[st].s, md=o.mood||'ok', L='#3a2c2a';
+  o=o||{}; const K=PET_KIND[p.k], st=petStage(p.x), s=o.icon?1:p.sz!=null?PET_SZ[p.sz]||1:PET_STG[st].s, md=o.mood||'ok', L='#3a2c2a';
   const ear={
     cat:`<path d="M52 66 L50 22 L86 44Z M148 66 L150 22 L114 44Z" fill="${K.b}" stroke="${K.b}" stroke-width="6" stroke-linejoin="round"/><path d="M59 53 L58 34 L74 44Z M141 53 L142 34 L126 44Z" fill="${K.l}"/>`,
     dog:'',
@@ -2277,8 +2321,22 @@ function petSvg(p,o){
     :`<g class="peye"><ellipse cx="75" cy="75" rx="10.5" ry="12" fill="${L}"/><ellipse cx="125" cy="75" rx="10.5" ry="12" fill="${L}"/><g fill="#fff"><circle cx="79" cy="70" r="4.2"/><circle cx="129" cy="70" r="4.2"/><circle cx="71.5" cy="80" r="2.2"/><circle cx="121.5" cy="80" r="2.2"/></g></g>${md==='low'?`<path d="M64 57 l13 -5 M136 57 l-13 -5" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`:''}`;
   const mouth=p.k==='pen'?'':md==='low'?`<path d="M92 101 q8 -7 16 0" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`:md==='joy'||md==='love'?`<path d="M90 94 q10 16 20 0Z" fill="#c8505a" stroke="${L}" stroke-width="2.5" stroke-linejoin="round"/>`:`<path d="M90 95 q5 6 10 0 q5 6 10 0" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`;
   const dogEar=p.k==='dog'?`<path d="M58 40 Q32 44 36 88 Q50 98 60 72Z M142 40 Q168 44 164 88 Q150 98 140 72Z" fill="${K.d}"/>`:'';
-  const A=PET_ACC[p.a]?p.a:'';
-  const acc={'':'',
+  const W=petWear(p), C=petClo[p.cl]||{};
+  const AC={
+    wrea:`<path d="M52 48 Q100 14 148 48" fill="none" stroke="#6fbf73" stroke-width="7" stroke-linecap="round"/><g fill="#ff8fb0"><circle cx="58" cy="44" r="8"/><circle cx="100" cy="31" r="9"/><circle cx="142" cy="44" r="8"/></g><g fill="#fff"><circle cx="78" cy="35" r="7"/><circle cx="122" cy="35" r="7"/></g><g fill="#ffd95a"><circle cx="58" cy="44" r="3"/><circle cx="78" cy="35" r="3"/><circle cx="100" cy="31" r="3"/><circle cx="122" cy="35" r="3"/><circle cx="142" cy="44" r="3"/></g>`,
+    cap:`<path d="M54 46 Q56 4 100 4 Q144 4 146 46 Q100 32 54 46Z" fill="#4aa3d8"/><path d="M112 38 Q158 34 176 52 Q146 56 112 48Z" fill="#2f7fb5"/><circle cx="100" cy="4" r="5" fill="#2f7fb5"/><path d="M100 32c-9 -6 -7 -12 -3 -12 q2 0 3 3 q1 -3 3 -3 c4 0 6 6 -3 12Z" fill="#fff"/>`,
+    bean:`<path d="M54 44 Q56 0 100 0 Q144 0 146 44Z" fill="#8f7fd1"/><rect x="48" y="36" width="104" height="16" rx="8" fill="#b9addf"/><circle cx="100" cy="-1" r="10" fill="#fff"/>`,
+    stra:`<ellipse cx="100" cy="40" rx="74" ry="12" fill="#f0cf82"/><path d="M62 38 Q64 2 100 2 Q136 2 138 38Z" fill="#f7dd9c"/><path d="M62 30 Q100 40 138 30 L138 39 Q100 48 62 39Z" fill="#e8604f"/>`,
+    chef:`<g fill="#fff" stroke="#d5dde2" stroke-width="2"><circle cx="76" cy="14" r="17"/><circle cx="124" cy="14" r="17"/><circle cx="100" cy="6" r="18"/></g><path d="M68 18 H132 V42 H68Z" fill="#fff"/><path d="M68 32 H132 V43 H68Z" fill="#e8eef1"/>`,
+    ncap:`<path d="M60 42 Q58 14 72 10 Q100 2 128 10 Q142 14 140 42 Q100 28 60 42Z" fill="#fff" stroke="#c9d6dd" stroke-width="2.5"/><path d="M100 28c-9 -6 -7 -12 -3 -12 q2 0 3 3 q1 -3 3 -3 c4 0 6 6 -3 12Z" fill="#e8604f"/>`,
+    ear:`<path d="M46 74 Q46 18 100 18 Q154 18 154 74" fill="none" stroke="#3c4650" stroke-width="8"/><rect x="34" y="58" width="20" height="34" rx="9" fill="#ff8fb0"/><rect x="146" y="58" width="20" height="34" rx="9" fill="#ff8fb0"/>`,
+    ant:`<path d="M74 34 Q66 14 58 -4 M68 16 Q54 16 46 6 M126 34 Q134 14 142 -4 M132 16 Q146 16 154 6" fill="none" stroke="#8a5a3a" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="86" r="8" fill="#e0433b"/>`,
+    hart:`<g fill="#ff6f91" stroke="#d9446b" stroke-width="3" stroke-linejoin="round"><path d="M75 94 C50 76 58 60 67 60 q6 0 8 7 q2 -7 8 -7 c9 0 17 16 -8 34Z"/><path d="M125 94 C100 76 108 60 117 60 q6 0 8 7 q2 -7 8 -7 c9 0 17 16 -8 34Z"/></g>`,
+    mask:`<path d="M72 86 L48 74 M72 102 L52 104 M128 86 L152 74 M128 102 L148 104" stroke="#d3e6ee" stroke-width="3"/><path d="M70 82 Q100 76 130 82 V102 Q116 114 100 114 Q84 114 70 102Z" fill="#a9d8ee" stroke="#86bfd9" stroke-width="2"/><path d="M76 92 H124 M78 101 H122" stroke="#86bfd9" stroke-width="2"/>`,
+    bell:`<path d="M62 110 Q100 132 138 110" fill="none" stroke="#e0433b" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="128" r="10" fill="#ffd24a" stroke="#d99a12" stroke-width="2.5"/><path d="M92 128 H108 M100 130 V136" stroke="#a87408" stroke-width="2.5"/>`,
+    badg:`<path d="M72 110 L100 142 L128 110" fill="none" stroke="#2f7fb5" stroke-width="5"/><rect x="84" y="140" width="32" height="25" rx="4" fill="#fff" stroke="#9ab0ba" stroke-width="2.5"/><circle cx="93" cy="150" r="4.5" fill="#ffb86b"/><path d="M101 148 H111 M101 153 H111 M89 160 H111" stroke="#9ab0ba" stroke-width="2.5"/>`,
+    ball:`<path d="M148 148 Q160 110 170 66" fill="none" stroke="#9aa8b0" stroke-width="2"/><ellipse cx="172" cy="38" rx="21" ry="26" fill="#ff6f6f"/><path d="M172 64 l-5 7 h10Z" fill="#ff6f6f"/><ellipse cx="165" cy="28" rx="5" ry="8" fill="#fff" opacity=".6"/>`,
+    wand:`<path d="M146 154 L170 112" stroke="#d99a12" stroke-width="5" stroke-linecap="round"/><path d="M173 84 l6 12 14 2 -10 9 2 14 -12 -7 -12 7 2 -14 -10 -9 14 -2Z" fill="#ffe27a" stroke="#e0a015" stroke-width="2"/>`,
     flow:`<g fill="#ff8fb0"><circle cx="142" cy="30" r="8"/><circle cx="153" cy="39" r="8"/><circle cx="149" cy="52" r="8"/><circle cx="135" cy="52" r="8"/><circle cx="131" cy="39" r="8"/></g><circle cx="142" cy="43" r="7" fill="#ffd95a"/>`,
     scar:`<path d="M112 122 l20 3 l-3 36 l-19 -3Z" fill="#c9473a"/><path d="M61 108 Q100 132 139 108 L142 122 Q100 148 58 122Z" fill="#e8604f"/><path d="M80 118 l-3 14 M100 121 v15 M120 118 l3 14" stroke="#fff" stroke-width="4"/>`,
     glas:`<g fill="#fff" fill-opacity=".25" stroke="#7a4a2a" stroke-width="4"><circle cx="75" cy="75" r="17"/><circle cx="125" cy="75" r="17"/></g><path d="M92 73 q8 -6 16 0" fill="none" stroke="#7a4a2a" stroke-width="4"/>`,
@@ -2287,9 +2345,10 @@ function petSvg(p,o){
     halo:`<ellipse cx="100" cy="6" rx="34" ry="9" fill="none" stroke="#ffd24a" stroke-width="7"/><ellipse cx="100" cy="4" rx="34" ry="9" fill="none" stroke="#fff3b8" stroke-width="2"/>`,bow:`<path d="M100 120 L78 109 V131Z M100 120 L122 109 V131Z" fill="#e2557b" stroke="#e2557b" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="120" r="6" fill="#b93360"/>`,
     ste:`<path d="M72 110 Q74 142 98 144 Q124 142 128 110 M98 144 Q98 162 114 162" fill="none" stroke="#2f4858" stroke-width="4.5" stroke-linecap="round"/><circle cx="119" cy="162" r="7.5" fill="#cfd8dc" stroke="#2f4858" stroke-width="3"/>`,
     sun:`<path d="M60 66 h34 q0 20 -17 20 q-17 0 -17 -20Z M106 66 h34 q0 20 -17 20 q-17 0 -17 -20Z M92 68 h16" fill="#22262e" stroke="#22262e" stroke-width="4" stroke-linejoin="round"/><path d="M67 71 l8 0 M113 71 l8 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`,
-    crown:`<path d="M74 36 L70 8 L87 22 L100 2 L113 22 L130 8 L126 36Z" fill="#ffc93c" stroke="#d99a12" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="26" r="4" fill="#e2557b"/>`}[A];
+    crown:`<path d="M74 36 L70 8 L87 22 L100 2 L113 22 L130 8 L126 36Z" fill="#ffc93c" stroke="#d99a12" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="26" r="4" fill="#e2557b"/>`};
+  const acc=W.map(k=>AC[k]||'').join('');
   const dirt=o.dirty?`<g fill="#8a6f55" opacity=".5"><ellipse cx="82" cy="152" rx="8" ry="5"/><ellipse cx="116" cy="136" rx="6" ry="4"/><ellipse cx="60" cy="96" rx="6" ry="4"/></g>`:'';
-  return `<svg class="psvg" viewBox="0 -10 200 204" aria-hidden="true"><g transform="translate(${100-100*s} ${190-190*s}) scale(${s})">${tail}${foot}<ellipse cx="100" cy="146" rx="43" ry="40" fill="${K.b}"/><ellipse cx="100" cy="152" rx="28" ry="29" fill="${K.l}"/>${arm}${p.k==='dino'?ear:''}${p.k!=='dino'?ear:''}<ellipse cx="100" cy="74" rx="54" ry="46" fill="${K.b}"${p.k==='bun'?` stroke="${K.d}" stroke-width="2"`:''}/>${face}${dogEar}<g fill="#f08a8a" opacity="${md==='love'?.85:.5}"><ellipse cx="60" cy="92" rx="9.5" ry="6"/><ellipse cx="140" cy="92" rx="9.5" ry="6"/></g>${muz}${wh}${eye}${mouth}${dirt}${acc}</g></svg>`;
+  return `<svg class="psvg" viewBox="0 -10 200 204" aria-hidden="true"><g transform="translate(${100-100*s} ${190-190*s}) scale(${s})">${C.k||''}${W.map(k=>PET_ACB[k]||'').join('')}${tail}${foot}<ellipse cx="100" cy="146" rx="43" ry="40" fill="${K.b}"/><ellipse cx="100" cy="152" rx="28" ry="29" fill="${K.l}"/>${C.x||''}${C.s&&p.k!=='pen'?arm.replace(/fill="[^"]+" stroke="[^"]+"/g,`fill="${C.s}" stroke="${C.s==='#fff'?'#c9d6dd':'#0003'}"`):arm}${p.k==='dino'?ear:''}${p.k!=='dino'?ear:''}<ellipse cx="100" cy="74" rx="54" ry="46" fill="${K.b}"${p.k==='bun'?` stroke="${K.d}" stroke-width="2"`:''}/>${face}${dogEar}<g fill="#f08a8a" opacity="${md==='love'?.85:.5}"><ellipse cx="60" cy="92" rx="9.5" ry="6"/><ellipse cx="140" cy="92" rx="9.5" ry="6"/></g>${muz}${wh}${eye}${mouth}${dirt}${acc}</g></svg>`;
 }
 function petEgg(k,cr){ const K=PET_KIND[k]; return `<svg class="psvg" viewBox="0 -10 200 204" aria-hidden="true"><path d="M100 24 C142 24 158 86 158 122 C158 162 132 184 100 184 C68 184 42 162 42 122 C42 86 58 24 100 24Z" fill="${K.l}" stroke="${K.d}" stroke-width="4"/><g fill="${K.b}"><circle cx="78" cy="72" r="11"/><circle cx="126" cy="96" r="14"/><circle cx="82" cy="134" r="16"/><circle cx="128" cy="150" r="9"/></g>${cr?`<path d="${['M100 52 l-9 14 l12 9','M100 52 l-9 14 l12 9 l-14 14','M100 52 l-9 14 l12 9 l-14 14 M64 108 l14 9 l12 -11','M100 52 l-9 14 l12 9 l-14 14 M46 112 l18 -4 l14 9 l12 -11 l16 13 l14 -12 l16 10 l18 -6'][Math.min(cr,4)-1]}" fill="none" stroke="#5a4a42" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`:''}</svg>`; }
 // 背景：可愛的急診大門（主任 12/24）。白天／傍晚／晚上天色不同；招牌的字編碼存（公開檔不放院名），執行時才換上
@@ -2330,7 +2389,7 @@ function petScene2(k){
 }
 // ---------- 寵物的商店與家（2026-12-24 主任：點數可以買背景、配件、擴建自己的家）----------
 // 點數＝doc 的 fd。每人領養時送 PET_BASE 點；管理者點數無限（公開檔不寫名字，存名字的代碼，算法同 FEST 的 nh）。
-const PET_BASE=30, PET_BOSS=['1vw1tys'], PET_ROOMS=6, PET_SHEETS=10;   // 每天最多 10 張單有點數（不要讓人為了點數去搶別的位置的單子）
+const PET_BASE=100, PET_BOSS=['1vw1tys'], PET_ROOMS=6, PET_SHEETS=10;   // 每天最多 10 張單有點數（不要讓人為了點數去搶別的位置的單子）
 const petHash=s=>{ let x=0x811c9dc5; for(const c of String(s||'')){ x^=c.codePointAt(0); x=Math.imul(x,0x01000193)>>>0; } return x.toString(36); };
 const petBoss=()=>PET_BOSS.includes(petHash(String(me()).trim()));
 const petPts=p=>petBoss()?'∞':String(+p.fd||0);
@@ -2343,7 +2402,7 @@ const PET_FUR={
   clk:{w:1,n:'時鐘',$:8,s:'<circle cx="30" cy="20" r="17" fill="#fff" stroke="#e8604f" stroke-width="4"/><path d="M30 20V10M30 20l7 5" stroke="#3c4650" stroke-width="3" stroke-linecap="round"/>'},
   pic:{w:1,n:'風景畫',$:10,s:'<rect x="6" y="3" width="48" height="34" rx="3" fill="#cfeaf7" stroke="#b98452" stroke-width="4"/><path d="M8 35l14-17 10 11 7-7 13 13Z" fill="#7cc08a"/><circle cx="43" cy="13" r="4" fill="#ffd95a"/>'},
   flag:{w:1,n:'彩旗',$:12,s:'<path d="M0 6Q30 20 60 6" fill="none" stroke="#a47551" stroke-width="2"/><path d="M4 8l10 3-7 12Z" fill="#e8604f"/><path d="M17 12l11 1-6 13Z" fill="#ffc93c"/><path d="M32 13l11-1-5 13Z" fill="#4aa3d8"/><path d="M46 11l10-3-3 14Z" fill="#7cc08a"/>'},
-  lite:{w:1,n:'星星燈',$:18,s:'<path d="M0 5Q15 18 30 8T60 6" fill="none" stroke="#7d6a5a" stroke-width="2"/><g fill="#ffc93c" stroke="#e0a015" stroke-width="1"><path id="x" d="M12 12l2.5 5 5.5.8-4 4 1 5.5-5-2.6-5 2.6 1-5.5-4-4 5.5-.8Z"/><path d="M32 10l2.5 5 5.5.8-4 4 1 5.5-5-2.6-5 2.6 1-5.5-4-4 5.5-.8Z"/><path d="M51 9l2.5 5 5.5.8-4 4 1 5.5-5-2.6-5 2.6 1-5.5-4-4 5.5-.8Z"/></g>'},
+  lite:{w:1,n:'星星燈',$:18,s:'<path d="M0 5Q15 18 30 8T60 6" fill="none" stroke="#7d6a5a" stroke-width="2"/><g fill="#ffc93c" stroke="#e0a015" stroke-width="1"><path d="M12 12l2.5 5 5.5.8-4 4 1 5.5-5-2.6-5 2.6 1-5.5-4-4 5.5-.8Z"/><path d="M32 10l2.5 5 5.5.8-4 4 1 5.5-5-2.6-5 2.6 1-5.5-4-4 5.5-.8Z"/><path d="M51 9l2.5 5 5.5.8-4 4 1 5.5-5-2.6-5 2.6 1-5.5-4-4 5.5-.8Z"/></g>'},
   shelf:{w:1,n:'小書架',$:15,s:'<rect x="4" y="30" width="52" height="5" rx="2" fill="#a47551"/><rect x="9" y="12" width="7" height="18" fill="#e8604f"/><rect x="17" y="8" width="7" height="22" fill="#4aa3d8"/><rect x="25" y="14" width="7" height="16" fill="#ffc93c"/><path d="M39 30h11l1.5-9h-14Z" fill="#d98a3d"/><circle cx="44.5" cy="16" r="7" fill="#7cc08a"/>'},
   bed:{n:'小床',$:15,s:'<rect x="2" y="24" width="7" height="34" rx="3" fill="#a47551"/><rect x="51" y="36" width="7" height="22" rx="3" fill="#a47551"/><rect x="5" y="40" width="50" height="12" rx="4" fill="#fff"/><path d="M22 36h29q5 0 5 5v9H22Z" fill="#7fb6e6"/><rect x="9" y="33" width="15" height="9" rx="4" fill="#fff" stroke="#d5dde2"/>'},
   sofa:{n:'沙發',$:15,s:'<rect x="6" y="26" width="48" height="22" rx="8" fill="#e58a9b"/><rect x="2" y="34" width="12" height="20" rx="6" fill="#d56f83"/><rect x="46" y="34" width="12" height="20" rx="6" fill="#d56f83"/><rect x="12" y="41" width="36" height="13" rx="4" fill="#f2a5b3"/><path d="M8 54v5M52 54v5" stroke="#7d543b" stroke-width="4"/>'},
@@ -2358,58 +2417,126 @@ const PET_FUR={
   fish:{n:'魚缸',$:25,s:'<rect x="5" y="16" width="50" height="30" rx="5" fill="#a9def5" stroke="#6fb4d2" stroke-width="2.5"/><path d="M7 41h46v3H7Z" fill="#e9cf9c"/><path d="M20 30q7-7 14 0-7 7-14 0Zm-6-5 7 5-7 5Z" fill="#ff9d5c"/><path d="M44 41q-4-7 0-13" stroke="#5fae6b" stroke-width="3" fill="none"/><rect x="9" y="46" width="42" height="13" rx="2" fill="#a47551"/>'},
   tree:{n:'聖誕樹',$:25,s:'<rect x="26" y="50" width="8" height="9" fill="#7a4a2a"/><path d="M30 6l13 18h-6l10 14h-7l9 13H11l9-13h-7l10-14h-6Z" fill="#2f9358"/><path d="M30 0l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5Z" fill="#ffd54f"/><g fill="#ff5252"><circle cx="24" cy="30" r="2.5"/><circle cx="37" cy="44" r="2.5"/></g><g fill="#ffeb3b"><circle cx="34" cy="26" r="2.5"/><circle cx="22" cy="45" r="2.5"/></g>'},
   tent:{n:'小帳篷',$:30,s:'<path d="M30 8L58 59H2Z" fill="#ffb86b"/><path d="M30 8l5 51h-10Z" fill="#fff"/><path d="M30 26l12 33H18Z" fill="#8a5a3a"/><path d="M30 8V1l9 3-9 3" fill="#e8604f"/>'},
-  slid:{n:'溜滑梯',$:35,s:'<path d="M8 59V18M20 59V18" stroke="#e8604f" stroke-width="4"/><path d="M8 28h12M8 38h12M8 48h12" stroke="#e8604f" stroke-width="3"/><path d="M18 18Q30 20 36 38T58 55v4H48Q36 56 30 42T18 27Z" fill="#ffc93c"/><path d="M5 18l9-12 10 12Z" fill="#4aa3d8"/>'}
+  slid:{n:'溜滑梯',$:35,s:'<path d="M8 59V18M20 59V18" stroke="#e8604f" stroke-width="4"/><path d="M8 28h12M8 38h12M8 48h12" stroke="#e8604f" stroke-width="3"/><path d="M18 18Q30 20 36 38T58 55v4H48Q36 56 30 42T18 27Z" fill="#ffc93c"/><path d="M5 18l9-12 10 12Z" fill="#4aa3d8"/>'},
+  hear:{w:1,n:'愛心掛飾',$:10,s:'<path d="M30 36C4 20 10 4 20 4q7 0 10 7 3-7 10-7c10 0 16 16-10 32Z" fill="#ff8fb0" stroke="#e2557b" stroke-width="2"/>'},
+  mirr:{w:1,n:'鏡子',$:12,s:'<ellipse cx="30" cy="20" rx="15" ry="18" fill="#dff3fb" stroke="#d99a12" stroke-width="4"/><path d="M23 20l9-10M26 27l12-14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'},
+  cale:{w:1,n:'月曆',$:10,s:'<rect x="14" y="4" width="32" height="33" rx="3" fill="#fff" stroke="#c9d3d9" stroke-width="2"/><path d="M14 4h32v9H14Z" fill="#e8604f"/><g fill="#9ab0ba"><rect x="19" y="18" width="5" height="4"/><rect x="28" y="18" width="5" height="4"/><rect x="37" y="18" width="5" height="4"/><rect x="19" y="27" width="5" height="4"/><rect x="28" y="27" width="5" height="4" fill="#e8604f"/></g>'},
+  rbow:{w:1,n:'彩虹掛布',$:20,s:'<g fill="none" stroke-width="5"><path d="M6 36a24 24 0 0 1 48 0" stroke="#ff7b7b"/><path d="M11 36a19 19 0 0 1 38 0" stroke="#ffc93c"/><path d="M16 36a14 14 0 0 1 28 0" stroke="#7cc08a"/><path d="M21 36a9 9 0 0 1 18 0" stroke="#4aa3d8"/></g>'},
+  moon:{w:1,n:'月亮燈',$:22,s:'<path d="M36 3a17 17 0 1 0 10 26A15 15 0 0 1 36 3Z" fill="#ffe27a" stroke="#e8b93a" stroke-width="2"/><path d="M46 8l1.5 3 3.5.5-2.5 2.5.5 3.5-3-1.5-3 1.5.5-3.5-2.5-2.5 3.5-.5Z" fill="#ffe27a"/>'},
+  medl:{w:1,n:'優良獎狀',$:25,s:'<rect x="5" y="4" width="50" height="33" rx="2" fill="#fffbe9" stroke="#d99a12" stroke-width="4"/><path d="M15 13h30M19 20h22" stroke="#a47551" stroke-width="2.5"/><circle cx="43" cy="28" r="5" fill="#e8604f"/>'},
+  bean:{n:'懶骨頭',$:14,s:'<path d="M4 54Q4 30 24 26 38 18 48 34 58 44 56 54 54 59 30 59T4 54Z" fill="#8f7fd1"/><path d="M14 44q14 8 32-2" fill="none" stroke="#7466b5" stroke-width="3" stroke-linecap="round"/>'},
+  book:{n:'大書櫃',$:22,s:'<rect x="8" y="2" width="44" height="57" rx="3" fill="#a47551"/><path d="M12 6h36v14H12ZM12 24h36v14H12ZM12 42h36v13H12Z" fill="#7d543b"/><path d="M14 8h5v12h-5ZM30 26h5v12h-5ZM22 44h5v11h-5Z" fill="#e8604f"/><path d="M20 10h5v10h-5ZM14 27h5v11h-5ZM36 45h5v10h-5Z" fill="#4aa3d8"/><path d="M27 7h5v13h-5ZM37 25h5v13h-5ZM14 45h5v10h-5Z" fill="#ffc93c"/><circle cx="41" cy="15" r="5" fill="#7cc08a"/>'},
+  cook:{n:'廚房爐台',$:22,s:'<rect x="5" y="24" width="50" height="35" rx="3" fill="#f4f6f7" stroke="#c2cdd3" stroke-width="2"/><rect x="12" y="34" width="36" height="18" rx="3" fill="#3c4650"/><path d="M15 41h30" stroke="#ff9d3c" stroke-width="4"/><path d="M14 11h24v11H14Z" fill="#e8604f"/><path d="M38 14h10" stroke="#3c4650" stroke-width="4" stroke-linecap="round"/><path d="M21 7q-3-3 0-6M30 7q-3-3 0-6" fill="none" stroke="#b5c2c9" stroke-width="2"/>'},
+  wash:{n:'洗衣機',$:20,s:'<rect x="9" y="12" width="42" height="47" rx="5" fill="#fff" stroke="#b9c9d1" stroke-width="2.5"/><circle cx="30" cy="39" r="14" fill="#8fd3f0" stroke="#8fa3ad" stroke-width="4"/><path d="M19 41q5-5 11 0t11 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M15 19h14" stroke="#b9c9d1" stroke-width="3"/><circle cx="43" cy="19" r="3" fill="#e8604f"/>'},
+  desk:{n:'電腦桌',$:24,s:'<rect x="3" y="36" width="54" height="5" rx="2" fill="#b98452"/><path d="M8 41v18M52 41v18" stroke="#a47551" stroke-width="5"/><rect x="16" y="11" width="28" height="19" rx="3" fill="#3c4650"/><rect x="19" y="14" width="22" height="13" fill="#7fd6b0"/><path d="M21 21h5l2-5 3 9 2-4h6" fill="none" stroke="#fff" stroke-width="2"/><path d="M30 30v6" stroke="#3c4650" stroke-width="4"/>'},
+  gita:{n:'吉他',$:20,s:'<path d="M35 3l5 2-9 30-5-2Z" fill="#7d543b"/><path d="M19 32q8-6 13 0t6 10q3 14-12 16T10 47q0-9 9-15Z" fill="#e8a24f"/><circle cx="25" cy="45" r="5" fill="#7d543b"/><path d="M42 59l-6-14M8 59l7-10" stroke="#8a98a3" stroke-width="3"/>'},
+  cake:{n:'大蛋糕',$:18,s:'<rect x="6" y="38" width="48" height="19" rx="4" fill="#ffd9e4"/><rect x="14" y="22" width="32" height="17" rx="4" fill="#fff3d9"/><path d="M6 42q6 8 12 0t12 0 12 0 12 0v-4H6Z" fill="#ff8fb0"/><path d="M14 26q4 6 8 0t8 0 8 0 8 0v-4H14Z" fill="#e8604f"/><path d="M22 22V12M30 22V10M38 22V12" stroke="#4aa3d8" stroke-width="3"/><g fill="#ffb03c"><circle cx="22" cy="9" r="2.5"/><circle cx="30" cy="7" r="2.5"/><circle cx="38" cy="9" r="2.5"/></g>'},
+  fire:{n:'壁爐',$:35,s:'<rect x="5" y="14" width="50" height="45" fill="#c9705c"/><path d="M5 25h50M5 36h50M5 47h50M18 14v11M40 14v11M12 25v11M48 25v11M12 47v12M48 47v12" stroke="#e39a87" stroke-width="2"/><rect x="2" y="9" width="56" height="7" rx="2" fill="#a47551"/><path d="M16 59V40q0-12 14-12t14 12v19Z" fill="#3a2c2a"/><path d="M30 33q11 11 6 20-3 6-6 6t-6-6q-4-9 6-20Z" fill="#ff9d3c"/><path d="M30 44q5 6 2 12h-5q-3-6 3-12Z" fill="#ffe27a"/>'},
+  tram:{n:'彈跳床',$:28,s:'<ellipse cx="30" cy="38" rx="28" ry="8" fill="#3c4650"/><ellipse cx="30" cy="37" rx="28" ry="8" fill="none" stroke="#4aa3d8" stroke-width="4"/><path d="M6 42v17M54 42v17M20 46v13M40 46v13" stroke="#8a98a3" stroke-width="3.5"/>'},
+  arcd:{n:'遊戲機台',$:45,s:'<path d="M14 4h32v28l6 8v19H8V40l6-8Z" fill="#6a5acd"/><rect x="18" y="12" width="24" height="17" rx="2" fill="#1c1e4a"/><path d="M18 5h24v5H18Z" fill="#ffc93c"/><circle cx="25" cy="21" r="3" fill="#ffc93c"/><circle cx="35" cy="18" r="2" fill="#ff8fb0"/><path d="M10 39h40v5H10Z" fill="#4b3fa0"/><path d="M20 39v-6" stroke="#fff" stroke-width="2"/><circle cx="20" cy="32" r="3" fill="#e8604f"/><circle cx="34" cy="37" r="2.5" fill="#e8604f"/><circle cx="41" cy="37" r="2.5" fill="#7cc08a"/>'},
+  hosp:{n:'病床',$:30,s:'<rect x="4" y="36" width="52" height="7" rx="2" fill="#9ab0ba"/><path d="M4 38L14 20l4 3-6 15Z" fill="#c2d2d9"/><path d="M15 36l6-10q2-3 6-2l28 6v6Z" fill="#fff" stroke="#d5dde2"/><path d="M28 27l27 5v5H26Z" fill="#8fd0d8"/><path d="M13 43v12M47 43v12" stroke="#9ab0ba" stroke-width="3"/><circle cx="13" cy="56" r="3.5" fill="#3c4650"/><circle cx="47" cy="56" r="3.5" fill="#3c4650"/><path d="M8 36V4h8" fill="none" stroke="#9ab0ba" stroke-width="2"/><rect x="13" y="5" width="7" height="10" rx="2" fill="#bfe6fb"/>'},
+  crsh:{n:'小急救車',$:30,s:'<rect x="11" y="14" width="38" height="38" rx="3" fill="#e8604f"/><path d="M15 25h30M15 34h30M15 43h30" stroke="#fff" stroke-width="2"/><path d="M27 21h6M27 30h6M27 39h6M27 48h6" stroke="#ffe0da" stroke-width="3" stroke-linecap="round"/><rect x="15" y="4" width="20" height="10" rx="2" fill="#3c4650"/><path d="M17 9h4l2-3 2 6 2-3h5" stroke="#7fd6b0" stroke-width="1.5" fill="none"/><path d="M49 18h6v8" fill="none" stroke="#8a98a3" stroke-width="3"/><circle cx="17" cy="56" r="3.5" fill="#3c4650"/><circle cx="43" cy="56" r="3.5" fill="#3c4650"/>'},
+  rug1:{r:1,n:'圓地毯',$:10,s:'<ellipse cx="45" cy="9" rx="44" ry="9" fill="#e58a9b"/><ellipse cx="45" cy="9" rx="32" ry="6" fill="#f9c9d2"/>'},
+  rug2:{r:1,n:'彩虹地毯',$:18,s:'<ellipse cx="45" cy="9" rx="44" ry="9" fill="#ff7b7b"/><ellipse cx="45" cy="9" rx="35" ry="7" fill="#ffc93c"/><ellipse cx="45" cy="9" rx="26" ry="5" fill="#7cc08a"/><ellipse cx="45" cy="9" rx="16" ry="3" fill="#4aa3d8"/>'},
+  rug3:{r:1,n:'條紋地毯',$:12,s:'<path d="M9 1h72l9 16H0Z" fill="#4aa3d8"/><path d="M22 1h9l-4 16H15ZM41 1h9l1 16H39ZM60 1h9l7 16H64Z" fill="#fff"/>'},
+  rug4:{r:1,n:'草皮',$:12,s:'<path d="M9 2h72l9 15H0Z" fill="#8cc97f"/><path d="M14 8l2-5 2 5M34 13l2-5 2 5M55 7l2-5 2 5M72 13l2-5 2 5" stroke="#5fae6b" stroke-width="2" fill="none"/>'},
+  rug5:{r:1,n:'星空地毯',$:20,s:'<ellipse cx="45" cy="9" rx="44" ry="9" fill="#3b3f86"/><g fill="#ffe27a"><circle cx="20" cy="7" r="1.5"/><circle cx="34" cy="13" r="1.5"/><circle cx="47" cy="5" r="2"/><circle cx="62" cy="11" r="1.5"/><circle cx="74" cy="7" r="1.5"/></g>'}
 };
-Object.keys(PET_FUR).forEach(k=>{ PET_FUR[k].s=PET_FUR[k].s.replace(' id="x"',''); });
+const PET_FAM=30, PET_SZ=[.6,.76,.92], PET_SZN=['寶寶','小朋友','大人'];
+const PET_SLOT=[['w','左牆'],['v','右牆'],['a','左邊'],['m','中間'],['b','右邊'],['r','地毯']];
+const petSlotOk=(sl,F)=>sl==='w'||sl==='v'?!!F.w:sl==='r'?!!F.r:!F.w&&!F.r;
 const petOwn=p=>new Set(toArr(p.own));
 const petHasAcc=(p,k)=>{ const A=PET_ACC[k]; return !!A&&(petOwn(p).has('a:'+k)||A.g!=null&&A.g<=petStage(p.x)); };
 const petHasBg=(p,k)=>!!PET_BG[k]&&(!PET_BG[k].$||petOwn(p).has('b:'+k));
-const petHome=p=>{ const H=p.home&&typeof p.home==='object'?p.home:{}, n=Math.max(1,Math.min(PET_ROOMS,+H.n||1)), o={n}; for(let i=0;i<PET_ROOMS;i++) o['r'+i]=Object.assign({c:i%PET_WALL.length,w:'',a:'',b:''},H['r'+i]); return o; };
+const petHome=p=>{ const H=p.home&&typeof p.home==='object'?p.home:{}, n=Math.max(1,Math.min(PET_ROOMS,+H.n||1)), o={n}; for(let i=0;i<PET_ROOMS;i++) o['r'+i]=Object.assign({c:i%PET_WALL.length,w:'',v:'',a:'',m:'',b:'',r:''},H['r'+i]); return o; };
+const petFam=p=>toArr(p.fam).filter(q=>q&&PET_KIND[q.k]).map(q=>Object.assign({},q));   // 家人：每多一間房可以多一位
+// 走來走去：位置用現在的時間算，畫面重畫也不會跳回中間
+const PET_DUR=[17,21,25,19,23,28];
+function petWalk(html,i,amp,cls){ const d=PET_DUR[i%6]; return `<span class="pwk ${cls||''}" style="--w:${amp}%;animation-duration:${d}s;animation-delay:-${((Date.now()/1000+i*6.1)%d).toFixed(2)}s">${html}</span>`; }
 // 付點數：不夠就說還差幾點；管理者不扣
 function petPay(p,cost,what){ const have=+p.fd||0; if(petBoss()) return {}; if(have<cost){ toast(`點數不夠，還差 ${cost-have} 點`); return null; }
   return confirm(`用 ${cost} 點${what}？\n你現在有 ${have} 點`)?{fd:have-cost}:null; }
-const petFur=(k,x,y,s)=>PET_FUR[k]?`<g transform="translate(${x} ${y}) scale(${s||1})">${PET_FUR[k].s}</g>`:'';
-function petRoom(p,H,i,sel){ const r=H['r'+i];
-  return `<button class="proom${sel?' on':''}" data-act="pet-room" data-i="${i}" aria-label="第 ${i+1} 間"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="${PET_WALL[r.c]||PET_WALL[0]}"/><rect y="94" width="160" height="26" fill="#d9b48f"/><path d="M0 94H160" stroke="#c39b74" stroke-width="3"/><path d="M0 107H160M40 95v12M100 95v12M70 108v12M130 108v12" stroke="#c9a37d" stroke-width="1.5"/>${petFur(r.w,50,7)}${petFur(r.a,3,49)}${petFur(r.b,97,49)}</svg>${sel?`<span class="pin">${petSvg(p,{icon:1,mood:'joy'})}</span>`:''}</button>`; }
+const petFur=(k,x,y)=>PET_FUR[k]?`<g transform="translate(${x} ${y})">${PET_FUR[k].s}</g>`:'';
+function petRoomSvg(H,i){ const r=H['r'+i];
+  return `<svg class="prs" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="${PET_WALL[r.c]||PET_WALL[0]}"/><rect y="90" width="160" height="30" fill="#d9b48f"/><path d="M0 90H160" stroke="#c39b74" stroke-width="3"/><path d="M0 105H160M40 91v14M100 91v14M70 105v15M130 105v15" stroke="#c9a37d" stroke-width="1.5"/>${petFur(r.w,r.v?14:50,4)}${petFur(r.v,r.w?86:50,4)}${petFur(r.r,35,100)}${petFur(r.m,50,36)}${petFur(r.a,-1,42)}${petFur(r.b,101,42)}</svg>`; }
+// 住在第 i 間的家人；主角 0 號住第 1 間
+const petIn=(p,H,i)=>petFam(p).map((q,j)=>({q,j:j+1})).filter(x=>x.j%H.n===i);
 function petHomeHtml(p){
-  const H=petHome(p), sel=Math.min(petUI.rm||0,H.n-1), slot=petUI.sl||'w', r=H['r'+sel], own=petOwn(p), rows=[];
-  for(let i=0;i<H.n;i+=2) rows.unshift(`<div class="pfloor">${petRoom(p,H,i,sel===i)}${i+1<H.n?petRoom(p,H,i+1,sel===i+1):`<button class="proom pbuild" data-act="pet-build"><b>＋</b>加蓋第 ${H.n+1} 間<small>${PET_LVP[H.n]} 點</small></button>`}</div>`);
-  const at={}; for(let i=0;i<H.n;i++) ['w','a','b'].forEach(s=>{ const v=H['r'+i][s]; if(v) at[v]=[i,s]; });
-  const L=Object.keys(PET_FUR).filter(k=>!!PET_FUR[k].w===(slot==='w'));
-  return `<div class="card"><div class="pgrow"><b>${esc(p.nm)}的${PET_LV[H.n-1]}</b><span>${H.n}／${PET_ROOMS} 間</span></div>
-    <div class="phouse"><svg class="proof" viewBox="0 0 320 54" preserveAspectRatio="none" aria-hidden="true"><rect x="236" y="4" width="26" height="40" fill="#b98452"/><path d="M160 3L318 52H2Z" fill="#e8604f"/><path d="M160 3L318 52H2Z" fill="none" stroke="#c9473a" stroke-width="3" stroke-linejoin="round"/></svg><div class="pwalls">${rows.join('')}</div></div>
+  const H=petHome(p), fam=petFam(p);
+  if(petUI.fe) return petFamForm(p);
+  if(petUI.zm!=null&&petUI.zm<H.n) return petZoom(p,H,petUI.zm);
+  const rows=[], cell=i=>`<button class="proom" data-act="pet-room" data-i="${i}" aria-label="放大第 ${i+1} 間">${petRoomSvg(H,i)}${(i===0?[{q:p,j:0}]:[]).concat(petIn(p,H,i)).map(x=>petWalk(petSvg(x.q,{mood:'joy'}),x.j,26,'wr')).join('')}</button>`;
+  for(let i=0;i<H.n;i+=2) rows.unshift(`<div class="pfloor">${cell(i)}${i+1<H.n?cell(i+1):`<button class="proom pbuild" data-act="pet-build"><b>＋</b>加蓋第 ${H.n+1} 間<small>${PET_LVP[H.n]} 點</small></button>`}</div>`);
+  return `<div class="card"><div class="pgrow"><b>${esc(p.nm)}的${PET_LV[H.n-1]}</b><span>${H.n}／${PET_ROOMS} 間・點房間可以放大布置</span></div>
+    <div class="phouse"><svg class="proof" viewBox="0 0 320 54" preserveAspectRatio="none" aria-hidden="true"><rect x="236" y="4" width="26" height="40" fill="#b98452"/><path d="M160 3L318 52H2Z" fill="#e8604f" stroke="#c9473a" stroke-width="3" stroke-linejoin="round"/></svg><div class="pwalls">${rows.join('')}</div></div>
     ${H.n<PET_ROOMS&&H.n%2===0?`<button class="btn" data-act="pet-build" style="width:100%;margin-top:10px;padding:11px">＋ 往上加蓋第 ${H.n+1} 間（${PET_LVP[H.n]} 點）</button>`:''}</div>
-  <div class="card"><div class="pgrow"><b>布置第 ${sel+1} 間</b><span>點上面的房間可以換一間</span></div>
-    <div class="pwc">${PET_WALL.map((c,i)=>`<button class="${r.c===i?'on':''}" style="background:${c}" data-act="pet-wall" data-i="${i}" aria-label="牆壁顏色 ${i+1}"></button>`).join('')}</div>
-    <div class="chips" style="margin:12px 0 8px">${[['w','牆上'],['a','左邊'],['b','右邊']].map(([k,l])=>`<button class="chip${slot===k?' on':''}" data-act="pet-slot" data-k="${k}">${l}${r[k]&&PET_FUR[r[k]]?'・'+PET_FUR[r[k]].n:''}</button>`).join('')}</div>
-    <div class="pshop">${L.map(k=>{ const F=PET_FUR[k], has=own.has('f:'+k), on=r[slot]===k, w=at[k];
-      return `<button class="${on?'on':''}" data-act="pet-fur" data-k="${k}"><svg viewBox="${F.w?'-4 -12 68 64':'-4 -2 68 64'}" aria-hidden="true">${F.s}</svg><span>${F.n}</span><small>${on?'收起來':has?(w?`在第 ${w[0]+1} 間`:'擺上去'):F.$+' 點'}</small></button>`; }).join('')}</div></div>`;
+  <div class="card"><div class="pgrow"><b>家人</b><span>${H.n>1?`${fam.length}／${H.n-1} 位`:''}</span></div>
+    ${H.n<2?'<div class="hint" style="margin:6px 0 0">蓋好第 2 間，就可以接家人來一起住。每多一間可以多一位。</div>'
+    :`<div class="pshop pfm">${fam.map((q,j)=>`<button data-act="pet-fe" data-i="${j}">${petSvg(q,{icon:1})}<span>${esc(q.nm)}</span><small>${PET_SZN[q.sz]||''}</small></button>`).join('')}${fam.length<H.n-1?`<button class="padd" data-act="pet-fe" data-i="-1"><b>＋</b><span>添加家人</span><small>${PET_FAM} 點</small></button>`:''}</div>${fam.length>=H.n-1&&H.n<PET_ROOMS?'<div class="hint" style="margin:8px 0 0">再加蓋一間，就可以再多一位家人。</div>':''}`}</div>`;
+}
+function petFamForm(p){ const E=petUI.fe, nw=E.i<0;
+  return `<div class="card"><b>${nw?'添加家人':'家人資料'}</b><div class="pegg" style="margin-top:10px">${Object.keys(PET_KIND).map(k=>`<button class="${E.k===k?'on':''}" data-act="pet-fk" data-k="${k}">${petSvg({k},{icon:1})}<span>${PET_KIND[k].n}</span></button>`).join('')}</div>
+    <div class="chips" style="margin:10px 0">${PET_SZN.map((n,i)=>`<button class="chip${E.sz===i?' on':''}" data-act="pet-fz" data-i="${i}">${n}</button>`).join('')}</div>
+    <div class="edrow"><input type="text" id="pet-fnm" maxlength="8" placeholder="取個名字（最多 8 個字）" value="${esc(E.nm||'')}" style="flex:1;min-width:0"></div>
+    <div class="edrow" style="margin-top:12px"><button class="btn ghost" data-act="pet-fx">取消</button><button class="btn" data-act="pet-fok" style="flex:1">${nw?`接牠回家（${PET_FAM} 點）`:'存好'}</button></div></div>`; }
+function petZoom(p,H,i){
+  const r=H['r'+i], slot=petUI.sl||'w', own=petOwn(p), at={};
+  for(let j=0;j<H.n;j++) PET_SLOT.forEach(([s])=>{ const v=H['r'+j][s]; if(v) at[v]=j; });
+  const L=Object.keys(PET_FUR).filter(k=>petSlotOk(slot,PET_FUR[k])), vb=slot==='w'||slot==='v'?'-4 -12 68 64':slot==='r'?'-4 -24 98 66':'-4 -2 68 64';
+  return `<div class="card pzc"><div class="pzh"><button class="btn mini outline" data-act="pet-zx">‹ 整間家</button><b>第 ${i+1} 間</b><span><button class="btn mini outline" data-act="pet-room" data-i="${(i+H.n-1)%H.n}" aria-label="上一間"${H.n<2?' disabled':''}>‹</button> <button class="btn mini outline" data-act="pet-room" data-i="${(i+1)%H.n}" aria-label="下一間"${H.n<2?' disabled':''}>›</button></span></div>
+    <div class="pzoom">${petRoomSvg(H,i)}${petIn(p,H,i).map(x=>petWalk(petSvg(x.q,{mood:'joy'}),x.j,32,'wb')).join('')}${petWalk(petSvg(p,{mood:'joy'}),0,28,'wz')}</div>
+    <div class="pwc">${PET_WALL.map((c,j)=>`<button class="${r.c===j?'on':''}" style="background:${c}" data-act="pet-wall" data-i="${j}" aria-label="牆壁顏色 ${j+1}"></button>`).join('')}</div></div>
+  <div class="card"><div class="psl">${PET_SLOT.map(([k,l])=>`<button class="chip${slot===k?' on':''}" data-act="pet-slot" data-k="${k}">${l}${PET_FUR[r[k]]?`<small>${PET_FUR[r[k]].n}</small>`:'<small>空的</small>'}</button>`).join('')}</div>
+    <div class="pshop">${L.map(k=>{ const F=PET_FUR[k], on=r[slot]===k;
+      return `<button class="${on?'on':''}" data-act="pet-fur" data-k="${k}"><svg viewBox="${vb}" aria-hidden="true">${F.s}</svg><span>${F.n}</span><small>${on?'收起來':own.has('f:'+k)?(at[k]!=null?`在第 ${at[k]+1} 間`:'擺上去'):F.$+' 點'}</small></button>`; }).join('')}</div></div>`;
 }
 function petShopHtml(p){
-  const bg=petHasBg(p,p.bg)?p.bg:'er';
-  return `<div class="card"><b>背景</b><div class="pshop pbg">${Object.keys(PET_BG).map(k=>`<button class="${bg===k?'on':''}" data-act="pet-bg" data-k="${k}"><span class="pth">${petScene(k)}</span><span>${PET_BG[k].n}</span><small>${bg===k?'使用中':petHasBg(p,k)?'換這個':PET_BG[k].$+' 點'}</small></button>`).join('')}</div></div>
-  <div class="card"><b>配件</b><div class="pshop"><button class="${!p.a?'on':''}" data-act="pet-acc" data-k="">${petSvg(Object.assign({},p,{a:''}),{icon:1})}<span>不戴</span><small>${!p.a?'使用中':'拿下來'}</small></button>${Object.keys(PET_ACC).map(k=>{ const A=PET_ACC[k];
-    return `<button class="${p.a===k?'on':''}" data-act="pet-acc" data-k="${k}">${petSvg(Object.assign({},p,{a:k}),{icon:1})}<span>${A.n}</span><small>${p.a===k?'使用中':petHasAcc(p,k)?'戴上':A.$+' 點'}</small></button>`; }).join('')}</div>
-    <div class="hint" style="margin:10px 0 0">蝴蝶結、聽診器、墨鏡、皇冠：寵物長大也會免費送。</div></div>`;
+  const bg=petHasBg(p,p.bg)?p.bg:'er', sc=petUI.sc||'cl', fam=petFam(p), who=Math.min(petUI.who||0,fam.length), q=who?fam[who-1]:p, own=petOwn(p), W=petWear(q), base={k:q.k,x:0};
+  let h=`<div class="chips" style="margin-bottom:10px">${[['cl','衣服'],['acc','配件'],['bg','背景']].map(([k,l])=>`<button class="chip${sc===k?' on':''}" data-act="pet-sc" data-k="${k}">${l}</button>`).join('')}</div>`;
+  if(sc==='bg') return h+`<div class="card"><b>背景</b><div class="pshop pbg">${Object.keys(PET_BG).map(k=>`<button class="${bg===k?'on':''}" data-act="pet-bg" data-k="${k}"><span class="pth">${petScene(k)}</span><span>${PET_BG[k].n}</span><small>${bg===k?'使用中':petHasBg(p,k)?'換這個':PET_BG[k].$+' 點'}</small></button>`).join('')}</div></div>`;
+  h+=`<div class="card ptry"><div class="ptv">${petSvg(q,{icon:1,mood:'joy'})}</div><div><b>${esc(q.nm)}</b>${fam.length?`<div class="chips" style="margin-top:6px">${[p,...fam].map((x,j)=>`<button class="chip${who===j?' on':''}" data-act="pet-who" data-i="${j}">${esc(x.nm)}</button>`).join('')}</div>`:''}<div class="hint" style="margin:6px 0 0">買一次，全家都能穿</div></div></div>`;
+  if(sc==='cl') return h+`<div class="card"><b>衣服</b><div class="pshop">${Object.keys(PET_CL).map(k=>{ const on=q.cl===k; return `<button class="${on?'on':''}" data-act="pet-cl" data-k="${k}">${petSvg(Object.assign({},base,{cl:k}),{icon:1})}<span>${PET_CL[k].n}</span><small>${on?'脫下來':own.has('c:'+k)?'穿上':PET_CL[k].$+' 點'}</small></button>`; }).join('')}</div></div>`;
+  return h+[['h','頭上'],['f','臉上'],['n','脖子'],['d','手上、背後']].map(([t,l])=>`<div class="card"><b>${l}</b><div class="pshop">${Object.keys(PET_ACC).filter(k=>PET_ACC[k].t===t).map(k=>{ const A=PET_ACC[k], on=W.includes(k);
+    return `<button class="${on?'on':''}" data-act="pet-acc" data-k="${k}">${petSvg(Object.assign({},base,{wr:[k]}),{icon:1})}<span>${A.n}</span><small>${on?'拿下來':petHasAcc(p,k)?'戴上':A.$+' 點'}</small></button>`; }).join('')}</div></div>`).join('')+'<div class="hint" style="text-align:center">不同地方的配件可以一起戴。<br>蝴蝶結、聽診器、墨鏡、皇冠，寵物長大也會免費送。</div>';
 }
 function petShopAct(a,ds,p){
-  const own=toArr(p.own), save=ch=>{ petSave(ch); renderPet(); };
-  if(a==='pet-tab'){ petUI.tab=ds.k; renderPet(); $('fv').querySelector('.fb').scrollTop=0; return; }
-  if(a==='pet-bg'||a==='pet-acc'){ const isB=a==='pet-bg', T=isB?PET_BG:PET_ACC, k=ds.k, F=isB?'bg':'a';
-    if(!k){ save({a:null}); return; } if(!T[k]) return;
-    if(isB?petHasBg(p,k):petHasAcc(p,k)){ save({[F]:k}); return; }
-    const c=petPay(p,T[k].$,`買「${T[k].n}」`); if(!c) return; save(Object.assign(c,{own:[...own,(isB?'b:':'a:')+k],[F]:k})); toast(`買到了：${T[k].n}`); return; }
-  const H=petHome(p), i=Math.min(petUI.rm||0,H.n-1), r=H['r'+i];
-  if(a==='pet-room'){ petUI.rm=+ds.i; renderPet(); }
+  const own=toArr(p.own), save=ch=>{ petSave(ch); renderPet(); }, top=()=>{ $('fv').querySelector('.fb').scrollTop=0; };
+  const fam=petFam(p), who=Math.min(petUI.who||0,fam.length);
+  const wear=(c,ch)=>{ if(who){ Object.assign(fam[who-1],ch); save(Object.assign(c,{fam})); } else save(Object.assign(c,ch)); };   // 穿在選到的那一位身上
+  if(a==='pet-tab'){ petUI.tab=ds.k; petUI.zm=null; petUI.fe=null; renderPet(); top(); return; }
+  if(a==='pet-sc'){ petUI.sc=ds.k; renderPet(); top(); return; }
+  if(a==='pet-who'){ petUI.who=+ds.i; renderPet(); return; }
+  if(a==='pet-bg'){ const k=ds.k, B=PET_BG[k]; if(!B) return; if(petHasBg(p,k)){ save({bg:k}); return; }
+    const c=petPay(p,B.$,`買「${B.n}」`); if(!c) return; save(Object.assign(c,{own:[...own,'b:'+k],bg:k})); toast(`買到了：${B.n}`); return; }
+  if(a==='pet-cl'){ const k=ds.k, C=PET_CL[k], q=who?fam[who-1]:p; if(!C) return; if(q.cl===k){ wear({},{cl:null}); return; }
+    let c={}; if(!own.includes('c:'+k)){ c=petPay(p,C.$,`買「${C.n}」`); if(!c) return; c.own=[...own,'c:'+k]; toast(`買到了：${C.n}`); } wear(c,{cl:k}); return; }
+  if(a==='pet-acc'){ const k=ds.k, A=PET_ACC[k], q=who?fam[who-1]:p; if(!A) return; const W=petWear(q); if(W.includes(k)){ wear({},{a:null,wr:W.filter(x=>x!==k)}); return; }
+    let c={}; if(!petHasAcc(p,k)){ c=petPay(p,A.$,`買「${A.n}」`); if(!c) return; c.own=[...own,'a:'+k]; toast(`買到了：${A.n}`); } wear(c,{a:null,wr:[...W.filter(x=>PET_ACC[x].t!==A.t),k]}); return; }
+  const H=petHome(p);
+  if(a.startsWith('pet-f')&&a!=='pet-fur'){ const E=petUI.fe, el=$('pet-fnm'); if(E&&el) E.nm=el.value;
+    if(a==='pet-fe'){ const i=+ds.i, q=fam[i]; if(i<0&&fam.length>=H.n-1) return; petUI.fe=q?{i,k:q.k,sz:+q.sz||0,nm:q.nm}:{i:-1,k:'bun',sz:0,nm:''}; renderPet(); top(); }
+    else if(a==='pet-fx'){ petUI.fe=null; renderPet(); }
+    else if(a==='pet-fk'&&E){ E.k=ds.k; renderPet(); }
+    else if(a==='pet-fz'&&E){ E.sz=+ds.i; renderPet(); }
+    else if(a==='pet-fok'&&E){ const nm=(E.nm||'').trim().slice(0,8); if(!nm){ toast('請幫牠取個名字'); return; }
+      if(E.i>=0){ if(fam[E.i]) Object.assign(fam[E.i],{k:E.k,sz:E.sz,nm}); petUI.fe=null; save({fam}); return; }
+      if(fam.length>=H.n-1) return; const c=petPay(p,PET_FAM,`接「${nm}」回家`); if(!c) return; petUI.fe=null; save(Object.assign(c,{fam:[...fam,{k:E.k,sz:E.sz,nm}]})); toast(`💕 ${nm} 搬進來了！`); }
+    return; }
+  const i=Math.min(petUI.zm||0,H.n-1), r=H['r'+i];
+  if(a==='pet-room'){ petUI.zm=+ds.i; renderPet(); top(); }
+  else if(a==='pet-zx'){ petUI.zm=null; renderPet(); top(); }
   else if(a==='pet-slot'){ petUI.sl=ds.k; renderPet(); }
   else if(a==='pet-wall'){ r.c=+ds.i; save({home:H}); }
-  else if(a==='pet-build'){ if(H.n>=PET_ROOMS) return; const c=petPay(p,PET_LVP[H.n],`加蓋第 ${H.n+1} 間`); if(!c) return; H.n++; petUI.rm=H.n-1; save(Object.assign(c,{home:H})); toast(`🏠 蓋好了！現在是「${PET_LV[H.n-1]}」`); }
-  else if(a==='pet-fur'){ const F=PET_FUR[ds.k], sl=petUI.sl||'w'; if(!F||!!F.w!==(sl==='w')) return; let c={};
+  else if(a==='pet-build'){ if(H.n>=PET_ROOMS) return; const c=petPay(p,PET_LVP[H.n],`加蓋第 ${H.n+1} 間`); if(!c) return; H.n++; save(Object.assign(c,{home:H})); toast(`🏠 蓋好了！現在是「${PET_LV[H.n-1]}」，可以再接一位家人`); }
+  else if(a==='pet-fur'){ const F=PET_FUR[ds.k], sl=petUI.sl||'w'; if(!F||!petSlotOk(sl,F)) return; let c={};
     if(r[sl]===ds.k){ r[sl]=''; save({home:H}); return; }
     if(!own.includes('f:'+ds.k)){ c=petPay(p,F.$,`買「${F.n}」`); if(!c) return; c.own=[...own,'f:'+ds.k]; }
-    for(let j=0;j<PET_ROOMS;j++) ['w','a','b'].forEach(s=>{ if(H['r'+j][s]===ds.k) H['r'+j][s]=''; });   // 每樣一件：擺到新的地方就從舊的地方搬走
+    for(let j=0;j<PET_ROOMS;j++) PET_SLOT.forEach(([s])=>{ if(H['r'+j][s]===ds.k) H['r'+j][s]=''; });   // 每樣一件：擺到新的地方就從舊的地方搬走
     r[sl]=ds.k; save(Object.assign(c,{home:H})); }
 }
+// 選位置那一頁：寵物和家人在急診門口走來走去，點一下進去（主任 12/24）
+function petStrip(){ const p=petRaw(); if(!p||!p.h||!p.nm) return petRow();
+  return `<div class="grp pstg"><span>${esc(p.nm)}：${esc(petNm())}，你辛苦了～</span><b>🪙 ${petPts(p)}</b></div><button class="pstrip" data-act="pet" aria-label="打開點班寵物">${petSceneOf(p)}${petFam(p).map((q,j)=>petWalk(petSvg(q,{mood:'joy'}),j+1,34,'ws')).join('')}${petWalk(petSvg(p,{mood:'joy'}),0,30,'ws')}<span class="pstp">進去玩 ›</span></button>`; }
 function petRow(){
   const p=petRaw(); let fs='', ic='<span class="pico">🥚</span>', nm='點班寵物';
   if(p&&p.h){ const s=petNow(p); nm=p.nm||PET_KIND[p.k].n; ic=`<span class="pico">${petSvg(p,{icon:1})}</span>`; fs=`🪙 ${petPts(p)}`; }
@@ -2451,14 +2578,14 @@ function renderPet(){
     h+=`<div class="ptabs">${[['pet','寵物'],['home','我的家'],['shop','商店']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="pet-tab" data-k="${k}">${l}</button>`).join('')}</div>`;
     if(tab==='home') h+=petHomeHtml(p); else if(tab==='shop') h+=petShopHtml(p); else {
     const s=petNow(p), i=petStage(p.x), nx=PET_STG[i+1], x=+p.x||0, low=Math.min(s.f,s.m,s.c)<40, md=petUI.fx==='pat'?'love':petUI.fx||s.f>=70&&s.m>=70?'joy':low?'low':'ok';
-    const bar=(l,v,c)=>`<div class="pbar"><span>${l}</span><div><i style="width:${Math.round(v)}%;background:${v<40?'#e08a2c':c}"></i></div><b>${Math.round(v)}</b></div>`;
+    const bar=(l,v,c)=>`<div class="ptb"><span>${l}</span><div><i style="width:${Math.round(v)}%;background:${v<40?'#e08a2c':c}"></i></div><b>${Math.round(v)}</b></div>`;
     h+=`<div class="card pcard"><div class="pnm"><button data-act="pet-ren" aria-label="改名字"><b>${esc(p.nm)}</b> ✎</button><span>${PET_STG[i].n}</span></div><div class="pbub">${esc(petSay(p,s))}</div>
-      <button class="pstage${petUI.fx?' fx-'+petUI.fx:''}" data-act="pet-pat" aria-label="摸摸 ${esc(p.nm)}">${petSceneOf(p)}${petSvg(p,{mood:md,dirty:s.c<40})}${petUI.fx?`<span class="pfx" aria-hidden="true">${{feed:'<i>🍪</i>',play:'<i>🎾</i>',wash:'<i>🫧</i><i>🫧</i><i>🫧</i>',pat:'<i>💗</i><i>💕</i><i>💗</i>',up:'<i>🎉</i><i>✨</i><i>🎉</i>'}[petUI.fx]}</span>`:''}</button>
+      <button class="pstage${petUI.fx?' fx-'+petUI.fx:''}" data-act="pet-pat" aria-label="摸摸 ${esc(p.nm)}">${petSceneOf(p)}${petFam(p).map((q,j)=>petWalk(petSvg(q,{mood:petUI.fx?'joy':'ok'}),j+1,30,'wfm')).join('')}${petWalk(petSvg(p,{mood:md,dirty:s.c<40})+(petUI.fx?`<span class="pfx" aria-hidden="true">${{feed:'<i>🍪</i>',play:'<i>🎾</i>',wash:'<i>🫧</i><i>🫧</i><i>🫧</i>',pat:'<i>💗</i><i>💕</i><i>💗</i>',up:'<i>🎉</i><i>✨</i><i>🎉</i>'}[petUI.fx]}</span>`:''),0,22,'wm')}</button>
       ${bar('飽足',s.f,'#2eb872')}${bar('心情',s.m,'#e2718f')}${bar('清潔',s.c,'#4aa3d8')}
       <div class="pact"><button class="btn" data-act="pet-feed">餵點心<small>${petBoss()?'不用點數':'1 點'}</small></button><button class="btn outline" data-act="pet-play">玩球</button><button class="btn outline" data-act="pet-wash">洗澡</button></div></div>
       <div class="card"><div class="pgrow"><b>成長</b><span>${nx?`經驗 ${Math.floor(x)}／${nx.x}，下一階段「${nx.n}」`:'已經長到最大了'}</span></div><div class="prog"><div class="bar"><span style="width:${nx?Math.round((x-PET_STG[i].x)/(nx.x-PET_STG[i].x)*100):100}%"></span></div></div>
       </div>
-      <div class="hint" style="text-align:center">🪙 每天登入 +${PET_DAY} 點・送出一張點班單 +1 點（✓ 或 ✗ 都一樣）<br>上班前就開始點班，每班再加 +${PET_OT} 點<br>每天最多算 ${PET_SHEETS} 張，過了那一班才補點的不算<br>休假沒來看牠也沒關係，不會生病。</div>
+      <div class="hint" style="text-align:center">🪙 每天登入 +${PET_DAY} 點・送出一張點班單 +${PET_ONE} 點（✓ 或 ✗ 都一樣）<br>上班前就開始點班，每班再加 +${PET_OT} 點<br>每天最多算 ${PET_SHEETS} 張，過了那一班才補點的不算<br>休假沒來看牠也沒關係，不會生病。</div>
       <div class="foot"><button class="lk" data-act="pet-ren">改名字</button>・<button class="lk" data-act="pet-sw">換種類</button></div>`;
     }
   }
@@ -2471,9 +2598,9 @@ function petDo(ch,dx,fx,say){ const p=petRaw(), a=petStage(p.x), x=(+p.x||0)+dx;
 function petAct(a,ds){
   if(petUI.load||petOK!==me()) return;
   const p=petRaw(), now=Date.now();
-  if(a==='pet-k'){ if(!PET_KIND[ds.k]) return; if(petUI.sw){ petUI.sw=0; if(p) petSave({k:ds.k}); } else if(!p) write('PUT',petPath(me()),{k:ds.k,h:0,x:0,fd:PET_BASE+PET_DAY,b0:1,f:60,m:70,c:90,t:now,at:now,ld:ymd(new Date())}); renderPet(); return; }
+  if(a==='pet-k'){ if(!PET_KIND[ds.k]) return; if(petUI.sw){ petUI.sw=0; if(p) petSave({k:ds.k}); } else if(!p) write('PUT',petPath(me()),{k:ds.k,h:0,x:0,fd:PET_BASE+PET_DAY,b0:2,f:60,m:70,c:90,t:now,at:now,ld:ymd(new Date())}); renderPet(); return; }
   if(!p) return;
-  if(['pet-tab','pet-bg','pet-acc','pet-room','pet-slot','pet-wall','pet-build','pet-fur'].includes(a)){ if(p.h) petShopAct(a,ds,p); return; }
+  if(/^pet-(tab|bg|acc|cl|sc|who|room|zx|slot|wall|build|fur|fe|fx|fk|fz|fok)$/.test(a)){ if(p.h) petShopAct(a,ds,p); return; }
   const s=petNow(p);
   if(a==='pet-tap'){ petUI.tap=(petUI.tap||0)+1; if(petUI.tap>=5){ petUI.tap=0; petSave({h:now}); } renderPet(); const e=$('fv').querySelector('.pstage'); if(e) e.classList.add('wob'); }
   else if(a==='pet-nm'){ const v=($('pet-nm').value||'').trim().slice(0,8); if(!v){ toast('請輸入名字'); return; } petUI.ren=0; petSave({nm:v}); petFx('pat',`我叫${v}！${petNm()}，以後請多疼我～`); }
@@ -3784,7 +3911,7 @@ function markDirty(){ if(!edDirty){ edDirty=true; document.querySelectorAll('[da
 // 卡片收合狀態只記在記憶體（每次打開都是收起來的）
 document.addEventListener('toggle',e=>{ const t=e.target; if(t.dataset&&t.dataset.tg) mOpen[t.dataset.tg]=t.open; },true);
 window.addEventListener('beforeunload',e=>{ if(MANAGE&&edDirty){ e.preventDefault(); e.returnValue=''; } });
-document.addEventListener('keydown',e=>{ if(e.key==='Enter'){ if(e.target.id==='tk-in'||e.target.id==='tk-time') document.querySelector('[data-act="tkok"]')?.click(); if(e.target.id==='who-in') document.querySelector('[data-act="setme-in"]')?.click(); if(e.target.id==='pet-nm') document.querySelector('[data-act="pet-nm"]')?.click(); if(e.target.id==='pk-in') document.querySelector('[data-act="pkok"]')?.click(); if(e.target.id==='fx-in') document.querySelector('[data-act="fxok"]')?.click(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'){ if(e.target.id==='tk-in'||e.target.id==='tk-time') document.querySelector('[data-act="tkok"]')?.click(); if(e.target.id==='who-in') document.querySelector('[data-act="setme-in"]')?.click(); if(e.target.id==='pet-fnm') document.querySelector('[data-act="pet-fok"]')?.click(); if(e.target.id==='pet-nm') document.querySelector('[data-act="pet-nm"]')?.click(); if(e.target.id==='pk-in') document.querySelector('[data-act="pkok"]')?.click(); if(e.target.id==='fx-in') document.querySelector('[data-act="fxok"]')?.click(); } });
 
 // ---------- 節日彩蛋（2026-12-21 主任：讓大家覺得點班系統很好玩）----------
 // 每年自動：國曆節日看月日；春節／元宵／端午／中秋用農曆（瀏覽器內建農曆換算，不用每年改）。
