@@ -749,7 +749,20 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 .pmi{display:flex;gap:8px;margin-top:8px}.pmi input{flex:1;min-width:0;font-size:16px;padding:8px 10px}
 .pvg .lk{background:none;border:0;padding:2px 0;color:var(--mut);text-decoration:underline;font-size:12.5px;cursor:pointer}
 .fv .fb.nos.kb{overflow-y:auto}.nos.kb>.in{height:auto;min-height:100%}
-@media (prefers-reduced-motion:reduce){ .dz .psvg,.dz .xal,.dz .xar,.dz .xfl,.dz .xfr,.dz::after{animation:none!important} .pduo>span{animation:none!important} .pduo i{animation:none;opacity:1} .pwk .psvg,.pwk::after{animation:none!important} .pstage .psvg,.peye,.pstage.wob .psvg{animation:none!important} .pfx i{animation:none;opacity:1} }
+/* 天氣 */
+.wx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:250}
+.wxd{position:absolute;top:-14%;width:1.6px;height:13%;border-radius:1px;background:linear-gradient(transparent,rgba(215,235,255,.85));animation:wx-d .6s linear infinite}
+.wxn{position:absolute;top:-4%;border-radius:50%;background:#fff;opacity:.92;animation:wx-n 5s linear infinite}
+.wxf{position:absolute;left:-30%;width:160%;top:38%;height:26%;background:linear-gradient(transparent,rgba(240,244,247,.8),transparent);animation:wx-f 14s ease-in-out infinite alternate}.wxf:nth-child(2){top:62%;animation-duration:19s;animation-direction:alternate-reverse}
+.wxt{position:absolute;inset:0;background:#fff;opacity:0;animation:wx-t 9s infinite}
+.wxl{position:absolute;left:8px;top:8px;z-index:260;background:rgba(255,255,255,.92);color:var(--navy-dark);border-radius:999px;padding:2px 9px;font-size:13px;font-weight:700;line-height:1.5}
+.wxc{animation:wx-c 26s ease-in-out infinite alternate}.wxr{animation:wx-r 24s linear infinite}.wxs{animation:wx-s 3.5s ease-in-out infinite}
+@keyframes wx-d{to{transform:translate(-14px,900%)}}
+@keyframes wx-n{0%{top:-4%;transform:translateX(0)}50%{transform:translateX(14px)}100%{top:102%;transform:translateX(-6px)}}
+@keyframes wx-f{from{transform:translateX(-10%)}to{transform:translateX(10%)}}
+@keyframes wx-t{0%,93%,100%{opacity:0}95%{opacity:.35}}
+@keyframes wx-c{from{transform:translateX(-10px)}to{transform:translateX(14px)}}@keyframes wx-r{to{transform:rotate(360deg)}}@keyframes wx-s{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){ .wxd,.wxn,.wxt{display:none} .wxf,.wxc,.wxr,.wxs{animation:none} .dz .psvg,.dz .xal,.dz .xar,.dz .xfl,.dz .xfr,.dz::after{animation:none!important} .pduo>span{animation:none!important} .pduo i{animation:none;opacity:1} .pwk .psvg,.pwk::after{animation:none!important} .pstage .psvg,.peye,.pstage.wob .psvg{animation:none!important} .pfx i{animation:none;opacity:1} }
 </style>
 </head>
 <body>
@@ -765,7 +778,7 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.39.0';
+const VERSION='3.40.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2526,16 +2539,50 @@ function petEgg(k,cr){ const K=PET_KIND[k]; return `<svg class="psvg" viewBox="0
 // 背景：可愛的急診大門（主任 12/24）。白天／傍晚／晚上天色不同；招牌的字編碼存（公開檔不放院名），執行時才換上
 const PET_SIGN=(()=>{ try{ return decodeURIComponent(escape(atob('5aSp5pmf5oCl6Ki6'))); }catch(e){ return '急診'; } })();
 let _psk=0;
-const petSceneOf=p=>petScene(petHasBg(p,p.bg)?p.bg:'er');
-function petScene(bg){
-  if(bg&&bg!=='er') return petScene2(bg);
+// ---------- 背景配合時間和天氣（2026-12-24 主任）----------
+// 天氣用 Open-Meteo（免金鑰，非商業免費，CC BY 4.0 要標出處，寫在說明的「注意事項」）。地點固定在急診附近（座標編碼存），不讀手機的位置。
+// 20 分鐘讀一次、存在手機；讀不到就只照時間換白天／傍晚／晚上。想先看效果：網址後面加 ?wx=rain&tm=night（wx：clear part cloud rain thun fog snow；tm：day dusk night）
+const LS_WX='erCheck_wx', WX_Q=(()=>{ try{ const q=new URLSearchParams(location.search); return {w:q.get('wx')||'',t:{day:0,dusk:1,night:2}[q.get('tm')]}; }catch(e){ return {w:''}; } })();
+const WX_E={clear:['☀️','🌇','🌙'],part:['⛅','⛅','🌙'],cloud:['☁️','☁️','☁️'],rain:['🌧️','🌧️','🌧️'],thun:['⛈️','⛈️','⛈️'],fog:['🌫️','🌫️','🌫️'],snow:['❄️','❄️','❄️']}, WX_N={clear:'晴',part:'多雲',cloud:'陰天',rain:'下雨',thun:'雷雨',fog:'起霧',snow:'下雪'};
+let _wxAt=0, _wxKey='';
+const wxCode=(c,p)=>{ c=+c; const w=c>=95?'thun':c>=71&&c<=77||c===85||c===86?'snow':c>=51&&c<=67||c>=80&&c<=82?'rain':c===45||c===48?'fog':c===3?'cloud':c===2?'part':'clear'; return +p>=.1&&['clear','part','cloud','fog'].includes(w)?'rain':w; };
+async function petWxLoad(){
+  const now=Date.now(), o=lsGet(LS_WX,null); if(now-_wxAt<5*60e3||o&&now-o.at<20*60e3) return; _wxAt=now;
+  try{ const [la,lo]=atob('MjQuOTYsMTIxLjIy').split(','), r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,weather_code,precipitation&daily=sunrise,sunset&timezone=Asia%2FTaipei&forecast_days=1`,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!r.ok) return; const j=await r.json(), c=j.current, hmn=s=>{ const m=String(s||'').match(/T(\d\d):(\d\d)/); return m?+m[1]*60+ +m[2]:0; }; if(!c||!isNum(c.weather_code)) return;
+    lsSet(LS_WX,{at:now,w:wxCode(c.weather_code,c.precipitation),T:isNum(c.temperature_2m)?Math.round(c.temperature_2m):null,sr:hmn(j.daily&&j.daily.sunrise&&j.daily.sunrise[0]),ss:hmn(j.daily&&j.daily.sunset&&j.daily.sunset[0])}); }catch(e){}
+}
+// t：0 白天、1 清晨／傍晚、2 晚上；w：天氣（''＝不知道）
+function petWx(){ const o=lsGet(LS_WX,null)||{}, d=new Date(), m=d.getHours()*60+d.getMinutes(), sr=o.sr||375, ss=o.ss||1060, ok=o.at&&Date.now()-o.at<3*3600e3;
+  const t=WX_Q.t!=null?WX_Q.t:m>=sr+40&&m<ss-45?0:m>=sr-25&&m<ss+25?1:2; return {t,w:WX_E[WX_Q.w]?WX_Q.w:ok&&WX_E[o.w]?o.w:'',T:ok?o.T:null}; }
+// 晚上整張畫面會蓋一層深藍，星星月亮要畫在上面才會亮；畫在上半部、山和房子後面看起來也自然
+const wxNight=(pre)=>pre;
+const wxGray=W=>['cloud','rain','thun','fog','snow'].includes(W.w);
+const WX_SKY=[['#8fa3b5','#cfd9e0'],['#9a8a96','#dcc4b8'],['#222b48','#4d5876']];   // 陰雨天的天空
+// 太陽／月亮、星星、雲
+function wxSky(W,x,y,r){ const g=wxGray(W), cl=(x,y,k,i)=>`<g class="wxc" style="animation-delay:-${i*5}s"><g transform="translate(${x} ${y}) scale(${k})" fill="${W.t===2?'#66729a':g?'#dfe5ea':'#fff'}" opacity="${W.t===2?.75:.93}"><ellipse rx="26" ry="11"/><circle cx="-9" cy="-8" r="12"/><circle cx="9" cy="-6" r="9.5"/></g></g>`;
+  let h=''; if(!g){ if(W.t===2) h+=`<g fill="#fff">${[[18,24],[54,12],[88,34],[126,16],[214,14],[252,36],[290,14],[326,62],[14,74],[318,96]].map(([a,b],i)=>`<circle class="wxs" style="animation-delay:-${i*.7}s" cx="${a}" cy="${b}" r="${i%2?1.4:2}"/>`).join('')}</g><g transform="translate(${x} ${y})"><circle r="${r}" fill="#ffeeb0"/><circle cx="-4" cy="-3" r="${r*.2}" fill="#ecd58a"/><circle cx="5" cy="5" r="${r*.15}" fill="#ecd58a"/></g>`;
+    else h+=`<g transform="translate(${x} ${W.t?y+22:y})">${W.t?'':`<g class="wxr" stroke="#ffd95a" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0 ${-r-5}V${-r-11}" transform="rotate(${a})"/>`).join('')}</g>`}<circle r="${r}" fill="${W.t?'#ff8a4c':'#ffd95a'}"/></g>`; }
+  if(W.w==='part') h+=cl(70,46,.9,1)+cl(262,62,.75,3); else if(g&&W.w!=='fog') h+=cl(44,30,1.2,0)+cl(118,46,1,2)+cl(206,28,1.15,4)+cl(292,44,1.2,6); return h; }
+const wxTint=W=>W.t===2?['#141d45',wxGray(W)?.58:.5]:W.t===1?['#ff8a55',wxGray(W)?.12:.15]:wxGray(W)?['#5f6f80',.24]:null;
+const wxMix=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+// 雨、雪、霧、打雷，和左上角的小標籤
+function wxFx(W,no){ let h=''; if(!no){
+    if(W.w==='rain'||W.w==='thun') h+=`<span class="wx">${[...Array(26)].map((_,i)=>`<i class="wxd" style="left:${(i*37+7)%104}%;animation-duration:${(.55+(i%5)*.07).toFixed(2)}s;animation-delay:-${(i*.137%1).toFixed(2)}s"></i>`).join('')}${W.w==='thun'?'<b class="wxt"></b>':''}</span>`;
+    else if(W.w==='snow') h+=`<span class="wx">${[...Array(22)].map((_,i)=>`<i class="wxn" style="left:${(i*41+5)%100}%;width:${4+i%3*2}px;height:${4+i%3*2}px;animation-duration:${4+i%4}s;animation-delay:-${(i*.73%7).toFixed(1)}s"></i>`).join('')}</span>`;
+    else if(W.w==='fog') h+='<span class="wx"><b class="wxf"></b><b class="wxf"></b></span>'; }
+  return h+(W.w?`<span class="wxl" aria-label="現在天氣 ${WX_N[W.w]}">${WX_E[W.w][W.t]} ${W.T!=null?W.T+'°':WX_N[W.w]}</span>`:''); }
+function wxSay(W){ const L=[]; if(W.w==='rain'||W.w==='thun') L.push('外面在下雨，下班記得帶傘喔','下雨天路滑，騎車慢慢來'); if(W.w==='fog') L.push('外面起霧了，回家開車小心'); if(W.T!=null&&W.T<=15) L.push(`外面只有 ${W.T} 度，外套要穿好喔`); if(W.T!=null&&W.T>=32) L.push(`外面 ${W.T} 度好熱，多喝水喔`); if(W.w==='clear'&&W.t===0) L.push('今天天氣好好，心情也要好好的'); if(W.w==='clear'&&W.t===2) L.push('今晚看得到星星，陪你一起看'); return L; }
+const petSceneOf=p=>{ const W=petWx(), k=petHasBg(p,p.bg)?p.bg:'er'; return petScene(k,W)+wxFx(W,['star','aqua','auro'].includes(k)); };
+function petScene(bg,W){
+  if(bg&&bg!=='er') return petScene2(bg,W);
   const sk='psky'+(++_psk);
-  const h=new Date().getHours(), t=h>=6&&h<16?0:h>=16&&h<19||h===5?1:2, sky=[['#bfe6fb','#eef9ff'],['#ffc9a3','#ffeccf'],['#28345f','#5a6aa3']][t], win=['#d9f1fb','#ffe9a8','#ffe28a'][t], gr=['#a9dba0','#b9cf8c','#4f7f6a'][t], lf=['#6fbf73','#86ab5e','#3f7563'][t];
+  const h=new Date().getHours(), t=W?W.t:h>=6&&h<16?0:h>=16&&h<19||h===5?1:2, sky=(W&&wxGray(W)?WX_SKY:[['#bfe6fb','#eef9ff'],['#ffc9a3','#ffeccf'],['#28345f','#5a6aa3']])[t], win=['#d9f1fb','#ffe9a8','#ffe28a'][t], gr=['#a9dba0','#b9cf8c','#4f7f6a'][t], lf=['#6fbf73','#86ab5e','#3f7563'][t];
   const cl=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#fff" opacity="${t===2?.25:.9}"><ellipse cx="0" cy="0" rx="18" ry="9"/><circle cx="-6" cy="-6" r="9"/><circle cx="7" cy="-5" r="7"/></g>`;
   const w=(x,y)=>`<rect x="${x}" y="${y}" width="24" height="22" rx="4" fill="${win}" stroke="#c9b8a4" stroke-width="2"/><path d="M${x+12} ${y}v22" stroke="#c9b8a4" stroke-width="2"/>`;
   const tree=(x,k)=>`<g transform="translate(${x} 204) scale(${k})"><rect x="-4" y="-20" width="8" height="22" rx="2" fill="#a47551"/><circle cx="0" cy="-34" r="19" fill="${lf}"/><circle cx="-11" cy="-24" r="12" fill="${lf}"/><circle cx="11" cy="-24" r="12" fill="${lf}"/></g>`;
   return `<span class="psky" style="background:${sky[0]}"></span><svg class="pscene" viewBox="0 0 340 240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${sk}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
-    <rect width="340" height="240" fill="url(#${sk})"/>${t===2?'<circle cx="304" cy="30" r="13" fill="#ffeeb0"/><g fill="#fff"><circle cx="20" cy="26" r="1.8"/><circle cx="52" cy="14" r="1.4"/><circle cx="76" cy="34" r="1.5"/><circle cx="274" cy="16" r="1.5"/><circle cx="326" cy="62" r="1.7"/><circle cx="14" cy="70" r="1.4"/></g>':`<circle cx="306" cy="${t?48:28}" r="14" fill="${t?'#ff9d5c':'#ffd95a'}"/>`}${cl(38,34,1)}${cl(286,58,.8)}
+    <rect width="340" height="240" fill="url(#${sk})"/>${W&&W.w?wxSky(W,304,34,13):(t===2?'<circle cx="304" cy="30" r="13" fill="#ffeeb0"/><g fill="#fff"><circle cx="20" cy="26" r="1.8"/><circle cx="52" cy="14" r="1.4"/><circle cx="76" cy="34" r="1.5"/><circle cx="274" cy="16" r="1.5"/><circle cx="326" cy="62" r="1.7"/><circle cx="14" cy="70" r="1.4"/></g>':`<circle cx="306" cy="${t?48:28}" r="14" fill="${t?'#ff9d5c':'#ffd95a'}"/>`)+cl(38,34,1)+cl(286,58,.8)}
     <rect y="196" width="340" height="44" fill="${gr}"/><path d="M118 204 H222 L262 240 H78Z" fill="#e9dfd0"/>
     <rect x="50" y="52" width="240" height="152" rx="12" fill="#fff6ea" stroke="#dcc9b2" stroke-width="2.5"/><path d="M50 78 H290" stroke="#f3b6a6" stroke-width="7"/>
     ${w(62,92)}${w(94,92)}${w(222,92)}${w(254,92)}${w(62,126)}${w(254,126)}
@@ -2545,7 +2592,7 @@ function petScene(bg){
     ${tree(26,1)}${tree(56,.68)}
     <g transform="translate(246 170)"><path d="M4 6 q0 -6 6 -6 h44 q5 0 8 5 l10 15 q4 1 4 6 v12 h-72Z" fill="#fff" stroke="#b9c4cc" stroke-width="2.5"/><path d="M5 24 H75" stroke="#e8604f" stroke-width="5"/><path d="M52 6 h4 l9 13 h-13Z" fill="#bfe6fb"/><rect x="26" y="-7" width="14" height="7" rx="3" fill="#ff5a5a"/><path d="M24 19 c-9 -6 -7 -12 -3 -12 q2 0 3 3 q1 -3 3 -3 c4 0 6 6 -3 12Z" fill="#e8604f"/><g fill="#3c4650"><circle cx="20" cy="38" r="8"/><circle cx="60" cy="38" r="8"/></g><g fill="#dfe5e9"><circle cx="20" cy="38" r="3"/><circle cx="60" cy="38" r="3"/></g></g></svg>`;
 }
-function petScene2(k){
+function petScene2(k,W){
   const sk='psky'+(++_psk), S={sea:['#9fdcf7','#e8f9ff'],wood:['#c4ecd3','#f3fbe6'],saku:['#ffe0ea','#fff6f3'],snow:['#a9c9ee','#eef6ff'],star:['#1c1e4a','#5a3f86'],park:['#ffd6a5','#fff1d6'],farm:['#a9defa','#f2fbff'],desr:['#ffc98a','#fff0cf'],cldz:['#a7d3ff','#ffe9f5'],hots:['#f7c6b5','#fdeee2'],aqua:['#3fa9dc','#15609c'],nite:['#241c4a','#59366f'],auro:['#101a44','#2b4f7a'],cast:['#c5b8f5','#ffe6f2']}[k];
   const pine=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="-6" width="8" height="14" fill="#8a5a3a"/><path d="M0 -70 L18 -42 H-18Z M0 -52 L23 -22 H-23Z M0 -34 L28 0 H-28Z" fill="${c}"/>${k==='snow'?'<path d="M0 -70 L9 -56 H-9Z M0 -52 L8 -41 H-8Z" fill="#fff"/>':''}</g>`;
   const bl=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 60 Q-4 10 -18 -8 M-3 34 Q6 12 20 2" fill="none" stroke="#9a6b4f" stroke-width="9" stroke-linecap="round"/><g fill="#ffb3c8"><circle cx="-26" cy="-16" r="20"/><circle cx="0" cy="-28" r="24"/><circle cx="26" cy="-12" r="20"/><circle cx="4" cy="-4" r="18"/></g><g fill="#ff94b2"><circle cx="-18" cy="-24" r="5"/><circle cx="10" cy="-32" r="5"/><circle cx="28" cy="-8" r="5"/></g></g>`;
@@ -2565,7 +2612,13 @@ function petScene2(k){
     auro:`${dots('#fff',1.8,[[18,30],[60,14],[110,26],[160,10],[214,24],[262,12],[318,28],[330,80],[10,92]])}<g fill="none" stroke-linecap="round" opacity=".6"><path d="M-10 92 Q60 30 130 74 T260 54 T350 70" stroke="#5ff0b0" stroke-width="26"/><path d="M-10 116 Q80 62 150 100 T350 92" stroke="#8a7bff" stroke-width="18"/><path d="M-10 74 Q60 14 130 56 T350 48" stroke="#b6ffd8" stroke-width="7"/></g><path d="M0 178 L56 130 L104 172 L160 138 L220 178 L286 126 L340 168 V240 H0Z" fill="#7fa4c9"/><path d="M56 130 L40 144 l10 5 8 -6 10 7 5 -5Z M286 126 L268 140 l11 6 9 -7 11 7 5 -6Z" fill="#fff"/><path d="M0 190 Q170 176 340 190 V240 H0Z" fill="#f2f8ff"/><g transform="translate(74 204)"><path d="M-44 0 a44 40 0 0 1 88 0Z" fill="#fff" stroke="#c3d8ec" stroke-width="3"/><path d="M-39 -18 H39 M-26 -32 H26 M-14 -18 V-32 M14 -18 V-32 M-28 0 V-18 M28 0 V-18" stroke="#c3d8ec" stroke-width="2.5"/><path d="M-15 0 V-11 a15 15 0 0 1 30 0 V0Z" fill="#4b6f94"/></g>${pine(296,204,.9,'#2f6b66')}`,
     cast:`<circle cx="48" cy="42" r="16" fill="#fff3b8"/><path d="M0 176 Q90 142 180 168 T340 154 V240 H0Z" fill="#a9dcae"/><rect x="88" y="104" width="164" height="96" fill="#fdeef6"/><path d="M88 104 v-10 h14 v10 h14 v-10 h14 v10 h14 v-10 h14 v10 h24 v-10 h14 v10 h14 v-10 h14 v10 h14 v-10 h28 v10Z" fill="#fdeef6"/><rect x="66" y="80" width="38" height="120" fill="#fbdcea"/><rect x="236" y="80" width="38" height="120" fill="#fbdcea"/><rect x="148" y="56" width="44" height="60" fill="#fbdcea"/><path d="M58 82 L85 36 L112 82Z M228 82 L255 36 L282 82Z M140 58 L170 8 L200 58Z" fill="#8f7fd1"/><path d="M85 36 V22 l15 6 -15 6 M255 36 V22 l15 6 -15 6" fill="#ff8fb0" stroke="#d9709a" stroke-width="2"/><g fill="#b8a4ea"><path d="M77 118 v-10 a8 8 0 0 1 16 0 v10Z M247 118 v-10 a8 8 0 0 1 16 0 v10Z M162 88 v-10 a8 8 0 0 1 16 0 v10Z"/></g><path d="M146 200 V160 a24 24 0 0 1 48 0 V200Z" fill="#a4713f"/><path d="M170 138 V200" stroke="#7d543b" stroke-width="3"/><path d="M0 200 Q170 190 340 200 V240 H0Z" fill="#8fcb8f"/><path d="M110 240 L148 199 H192 L230 240Z" fill="#fff0dc"/>${dots('#ff94b2',4,[[24,218],[60,226],[280,222],[316,214],[90,212]])}`,
     park:`<g transform="translate(76 104)"><path d="M0 0 L-30 92 M0 0 L30 92" stroke="#8a7bb5" stroke-width="6"/><circle r="56" fill="none" stroke="#e8604f" stroke-width="6"/><path d="M-56 0H56M0 -56V56M-40 -40L40 40M40 -40L-40 40" stroke="#f0a08f" stroke-width="3"/><g stroke="#fff" stroke-width="2"><circle cy="-56" r="10" fill="#ffc93c"/><circle cx="40" cy="-40" r="10" fill="#7cc08a"/><circle cx="56" r="10" fill="#4aa3d8"/><circle cx="40" cy="40" r="10" fill="#ff8fb0"/><circle cy="56" r="10" fill="#ffc93c"/><circle cx="-40" cy="40" r="10" fill="#7cc08a"/><circle cx="-56" r="10" fill="#4aa3d8"/><circle cx="-40" cy="-40" r="10" fill="#ff8fb0"/></g></g><rect y="192" width="340" height="48" fill="#a9d992"/><path d="M110 240 L146 192 H196 L232 240Z" fill="#f5e6cf"/><rect x="232" y="142" width="86" height="56" fill="#fff"/><path d="M243 142v56M265 142v56M287 142v56M309 142v56" stroke="#ff8fb0" stroke-width="9"/><path d="M222 144 L275 88 L328 144Z" fill="#e8604f"/><path d="M262 144 L275 88 L288 144Z" fill="#fff"/><path d="M275 88 V72 l16 6 -16 6" fill="#ffc93c" stroke="#d99a12"/><g><path d="M200 78 Q204 104 198 124" fill="none" stroke="#9aa8b0" stroke-width="1.5"/><ellipse cx="200" cy="62" rx="13" ry="16" fill="#4aa3d8"/><ellipse cx="176" cy="42" rx="12" ry="15" fill="#ffc93c"/><path d="M177 57 Q186 90 198 124" fill="none" stroke="#9aa8b0" stroke-width="1.5"/></g>`}[k];
-  return `<span class="psky" style="background:${S[0]}"></span><svg class="pscene" viewBox="0 0 340 240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${sk}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S[0]}"/><stop offset="1" stop-color="${S[1]}"/></linearGradient></defs><rect width="340" height="240" fill="url(#${sk})"/>${B}</svg>`;
+  // 照時間和天氣換天空：外太空、海底、極光、夜市本來就有自己的時間，不換天空（海底晚上會暗一點）
+  const fix=['star','aqua','auro','nite'].includes(k); let sky=S, body=B, pre='', T=null;
+  if(W){ if(!fix){ const m=body.match(/^<circle cx="(\d+)" cy="(\d+)" r="(\d+)" fill="#[0-9a-f]+"\/>/); if(m) body=body.slice(m[0].length);
+      sky=wxGray(W)?WX_SKY[W.t]:W.t===2?['#2b3b78','#7183bd']:W.t===1?['#ff9f7d','#ffe3bd']:S; pre=wxSky(W,m?+m[1]:300,m?+m[2]:36,m?Math.min(18,+m[3]):15); T=wxTint(W); if(W.t===1&&!wxGray(W)) T=['#ff8a55',.1]; }
+    else if(k==='aqua'&&W.t===2) T=['#0b1a48',.42]; }
+  const ov=T?`<rect width="340" height="240" fill="${T[0]}" opacity="${T[1]}"/>`:'';
+  return `<span class="psky" style="background:${T?wxMix(sky[0],T[0],T[1]):sky[0]}"></span><svg class="pscene" viewBox="0 0 340 240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${sk}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="340" height="240" fill="url(#${sk})"/>${T&&T[0]==='#141d45'?'':pre}${body}${ov}${T&&T[0]==='#141d45'?wxNight(pre):''}</svg>`;
 }
 // ---------- 寵物的商店與家（2026-12-24 主任：點數可以買背景、配件、擴建自己的家）----------
 // 點數＝doc 的 fd。每人領養時送 PET_BASE 點；管理者點數無限（公開檔不寫名字，存名字的代碼，算法同 FEST 的 nh）。
@@ -2651,7 +2704,8 @@ const PET_DZ={jing:{n:'聖誕巴西舞',e:'🎅',d:'抱胸、拍胸口、左右�
 const PET_DZK=Object.keys(PET_DZ);
 // 大家排好隊一起跳：3 隻以內一排，多的站後面一排；主角在前排中間
 const petAutoDz=()=>PET_DZK[Math.floor(Date.now()/12000)%PET_DZK.length];   // 預設在跳舞（主任 12/24）：封面和寵物頁一進去就在跳，每 12 秒自動換一支
-function petAutoTick(){ const k=petAutoDz(); document.querySelectorAll('[data-dza]').forEach(b=>{ if(b.dataset.dza===k) return; b.querySelectorAll('.dz').forEach(e=>{ e.classList.remove('dz-'+b.dataset.dza); e.classList.add('dz-'+k); }); b.dataset.dza=k; }); }
+function petAutoTick(){ const sb=document.querySelector('.pstrip,.pstage'); if(sb){ petWxLoad(); const W=petWx(), wk=W.t+W.w+W.T; if(_wxKey&&_wxKey!==wk&&!typing()&&!petUI.fx){ if(fvs&&fvs.pet) renderPet(); else if(!fvs) renderNurse(); } if(!petUI.fx) _wxKey=wk; }
+  const k=petAutoDz(); document.querySelectorAll('[data-dza]').forEach(b=>{ if(b.dataset.dza===k) return; b.querySelectorAll('.dz').forEach(e=>{ e.classList.remove('dz-'+b.dataset.dza); e.classList.add('dz-'+k); }); b.dataset.dza=k; }); }
 function petDance(L,k,o){ o=o||{}; const n=L.length, w=PET_WD[Math.min(n,PET_WD.length)-1]*(n>1?1.06:1), f=n<=3?n:Math.ceil(n/2), row=(m,b)=>[...Array(m)].map((_,i)=>[(i+.5)/m*100,b]).sort((a,c)=>Math.abs(a[0]-50)-Math.abs(c[0]-50)), P=[...row(f,3),...(n>f?row(n-f,24):[])];
   return L.map((q,i)=>{ const [x,b]=P[i]; return `<span class="pwk dz dz-${k}${!i&&o.main?' wm':''}" style="width:${w}%;max-width:${(w*1.5).toFixed(0)}cqh;left:${x.toFixed(1)}%;bottom:${b}%;bottom:min(${b}%,${b*.95|0}cqw);z-index:${100-b}">${!i&&o.main||petSvg(q,{mood:'joy',dz:1})}${!i&&o.fx||''}</span>`; }).join(''); }
 const petMsgOf=v=>v&&v.mt?String(v.mt).slice(0,PET_MLEN):v&&PET_VMSG[v.msg]||'';
@@ -2795,7 +2849,7 @@ const petBeen=(p,k)=>toArr(p.g).includes(`v|${ymd(new Date())}|${k}`);
 function petHelpHtml(){
   const T=R=>`<table class="phl">${R.map(([a,b,c])=>`<tr><td>${a}${c?`<small>${c}</small>`:''}</td><td>${b}</td></tr>`).join('')}</table>`, rng=o=>{ const v=Object.values(o).map(x=>x.$).filter(Boolean); return `${Math.min(...v)}～${Math.max(...v)} 點`; };
   const hp=petUI.hp||0, C=[`<div class="card"><b>怎麼拿到點數</b>${T([['第一次領養寵物','+'+PET_BASE,'每人一次'],['每天第一次登入','+'+PET_DAY,'密碼登入後自動給'],['送出一張點班單','+'+PET_ONE,`✓ 或 ✗ 都一樣，每天最多算 ${PET_SHEETS} 張`],['準時點班','+'+PET_OT,`每班一次，上班前 2 小時內送出第一張`],['去同事家串門','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['留言鼓勵同事','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['同事來我家串門','+'+PET_VPT,`每天前 ${PET_VHOST} 位`],['收到同事送的點心','+'+PET_VGIFT,'下次打開時自動入帳']])}</div>`,`<div class="card"><b>點數可以做什麼</b>${T([['餵點心','1 點','飽足 +30，也會長大'],['衣服、鞋子',rng(Object.assign({},PET_CL,{_:PET_SH.sock},PET_SH)),'買一次，全家都能穿'],['配件',rng(PET_ACC),'頭上、臉上、脖子、手上或背後可以一起戴'],['背景',rng(PET_BG),''],['家具',rng(PET_FUR),'買過的可以隨時搬到別間'],['加蓋房間',`${PET_LVP[1]}～${PET_LVP[PET_ROOMS-1]} 點`,`最多 ${PET_ROOMS} 間，越蓋越貴`],['添加家人',PET_FAM+' 點',`第 2 間以後，每多一間可以多一位`],['送點心給同事',PET_VGIFT+' 點','每家每天一次']])}</div>`,`<div class="card"><b>這些情況沒有點數</b><ul class="phq"><li>過了那一班才補點的單子</li><li>修改紀錄，或取消以後重點同一張</li><li>別人已經點過的單子，再蓋過去</li></ul></div>
-  <div class="card"><b>小提醒</b><ul class="phq"><li>請照實點班。打 ✗ 不會少拿點數。</li><li>助理上班時間不固定，有點班就算準時。</li><li>玩球、洗澡、摸摸、跳舞不用點數。</li><li>留言會顯示你的名字，請不要寫病人資料。</li><li>休假沒來看牠也沒關係，寵物不會生病。</li><li>沒有網路時點班，點數會在連上網路後補給你。</li><li>點數和寵物存在雲端，換手機登入也在。</li></ul></div>`];
+  <div class="card"><b>小提醒</b><ul class="phq"><li>請照實點班。打 ✗ 不會少拿點數。</li><li>助理上班時間不固定，有點班就算準時。</li><li>玩球、洗澡、摸摸、跳舞不用點數。</li><li>留言會顯示你的名字，請不要寫病人資料。</li><li>休假沒來看牠也沒關係，寵物不會生病。</li><li>沒有網路時點班，點數會在連上網路後補給你。</li><li>點數和寵物存在雲端，換手機登入也在。</li><li>背景會跟著時間和天氣變。天氣資料：Open-Meteo.com（CC BY 4.0）</li></ul></div>`];
   return `<div class="chips" style="margin-bottom:10px">${['怎麼拿','怎麼用','注意事項'].map((n,i)=>`<button class="chip${hp===i?' on':''}" data-act="pet-hp" data-i="${i}">${n}</button>`).join('')}</div>${C[hp]}`;
 }
 function petVisitHtml(p){
@@ -2860,7 +2914,7 @@ function petVAct(a,ds,p){
 }
 // 選位置那一頁：寵物和家人在急診門口走來走去，點一下進去（主任 12/24）
 function petStrip(){ const p=petRaw(); if(!p||!p.h||!p.nm) return petRow();
-  return `<div class="grp pstg"><span>${esc(p.nm)}：${esc(petNm())}，你辛苦了～</span><b>🪙 ${petPts(p)}</b></div><button class="pstrip" data-act="pet" data-dza="${petAutoDz()}" aria-label="打開點班寵物">${petSceneOf(p)}${petDance([p,...petFam(p)],petAutoDz())}</button>`; }
+  return `<div class="grp pstg"><span>${esc(p.nm)}：${esc(wxSay(petWx()).filter(x=>!/天氣好好|星星/.test(x))[0]||petNm()+'，你辛苦了～')}</span><b>🪙 ${petPts(p)}</b></div><button class="pstrip" data-act="pet" data-dza="${petAutoDz()}" aria-label="打開點班寵物">${petSceneOf(p)}${petDance([p,...petFam(p)],petAutoDz())}</button>`; }
 function petRow(){
   const p=petRaw(); let fs='', ic='<span class="pico">🥚</span>', nm='點班寵物';
   if(p&&p.h){ const s=petNow(p); nm=p.nm||PET_KIND[p.k].n; ic=`<span class="pico">${petSvg(p,{icon:1})}</span>`; fs=`🪙 ${petPts(p)}`; }
@@ -2877,7 +2931,7 @@ const petNm=()=>{ const n=me(); return /^[\u4e00-\u9fff]{3}$/.test(n)?n.slice(1)
 // 撒嬌的話（每次打開、每次摸摸換一句）
 const PET_CUTE=['{n}～你辛苦了，抱抱','你辛苦了！換我照顧你一下','{n}最棒了，蹭蹭','等你等好久喔，再摸一下嘛','人家最喜歡{n}了','今天也很努力呢，你辛苦了','不要走嘛，再陪我一下下','把累累的都給我，我幫你吃掉','{n}笑一個，我就很開心','靠在你旁邊，充電中','今天有沒有人跟你說辛苦了？我說！','給你一個大抱抱，用力～'];
 const PET_CUTE_SH={D:['{n}，中午要記得吃飯喔','白班辛苦了，喝口水嘛'],E:['小夜辛苦了，晚餐吃了沒？','{n}，忙完早點回家睡覺喔'],N:['大夜辛苦了，我陪你到天亮','{n}，天亮了要好好睡一覺喔']};
-function petCute(){ const L=PET_CUTE.concat(PET_CUTE_SH[nowShift().s]); let i; do{ i=Math.floor(Math.random()*L.length); }while(i===petUI.li); petUI.li=i; return L[i].replace(/\{n\}/g,petNm()); }
+function petCute(){ const wl=wxSay(petWx()); if(wl.length&&Math.random()<.25) return wl[Math.floor(Math.random()*wl.length)]; const L=PET_CUTE.concat(PET_CUTE_SH[nowShift().s]); let i; do{ i=Math.floor(Math.random()*L.length); }while(i===petUI.li); petUI.li=i; return L[i].replace(/\{n\}/g,petNm()); }
 function petSay(p,s){
   if(petUI.say) return petUI.say;
   const c=nowShift(), st=curPos()?shiftStat(c.d,c.s):{n:0,done:0}, left=st.n-st.done;
