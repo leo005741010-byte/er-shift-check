@@ -813,7 +813,7 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.50.0';
+const VERSION='3.51.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3070,7 +3070,7 @@ function petAct(a,ds){
 // 每人只寫自己的那一格，不會互相蓋掉。畫面只列前三名、魔王只顯示全科進度，不列出誰沒點班。
 // 這一班的單子還沒點完不能玩；點數每天只算前 3 局、比準時點班少（不要本末倒置）。全程無聲，離開畫面自動暫停。
 const PG_PT=2, PG_FREE=3, PG_BOSS=30, PG_HPD=8, PG_FROM='2026-12-26', PG_RUN=2000, PG_CAP=3000;   // PG_HPD＝魔王每天的血量（準時點班一人一班打一下）；PG_RUN＝三班接力每天的目標（公尺）
-const PG={stair:{n:'下樓梯',e:'🐾',u:'分',d:'按住畫面左邊或右邊往下走，越深越快。一次只能下一階，踩空會摔傷。碰到天花板或尖刺也少一顆心，掉到底就結束。',t:['橘色會彈、黃色會滑、灰色會動','咖啡色有裂痕：站一下就垮','餅乾 +3，盾牌可以擋一次','每 20 層 +10 分，補一顆心']},
+const PG={stair:{n:'下樓梯',e:'🐾',u:'分',d:'按住畫面左邊或右邊往下走，越深越快。碰到天花板或尖刺少一顆心，掉到底就結束。',t:['橘色會彈、黃色會滑、灰色會動','咖啡色有裂痕：站一下就垮','吃到愛心補一顆心，最多 5 顆','餅乾 +3，盾牌可以擋一次','每 20 層 +10 分']},
   snack:{n:'接零食',e:'🍪',u:'分',d:'手指左右滑，接住掉下來的零食。45 秒。',t:['連接 15 個：零食大放送，分數加倍','星星 +5、時鐘 +5 秒、磁鐵會吸零食','針頭 −3，連接也會中斷']},
   run:{n:'推床衝刺',e:'🛏️',u:'分',d:'夥伴推床，寵物坐在上面。點一下跳，空中再點一下可以二段跳。有三顆心。',t:['跳上護理站櫃台，上面有整排餅乾','差一點點撞到：驚險 +5','每 200 公尺到下一區，+20 分、補一顆心','跑的距離會算進今天的三班接力']},
   bell:{n:'按鈴快手',e:'🔔',u:'分',d:'鈴亮了就點，你的寵物會跑過去照顧，越來越快。45 秒，有三顆心。',t:['點對 15 床集滿能量，點寵物就「全家出動」，亮的床一次處理完','紫色是兩床一起叫，兩床都按到多 +4','綠色炸彈不要按，按了會爆炸，少一顆心','連按 8 下分數 ×2，20 下 ×3']},
@@ -3079,7 +3079,7 @@ const PG={stair:{n:'下樓梯',e:'🐾',u:'分',d:'按住畫面左邊或右邊�
   miss:{n:'記憶挑戰',e:'👀',u:'分',d:'記住畫面上的東西，再找出少了或多了哪一樣。有三顆心。',t:['越後面東西越多、時間越短','4 秒內答對 +2 分']},
   merge:{n:'寵物合體',e:'🐼',u:'分',d:'手指左右移動，放開就丟下去。兩隻一樣的碰在一起，會變成更大的一隻。',t:['連續合體，分數最多 ×5','圈圈跑完會自己掉下去，越來越快','連鎖 4 次送萬用星，碰到誰都能合','快滿時可以搖一搖，每局兩次','超過紅線太久就結束']}};
 const PG_THINGS=[['🩺','聽診器'],['💉','空針'],['😷','口罩'],['🧤','無菌手套'],['🔋','備用電池'],['🔦','手電筒'],['🌡️','溫度計'],['🩸','血糖機'],['🧯','滅火器'],['🦽','輪椅'],['🧊','冰枕'],['🧴','乾洗手'],['⚖️','磅秤'],['🛏️','病床'],['🔑','鑰匙'],['📢','大聲公'],['🦺','背心'],['📱','手機'],['🔌','延長線'],['🥽','護目鏡']];
-const pgKey=k=>k+(/^(stair|run|merge|dash)$/.test(k)?3:2);   // 改玩法、難度時加一號：排行榜和個人紀錄重新算
+const pgKey=k=>k+(k==='stair'?4:/^(stair|run|merge|dash)$/.test(k)?3:2);   // 改玩法、難度時加一號：排行榜和個人紀錄重新算
 const pgWeek=()=>{ const t=ymd(new Date()); return addDays(t,-((parseD(t).getDay()+6)%7)); };
 const pgShuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const pgPick=a=>a[Math.floor(Math.random()*a.length)];
@@ -3165,6 +3165,7 @@ const PG_FIRE=['#e2574c','#f59b2c','#ffd23e','#fff'], PG_GOLD=['#ffd23e','#ffe99
 // 零食用畫的，不靠手機的字型
 const pgCookie=(x,y,r)=>{ const q=G.x; q.fillStyle='#b9772f'; q.beginPath(); q.arc(x,y,r,0,7); q.fill(); q.fillStyle='#e0a45a'; q.beginPath(); q.arc(x,y,r*.82,0,7); q.fill(); q.fillStyle='#6b3f16'; [[-.35,-.3],[.35,-.15],[-.1,.4],[.3,.45]].forEach(([a,b])=>{ q.beginPath(); q.arc(x+a*r,y+b*r,r*.16,0,7); q.fill(); }); };
 const pgShield=(x,y,r)=>{ const q=G.x; q.fillStyle='#3f8fc4'; q.beginPath(); q.moveTo(x,y-r); q.lineTo(x+r*.85,y-r*.6); q.quadraticCurveTo(x+r*.8,y+r*.6,x,y+r); q.quadraticCurveTo(x-r*.8,y+r*.6,x-r*.85,y-r*.6); q.fill(); q.fillStyle='#fff'; q.fillRect(x-r*.13,y-r*.5,r*.26,r); q.fillRect(x-r*.45,y-r*.14,r*.9,r*.26); };
+const pgHeart=(x,y,r)=>{ const q=G.x; q.fillStyle='#e2574c'; q.strokeStyle='#fff'; q.lineWidth=2.5; q.beginPath(); q.moveTo(x,y+r); q.bezierCurveTo(x-r*1.7,y-r*.1,x-r*.9,y-r*1.3,x,y-r*.45); q.bezierCurveTo(x+r*.9,y-r*1.3,x+r*1.7,y-r*.1,x,y+r); q.stroke(); q.fill(); };
 const pgBub=(x,y,r)=>{ const q=G.x; q.strokeStyle='#3f8fc4'; q.lineWidth=3; q.fillStyle='rgba(120,200,240,.25)'; q.beginPath(); q.arc(x,y,r,0,7); q.fill(); q.stroke(); };
 const pgTxt=(s,x,y,z,c)=>{ const q=G.x; q.font=`bold ${z}px "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif`; q.lineWidth=5; q.strokeStyle='#fff'; q.lineJoin='round'; q.fillStyle=c||'#0c4651'; q.strokeText(s,x,y); q.fillText(s,x,y); };
 
@@ -3174,20 +3175,20 @@ stair:{
     let y=G.H*.45; G.L.push({x:130,y,w:100,t:'n',i:0}); while(y<G.H+90) y=this.add(y); },
   // 下一階一定跟這一階錯開（中間有空隙），要往對的方向走才接得到；gap 是跳得到的距離
   add(y0){ const L=G.L, a=L.filter(o=>o.t!=='x').pop(), i=a.i+1, hard=Math.min(1,i/60), w=86-hard*26+Math.random()*14, gap=8+Math.random()*(22+hard*24), y=y0+84, lf=a.x-gap-w>=4, rt=a.x+a.w+gap+w<=356, left=lf&&rt?Math.random()<.5:lf, x=Math.max(4,Math.min(356-w,left?a.x-gap-w:a.x+a.w+gap)), r=Math.random();
-    const t=i<3?'n':r<.4-hard*.18?'n':r<.52?'b':r<.68?'s':r<.84?'m':'c', o={x,y,w,t,i,x1:x,d:Math.random()<.5?-1:1}; const z=Math.random(); if(z<.2) o.s='k'; else if(z<.225&&i>8) o.s='h';
+    const t=i<3?'n':r<.4-hard*.18?'n':r<.52?'b':r<.68?'s':r<.84?'m':'c', o={x,y,w,t,i,x1:x,d:Math.random()<.5?-1:1}; const z=Math.random(); if(z<.2) o.s='k'; else if(z<.225&&i>8) o.s='h'; if(i>=(G.lf||12)){ o.s='l'; if(t==='c') o.t='n'; G.lf=i+12+Math.floor(Math.random()*7); }
     if(i>4&&Math.random()<.4+hard*.45&&t!=='m'){ const sw=54+Math.random()*24, lr=x-10, rr=360-x-w-10, m=left?rr:lr; if(m>sw+4){ const px=left?Math.min(356-sw,Math.max(x+w+10,a.x+a.w-10)):Math.max(4,Math.min(x-10-sw,a.x+10-sw)); L.push({x:px,y,w:sw,t:'x',i}); } }   // 尖刺放在走錯邊的那一側
     L.push(o); return y; },
-  tick(dt){ const g=G, v=Math.min(165,82+g.fl*1.5), cam=Math.min(120*dt,Math.max(0,g.py-g.H*.62)*3.5*dt); g.py-=cam; g.L.forEach(a=>{ a.y-=cam; }); const old=g.py; g.inv=Math.max(0,g.inv-dt); g.pass=Math.max(0,g.pass-dt);
+  tick(dt){ const g=G, v=Math.min(270,80+Math.min(60,g.fl)*1.45+Math.max(0,g.fl-60)*.6), cam=Math.min(120*dt,Math.max(0,g.py-g.H*.62)*3.5*dt); g.py-=cam; g.L.forEach(a=>{ a.y-=cam; }); const old=g.py; g.inv=Math.max(0,g.inv-dt); g.pass=Math.max(0,g.pass-dt);
     g.L.forEach(a=>{ a.oy=a.y; a.y-=v*dt; if(a.t==='m'){ a.x+=a.d*(45+g.fl*.5)*dt; const lo=Math.max(4,a.x1-26), hi=Math.min(356-a.w,a.x1+26); if(a.x<lo||a.x>hi){ a.d=a.x<lo?1:-1; a.x=Math.max(lo,Math.min(hi,a.x)); } } if(a.br) a.br-=dt; });
     g.L=g.L.filter(a=>a.y>-20&&!(a.br<=0)); while(g.L[g.L.length-1].y<g.H+20) this.add(g.L[g.L.length-1].y);
     g.px+=g.dir*215*dt; if(g.dir) g.fc=g.dir; g.vy=Math.min(640,g.vy+1000*dt); g.py+=g.vy*dt;
-    if(g.vy>=0&&!g.pass) for(const a of g.L){ if(old<=a.oy+1&&g.py>=a.y&&g.px>a.x-8&&g.px<a.x+a.w+8){ g.py=a.y; g.vy=0; const sk=a.i-(g.on==null?a.i:g.on); g.on=a.i; if(sk>1&&a.t!=='x'&&g.inv<=0){ pgPop('摔傷了',g.px,a.y-55,'#c0392b'); pgBoom(g.px,a.y,['#fff','#e2574c'],10); if(pgHurt()) return; } if(a.i>g.fl) g.fl=a.i;
+    if(g.vy>=0&&!g.pass) for(const a of g.L){ if(old<=a.oy+1&&g.py>=a.y&&g.px>a.x-8&&g.px<a.x+a.w+8){ g.py=a.y; g.vy=0; if(a.i>g.fl) g.fl=a.i;
       if(a.t==='x'){ if(g.inv<=0){ pgBoom(g.px,a.y,['#e2574c','#ff9d94'],10); if(pgHurt()) return; } g.vy=-230; g.pass=.2; }
       else if(a.t==='b'){ g.vy=-385; a.sq=.2; } else if(a.t==='s') g.px+=a.d*(75+g.fl*.6)*dt; else if(a.t==='m') g.px+=a.d*(45+g.fl*.5)*dt; else if(a.t==='c'&&!a.br) a.br=.55; break; } }
-    g.L.forEach(a=>{ if(a.s&&Math.abs(g.px-a.x-a.w/2)<27&&g.py<=a.y+2&&g.py>a.y-46){ if(a.s==='h'){ g.sh=1; pgPop('防護罩',g.px,a.y-50,'#2b78ab'); } else { g.bo+=3; pgPop('+3',g.px,a.y-50); } a.s=''; pgBoom(a.x+a.w/2,a.y-15,PG_GOLD,7); } });
-    const z=Math.floor(g.fl/20); if(z>g.zone){ g.zone=z; g.bo+=10; if(g.hp<3) g.hp++; g.big=1.5; }
+    g.L.forEach(a=>{ if(a.s&&Math.abs(g.px-a.x-a.w/2)<27&&g.py<=a.y+2&&g.py>a.y-46){ if(a.s==='l'){ if(g.hp<5){ g.hp++; pgPop('補一顆心',g.px,a.y-50,'#e2574c'); } else { g.bo+=10; pgPop('+10',g.px,a.y-50); } } else if(a.s==='h'){ g.sh=1; pgPop('防護罩',g.px,a.y-50,'#2b78ab'); } else { g.bo+=3; pgPop('+3',g.px,a.y-50); } a.s=''; pgBoom(a.x+a.w/2,a.y-15,PG_GOLD,7); } });
+    const z=Math.floor(g.fl/20); if(z>g.zone){ g.zone=z; g.bo+=10; g.big=1.5; }
     g.px=Math.max(18,Math.min(342,g.px)); g.sc=g.fl+g.bo;
-    if(g.py<62&&g.inv<=0){ if(pgHurt()) return; g.py=Math.max(g.py,62); g.vy=170; g.pass=.3; g.on=null; }
+    if(g.py<62&&g.inv<=0){ if(pgHurt()) return; g.py=Math.max(g.py,62); g.vy=170; g.pass=.3; }
     if(g.py>g.H+45){ g.say=`往下走了 ${g.fl} 層`; pgEnd(); return; }
     pgClr(); const q=g.x; if(g.zone){ q.fillStyle=`rgba(20,30,70,${Math.min(.5,g.zone*.14)})`; q.fillRect(-20,-20,400,g.H+40); } q.fillStyle='#c0392b'; for(let x=0;x<360;x+=20){ q.beginPath(); q.moveTo(x,0); q.lineTo(x+20,0); q.lineTo(x+10,14); q.fill(); }
     g.L.forEach(a=>{ const {w}=a; let {x,y}=a;
@@ -3196,8 +3197,8 @@ stair:{
       else if(a.t==='x'){ pgBox(x,y+6,w,7,3,'#7d2a22'); q.fillStyle='#e2574c'; const n=Math.floor(w/11); for(let i=0;i<n;i++){ q.beginPath(); q.moveTo(x+i*w/n,y+8); q.lineTo(x+(i+.5)*w/n,y-7); q.lineTo(x+(i+1)*w/n,y+8); q.fill(); } }
       else if(a.t==='c'){ if(a.br) x+=Math.sin(g.t*70)*2; pgBox(x,y,w,11,3,a.br?'#c98f63':'#d9b48f'); q.strokeStyle='#8a5a34'; q.lineWidth=2; q.beginPath(); [0,.16,.3,.42,.58,.7,.86,1].forEach((k,i)=>q.lineTo(x+w*k,y+[6,3,8,4,9,3,7,5][i])); q.moveTo(x+w*.42,y+4); q.lineTo(x+w*.47,y); q.moveTo(x+w*.58,y+9); q.lineTo(x+w*.55,y+15); q.stroke(); }
       else { pgBox(x,y,w,13,4,'#f7cf3e'); q.fillStyle='#8a6d06'; const o=((g.t*30*a.d)%18+18)%18; for(let i=0;i<w/18-1;i++){ const cx=x+7+i*18+o*.6; if(cx>x+w-8) continue; q.beginPath(); q.moveTo(cx-a.d*4,y+2.5); q.lineTo(cx+a.d*4,y+6.5); q.lineTo(cx-a.d*4,y+10.5); q.fill(); } }
-      if(a.s==='k') pgCookie(a.x+w/2,y-14,10); else if(a.s==='h') pgShield(a.x+w/2,y-15,12); });
-    pgPet(g.px,g.py+3,54,g.fc>0); if(g.sh) pgBub(g.px,g.py-24,34); if((g.big=(g.big||0)-dt)>0) pgTxt(`地下 ${g.zone*20} 層！補一顆心`,180,g.H*.3,24); pgFx(dt); } },
+      if(a.s==='k') pgCookie(a.x+w/2,y-14,10); else if(a.s==='h') pgShield(a.x+w/2,y-15,12); else if(a.s==='l') pgHeart(a.x+w/2,y-17,11+Math.sin(g.t*7)*1.5); });
+    pgPet(g.px,g.py+3,54,g.fc>0); if(g.sh) pgBub(g.px,g.py-24,34); if((g.big=(g.big||0)-dt)>0) pgTxt(`地下 ${g.zone*20} 層！越來越快`,180,g.H*.3,24); pgFx(dt); } },
 snack:{
   init(){ pgCanvas((k,x)=>{ if(k!=='up') G.tx=x; }); Object.assign(G,{time:45,px:180,tx:180,L:[],nx:.3,co:0,fv:0,mg:0}); },
   tick(dt){ const g=G, f=g.H-26, lv=Math.min(1,g.t/45); g.fv=Math.max(0,g.fv-dt); g.mg=Math.max(0,g.mg-dt); if(g.dir) g.tx=Math.max(24,Math.min(336,g.px+g.dir*40)); const d=g.tx-g.px, m=620*dt; if(Math.abs(d)>1) g.fc=d; g.px+=Math.abs(d)<m?d:Math.sign(d)*m; g.px=Math.max(26,Math.min(334,g.px));
