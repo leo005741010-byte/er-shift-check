@@ -817,7 +817,7 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.46.0';
+const VERSION='3.47.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3078,7 +3078,7 @@ const PG={stair:{n:'下樓梯',e:'🐾',u:'分',d:'按住畫面左邊或右邊�
   snack:{n:'接零食',e:'🍪',u:'分',d:'手指左右滑，接住掉下來的零食。45 秒。',t:['連接 15 個：零食大放送，分數加倍','星星 +5、時鐘 +5 秒、磁鐵會吸零食','針頭 −3，連接也會中斷']},
   run:{n:'推床衝刺',e:'🛏️',u:'公尺',d:'點一下跳，在空中再點一下可以二段跳。有三顆心。',t:['盾牌擋一次，火箭可以撞飛障礙','餅乾 +3 公尺','距離會算進今天的三班接力']},
   bell:{n:'按鈴快手',e:'🔔',u:'分',d:'鈴亮了就點，你的寵物會跑過去照顧，越來越快。45 秒，有三顆心。',t:['點對 15 床集滿能量，點寵物就「全家出動」，亮的床一次處理完','紫色是兩床一起叫，兩床都按到多 +4','綠色炸彈不要按，按了會爆炸，少一顆心','連按 8 下分數 ×2，20 下 ×3']},
-  ball:{n:'打棒球',e:'⚾',u:'分',d:'漏點怪投球，球到本壘板時點一下揮棒。三個出局就結束。',t:['越準打越遠，最準的是全壘打','球往旁邊偏是壞球，不要揮，會保送','壘上有人時，回來一人多 +5']},
+  ball:{n:'打棒球',e:'⚾',u:'分',d:'漏點怪投球，球到本壘板時點一下揮棒。三個出局就結束。',t:['越準打越遠，最準的是全壘打','壞球會往旁邊偏、炸彈不要打，都別揮','壘上有人時，回來一人多 +5','有 12 種好笑的球，打中會收進圖鑑']},
   memo:{n:'翻牌配對',e:'🃏',u:'分',d:'把圖片和名稱配成一對，過關加時間。從 60 秒開始。',t:['連續配對，分數最多 ×5','配到星星可以偷看，配到時鐘 +10 秒','第 4 關起，翻錯太多牌會換位置']},
   miss:{n:'記憶挑戰',e:'👀',u:'分',d:'記住畫面上的東西，再找出少了或多了哪一樣。有三顆心。',t:['越後面東西越多、時間越短','4 秒內答對 +2 分']},
   merge:{n:'寵物合體',e:'🐼',u:'分',d:'手指左右移動，放開就丟下去。兩隻一樣的碰在一起，會變成更大的一隻。',t:['連續合體，分數最多 ×5','快滿的時候可以搖一搖，每局兩次','超過紅線太久就結束','不限時間，有事隨時放下']}};
@@ -3120,7 +3120,7 @@ function pgOpen(k){ if(!PG[k]||petOK!==me()||pgLock()) return; pgStop(); G={k,wh
   v.innerHTML=`<div class="pgh"><button data-act="pg-x" aria-label="離開遊戲">‹</button><b>${D.n}</b><span id="pg-hud"></span><button id="pg-pz" data-act="pg-pause" aria-label="暫停" hidden>暫停</button></div><div class="pgs" id="pg-s"><div class="pgbg">${petSceneOf(p)}</div><div id="pg-c"></div><div class="pgo" id="pg-o"></div></div>`; pgIntro(); }
 const pgTop=k=>{ const T=(getAt(`petg/top/${pgWeek()}/${pgKey(k)}`))||{}; return Object.keys(T).filter(n=>+T[n]>0).sort((a,b)=>T[b]-T[a]).slice(0,3).map((n,i)=>`<li><span>${'🥇🥈🥉'.match(/./gu)[i]} ${esc(n)}</span><b>${T[n]} ${PG[k].u}</b></li>`).join(''); };
 const pgBoard=k=>{ const h=pgTop(k); return `<div class="pgt"><small>這週前三名</small>${h?`<ul>${h}</ul>`:'<p>還沒有人玩，來當第一個</p>'}</div>`; };
-function pgIntro(){ const D=PG[G.k], hi=(petRaw().hi||{})[pgKey(G.k)]; $('pg-o').innerHTML=`<div class="pgc"><h3>${D.e} ${D.n}</h3><p>${D.d}</p><ul class="pgi">${D.t.map(x=>`<li>${x}</li>`).join('')}</ul>${pgBoard(G.k)}${hi?`<p class="pgn">你的最高紀錄：${hi} ${D.u}</p>`:''}<button class="btn big" data-act="pg-go">開始</button></div>`; $('pg-o').hidden=false; }
+function pgIntro(){ const D=PG[G.k], hi=(petRaw().hi||{})[pgKey(G.k)]; $('pg-o').innerHTML=`<div class="pgc"><h3>${D.e} ${D.n}</h3><p>${D.d}</p><ul class="pgi">${D.t.map(x=>`<li>${x}</li>`).join('')}</ul>${pgBoard(G.k)}${G.k==='ball'?`<p class="pgn">好笑球圖鑑：${toArr(petRaw().bb).filter(k=>PGR.ball.FUN[k]).map(k=>PGR.ball.FUN[k].n).join('、')||'還沒有收集到'}</p>`:''}${hi?`<p class="pgn">你的最高紀錄：${hi} ${D.u}</p>`:''}<button class="btn big" data-act="pg-go">開始</button></div>`; $('pg-o').hidden=false; }
 function pgStop(){ if(G){ G.dead=1; cancelAnimationFrame(G.raf); clearTimeout(G.tm); } G=null; }
 function pgClose(){ pgStop(); const v=$('pgv'); if(v){ v.classList.remove('on'); v.innerHTML=''; } if(fvs&&fvs.pet){ renderPet(); pgLoad().catch(()=>{}); } }
 function pgPause(){ if(!G||G.st!=='play') return; G.st='pause'; cancelAnimationFrame(G.raf); G.dir=0; $('pg-o').innerHTML='<div class="pgc"><h3>暫停中</h3><p>先去忙，回來再繼續。</p><button class="btn big" data-act="pg-res">繼續</button><button class="btn big outline" data-act="pg-x">離開</button></div>'; $('pg-o').hidden=false; }
@@ -3152,7 +3152,8 @@ function pgCanvas(on){ const c=document.createElement('canvas'); $('pg-c').appen
   ['down','move','up','cancel'].forEach(k=>c.addEventListener('pointer'+k,e=>{ if(!G||G.st!=='play') return; e.preventDefault(); if(k==='down'&&c.setPointerCapture) try{ c.setPointerCapture(e.pointerId); }catch(x){} const [x,y]=at(e); on(k==='cancel'?'up':k,x,y); })); }
 const pgClr=()=>{ const x=G.x; x.setTransform(G.k1,0,0,G.k1,0,0); x.clearRect(0,0,360,G.H); if(G.shk>0){ G.shk-=1/60; if(!petStill()) x.translate(Math.random()*10-5,Math.random()*10-5); } x.textAlign='center'; x.textBaseline='middle'; };
 const pgE=(e,x,y,s)=>{ G.x.font=`${s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; G.x.fillStyle='#000'; G.x.fillText(e,x,y); };
-const pgBox=(x,y,w,h,r,c)=>{ const q=G.x; q.fillStyle=c; q.beginPath(); q.moveTo(x+r,y); q.arcTo(x+w,y,x+w,y+h,r); q.arcTo(x+w,y+h,x,y+h,r); q.arcTo(x,y+h,x,y,r); q.arcTo(x,y,x+w,y,r); q.fill(); };
+const pgBox=(x,y,w,h,r,c)=>pgBox2(G.x,x,y,w,h,r,c);
+const pgBox2=(q,x,y,w,h,r,c)=>{ q.fillStyle=c; q.beginPath(); q.moveTo(x+r,y); q.arcTo(x+w,y,x+w,y+h,r); q.arcTo(x+w,y+h,x,y+h,r); q.arcTo(x,y+h,x,y,r); q.arcTo(x,y,x+w,y,r); q.fill(); };
 const pgPet=(x,foot,w,flip)=>{ const q=G.x; if(!G.im.complete||!G.im.naturalWidth) return; if(G.inv>0&&Math.floor(G.inv*10)%2) return; q.save(); q.translate(x,foot); if(flip) q.scale(-1,1); q.drawImage(G.im,-w/2,-w*.99,w,w*1.02); q.restore(); };
 const pgPop=(s,x,y,c)=>G.fx.push({s,x,y,c:c||'#1f8a4c',t:.8});
 const pgFx=dt=>{ G.pt=G.pt.filter(p=>(p.t-=dt)>0).slice(-160); G.pt.forEach(p=>{ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=260*dt; const q=G.x; q.globalAlpha=Math.min(1,p.t*3); q.fillStyle=p.c; q.beginPath(); q.arc(p.x,p.y,p.r,0,7); q.fill(); q.globalAlpha=1; }); G.fx=G.fx.filter(f=>(f.t-=dt)>0); G.fx.forEach(f=>{ const q=G.x; q.globalAlpha=Math.min(1,f.t*2); q.font='bold 20px sans-serif'; q.lineWidth=4; q.strokeStyle='#fff'; q.fillStyle=f.c; const y=f.y-(.8-f.t)*40; q.strokeText(f.s,f.x,y); q.fillText(f.s,f.x,y); q.globalAlpha=1; }); };
@@ -3250,30 +3251,89 @@ bell:{
     if(g.sad>0){ g.sad-=dt; const m=g.low; if(m.complete&&m.naturalWidth) q.drawImage(m,g.px-37,g.py-73,74,75); q.fillStyle='rgba(50,45,45,.75)'; [[-16,-44,7],[12,-30,6],[8,-56,5],[-8,-18,6]].forEach(([a,b,r])=>{ q.beginPath(); q.arc(g.px+a,g.py+b,r,0,7); q.fill(); }); } else pgPet(g.px,g.py-(full&&at?Math.abs(Math.sin(g.t*7))*7:0),at?82:66,g.fc>0);
     g.go=g.go.filter(o=>{ o.t+=dt; const u=Math.min(1,o.t/.22), x=o.x0+(o.x-o.x0)*u, y=o.y0+(o.y-o.y0)*u-Math.sin(u*Math.PI)*40; if(o.m.complete&&o.m.naturalWidth) q.drawImage(o.m,x-37,y-73,74,75); return o.t<.95; }); if((g.bt=(g.bt||0)-dt)>0) pgTxt('全家出動！',180,this.pos(3)[1]+55,38,'#c0392b');
     if(g.co>=8) pgTxt(`連按 ${g.co}　分數 ×${g.co>=20?3:2}`,180,Math.max(20,this.pos(0)[1]-22),20,'#a85800'); if(g.ex&&(g.ex.t-=dt)>0) pgE('💥',g.ex.x,g.ex.y,150-g.ex.t*120); pgFx(dt); } },
-// 打棒球：漏點怪投球，球到本壘板時點一下揮棒；越準飛越遠
+// 打棒球：漏點怪投球，球到本壘板時點一下揮棒；越準飛越遠。好笑的球打中會收進圖鑑（寵物資料 bb）
 ball:{
-  init(){ pgCanvas(k=>{ if(k==='down') PGR.ball.swing(); }); Object.assign(G,{hp:3,inv:0,no:0,co:0,ph:'wait',w:1,sw:0,base:[0,0,0]}); G.mon=new Image(); G.mon.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pgMonster(false).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="320" height="260" ')); },
-  pitch(){ const g=G, lv=Math.min(1,g.no/28), r=Math.random(); g.no++; const k=g.no<3?'直球':r<.34?'直球':r<.52?'變速球':r<.72?'曲球':r<.84?'火球':'壞球'; g.b={k,p:0,T:(k==='火球'?.72:k==='變速球'?1.25:1.05)-lv*.3,s:Math.random()<.5?-1:1}; g.ph='fly'; g.did=0; },
-  xy(p){ const g=G, b=g.b, y0=g.H*.27, y1=g.H*.76, e=p*p*.55+p*.45; let x=180; if(b.k==='曲球') x+=b.s*Math.sin(Math.min(1,p)*Math.PI)*62; if(b.k==='壞球') x+=b.s*e*88; return [x,y0+(y1-y0)*e,5+e*11]; },
-  swing(){ const g=G; if(g.ph!=='fly'||g.did) return; g.did=1; g.sw=.28; const b=g.b, e=(b.p-1)*b.T, a=Math.abs(e); if(b.k==='壞球'){ this.out('壞球不要揮'); return; }
-    if(a>.17){ g.miss=1; pgPop(e<0?'太早了':'太晚了',180,g.H*.6,'#c0392b'); return; }
-    if(a>.125){ g.ph='res'; g.w=.8; g.b=null; pgPop('界外，再來一球',180,g.H*.6,'#667785'); return; }
-    const n=a<.032?4:a<.062?3:a<.092?2:1, N=['','一壘安打','二壘安打','三壘安打','全壘打！'][n], R=this.run(n); g.co++; const pt=n*2+R*5+(g.co>=3?2:0); g.sc+=pt; const [x,y]=this.xy(b.p);
-    g.hit={x,y,vx:e*1500+(Math.random()*40-20),vy:-330-n*75,n,t:0}; g.ph='res'; g.w=n===4?2:1.3; g.b=null; g.msg={s:N,s2:`${[0,32,68,96,118][n]+Math.floor(Math.random()*18)} 公尺　+${pt} 分${R?`（${R} 人回來）`:''}`,t:g.w}; pgBoom(x,y,PG_GOLD,n*8); if(n===4){ pgShake(.35); for(let i=0;i<3;i++) pgBoom(70+i*110,g.H*.16,[...PG_FIRE,'#6a52b3','#3f8fc4'],22); } },
+  // T＝幾秒到本壘；q＝半路的速度變化（p 0→1 是時間，回傳走了多遠，1 一定要等於 1）；x＝左右飄
+  FUN:{lunch:{n:'便當球',e:'🍱',T:1.1,sp:5,say:'請你吃便當！',hit:'便當打翻了！',miss:'便當掉地上了'},
+    snail:{n:'蝸牛球',e:'🐌',T:2.3,q:p=>p+Math.sin(p*Math.PI*8)*.035,say:'慢～慢～來～',hit:'蝸牛起飛了！',miss:'等到睡著了'},
+    brake:{n:'煞車球',T:1.6,q:p=>p<.3?p*1.7:p<.72?.51+(p-.3)*.06:.535+(p-.72)*1.66,say:'等一下，我忘了什麼',hit:'煞車也沒用！',miss:'被騙了'},
+    ghost:{n:'隱形球',T:1.15,al:p=>p<.3?1:p<.42?1-(p-.3)/.12:p<.8?0:Math.min(1,(p-.8)/.12),say:'看不到我～',hit:'用心眼打到了！',miss:'球在哪裡？'},
+    clone:{n:'分身球',T:1.2,say:'猜猜哪一顆是真的',hit:'打中真的那顆！',miss:'打到空氣了'},
+    loop:{n:'雲霄飛車球',T:1.5,say:'坐好，出發囉！',hit:'下車了！',miss:'頭好暈'},
+    sneeze:{n:'噴嚏球',T:1.15,q:p=>p<.45?p*.55:.2475+(p-.45)*1.368,say:'哈…哈…哈啾！',hit:'打回去，記得戴口罩！',miss:'被噴到了',c:'#bfe58a'},
+    chick:{n:'咕咕雞球',e:'🐔',T:1.45,x:p=>Math.sin(p*15)*38*(1-p),say:'咕咕咕！',hit:'咕～～～！',miss:'雞跑掉了'},
+    banana:{n:'香蕉球',e:'🍌',T:1.15,sp:12,x:p=>Math.sin(Math.min(1,p)*Math.PI)*125,say:'吃香蕉嗎？',hit:'香蕉剝皮了！',miss:'踩到香蕉皮'},
+    giant:{n:'巨無霸球',T:1.5,big:3,say:'嘿…嘿咻！好重',hit:'地板都在震！',miss:'這麼大也沒打到'},
+    shoe:{n:'拖鞋球',T:.95,sp:16,say:'我媽的拖鞋！',hit:'拖鞋還給你媽！',miss:'被拖鞋打到'},
+    form:{n:'漏點單球',e:'📋',T:1.1,sp:3,x:p=>Math.sin(p*9)*24*(1-p),say:'這張你沒點喔～',hit:'點好了，送出！',miss:'又漏點一張'}},
+  init(){ const g=G, p=petRaw(); pgCanvas(k=>{ if(k==='down') PGR.ball.swing(); }); Object.assign(g,{hp:3,inv:0,no:0,co:0,ph:'wait',w:1.2,sw:0,base:[0,0,0],bb:toArr(p.bb),nw:0,jy:0,mo:'',tr:[],night:petWx().t});
+    const src=(s,w,h)=>{ const m=new Image(); m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `)); return m; };
+    g.mon=src(pgMonster(false),320,260); g.mon2=src(pgMonster(true),320,260); g.hd=Object.keys(PET_KIND).map(k=>PGR.bell.img({k},'joy',1)); g.my=PGR.bell.img(p,'joy',1); g.fam=petFam(p).slice(0,2).map(q=>PGR.bell.img(q,'joy')); },
+  // 小圖先畫成點陣，每一格才不用重畫一次向量圖
+  bit(m,s){ const z=Math.round(s*G.k1); if(!m.complete||!m.naturalWidth) return null; if(m._z!==z){ const c=document.createElement('canvas'); c.width=c.height=z; c.getContext('2d').drawImage(m,0,0,z,z); m._z=z; m._c=c; } return m._c; },
+  // 球場背景（不會動的部分）只畫一次
+  field(){ const g=G, H=g.H, c=document.createElement('canvas'), q=c.getContext('2d'), N=g.night, E=(x,y,a,b,f)=>{ q.fillStyle=f; q.beginPath(); q.ellipse(x,y,a,b,0,0,7); q.fill(); }, P=(f,...a)=>{ q.fillStyle=f; q.beginPath(); a.forEach(([x,y])=>q.lineTo(x,y)); q.fill(); }; c.width=g.cv.width; c.height=g.cv.height; q.scale(g.k1,g.k1);
+    const sky=q.createLinearGradient(0,0,0,H*.2); (N===2?['#0b1640','#33407f']:N===1?['#6a4c93','#ffb27a']:['#4fa8e8','#cdeeff']).forEach((x,i)=>sky.addColorStop(i,x)); q.fillStyle=sky; q.fillRect(0,0,360,H*.25);
+    if(N===2){ q.fillStyle='#fff'; for(let i=0;i<34;i++) q.fillRect((i*97)%360,(i*41)%(H*.13),1.6,1.6); E(40,30,13,13,'#fff3c4'); E(46,26,11,11,'#101c4a'); } else { E(38,34,17,17,N?'#ffd9a0':'#ffe27a'); [[120,30,1],[215,18,.7]].forEach(([x,y,s])=>{ [[0,0,18,9],[-14,3,12,7],[14,3,13,7]].forEach(([a,b,w,h])=>E(x+a*s,y+b*s,w*s,h*s,'rgba(255,255,255,.9)')); }); }
+    P('#2b4a63',[0,H*.115],[360,H*.115],[360,H*.25],[0,H*.25]); P('#35607f',[0,H*.155],[360,H*.155],[360,H*.25],[0,H*.25]); q.fillStyle='rgba(255,255,255,.14)'; q.fillRect(0,H*.115,360,2); q.fillRect(0,H*.155,360,2);
+    for(let i=0;i<18;i++) P(['#e2574c','#ffd23e','#fff','#3f8fc4'][i%4],[i*20,H*.112],[i*20+20,H*.112],[i*20+10,H*.112+10]);
+    [14,346].forEach(x=>{ q.fillStyle='#8fa3ad'; q.fillRect(x-2.5,H*.05,5,H*.1); pgBox2(q,x-15,H*.028,30,20,4,'#51656f'); for(let i=0;i<6;i++) E(x-9+(i%3)*9,H*.028+6+Math.floor(i/3)*8,3.2,3.2,'#fffbe0'); });
+    q.save(); q.beginPath(); q.rect(0,H*.245,360,H); q.clip(); q.fillStyle='#58b368'; q.fillRect(0,H*.24,360,H); for(let i=11;i>0;i--) E(180,H*.83,i*46,i*H*.064,i%2?'#6cc47a':'#58b368');   // 割草的圓弧
+    E(180,H*.6,172,H*.235,'#d9a86c'); E(180,H*.6,164,H*.225,'#e0b47c'); P(N===2?'#5fb870':'#6cc47a',[180,H*.75],[74,H*.545],[180,H*.41],[286,H*.545]); q.fillStyle='rgba(150,95,45,.25)'; for(let i=0;i<70;i++){ const a=i*2.4, r=.82+(i%7)*.025; E(180+164*r*Math.cos(a),H*.6+H*.225*r*Math.sin(a),2,1,'rgba(150,95,45,.28)'); }
+    E(180,H*.83,150,H*.095,'#d9a86c'); E(180,H*.83,143,H*.088,'#e0b47c'); E(180,H*.375,58,16,'#cf9a5c'); E(180,H*.37,54,14,'#e0b47c'); pgBox2(q,168,H*.366,24,5,2,'#fff');
+    q.strokeStyle='#fff'; q.lineWidth=3; q.beginPath(); q.moveTo(160,H*.775); q.lineTo(-8,H*.42); q.moveTo(200,H*.775); q.lineTo(368,H*.42); q.stroke(); q.lineWidth=2.5; q.strokeRect(74,H*.785,70,H*.075); q.strokeRect(216,H*.785,70,H*.075);
+    [[290,H*.545],[180,H*.405],[70,H*.545]].forEach(([x,y])=>{ P('#b9a98f',[x-11,y+2],[x,y-4],[x+11,y+2],[x,y+9]); P('#fff',[x-11,y],[x,y-6],[x+11,y],[x,y+6]); }); P('#c9bba3',[163,H*.782],[197,H*.782],[197,H*.803],[180,H*.822],[163,H*.803]); P('#fff',[163,H*.778],[197,H*.778],[197,H*.798],[180,H*.817],[163,H*.798]); q.restore();
+    const wall=q.createLinearGradient(0,H*.205,0,H*.255); wall.addColorStop(0,'#1d7f8f'); wall.addColorStop(1,'#0f5563'); q.fillStyle=wall; q.fillRect(0,H*.205,360,H*.05); q.fillStyle='#ffd23e'; q.fillRect(0,H*.203,360,4); q.fillStyle='rgba(0,0,0,.16)'; q.fillRect(0,H*.255,360,6);
+    q.textAlign='center'; q.textBaseline='middle'; q.font='bold 15px "PingFang TC","Microsoft JhengHei",sans-serif'; q.fillStyle='#fff'; q.fillText('準時點班',62,H*.233); q.fillText('安打連連',298,H*.233);
+    if(N){ q.fillStyle=N===2?'rgba(12,20,70,.26)':'rgba(255,120,60,.1)'; q.fillRect(0,H*.255,360,H); } if(N===2) [[14,250],[346,110]].forEach(([x,t])=>{ const l=q.createLinearGradient(x,H*.05,t,H*.85); l.addColorStop(0,'rgba(255,250,210,.4)'); l.addColorStop(1,'rgba(255,250,210,0)'); P(l,[x-8,H*.05],[x+8,H*.05],[t+100,H*.95],[t-100,H*.95]); });
+    g.bg=c; },
+  pitch(){ const g=G, lv=Math.min(1,g.no/30), r=Math.random(), F=Object.keys(this.FUN); let k; g.no++; const n=g.no; if(n===3) k='lunch'; else if(n<3) k='fast'; else if(r<.5){ const N=F.filter(x=>x!==g.lk&&!g.bb.includes(x)), A=N.length&&Math.random()<.6?N:F.filter(x=>x!==g.lk); k=pgPick(A); } else k=r<.6?'fast':r<.68?'slow':r<.77?'curve':r<.84?'fire':r<.92?'bad':'bomb'; g.lk=k;
+    const f=this.FUN[k], T={fast:1.05,slow:1.3,curve:1.05,fire:.72,bad:1.05,bomb:1.15}[k]; g.b={k,f,p:0,T:f?f.T*(1-lv*.22):T-lv*.28,s:Math.random()<.5?-1:1}; g.ph='fly'; g.did=0; g.miss=0; g.mo=''; g.tr=[]; g.ta=f?f.say:k==='bomb'?'這顆不要打喔，嘿嘿':k==='fire'?'火球！':pgPick(['看我的！','接招！','嘿！','這球你打不到']); g.tt=1.1; },
+  // 球的位置：x、y、大小、地上影子的 y
+  xy(p,dx){ const g=G, H=g.H, b=g.b, f=b.f, m=f&&f.q&&p<1?f.q(p):p, e=m*m*.55+m*.45, u=Math.max(0,e); let x=180, y=H*.315+H*.455*u; if(b.k==='curve') x+=b.s*Math.sin(Math.min(1,p)*Math.PI)*62; if(b.k==='bad') x+=b.s*u*88; if(f&&f.x) x+=b.s*f.x(Math.min(1,p)); if(dx) x+=dx*Math.sin(Math.min(1,p/.8)*Math.PI*.5)*70;
+    if(b.k==='loop'&&p>.25&&p<.75){ const a=(p-.25)/.5*Math.PI*4; x+=Math.sin(a)*48; y+=(Math.cos(a)-1)*30; } if(b.k==='giant') y+=Math.abs(Math.sin(p*9))*-16*(1-p); return [x,y,(5.5+u*11)*(f&&f.big||1),H*.375+H*.43*u]; },
+  spr(b,x,y,r,al){ const q=G.x, f=b.f; q.save(); q.globalAlpha=al==null?1:al; q.translate(x,y); if(f&&f.sp) q.rotate(G.t*f.sp); if(f&&f.e) pgE(f.e,0,0,r*2.5); else if(b.k==='bomb') pgE('💣',0,0,r*2.6);
+    else if(b.k==='shoe'){ q.fillStyle='#2f6fb0'; q.beginPath(); q.ellipse(0,0,r*.8,r*1.6,0,0,7); q.fill(); q.fillStyle='#7db7ea'; q.beginPath(); q.ellipse(0,0,r*.6,r*1.38,0,0,7); q.fill(); q.strokeStyle='#e2574c'; q.lineWidth=r*.3; q.beginPath(); q.moveTo(-r*.62,r*.25); q.lineTo(0,-r*.7); q.lineTo(r*.62,r*.25); q.stroke(); }
+    else { const c=q.createRadialGradient(-r*.35,-r*.4,r*.1,0,0,r); c.addColorStop(0,'#fff'); c.addColorStop(1,f&&f.c||'#d3dce0'); q.fillStyle=c; q.beginPath(); q.arc(0,0,r,0,7); q.fill(); q.strokeStyle='#7a8a92'; q.lineWidth=1.2; q.stroke(); q.rotate(G.t*9); q.strokeStyle='#e2574c'; q.lineWidth=Math.max(1.2,r*.13); q.beginPath(); q.arc(-r*1.1,0,r*.9,-.75,.75); q.stroke(); q.beginPath(); q.arc(r*1.1,0,r*.9,2.4,3.9); q.stroke();
+      if(b.k==='giant'||b.k==='brake'){ q.rotate(-G.t*9); q.fillStyle='#2b2147'; [-.32,.32].forEach(k=>{ q.beginPath(); q.arc(r*k,-r*.1,r*.11,0,7); q.fill(); }); q.beginPath(); q.arc(0,r*.2,r*.2,0,Math.PI); q.fill(); } } q.restore(); },
+  swing(){ const g=G; if(g.ph!=='fly'||g.did||g.b.p<.12) return; g.did=1; g.sw=.3; const b=g.b, H=g.H, f=b.f, e=(b.p-1)*b.T, a=Math.abs(e)/(f&&f.big?1.35:1);
+    if(b.k==='bad'){ this.out('壞球不要揮'); return; } if(b.k==='bomb'){ if(b.p>.55){ pgBoom(180,H*.74,PG_FIRE,44); pgShake(.5); g.ex=.5; g.sad=1.4; this.out('爆炸！那是炸彈'); return; } g.miss=1; pgPop('好險沒打到',180,H*.6,'#667785'); return; }
+    if(a>.17){ g.miss=1; pgPop(e<0?'太早了':'太晚了',180,H*.6,'#c0392b'); return; }
+    const [x,y,r]=this.xy(b.p); if(a>.125){ g.ph='res'; g.w=.9; g.hit={b,r,x,y,x0:x,y0:y,tx:e<0?-40:400,ty:H*.4,h:120,d:.8,t:0,n:0}; g.b=null; pgPop('界外，再來一球',180,H*.6,'#667785'); return; }
+    const n=a<.034?4:a<.064?3:a<.094?2:1, N=['','一壘安打','二壘安打','三壘安打','全壘打！'][n], R=this.run(n); g.co++; const pt=n*2+R*5+(g.co>=3?2:0)+(f?2:0); g.sc+=pt; let nw='';
+    if(f&&!g.bb.includes(b.k)){ g.bb=[...g.bb,b.k]; g.nw++; nw=`圖鑑收集 ${g.bb.length}／${Object.keys(this.FUN).length}`; if(petOK===me()) petSave({bb:g.bb}); }
+    g.hit={b,r,x,y,x0:x,y0:y,tx:Math.max(30,Math.min(330,180+e*1900+Math.random()*60-30)),ty:H*[0,.5,.4,.3,.15][n],h:[0,40,90,130,170][n],d:[0,.6,.8,.95,1.1][n],t:0,n}; g.ph='res'; g.w=n===4?2.3:1.6; g.b=null; g.jy=n===4?2.2:.9; if(n>2) g.mo='cry';
+    g.msg={s:N,s2:`${[0,32,68,96,118][n]+Math.floor(Math.random()*18)} 公尺　+${pt} 分${R?`（${R} 人回來）`:''}`,s3:f?f.hit:'',s4:nw,t:g.w}; pgBoom(x,y,f&&f.c?['#bfe58a','#fff']:b.k==='chick'?['#fff','#ffe9e0','#e2574c']:PG_GOLD,8+n*8); pgShake(n===4||f&&f.big?.35:.12); if(n===4) g.fw=[.5,.8,1.1,1.45]; },
   run(n){ const B=[1,...G.base]; let r=0; const o=[0,0,0]; for(let i=3;i>=0;i--) if(B[i]){ if(i+n>=4) r++; else o[i+n-1]=1; } G.base=o; return r; },
-  out(s){ const g=G; g.co=0; g.ph='res'; g.w=1; g.b=null; g.miss=0; g.inv=0; pgPop(s,180,g.H*.6,'#c0392b'); pgHurt(); },
-  tick(dt){ const g=G, q=g.x, H=g.H; g.sw=Math.max(0,g.sw-dt); g.inv=0;
-    if(g.ph==='fly'){ g.b.p+=dt/g.b.T; if(g.b.p>=1.2){ if(g.b.k==='壞球'&&!g.did){ g.sc+=2+this.run(1)*5; pgPop('保送 +2',180,H*.6); g.ph='res'; g.w=.8; g.b=null; } else { this.out(g.miss?'揮空，出局':'沒揮，出局'); if(g.st!=='play'||G!==g) return; } } }
-    else if((g.w-=dt)<=0){ g.hit=null; if(g.ph==='wait') this.pitch(); else { g.ph='wait'; g.w=.55; } }
-    pgClr(); q.fillStyle='#8ccf8b'; q.fillRect(-20,H*.22,400,H); q.fillStyle='#a5dca0'; for(let i=0;i<6;i+=2) q.fillRect(-20,H*(.22+i*.13),400,H*.13); pgBox(-20,H*.19,400,H*.045,2,'#13606e'); q.fillStyle='#dcb887'; q.beginPath(); q.ellipse(180,H*.33,62,17,0,0,7); q.fill(); q.beginPath(); q.ellipse(180,H*.8,170,H*.1,0,0,7); q.fill(); q.strokeStyle='#fff'; q.lineWidth=3; q.beginPath(); q.moveTo(150,H*.76); q.lineTo(-20,H*.36); q.moveTo(210,H*.76); q.lineTo(380,H*.36); q.stroke();
-    q.fillStyle='#fff'; q.beginPath(); q.moveTo(162,H*.765); q.lineTo(198,H*.765); q.lineTo(198,H*.785); q.lineTo(180,H*.803); q.lineTo(162,H*.785); q.fill();
-    if(g.mon.complete&&g.mon.naturalWidth){ const j=g.ph==='wait'?Math.sin(g.t*14)*3:0; q.drawImage(g.mon,136,H*.33-72+j,88,71.5); }
-    pgPet(105,H*.835,96,true); const a=g.sw?-2.3+(1-g.sw/.28)*3.3:-2.0; q.save(); q.translate(128,H*.835-34); q.rotate(a+1.57); q.fillStyle='#c98a4b'; q.beginPath(); q.moveTo(-3,0); q.lineTo(-8,-62); q.quadraticCurveTo(0,-72,8,-62); q.lineTo(3,0); q.fill(); q.restore();
-    const ball=(x,y,r)=>{ q.fillStyle='#fff'; q.strokeStyle='#7a8a92'; q.lineWidth=1.5; q.beginPath(); q.arc(x,y,r,0,7); q.fill(); q.stroke(); q.strokeStyle='#e2574c'; q.beginPath(); q.arc(x-r*1.1,y,r*.9,-.7,.7); q.stroke(); q.beginPath(); q.arc(x+r*1.1,y,r*.9,2.45,3.85); q.stroke(); };
-    if(g.b){ const [x,y,r]=this.xy(g.b.p); if(g.b.k==='火球') for(let i=0;i<2;i++) g.pt.push({x,y,vx:Math.random()*40-20,vy:-60,c:pgPick(PG_FIRE),t:.25,r:r*.7}); ball(x,y,r); }
-    if(g.hit){ const o=g.hit; o.t+=dt; o.x+=o.vx*dt; o.y+=o.vy*dt; o.vy+=(o.n===4?60:330)*dt; if(o.y>-30) ball(o.x,Math.max(o.y,-20),Math.max(3,15-o.t*9)); }
-    const by=H*.09; [[-1,1],[0,0],[1,1]].forEach(([dx,dy],i)=>{ const x=318-dx*18, y=by+dy*18-9; q.save(); q.translate(x,y); q.rotate(Math.PI/4); q.fillStyle=g.base[i]?'#f59b2c':'#fff'; q.strokeStyle='#0c4651'; q.lineWidth=2; q.fillRect(-8,-8,16,16); q.strokeRect(-8,-8,16,16); q.restore(); });
-    if(g.msg&&(g.msg.t-=dt)>0){ pgTxt(g.msg.s,180,H*.46,34,'#c0392b'); pgTxt(g.msg.s2,180,H*.46+34,17); } else if(g.ph==='wait'&&g.no<2) pgTxt('球到本壘板時點一下',180,H*.5,20); if(g.co>=3) pgTxt(`連續 ${g.co} 支安打`,90,by,16,'#a85800'); pgFx(dt); } },
+  out(s,s2){ const g=G; g.co=0; g.ph='res'; g.w=1.3; g.b=null; g.miss=0; g.inv=0; g.mo='ha'; g.ta=pgPick(['哈哈哈！','打不到～','再來嘛～']); g.tt=1.2; if(s2) pgPop(s2,180,g.H*.54,'#a85800'); pgPop(s,180,g.H*.6,'#c0392b'); g.say=`好笑球圖鑑 ${g.bb.length}／${Object.keys(this.FUN).length}${g.nw?`，這局新收集 ${g.nw} 種`:''}`; pgHurt(); },
+  tick(dt){ const g=G, q=g.x, H=g.H; g.sw=Math.max(0,g.sw-dt); g.inv=0; g.jy=Math.max(0,g.jy-dt); g.sad=Math.max(0,(g.sad||0)-dt); g.tt=(g.tt||0)-dt;
+    if(g.ph==='fly'){ g.b.p+=dt/g.b.T; if(g.b.p>=1.2){ const b=g.b; if(b.k==='bad'||b.k==='bomb'){ const n=b.k==='bomb'?3:2; g.sc+=n+this.run(1)*5; pgPop(b.k==='bomb'?'沒上當 +3':'保送 +2',180,H*.6); g.ph='res'; g.w=.8; g.b=null; } else { this.out(g.miss?'揮空，出局':'沒揮，出局',b.f&&b.f.miss); if(g.st!=='play'||G!==g) return; } } }
+    else if((g.w-=dt)<=0){ g.hit=null; if(g.ph==='wait') this.pitch(); else { g.ph='wait'; g.w=.6; g.mo=''; } }
+    if(g.fw) g.fw=g.fw.filter(t=>{ if(g.t-(g.f0=g.f0||g.t)<t) return true; pgBoom(50+Math.random()*260,H*(.05+Math.random()*.1),[pgPick(['#ffd23e','#ff8fab','#7fe0ff','#b9a4ff']),'#fff'],26); return false; }); if(!g.fw||!g.fw.length){ g.fw=null; g.f0=0; }
+    pgClr(); if(!g.bg||g.bg.width!==g.cv.width||g.bg.height!==g.cv.height) this.field(); q.drawImage(g.bg,-6,-6,372,H+12*H/360);
+    // 觀眾：安打會跳，全壘打跳更高
+    for(let r=0;r<2;r++) for(let i=0;i<11;i++){ const m=this.bit(g.hd[(i*5+r*7)%12],27); if(!m) continue; const w=i+r*3, up=g.jy>0?Math.abs(Math.sin(g.t*11+w))*(g.jy>1?13:7):Math.abs(Math.sin(g.t*2+w*1.7))*1.5; q.drawImage(m,i*34-(r?16:0)-2,H*(r?.158:.119)-up,27,27); }
+    q.fillStyle='#0f5563'; q.fillRect(-10,H*.203,380,3);
+    // 計分板
+    pgBox(238,6,90,44,8,'#0c2f38'); pgBox(241,9,84,38,6,'#134955'); [[302,31],[287,17],[272,31]].forEach(([x,y],i)=>{ q.save(); q.translate(x-20,y); q.rotate(Math.PI/4); q.fillStyle=g.base[i]?'#ffd23e':'rgba(255,255,255,.25)'; q.fillRect(-6,-6,12,12); q.restore(); }); q.fillStyle='#fff'; q.font='bold 12px sans-serif'; q.fillText('出局',303,18); [0,1].forEach(i=>{ q.fillStyle=3-g.hp>i?'#ff5b4a':'rgba(255,255,255,.25)'; q.beginPath(); q.arc(296+i*14,35,5,0,7); q.fill(); });
+    const sh=(x,y,w,a)=>{ q.fillStyle=`rgba(40,30,10,${a||.22})`; q.beginPath(); q.ellipse(x,y,w,w*.28,0,0,7); q.fill(); };
+    // 壘上跑者
+    [[290,H*.545],[180,H*.405],[70,H*.545]].forEach(([x,y],i)=>{ const m=g.base[i]&&this.bit(g.my,36); if(!m||i===1) return; sh(x,y,15); q.drawImage(m,x-18,y-35-Math.abs(Math.sin(g.t*5+i))*4,36,36); }); if(g.base[1]){ const m=this.bit(g.my,28); if(m){ sh(238,H*.385,11); q.drawImage(m,224,H*.385-27-Math.abs(Math.sin(g.t*5))*3,28,28); } }
+    // 漏點怪
+    { const m=g.mo==='cry'?g.mon2:g.mon, wt=g.ph==='wait', j=wt?Math.sin(g.t*14)*3:g.mo==='ha'?-Math.abs(Math.sin(g.t*16))*9:0, sq=wt&&g.w<.25?.84:g.ph==='fly'&&g.b.p<.12?1.14:1; sh(180,H*.372,38); if(m.complete&&m.naturalWidth){ q.save(); q.translate(180,H*.375+j); if(g.mo==='cry') q.rotate(Math.sin(g.t*20)*.08); q.scale(2-sq,sq); q.drawImage(m,-48,-76,96,78); q.restore(); }
+      if(g.mo==='cry') for(let i=0;i<2;i++) if(Math.random()<.35) g.pt.push({x:165+i*30,y:H*.33,vx:(i?1:-1)*(40+Math.random()*50),vy:-70,c:'#7fc8f0',t:.5,r:3}); }
+    if(g.tt>0&&g.ta){ q.font='bold 14px "PingFang TC","Microsoft JhengHei",sans-serif'; const w=q.measureText(g.ta).width+20, x=Math.min(352-w,212); pgBox(x,H*.262,w,28,13,'#fff'); q.fillStyle='#fff'; q.beginPath(); q.moveTo(x+12,H*.262+24); q.lineTo(x-4,H*.262+34); q.lineTo(x+26,H*.262+26); q.fill(); q.fillStyle='#4a3786'; q.fillText(g.ta,x+w/2,H*.262+15); }
+    // 家人在旁邊加油、打者、球棒
+    g.fam.forEach((m,i)=>{ if(m.complete&&m.naturalWidth){ const x=250+i*62, y=H*.965-(g.jy>0?Math.abs(Math.sin(g.t*10+i))*14:Math.abs(Math.sin(g.t*3+i))*3); sh(x,H*.965,20); q.drawImage(m,x-29,y-58,58,59); } });
+    sh(105,H*.845,34); if(g.sad>0&&(g.low=g.low||PGR.bell.img(petRaw(),'low')).naturalWidth){ q.drawImage(g.low,57,H*.848-95,96,98); q.fillStyle='rgba(50,45,45,.75)'; [[-18,-56,8],[14,-38,7],[10,-72,6],[-8,-22,7]].forEach(([a,b,r])=>{ q.beginPath(); q.arc(105+a,H*.848+b,r,0,7); q.fill(); }); } else pgPet(105,H*.848-(g.jy>1?Math.abs(Math.sin(g.t*9))*12:0),96,true);
+    const sp=g.sw?1-g.sw/.3:0, a=g.sw?-2.3+sp*3.4:-2+Math.sin(g.t*4)*.08; if(g.sw){ q.strokeStyle='rgba(255,255,255,.55)'; q.lineWidth=16; q.beginPath(); q.arc(128,H*.848-34,56,Math.max(-2.3,a-1.3),a); q.stroke(); } q.save(); q.translate(128,H*.848-34); q.rotate(a+1.57); const bt=q.createLinearGradient(-8,0,8,0); bt.addColorStop(0,'#e3aa67'); bt.addColorStop(1,'#a8692f'); q.fillStyle=bt; q.beginPath(); q.moveTo(-3,0); q.lineTo(-8,-62); q.quadraticCurveTo(0,-73,8,-62); q.lineTo(3,0); q.fill(); q.fillStyle='#33454d'; q.fillRect(-3.4,-15,6.8,15); q.restore();
+    // 球
+    if(g.b){ const b=g.b, p=b.p, [x,y,r,gy]=this.xy(p), al=b.f&&b.f.al?b.f.al(p):1; sh(x,gy,r*.9,.24*Math.max(.25,al)); g.tr.push([x,y,r]); g.tr=g.tr.slice(-7); if(al>.6) g.tr.forEach(([a,c,d],i)=>{ q.globalAlpha=i*.05; q.fillStyle=b.k==='fire'?'#ff7a2c':b.f&&b.f.c||'#fff'; q.beginPath(); q.arc(a,c,d*(.4+i*.08),0,7); q.fill(); }); q.globalAlpha=1;
+      if(b.k==='fire') for(let i=0;i<2;i++) g.pt.push({x,y,vx:Math.random()*40-20,vy:-60,c:pgPick(PG_FIRE),t:.25,r:r*.7}); if(b.k==='sneeze'&&p>.42&&p<.75) g.pt.push({x,y,vx:Math.random()*120-60,vy:-40,c:'#bfe58a',t:.4,r:3}); if(b.k==='chick'&&Math.random()<.2) g.pt.push({x,y,vx:Math.random()*60-30,vy:-20,c:'#fff',t:.7,r:3});
+      if(b.k==='clone'&&p<.86) [-1,1].forEach(s=>{ const [a,c,d]=this.xy(p,s); this.spr(b,a,c,d,p<.62?.95:Math.max(0,(.86-p)/.24)); }); if(al>0) this.spr(b,x,y,r,al); }
+    if(g.hit){ const o=g.hit; o.t+=dt; const u=o.t/o.d; if(u<1){ const x=o.x0+(o.tx-o.x0)*u, y=o.y0+(o.ty-o.y0)*u-Math.sin(u*Math.PI)*o.h, r=Math.max(4,o.r*(1-u*.65)); if(o.n<4) sh(x,o.y0+(o.ty-o.y0)*u+6,r*.8); if(o.n>2) g.pt.push({x,y,vx:0,vy:0,c:pgPick(PG_GOLD),t:.45,r:r*.45}); this.spr(o.b,x,y,r); } else if(!o.dn){ o.dn=1; pgBoom(o.tx,o.ty,o.n===4?[...PG_GOLD,'#ff8fab','#7fe0ff']:['#e8cfa4','#fff'],o.n===4?34:8); } }
+    if(g.ex>0){ g.ex-=dt; pgE('💥',170,H*.74,170-g.ex*140); }
+    if(g.msg&&(g.msg.t-=dt)>0){ const M=g.msg; if(M.s3) pgTxt(M.s3,180,H*.46-32,20,'#4a3786'); pgTxt(M.s,180,H*.46,M.s==='全壘打！'?40+Math.sin(g.t*12)*3:32,'#c0392b'); pgTxt(M.s2,180,H*.46+33,17); if(M.s4) pgTxt(M.s4,180,H*.46+58,17,'#a85800'); } else if(g.ph==='wait'&&g.no<2) pgTxt('球到本壘板時點一下',180,H*.5,20); if(g.co>=3) pgTxt(`連續 ${g.co} 支安打`,120,H*.075,17,'#a85800'); pgFx(dt); } },
 // 翻牌：一關一關變多，連續配對加倍，星星偷看、時鐘加時間
 memo:{
   LV:[[6,3],[12,3],[16,4],[20,4]],
