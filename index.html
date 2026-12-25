@@ -645,19 +645,7 @@ body.fest header.top h1 .fi svg.tybowl{vertical-align:-3px}
 .pgmm .bk{background:var(--navy);color:#fff;font-size:26px;font-weight:700}.pgmm .fr{background:#fff;border:2px solid #c4dade;transform:rotateY(180deg)}
 .pgmm .fr b{font-size:34px;line-height:1.2}.pgmm .fr em{font-style:normal;font-weight:700;font-size:15px}.pgmm .ok .fr{background:var(--okbg);border-color:var(--ok)}.pgmm .no .fr{background:var(--badbg);border-color:var(--bad)}
 .pgmm button.sw .bk{background:#e8912d}
-.pgrw{height:100%;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:8px;background:rgba(242,246,247,.94);overflow:auto}
-.pgrp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pgrp>div{display:grid;grid-template-columns:34px 1fr;column-gap:5px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 5px;line-height:1.25}
-.pgrp i{grid-row:1/3;height:34px}.pgrp b{font-size:13.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--c)}.pgrp span{font-size:13px;font-weight:700;white-space:nowrap}.pgrp .on{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}.pgrp .out{opacity:.45}
-.pgrb{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:3px;width:min(100%,calc(100vh - 225px));aspect-ratio:1;margin:0 auto}
-.pgrt{position:relative;background:#fff;border:2px solid #c4dade;border-radius:9px;text-align:center;line-height:1.2;padding-top:4px;min-width:0;min-height:0}.pgrt.ow{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,#fff)}
-.pgrt b{display:block;font-size:12.5px;white-space:nowrap}.pgrt small{font-size:11.5px;color:var(--mut)}.pgrt u{display:inline-block;width:9px;height:9px;margin:0 1px;background:var(--c);clip-path:polygon(50% 0,100% 45%,100% 100%,0 100%,0 45%)}
-.pgrt s{position:absolute;right:-3px;top:-5px;text-decoration:none;font-size:17px}.pgrt span{position:absolute;left:0;right:0;bottom:-3px;display:flex;justify-content:center}.pgrt span i{width:30px;height:31px;margin:0 -5px;filter:drop-shadow(0 0 1.5px var(--c)) drop-shadow(0 0 1.5px var(--c))}
-.pgrc{grid-area:2/2/6/6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px;text-align:center}.pgrc p{margin:0;font-size:15.5px;font-weight:700;color:var(--navy-dark);line-height:1.4}
-.pgrd{height:46px}.pgrd em{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:46px;height:46px;background:#fff;border:2px solid var(--navy);border-radius:10px;padding:5px}
-.pgrd em i{width:8px;height:8px;border-radius:50%;background:#1f2d3d;margin:auto}.pgrd .d1 i{grid-area:2/2;background:#e2574c;width:12px;height:12px}
-.pgrd .d2 i:nth-child(1),.pgrd .d3 i:nth-child(1),.pgrd .d4 i:nth-child(1),.pgrd .d5 i:nth-child(1),.pgrd .d6 i:nth-child(1){grid-area:1/1}.pgrd .d2 i:nth-child(2),.pgrd .d3 i:nth-child(2),.pgrd .d4 i:nth-child(2),.pgrd .d5 i:nth-child(2),.pgrd .d6 i:nth-child(2){grid-area:3/3}.pgrd .d3 i:nth-child(3),.pgrd .d5 i:nth-child(5){grid-area:2/2}.pgrd .d4 i:nth-child(3),.pgrd .d5 i:nth-child(3),.pgrd .d6 i:nth-child(3){grid-area:1/3}.pgrd .d4 i:nth-child(4),.pgrd .d5 i:nth-child(4),.pgrd .d6 i:nth-child(4){grid-area:3/1}.pgrd .d6 i:nth-child(5){grid-area:2/1}.pgrd .d6 i:nth-child(6){grid-area:2/3}
-.pgrn{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;min-height:42px}.pgrn .btn{font-size:15px;padding:8px 12px;border-radius:12px}.pgrn.mn{gap:5px}.pgrn.mn .btn{padding:7px 0;min-width:44px}.pgrn.mn .btn.outline{min-width:90px}
-.pgrk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pgrk>*{min-height:74px;border:2px solid #e8c983;background:#fff8e6;border-radius:11px;padding:5px 3px;color:var(--txt);line-height:1.25;text-align:center}.pgrk>div{border:2px dashed #cbd8dc;background:none}.pgrk button:disabled{opacity:.6}.pgrk b{display:block;font-size:14px}.pgrk small{font-size:11.5px}
+.pgsk{position:absolute;left:10px;top:8px;z-index:2;border-radius:999px;padding:5px 12px;background:#e8912d;border-color:#e8912d}
 /* 走來走去 */
 .pstrip,.pstage,.proom,.pzoom{isolation:isolate}   /* 寵物的前後順序只在自己的框裡算，不要浮到別的畫面上 */
 .pwk{position:absolute;pointer-events:none;transform:translateX(-50%)}
@@ -829,7 +817,7 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.44.0';
+const VERSION='3.45.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3081,21 +3069,21 @@ function petAct(a,ds){
   else if(a==='pet-pat'){ if(now-(+p.pt||0)>=60*60e3) petDo({pt:now,m:s.m+8},1,'pat',petCute()); else petFx('pat',petCute()); }
 }
 
-// ---------- 寵物小遊戲（2026-12-25 主任：下樓梯、接零食、推床衝刺、按鈴、打棒球、翻牌、記憶挑戰、寵物大亨、打魔王、三班接力）----------
+// ---------- 寵物小遊戲（2026-12-25 主任：下樓梯、接零食、推床衝刺、按鈴、打棒球、翻牌、記憶挑戰、寵物合體、打魔王、三班接力）----------
 // 雲端 petg/：top/<週一日期>/<遊戲>/<名字>＝這週最高分；run/<日期>/<班>/<名字>＝推床衝刺的公尺數；boss/<月>/<名字>/<日班>＝準時點班打魔王一下。
 // 每人只寫自己的那一格，不會互相蓋掉。畫面只列前三名、魔王只顯示全科進度，不列出誰沒點班。
 // 這一班的單子還沒點完不能玩；點數每天只算前 3 局、比準時點班少（不要本末倒置）。全程無聲，離開畫面自動暫停。
 const PG_PT=2, PG_FREE=3, PG_BOSS=30, PG_HPD=8, PG_FROM='2026-12-26', PG_RUN=2000, PG_CAP=3000;   // PG_HPD＝魔王每天的血量（準時點班一人一班打一下）；PG_RUN＝三班接力每天的目標（公尺）
-const PG={stair:{n:'下樓梯',e:'🐾',u:'分',d:'按住畫面左邊或右邊往下走，越深越快。碰到天花板或尖刺少一顆心，掉到底就結束。',t:['橘色會彈、黃色會滑、灰色會動','咖啡色有裂痕：站一下就垮','餅乾 +3，盾牌可以擋一次','每 20 層 +10 分，補一顆心']},
+const PG={stair:{n:'下樓梯',e:'🐾',u:'分',d:'按住畫面左邊或右邊往下走，越深越快。一次只能下一階，踩空會摔傷。碰到天花板或尖刺也少一顆心，掉到底就結束。',t:['橘色會彈、黃色會滑、灰色會動','咖啡色有裂痕：站一下就垮','餅乾 +3，盾牌可以擋一次','每 20 層 +10 分，補一顆心']},
   snack:{n:'接零食',e:'🍪',u:'分',d:'手指左右滑，接住掉下來的零食。45 秒。',t:['連接 15 個：零食大放送，分數加倍','星星 +5、時鐘 +5 秒、磁鐵會吸零食','針頭 −3，連接也會中斷']},
   run:{n:'推床衝刺',e:'🛏️',u:'公尺',d:'點一下跳，在空中再點一下可以二段跳。有三顆心。',t:['盾牌擋一次，火箭可以撞飛障礙','餅乾 +3 公尺','距離會算進今天的三班接力']},
   bell:{n:'按鈴快手',e:'🔔',u:'分',d:'鈴亮了就點，越來越快。45 秒，有三顆心。',t:['紫色是兩床一起叫，兩床都按到多 +4','綠色炸彈不要按，按了會爆炸，少一顆心','連按 8 下分數 ×2，20 下 ×3']},
   ball:{n:'打棒球',e:'⚾',u:'分',d:'漏點怪投球，球到本壘板時點一下揮棒。三個出局就結束。',t:['越準打越遠，最準的是全壘打','球往旁邊偏是壞球，不要揮，會保送','壘上有人時，回來一人多 +5']},
   memo:{n:'翻牌配對',e:'🃏',u:'分',d:'把圖片和名稱配成一對，過關加時間。從 60 秒開始。',t:['連續配對，分數最多 ×5','配到星星可以偷看，配到時鐘 +10 秒','第 4 關起，翻錯太多牌會換位置']},
   miss:{n:'記憶挑戰',e:'👀',u:'分',d:'記住畫面上的東西，再找出少了或多了哪一樣。有三顆心。',t:['越後面東西越多、時間越短','4 秒內答對 +2 分']},
-  rich:{n:'寵物大亨',e:'🎲',u:'元',d:'擲骰子繞急診一圈，買地、蓋房、收過路費。跟兩隻電腦寵物比 12 回合。',t:['同一邊的地都買到，過路費 ×1.5','輪到你時可以先用一張卡片','遊戲裡的錢只在這一局用']}};
+  merge:{n:'寵物合體',e:'🐼',u:'分',d:'手指左右移動，放開就丟下去。兩隻一樣的碰在一起，會變成更大的一隻。',t:['連續合體，分數最多 ×5','快滿的時候可以搖一搖，每局兩次','超過紅線太久就結束','不限時間，有事隨時放下']}};
 const PG_THINGS=[['🩺','聽診器'],['💉','空針'],['😷','口罩'],['🧤','無菌手套'],['🔋','備用電池'],['🔦','手電筒'],['🌡️','溫度計'],['🩸','血糖機'],['🧯','滅火器'],['🦽','輪椅'],['🧊','冰枕'],['🧴','乾洗手'],['⚖️','磅秤'],['🛏️','病床'],['🔑','鑰匙'],['📢','大聲公'],['🦺','背心'],['📱','手機'],['🔌','延長線'],['🥽','護目鏡']];
-const pgKey=k=>k+'2';   // 改玩法、難度時加一號：排行榜和個人紀錄重新算
+const pgKey=k=>k+(k==='stair'?3:2);   // 改玩法、難度時加一號：排行榜和個人紀錄重新算
 const pgWeek=()=>{ const t=ymd(new Date()); return addDays(t,-((parseD(t).getDay()+6)%7)); };
 const pgShuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const pgPick=a=>a[Math.floor(Math.random()*a.length)];
@@ -3184,22 +3172,22 @@ const PGR={
 stair:{
   init(){ pgCanvas((k,x)=>{ G.dir=k==='up'?0:x<180?-1:1; }); Object.assign(G,{hp:3,inv:0,sh:0,L:[],px:180,py:G.H*.35,vy:0,fl:0,bo:0,pass:0,zone:0});
     let y=G.H*.45; G.L.push({x:130,y,w:100,t:'n',i:0}); while(y<G.H+90) y=this.add(y); },
-  // 每一排都有一個站得住的（一定走得到）；尖刺是另外多放的，不會擋死路
-  add(y0){ const L=G.L, a=L.filter(o=>o.t!=='x').pop(), i=a.i+1, hard=Math.min(1,i/60), w=90-hard*30+Math.random()*14, c=Math.max(w/2+4,Math.min(356-w/2,a.x+a.w/2+(Math.random()<.5?-1:1)*(40+Math.random()*(85+hard*20)))), r=Math.random(), y=y0+84;
-    const t=i<3?'n':r<.38-hard*.16?'n':r<.52?'b':r<.68?'s':r<.84?'m':'c', o={x:c-w/2,y,w,t,i,d:Math.random()<.5?-1:1}; const z=Math.random(); if(z<.2) o.s='k'; else if(z<.235&&i>8) o.s='h';
-    if(i>5&&Math.random()<.28+hard*.4&&t!=='m'){ const sw=52+Math.random()*18, left=o.x-8, right=360-o.x-o.w-8; if(Math.max(left,right)>sw+6){ const x=right>left?o.x+o.w+8+Math.random()*(right-sw-6):Math.random()*(left-sw-6)+3; L.push({x,y,w:sw,t:'x',i}); } }
+  // 下一階一定跟這一階錯開（中間有空隙），要往對的方向走才接得到；gap 是跳得到的距離
+  add(y0){ const L=G.L, a=L.filter(o=>o.t!=='x').pop(), i=a.i+1, hard=Math.min(1,i/60), w=86-hard*26+Math.random()*14, gap=8+Math.random()*(22+hard*24), y=y0+84, lf=a.x-gap-w>=4, rt=a.x+a.w+gap+w<=356, left=lf&&rt?Math.random()<.5:lf, x=Math.max(4,Math.min(356-w,left?a.x-gap-w:a.x+a.w+gap)), r=Math.random();
+    const t=i<3?'n':r<.4-hard*.18?'n':r<.52?'b':r<.68?'s':r<.84?'m':'c', o={x,y,w,t,i,x1:x,d:Math.random()<.5?-1:1}; const z=Math.random(); if(z<.2) o.s='k'; else if(z<.225&&i>8) o.s='h';
+    if(i>4&&Math.random()<.4+hard*.45&&t!=='m'){ const sw=54+Math.random()*24, lr=x-10, rr=360-x-w-10, m=left?rr:lr; if(m>sw+4){ const px=left?Math.min(356-sw,Math.max(x+w+10,a.x+a.w-10)):Math.max(4,Math.min(x-10-sw,a.x+10-sw)); L.push({x:px,y,w:sw,t:'x',i}); } }   // 尖刺放在走錯邊的那一側
     L.push(o); return y; },
-  tick(dt){ const g=G, v=Math.min(165,82+g.fl*1.5), cam=Math.max(0,g.py-g.H*.6)*Math.min(1,3.5*dt); g.py-=cam; g.L.forEach(a=>{ a.y-=cam; }); const old=g.py; g.inv=Math.max(0,g.inv-dt); g.pass=Math.max(0,g.pass-dt);
-    g.L.forEach(a=>{ a.oy=a.y; a.y-=v*dt; if(a.t==='m'){ a.x+=a.d*(45+g.fl*.5)*dt; if(a.x<4||a.x+a.w>356){ a.d=a.x<4?1:-1; a.x=Math.max(4,Math.min(356-a.w,a.x)); } } if(a.br) a.br-=dt; });
+  tick(dt){ const g=G, v=Math.min(165,82+g.fl*1.5), cam=Math.min(120*dt,Math.max(0,g.py-g.H*.62)*3.5*dt); g.py-=cam; g.L.forEach(a=>{ a.y-=cam; }); const old=g.py; g.inv=Math.max(0,g.inv-dt); g.pass=Math.max(0,g.pass-dt);
+    g.L.forEach(a=>{ a.oy=a.y; a.y-=v*dt; if(a.t==='m'){ a.x+=a.d*(45+g.fl*.5)*dt; const lo=Math.max(4,a.x1-26), hi=Math.min(356-a.w,a.x1+26); if(a.x<lo||a.x>hi){ a.d=a.x<lo?1:-1; a.x=Math.max(lo,Math.min(hi,a.x)); } } if(a.br) a.br-=dt; });
     g.L=g.L.filter(a=>a.y>-20&&!(a.br<=0)); while(g.L[g.L.length-1].y<g.H+20) this.add(g.L[g.L.length-1].y);
-    g.px+=g.dir*215*dt; if(g.dir) g.fc=g.dir; g.vy=Math.min(450,g.vy+1000*dt); g.py+=g.vy*dt;
-    if(g.vy>=0&&!g.pass) for(const a of g.L){ if(old<=a.oy+1&&g.py>=a.y&&g.px>a.x-8&&g.px<a.x+a.w+8){ g.py=a.y; g.vy=0; if(a.i>g.fl) g.fl=a.i;
+    g.px+=g.dir*215*dt; if(g.dir) g.fc=g.dir; g.vy=Math.min(640,g.vy+1000*dt); g.py+=g.vy*dt;
+    if(g.vy>=0&&!g.pass) for(const a of g.L){ if(old<=a.oy+1&&g.py>=a.y&&g.px>a.x-8&&g.px<a.x+a.w+8){ g.py=a.y; g.vy=0; const sk=a.i-(g.on==null?a.i:g.on); g.on=a.i; if(sk>1&&a.t!=='x'&&g.inv<=0){ pgPop('摔傷了',g.px,a.y-55,'#c0392b'); pgBoom(g.px,a.y,['#fff','#e2574c'],10); if(pgHurt()) return; } if(a.i>g.fl) g.fl=a.i;
       if(a.t==='x'){ if(g.inv<=0){ pgBoom(g.px,a.y,['#e2574c','#ff9d94'],10); if(pgHurt()) return; } g.vy=-230; g.pass=.2; }
       else if(a.t==='b'){ g.vy=-385; a.sq=.2; } else if(a.t==='s') g.px+=a.d*(75+g.fl*.6)*dt; else if(a.t==='m') g.px+=a.d*(45+g.fl*.5)*dt; else if(a.t==='c'&&!a.br) a.br=.55; break; } }
     g.L.forEach(a=>{ if(a.s&&Math.abs(g.px-a.x-a.w/2)<27&&g.py<=a.y+2&&g.py>a.y-46){ if(a.s==='h'){ g.sh=1; pgPop('防護罩',g.px,a.y-50,'#2b78ab'); } else { g.bo+=3; pgPop('+3',g.px,a.y-50); } a.s=''; pgBoom(a.x+a.w/2,a.y-15,PG_GOLD,7); } });
     const z=Math.floor(g.fl/20); if(z>g.zone){ g.zone=z; g.bo+=10; if(g.hp<3) g.hp++; g.big=1.5; }
     g.px=Math.max(18,Math.min(342,g.px)); g.sc=g.fl+g.bo;
-    if(g.py<62&&g.inv<=0){ if(pgHurt()) return; g.py=Math.max(g.py,62); g.vy=170; g.pass=.3; }
+    if(g.py<62&&g.inv<=0){ if(pgHurt()) return; g.py=Math.max(g.py,62); g.vy=170; g.pass=.3; g.on=null; }
     if(g.py>g.H+45){ g.say=`往下走了 ${g.fl} 層`; pgEnd(); return; }
     pgClr(); const q=g.x; if(g.zone){ q.fillStyle=`rgba(20,30,70,${Math.min(.5,g.zone*.14)})`; q.fillRect(-20,-20,400,g.H+40); } q.fillStyle='#c0392b'; for(let x=0;x<360;x+=20){ q.beginPath(); q.moveTo(x,0); q.lineTo(x+20,0); q.lineTo(x+10,14); q.fill(); }
     g.L.forEach(a=>{ const {w}=a; let {x,y}=a;
@@ -3294,48 +3282,31 @@ miss:{
   pick(i){ const g=G; if(g.ph!=='ask') return; const r=g.O[i]===g.gone, fast=g.w/g.wt>.5; g.ph='done'; if(r){ g.sc+=fast?2:1; g.r++; } else g.hp--; this.draw(i); g.w=r?.6:1.5; },
   tick(dt){ const g=G; g.w-=dt; const e=$('pg-w'); if(e&&g.ph!=='done') e.style.width=Math.max(0,g.w/g.wt*100)+'%';
     if(g.w>0) return; if(g.ph==='see'){ g.ph='ask'; g.w=g.wt=8; g.R=pgShuf(g.more?[...g.S,g.gone]:g.S.filter(t=>t!==g.gone)); this.draw(); } else if(g.ph==='ask'){ g.hp--; g.ph='done'; this.draw(-1); g.w=1.5; } else if(g.hp<=0){ g.say=`過了 ${g.r} 關`; pgEnd(); } else this.next(); } },
-// 寵物大亨：擲骰子繞急診一圈，買地、蓋房、收租、用卡片。遊戲裡的錢只在這一局用，跟點數無關
-rich:{
-  RD:12, C:['#e07b39','#3f8fc4','#8d74d6'],
-  T:[['s','起點'],['l','停車場',100],['q','驚喜'],['l','等候區',120],['l','美食街',140],['r','休息室'],['l','檢傷區',160],['k','卡片'],['l','診間',180],['l','兒科',200],['k','福利社'],['l','護理站',220],['q','驚喜'],['l','留觀區',240],['l','縫合室',260],['j','加班'],['l','放射室',280],['k','卡片'],['l','隔離室',300],['l','急救區',320]],
-  K:{dice:['指定骰','自己選要走幾步'],free:['免租券','下次踩到別人的地不用付錢'],wall:['路障','放在前面 3 格，走過的人都會停下來'],even:['平分卡','三個人的現金平均分'],boom:['拆屋卡','拆掉對手最貴的一層房子']},
-  init(){ const p=petRaw(), O=pgShuf(Object.keys(PET_KIND).filter(k=>k!==p.k)).slice(0,2); Object.assign(G,{rd:1,tn:0,own:{},lv:{},wall:{},ph:'',P:[{q:p,nm:p.nm,c:1200,at:0,k:['dice','wall'],me:1},{q:{k:O[0]},nm:PET_KIND[O[0]].n,c:1200,at:0,k:['free']},{q:{k:O[1]},nm:PET_KIND[O[1]].n,c:1200,at:0,k:['wall']}]});
-    G.P.forEach((o,i)=>{ o.i=i; o.v=petSvg(o.q,{icon:1,mood:'joy'}); }); this.turn(); },
-  xy:i=>i<=5?[6,6-i]:i<=10?[11-i,1]:i<=15?[1,i-9]:[i-14,6],
-  worth(o){ return o.c+Object.keys(G.own).reduce((a,i)=>G.own[i]===o.i?a+this.T[i][2]*(1+(G.lv[i]||0)*.5):a,0); },
-  row(i){ const s=Math.floor(i/5); return this.T.map((t,j)=>j).filter(j=>this.T[j][0]==='l'&&Math.floor(j/5)===s); },
-  rent(i){ const o=G.own[i], all=this.row(i).every(j=>G.own[j]===o); return Math.round(this.T[i][2]*[.3,.8,1.5,2.4][G.lv[i]||0]*(all?1.5:1)*(G.P[o].luck?2:1)*(G.rd>8?1.5:1)/10)*10; },
-  on(t,fn){ G.wq={t,fn}; }, cur(){ return G.P[G.tn]; },
-  say(s,b){ G.m=s; G.bt=b||[]; this.draw(); },
-  turn(){ const g=G, o=this.cur(); g.used=0; if(o.out){ this.end(); return; } if(o.rest){ o.rest--; this.say(`${o.nm}還在加班，暫停一回`); this.on(1.1,()=>this.end()); return; }
-    if(o.me){ this.menu(); return; } this.say(`換${o.nm}`); this.on(.7,()=>{ const k=o.k.find(x=>x==='even'?o.c<g.P[0].c*.6:x==='boom'?Object.keys(g.lv).some(i=>g.lv[i]&&g.own[i]!==o.i):x==='wall'?Math.random()<.4:x==='dice'); if(k&&Math.random()<.65){ if(k==='dice'){ o.k.splice(o.k.indexOf('dice'),1); this.go(this.best(o)); return; } this.use(o,k); this.on(1.3,()=>this.roll()); } else this.roll(); }); },
-  best(o){ let b=1, s=-1e9; for(let n=1;n<=6;n++){ const i=(o.at+n)%20, t=this.T[i], w=t[0]==='l'?(g=>g==null?(o.c>t[2]?t[2]:0):g===o.i?150:-this.rent(i))(G.own[i]):t[0]==='j'?-200:60; if(w>s){ s=w; b=n; } } return b; },
-  menu(){ const o=this.cur(); G.ph='menu'; this.say(o.k.length&&!G.used?'輪到你！擲骰子，或先用一張卡片':'輪到你！',[[0,'🎲 擲骰子']]); },
-  roll(){ const n=1+Math.floor(Math.random()*6); G.ph='roll'; let k=0; const f=()=>{ G.dn=k<7?1+Math.floor(Math.random()*6):n; this.say(`${this.cur().nm}擲骰子`); if(k++<7) this.on(.07,f); else this.on(.45,()=>this.go(n)); }; f(); },
-  go(n){ const g=G, o=this.cur(); g.ph='go'; g.dn=n; const f=()=>{ if(!n){ this.land(); return; } n--; o.at=(o.at+1)%20; if(o.at===0){ o.c+=200; g.pass=1; } this.say(`${o.nm}往前走${g.pass&&o.at<6?'，經過起點 +200':''}`); if(g.wall[o.at]&&n>=0){ delete g.wall[o.at]; this.say(`${o.nm}被路障擋住了！`); this.on(.9,()=>this.land()); return; } this.on(.19,f); }; g.pass=0; f(); },
-  land(){ const g=G, o=this.cur(), i=o.at, t=this.T[i], nx=(s,w)=>{ this.say(s); this.on(w||1.3,()=>this.end()); };
-    if(t[0]==='l'){ const w=g.own[i], up=t[2]*.5;
-      if(w==null){ if(o.c<t[2]) nx(`${t[1]}要 ${t[2]} 元，${o.nm}錢不夠`); else if(o.me){ g.ph='buy'; this.say(`${t[1]}還沒有人買，要買嗎？<br>過路費 ${Math.round(t[2]*.03)*10} 元起`,[[1,`買下來 ${t[2]} 元`],[2,'不買']]); } else if(o.c>t[2]+120){ o.c-=t[2]; g.own[i]=o.i; nx(`${o.nm}買下${t[1]}`); } else nx(`${o.nm}想一想，沒有買`); }
-      else if(w===o.i){ const l=g.lv[i]||0; if(l>=3) nx(`${t[1]}已經蓋到最高了`); else if(o.c<up) nx('錢不夠蓋房子'); else if(o.me){ g.ph='up'; this.say(`${t[1]}是你的，要加蓋第 ${l+1} 層嗎？`,[[1,`加蓋 ${up} 元`],[2,'不用']]); } else if(o.c>up+150){ o.c-=up; g.lv[i]=l+1; nx(`${o.nm}在${t[1]}加蓋一層`); } else nx(`${o.nm}回自己的${t[1]}休息`); }
-      else if(g.P[w].out) nx('這塊地沒有人收錢'); else if(o.k.includes('free')){ o.k.splice(o.k.indexOf('free'),1); nx(`${o.nm}用了免租券，不用付錢`); }
-      else { const r=this.rent(i), p=this.pay(o,r); g.P[w].c+=p; if(g.P[w].me) g.gd=1; nx(`${o.nm}付給${g.P[w].nm} ${p} 元過路費${o.out?'，破產了！':''}`,1.6); } return; }
-    if(t[0]==='q'){ const E=[['撿到零食券 +150 元',()=>{ o.c+=150; }],['請大家喝飲料 −100 元',()=>{ this.pay(o,100); }],['被病人稱讚 +200 元',()=>{ o.c+=200; }],['手機掉了 −120 元',()=>{ this.pay(o,120); }],['幸運星上身，收租加倍 3 回',()=>{ o.luck=4; }],['大家慶祝你，每人給你 80 元',()=>{ g.P.forEach(x=>{ if(x!==o&&!x.out) o.c+=this.pay(x,80); }); }],['搭上救護車，直達起點 +200 元',()=>{ o.at=0; o.c+=200; }],['免費加蓋一層房子',()=>{ const L=Object.keys(g.own).filter(j=>g.own[j]===o.i&&(g.lv[j]||0)<3); if(L.length){ const j=pgPick(L); g.lv[j]=(g.lv[j]||0)+1; } else o.c+=100; }]], e=pgPick(E); e[1](); nx(`驚喜！${o.nm}：${e[0]}`,1.7); return; }
-    if(t[0]==='k'){ if(o.k.length>=4) nx('卡片已經滿了'); else { const k=pgPick(Object.keys(this.K)); o.k.push(k); nx(`${o.nm}拿到「${this.K[k][0]}」<br>${o.me?this.K[k][1]:''}`,1.6); } return; }
-    if(t[0]==='j'){ o.rest=1; nx(`${o.nm}被留下來加班，下一回暫停`); return; } if(t[0]==='r'){ o.c+=50; nx(`${o.nm}喝口水休息一下 +50 元`); return; } nx(`${o.nm}回到起點`); },
-  // 付不出來：先半價賣掉最便宜的地，還是不夠就破產
-  pay(o,n){ while(o.c<n){ const L=Object.keys(G.own).filter(i=>G.own[i]===o.i).sort((a,b)=>this.T[a][2]-this.T[b][2]); if(!L.length) break; const i=L[0]; o.c+=Math.round(this.T[i][2]*(1+(G.lv[i]||0)*.5)/2); delete G.own[i]; delete G.lv[i]; } const p=Math.min(o.c,n); o.c-=p; if(p<n) o.out=1; return p; },
-  use(o,k){ const g=G; o.k.splice(o.k.indexOf(k),1); g.used=1; let s=''; if(k==='wall'){ g.wall[(o.at+3)%20]=1; s=`在${this.T[(o.at+3)%20][1]}放了路障`; } else if(k==='even'){ const L=g.P.filter(x=>!x.out), a=Math.floor(L.reduce((x,y)=>x+y.c,0)/L.length); L.forEach(x=>{ x.c=a; }); s=`用平分卡，每個人都變成 ${a} 元`; }
-    else if(k==='boom'){ const L=Object.keys(g.lv).filter(i=>g.lv[i]&&g.own[i]!==o.i).sort((a,b)=>this.T[b][2]-this.T[a][2]); if(L.length){ g.lv[L[0]]--; s=`拆掉${this.T[L[0]][1]}一層房子`; } else s='沒有房子可以拆'; } this.say(o.nm+s); },
-  pick(i){ const g=G, o=this.cur(); if(!o.me||g.wq) return; if(g.ph==='menu'){ if(i===0){ this.roll(); return; } if(i>=10&&i<14&&!g.used){ const k=o.k[i-10]; if(!k) return; if(k==='free'){ toast('踩到別人的地會自動使用'); return; } if(k==='boom'&&!Object.keys(g.lv).some(j=>g.lv[j]&&g.own[j]!==0)){ toast('對手還沒有房子'); return; } if(k==='dice'){ g.ph='dice'; this.say('要走幾步？',[1,2,3,4,5,6].map(n=>[20+n,String(n)]).concat([[30,'先不用']])); return; } this.use(o,k); g.ph='x'; this.on(1.2,()=>this.menu()); } return; }
-    if(g.ph==='dice'){ if(i===30) this.menu(); else if(i>20&&i<27){ o.k.splice(o.k.indexOf('dice'),1); this.go(i-20); } return; }
-    if(g.ph==='buy'||g.ph==='up'){ const t=this.T[o.at], buy=g.ph==='buy'; if(i!==1&&i!==2) return; g.ph='x'; if(i===1){ o.c-=buy?t[2]:t[2]*.5; if(buy) g.own[o.at]=o.i; else g.lv[o.at]=(g.lv[o.at]||0)+1; const all=buy&&this.row(o.at).every(j=>g.own[j]===o.i); this.say(all?`整條街都是你的！過路費 ×1.5`:buy?`${t[1]}是你的了！`:`${t[1]}加蓋到第 ${g.lv[o.at]} 層`); this.on(1,()=>this.end()); } else this.end(); } },
-  end(){ const g=G, o=this.cur(); if(o.luck) o.luck--; g.ph='x'; g.dn=0; if(g.P[0].out||g.P.filter(x=>!x.out).length<2){ this.over(); return; } g.tn++; if(g.tn>2){ g.tn=0; g.rd++; if(g.rd>this.RD){ this.over(); return; } if(g.rd===9){ this.say('最後 4 回合，過路費 ×1.5！'); this.on(1.4,()=>this.turn()); return; } } this.turn(); },
-  over(){ const g=G, W=g.P.map(o=>({o,w:o.out?0:this.worth(o)})).sort((a,b)=>b.w-a.w), r=W.findIndex(x=>x.o.me)+1; g.rd=Math.min(g.rd,this.RD); g.sc=g.P[0].out?0:this.worth(g.P[0]); g.say=g.P[0].out?'破產了，下次再來！':`第 ${r} 名！${W.map(x=>`${esc(x.o.nm)} ${x.w}`).join('、')}`; pgEnd(); },
-  tick(dt){ const g=G; g.sc=Math.max(0,this.worth(g.P[0])); g.hud=`${Math.min(g.rd,this.RD)}／${this.RD} 回`; const w=g.wq; if(w&&(w.t-=dt)<=0){ g.wq=null; w.fn(); } },
-  draw(){ const g=G, I={s:'🚩',q:'❓',k:'🎴',r:'☕',j:'⏳'}, me=g.P[0]; $('pg-c').innerHTML=`<div class="pgrw"><div class="pgrp">${g.P.map((o,i)=>`<div class="${g.tn===i?'on':''}${o.out?' out':''}" style="--c:${this.C[i]}"><i>${o.v}</i><b>${esc(o.nm)}</b><span>${o.out?'破產':o.c+' 元'}${o.luck?' ⭐':''}</span></div>`).join('')}</div>
-    <div class="pgrb">${this.T.map((t,i)=>{ const [r,c]=this.xy(i), w=g.own[i], at=g.P.filter(o=>o.at===i&&!o.out); return `<div class="pgrt${w!=null?' ow':''}" style="grid-area:${r}/${c};${w!=null?`--c:${this.C[w]}`:''}"><b>${t[0]==='l'?t[1]:I[t[0]]}</b><small>${t[0]==='l'?(w==null?t[2]:g.lv[i]?'<u></u>'.repeat(g.lv[i]):'已買'):t[1]}</small>${g.wall[i]?'<s>🚧</s>':''}${at.length?`<span>${at.map(o=>`<i style="--c:${this.C[o.i]}">${o.v}</i>`).join('')}</span>`:''}</div>`; }).join('')}
-    <div class="pgrc"><div class="pgrd">${g.dn?`<em class="d${g.dn}">${'<i></i>'.repeat(g.dn)}</em>`:''}</div><p>${g.m.replace(/<(?!br>)/g,'&lt;')}</p><div class="pgrn${g.bt.length>3?' mn':''}">${g.bt.map(([i,l])=>`<button class="btn${i===2||i===30?' outline':''}" data-act="pg-a" data-i="${i}">${l}</button>`).join('')}</div></div></div>
-    <div class="pgrk">${[0,1,2,3].map(j=>{ const k=me.k[j]; return k?`<button data-act="pg-a" data-i="${10+j}"${g.ph==='menu'&&!g.used?'':' disabled'}><b>${this.K[k][0]}</b><small>${this.K[k][1]}</small></button>`:'<div></div>'; }).join('')}</div></div>`; } }
+// 寵物合體：把寵物丟進箱子，兩隻一樣的碰在一起會變成更大的一隻；滿過紅線就結束。不限時，隨時可以放下
+merge:{
+  R:[15,21,28,35,43,52,61,71,82,94], O:['hams','bun','cat','pen','fox','dog','pig','pand','bear','lion'], LINE:112,
+  init(){ const g=G; pgCanvas((k,x)=>{ if(k!=='up') g.ax=x; if(k==='down') g.hold=1; if(k==='up'&&g.hold){ g.hold=0; PGR.merge.drop(); } }); Object.assign(g,{B:[],ax:180,cd:0,cur:0,nxt:1,sk:2,over:0,ch:0,ct:0,top:0,id:0});
+    g.im2=this.O.map(k=>{ const m=new Image(); m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(petSvg({k},{icon:1,mood:'joy'}).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" ').replace(/viewBox="[^"]+"/,'viewBox="32 4 136 136"')); return m; });
+    const b=document.createElement('button'); b.className='btn pgsk'; b.dataset.act='pg-a'; b.dataset.i='0'; b.id='pg-sk'; $('pg-c').appendChild(b); this.lab(); },
+  lab(){ const b=$('pg-sk'); if(b){ b.textContent=`搖一搖（${G.sk}）`; b.disabled=!G.sk; } },
+  pick(){ const g=G; if(!g.sk||!g.B.length) return; g.sk--; g.B.forEach(b=>{ b.vx+=(Math.random()-.5)*900; b.vy-=250+Math.random()*450; }); g.over=0; pgShake(.4); this.lab(); },
+  rnd(){ const r=Math.random(), m=G.top; return r<.34?0:r<.62?1:r<.82?2:r<.94||m<5?3:4; },
+  drop(){ const g=G; if(g.cd>0) return; const r=this.R[g.cur]; g.B.push({x:Math.max(9+r,Math.min(351-r,g.ax))+(Math.random()-.5)*.5,y:78,vx:0,vy:60,l:g.cur,g:1,a:0}); g.cur=g.nxt; g.nxt=this.rnd(); g.cd=.5; },
+  step(dt){ const g=G, B=g.B, F=g.H-14; B.forEach(b=>{ b.g=Math.min(1,b.g+dt*5); b.r=this.R[b.l]*b.g; b.a+=dt; b.vy+=1500*dt; const s=Math.hypot(b.vx,b.vy); if(s>1000){ b.vx*=1000/s; b.vy*=1000/s; } b.ox=b.x; b.oy=b.y; b.x+=b.vx*dt; b.y+=b.vy*dt; });
+    for(let n=0;n<5;n++){ for(let i=0;i<B.length;i++) for(let j=i+1;j<B.length;j++){ const a=B[i], b=B[j]; if(a.x0||b.x0) continue; const dx=b.x-a.x, dy=b.y-a.y, R=a.r+b.r, d2=dx*dx+dy*dy; if(d2>=(R+1)*(R+1)) continue; const d=Math.sqrt(d2)||.01;
+          if(a.l===b.l&&a.a>.06&&b.a>.06){ a.x0=b.x0=1; g.nw.push([(a.x+b.x)/2,(a.y+b.y)/2,a.l+1]); continue; }
+          if(d>=R) continue; const o=(R-d)*.9/d, ma=a.r*a.r, mb=b.r*b.r, k=mb/(ma+mb); a.x-=dx*o*k; a.y-=dy*o*k; b.x+=dx*o*(1-k); b.y+=dy*o*(1-k); }
+      B.forEach(b=>{ b.x=Math.max(9+b.r,Math.min(351-b.r,b.x)); if(b.y>F-b.r) b.y=F-b.r; }); }
+    B.forEach(b=>{ b.vx=(b.x-b.ox)/dt*.985; b.vy=(b.y-b.oy)/dt*.995; if(b.y>=F-b.r-.5) b.vx*=.96; }); },
+  tick(dt){ const g=G, q=g.x; g.cd=Math.max(0,g.cd-dt); if((g.ct-=dt)<=0) g.ch=0; if(g.dir) g.ax=Math.max(20,Math.min(340,g.ax+g.dir*230*dt));
+    if(dt) for(let s=0;s<3;s++){ g.nw=[]; this.step(dt/3); if(g.nw.length){ g.B=g.B.filter(b=>!b.x0); g.nw.forEach(([x,y,l])=>{ g.ch++; g.ct=1; const mx=l>=this.R.length, p=(mx?100:l*(l+1)/2)*Math.min(5,g.ch); g.sc+=p; pgPop('+'+p+(g.ch>1?`（連鎖 ×${Math.min(5,g.ch)}）`:''),Math.max(60,Math.min(300,x)),y-20,g.ch>1?'#a85800':''); pgBoom(x,y,PG_GOLD,6+l*3);
+          if(mx){ pgShake(.5); g.big='兩隻獅子一起升天，+100！'; g.bt=1.8; } else { g.B.push({x,y,vx:0,vy:0,l,g:.7,a:0}); if(l>g.top){ g.top=l; if(l>3){ g.big=`合出${PET_KIND[this.O[l]].n}了！`; g.bt=1.3; } } } }); } }
+    const bad=g.B.some(b=>b.a>1&&b.y-b.r<this.LINE); g.over=bad?g.over+dt:Math.max(0,g.over-dt*2); if(g.over>2){ g.say=`最大合到${PET_KIND[this.O[g.top]].n}`; pgEnd(); return; }
+    pgClr(); q.fillStyle='rgba(255,255,255,.62)'; q.fillRect(6,this.LINE,348,g.H); q.fillStyle='#5d7680'; q.fillRect(2,this.LINE-6,6,g.H); q.fillRect(352,this.LINE-6,6,g.H); q.fillRect(2,g.H-13,356,13);
+    q.strokeStyle=g.over>0&&Math.floor(g.t*8)%2?'#ff2d1c':'#e2574c'; q.lineWidth=g.over>0?4:2; q.setLineDash([8,6]); q.beginPath(); q.moveTo(8,this.LINE); q.lineTo(352,this.LINE); q.stroke(); q.setLineDash([]);
+    const ball=(x,y,r,l)=>{ const K=PET_KIND[this.O[l]], m=g.im2[l]; q.fillStyle=K.d; q.beginPath(); q.arc(x,y,r,0,7); q.fill(); q.save(); q.beginPath(); q.arc(x,y,Math.max(1,r-Math.max(1.5,r*.06)),0,7); q.clip(); q.fillStyle=['#fde7c4','#ffe3ee','#ffeccf','#d7ecfb','#ffdcc2','#f3e2cd','#fff0f3','#dcefd9','#f2dfcc','#fff0bd'][l]; q.fillRect(x-r,y-r,r*2,r*2); if(m.complete&&m.naturalWidth) q.drawImage(m,x-r,y-r,r*2,r*2); q.restore(); };
+    const r=this.R[g.cur], ax=Math.max(9+r,Math.min(351-r,g.ax)); if(g.cd<=0){ q.strokeStyle='rgba(12,70,81,.3)'; q.lineWidth=2; q.setLineDash([4,7]); q.beginPath(); q.moveTo(ax,78); q.lineTo(ax,g.H-14); q.stroke(); q.setLineDash([]); ball(ax,72,r,g.cur); }
+    g.B.forEach(b=>ball(b.x,b.y,b.r||1,b.l)); pgTxt('下一隻',296,20,14); ball(336,20,15,g.nxt); if((g.bt=(g.bt||0)-dt)>0) pgTxt(g.big,180,g.H*.3,24,'#a85800'); else if(g.over>.4) pgTxt('快滿出來了！',180,this.LINE+28,22,'#c0392b'); pgFx(dt); } }
 };
 
 // ---------- 讀資料 ----------
