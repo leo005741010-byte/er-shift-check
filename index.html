@@ -582,7 +582,7 @@ body.fest header.top h1 .fi svg.tybowl{vertical-align:-3px}
 .pegg .psvg{height:auto}
 .pegg button:active{background:#eef6f7}
 .pegg span{display:block;margin-top:2px;font-size:14px}
-.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.ptabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
 .ptabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px;font-size:15px;color:var(--navy-dark);cursor:pointer}
 .ptabs button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
 .ppts{background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px;white-space:nowrap;margin-right:4px}
@@ -607,6 +607,38 @@ body.fest header.top h1 .fi svg.tybowl{vertical-align:-3px}
 .pshop small{display:block;font-size:12px;color:var(--mut)}
 .pshop.pbg{grid-template-columns:repeat(3,1fr)}
 .pshop .pth{position:relative;height:66px;border-radius:7px;overflow:hidden;margin-bottom:3px}
+/* 寵物小遊戲 */
+.pgb{text-align:center}.pgb .pgrow{text-align:left}
+.pgm{flex:1 1 0!important;min-height:64px;display:flex;justify-content:center}.pgm svg{height:100%;max-height:210px;max-width:100%}
+.pghp{height:12px;border-radius:6px;background:#e3eaed;overflow:hidden}.pghp i{display:block;height:100%;background:#8d74d6;border-radius:6px}
+.pgg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.pgg button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px 2px 8px;font-size:13.5px;color:var(--navy-dark);cursor:pointer;line-height:1.3}
+.pgg button:active{background:#eef6f7}.pgg button:disabled{opacity:.45}.pgg b{display:block;font-size:26px;line-height:1.35}
+.pgr3{display:flex;height:12px;border-radius:6px;background:#e3eaed;overflow:hidden;margin-top:8px}.pgr3 i{height:100%}
+.pgl3{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}.pgl3 i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+#pgv{position:fixed;inset:0;z-index:45;background:var(--bg);display:none;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#pgv.on{display:flex}#pgv [hidden]{display:none!important}
+.pgh{background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;min-height:62px}
+.pgh b{font-size:17px;white-space:nowrap}.pgh span{flex:1;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pgh button{background:none;border:0;color:#fff;font-size:26px;width:40px;height:40px;line-height:1;cursor:pointer}
+.pgh #pg-pz{width:auto;font-size:14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:0 13px;height:34px}
+.pgs{position:relative;flex:1;min-height:0;width:100%;max-width:520px;margin:0 auto;overflow:hidden;isolation:isolate}
+.pgbg{position:absolute;inset:0;container-type:size;opacity:.55;pointer-events:none}
+#pg-c{position:absolute;inset:0}#pg-c canvas{display:block;width:100%;height:100%;touch-action:none}
+.pgo{position:absolute;inset:0;display:flex;padding:14px;background:rgba(12,70,81,.35);overflow:auto}
+.pgc{margin:auto;background:#fff;border-radius:18px;padding:18px;width:100%;max-width:360px;text-align:center}
+.pgc h3{margin:0 0 6px;font-size:21px;color:var(--navy-dark)}.pgc p{margin:6px 0}.pgc .btn{margin-top:10px}
+.pgi{text-align:left;margin:8px 0;padding-left:22px;font-size:14px}.pgn{font-size:14px;color:var(--mut)}
+.pgsc{font-size:46px;font-weight:700;color:var(--navy);line-height:1.2}.pgsc small{font-size:18px}
+.pgt{background:#f2f8f9;border-radius:12px;padding:8px 14px;margin-top:8px}.pgt small{color:var(--mut)}.pgt p{font-size:14px;margin:2px 0}.pgt ul{list-style:none;margin:2px 0 0;padding:0}.pgt li{display:flex;justify-content:space-between}
+.pgq{height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:14px;background:rgba(242,246,247,.86)}
+.pgq h3{margin:0;text-align:center;font-size:19px;color:var(--navy-dark);line-height:1.45}
+.pg2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.pgq button,.pgsee>div{border:2px solid #c4dade;background:#fff;border-radius:14px;color:var(--txt);font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.pg2 button{min-height:66px;padding:8px}.pg3 button{height:96px;font-size:17px;font-weight:700;padding:4px}.pg3 b{display:block;font-size:38px;line-height:1.25}
+.pg3 button.dn{background:var(--navy);border-color:var(--navy);color:#fff;font-size:28px}
+.pgsee>div{text-align:center;padding:6px 2px 8px;font-size:14px}.pgsee b{font-size:32px}
+.pgq button.ok{background:var(--okbg);border-color:var(--ok)}.pgq button.no{background:var(--badbg);border-color:var(--bad)}
 /* 走來走去 */
 .pstrip,.pstage,.proom,.pzoom{isolation:isolate}   /* 寵物的前後順序只在自己的框裡算，不要浮到別的畫面上 */
 .pwk{position:absolute;pointer-events:none;transform:translateX(-50%)}
@@ -778,7 +810,7 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.42.0';
+const VERSION='3.43.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2027,7 +2059,7 @@ async function submitForm(){
       write('PUT',lk,{s:rec.x._vs,e:rec.x._ve,by:rec.by,at:now,dev,p:recP}); solSyncCur(); }
     else if(old&&old.x&&old.x._chg){ write('PUT',lk,null); solSyncCur(old.x._vs||dd); } }   // 修改時取消勾選＝這次更換不算
   delete drafts[draftKey(d,f,k)]; lsSet(LS.draft,drafts);
-  let npet=0, ot=''; if(!old) try{ ot=petOnTime(d,f,k,now); if(now<=slotEnd(d,k)+3600e3) npet=petAward([recP,ot].filter(Boolean)); }catch(e){}   // 第一次送出、而且還在那一班才有點數；改紀錄、取消重點不重複給
+  let npet=0, ot=''; if(!old) try{ ot=petOnTime(d,f,k,now); if(ot) pgHit(ot); if(now<=slotEnd(d,k)+3600e3) npet=petAward([recP,ot].filter(Boolean)); }catch(e){}   // 第一次送出、而且還在那一班才有點數；改紀錄、取消重點不重複給
   closeForm();
   const rr=Object.assign({_path:recP},rec), nOpen=openCount(rr,f), nHold=holdIds(rr,f,'rep').length+holdIds(rr,f,'ster').length, nWarn=bad-nOpen-nHold;   // 送修中、送消中不算異常
   toast((bad?`已送出，${[nOpen?`${nOpen} 項異常`:'',holdTxt(rr,f),nWarn?`${nWarn} 項警示`:''].filter(Boolean).join('、')}`:'已送出 ✓')+(nrep?`；${nrep} 件列到「送修簽收」`:'')+(ncy?`；上一班的 ${ncy} 項 ✗ 改成已處理`:'')+(npet?`；🪙 +${npet} 點${ot&&npet>PET_ONE?'（準時點班加碼）':''}`:''));
@@ -2386,7 +2418,7 @@ function svCard(){
 // ---------- 點班寵物（2026-12-24 主任：養電子寵物的小遊戲）----------
 // 每人一隻，存在雲端 pet/<名字>，換手機也在。每張單第一次送出＝5 點，✓ 和 ✗ 都一樣（不要讓人為了點數少報異常）；過了那一班才補點的沒有點數（不要鼓勵補登）。
 // 每天第一次登入 +10；準時點班（上班前 2 小時內就送出）每班一次 +15，只看第一張，後面的不用趕（主任 12/24）。助理上班時間不固定，送出就算準時。
-// 休假好幾天沒來也不會生病、不會死，最多肚子餓（最低停在 20）；不發通知、不排名。
+// 休假好幾天沒來也不會生病、不會死，最多肚子餓（最低停在 20）；不發通知。點班不排名；小遊戲只列這週前三名（主任 12/25）。
 const PET_KIND={cat:{n:'貓咪',b:'#f6b26b',d:'#d98a3d',l:'#fff1df'},dog:{n:'狗狗',b:'#d9b08c',d:'#8d6242',l:'#fff6ea'},bun:{n:'兔兔',b:'#f3e9ee',d:'#e3a9bd',l:'#ffffff'},
   bear:{n:'小熊',b:'#a9795a',d:'#7d543b',l:'#ecd3bb'},pen:{n:'企鵝',b:'#4d6b8a',d:'#35506b',l:'#ffffff'},dino:{n:'小恐龍',b:'#7cc08a',d:'#4b9560',l:'#e9f7dc'},
   pand:{n:'熊貓',b:'#fdfdfd',d:'#3a3d45',l:'#ffffff',y:'#3a3d45',a:'#3a3d45'},fox:{n:'狐狸',b:'#ee8644',d:'#b5561f',l:'#fff5ea'},pig:{n:'小豬',b:'#f9bcc9',d:'#e58ca2',l:'#ffe6ec'},
@@ -2812,7 +2844,7 @@ function petShopAct(a,ds,p){
   const own=toArr(p.own), save=ch=>{ petSave(ch); renderPet(); }, top=()=>{ $('fv').querySelector('.fb').scrollTop=0; };
   const fam=petFam(p), who=Math.min(petUI.who||0,fam.length);
   const wear=(c,ch)=>{ if(who){ Object.assign(fam[who-1],ch); save(Object.assign(c,{fam})); } else save(Object.assign(c,ch)); };   // 穿在選到的那一位身上
-  if(a==='pet-tab'){ petUI.lv=0; petUI.tab=ds.k; petUI.zm=null; petUI.fe=null; petUI.vs=null; petUI.vx=petUI.dz=''; if(ds.k==='visit'){ petUI.nv=0; petVList(); } else renderPet(); top(); return; }
+  if(a==='pet-tab'){ petUI.lv=0; petUI.tab=ds.k; petUI.zm=null; petUI.fe=null; petUI.vs=null; petUI.vx=petUI.dz=''; if(ds.k==='visit'){ petUI.nv=0; petVList(); } else if(ds.k==='game'){ renderPet(); pgLoad().catch(()=>{}); } else renderPet(); top(); return; }
   if(a==='pet-sc'){ petUI.sc=ds.k; renderPet(); top(); return; }
   if(a==='pet-who'){ petUI.who=+ds.i; renderPet(); return; }
   if(a==='pet-bg'){ const k=ds.k, B=PET_BG[k]; if(!B) return; if(petHasBg(p,k)){ save({bg:k}); return; }
@@ -2874,7 +2906,7 @@ const petBeen=(p,k)=>toArr(p.g).includes(`v|${ymd(new Date())}|${k}`);
 // 點數說明：數字都讀上面的設定，改了設定說明會跟著改
 function petHelpHtml(){
   const T=R=>`<table class="phl">${R.map(([a,b,c])=>`<tr><td>${a}${c?`<small>${c}</small>`:''}</td><td>${b}</td></tr>`).join('')}</table>`, rng=o=>{ const v=Object.values(o).map(x=>x.$).filter(Boolean); return `${Math.min(...v)}～${Math.max(...v)} 點`; };
-  const hp=petUI.hp||0, C=[`<div class="card"><b>怎麼拿到點數</b>${T([['第一次領養寵物','+'+PET_BASE,'每人一次'],['每天第一次登入','+'+PET_DAY,'密碼登入後自動給'],['送出一張點班單','+'+PET_ONE,`✓ 或 ✗ 都一樣，每天最多算 ${PET_SHEETS} 張`],['準時點班','+'+PET_OT,`每班一次，上班前 2 小時內送出第一張`],['去同事家串門','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['留言鼓勵同事','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['同事來我家串門','+'+PET_VPT,`每天前 ${PET_VHOST} 位`],['收到同事送的點心','+'+PET_VGIFT,'下次打開時自動入帳']])}</div>`,`<div class="card"><b>點數可以做什麼</b>${T([['餵點心','1 點','飽足 +30，也會長大'],['衣服、鞋子',rng(Object.assign({},PET_CL,{_:PET_SH.sock},PET_SH)),'一件只能一位穿，想一起穿要再買一件'],['配件',rng(PET_ACC),'也是一件只能一位戴，不同地方可以一起戴'],['背景',rng(PET_BG),''],['家具',rng(PET_FUR),'買過的可以隨時搬到別間'],['加蓋房間',`${PET_LVP[1]}～${PET_LVP[PET_ROOMS-1]} 點`,`最多 ${PET_ROOMS} 間，越蓋越貴`],['添加家人',PET_FAM+' 點',`第 2 間以後，每多一間可以多一位`],['送點心給同事',PET_VGIFT+' 點','每家每天一次']])}</div>`,`<div class="card"><b>這些情況沒有點數</b><ul class="phq"><li>過了那一班才補點的單子</li><li>修改紀錄，或取消以後重點同一張</li><li>別人已經點過的單子，再蓋過去</li></ul></div>
+  const hp=petUI.hp||0, C=[`<div class="card"><b>怎麼拿到點數</b>${T([['第一次領養寵物','+'+PET_BASE,'每人一次'],['每天第一次登入','+'+PET_DAY,'密碼登入後自動給'],['送出一張點班單','+'+PET_ONE,`✓ 或 ✗ 都一樣，每天最多算 ${PET_SHEETS} 張`],['準時點班','+'+PET_OT,`每班一次，上班前 2 小時內送出第一張`],['去同事家串門','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['留言鼓勵同事','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['同事來我家串門','+'+PET_VPT,`每天前 ${PET_VHOST} 位`],['收到同事送的點心','+'+PET_VGIFT,'下次打開時自動入帳'],['玩小遊戲','+'+PG_PT,`每天前 ${PG_FREE} 局，這一班點完才能玩`],['全科打倒魔王','+'+PG_BOSS,'每月一次，準時點班就打牠一下']])}</div>`,`<div class="card"><b>點數可以做什麼</b>${T([['餵點心','1 點','飽足 +30，也會長大'],['衣服、鞋子',rng(Object.assign({},PET_CL,{_:PET_SH.sock},PET_SH)),'一件只能一位穿，想一起穿要再買一件'],['配件',rng(PET_ACC),'也是一件只能一位戴，不同地方可以一起戴'],['背景',rng(PET_BG),''],['家具',rng(PET_FUR),'買過的可以隨時搬到別間'],['加蓋房間',`${PET_LVP[1]}～${PET_LVP[PET_ROOMS-1]} 點`,`最多 ${PET_ROOMS} 間，越蓋越貴`],['添加家人',PET_FAM+' 點',`第 2 間以後，每多一間可以多一位`],['送點心給同事',PET_VGIFT+' 點','每家每天一次']])}</div>`,`<div class="card"><b>這些情況沒有點數</b><ul class="phq"><li>過了那一班才補點的單子</li><li>修改紀錄，或取消以後重點同一張</li><li>別人已經點過的單子，再蓋過去</li></ul></div>
   <div class="card"><b>小提醒</b><ul class="phq"><li>請照實點班。打 ✗ 不會少拿點數。</li><li>助理上班時間不固定，有點班就算準時。</li><li>玩球、洗澡、摸摸、跳舞不用點數。</li><li>留言會顯示你的名字，請不要寫病人資料。</li><li>休假沒來看牠也沒關係，寵物不會生病。</li><li>沒有網路時點班，點數會在連上網路後補給你。</li><li>點數和寵物存在雲端，換手機登入也在。</li><li>背景會跟著時間和天氣變。天氣資料：Open-Meteo.com（CC BY 4.0）</li></ul></div>`];
   return `<div class="chips" style="margin-bottom:10px">${['怎麼拿','怎麼用','注意事項'].map((n,i)=>`<button class="chip${hp===i?' on':''}" data-act="pet-hp" data-i="${i}">${n}</button>`).join('')}</div>${C[hp]}`;
 }
@@ -2981,8 +3013,8 @@ function renderPet(){
     <div class="edrow"><input type="text" id="pet-nm" maxlength="8" placeholder="最多 8 個字" value="${esc(p.nm||'')}" style="flex:1;min-width:0"><button class="btn" data-act="pet-nm">確定</button></div><div class="pstage">${petSceneOf(p)}${petSvg(p,{mood:'joy'})}</div></div>`;
   else {
     const tab=petUI.tab||'pet';
-    h+=`<div class="ptabs">${[['pet','寵物'],['home','我的家'],['visit','串門'],['shop','商店']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="pet-tab" data-k="${k}">${l}${k==='visit'&&petUI.nv?`<span class="nw">${petUI.nv}</span>`:''}</button>`).join('')}</div>`;
-    if(tab==='home') h+=petHomeHtml(p); else if(tab==='shop') h+=petShopHtml(p); else if(tab==='visit') h+=petVisitHtml(p); else {
+    h+=`<div class="ptabs">${[['pet','寵物'],['home','我的家'],['game','遊戲'],['visit','串門'],['shop','商店']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="pet-tab" data-k="${k}">${l}${k==='visit'&&petUI.nv?`<span class="nw">${petUI.nv}</span>`:''}</button>`).join('')}</div>`;
+    if(tab==='home') h+=petHomeHtml(p); else if(tab==='shop') h+=petShopHtml(p); else if(tab==='visit') h+=petVisitHtml(p); else if(tab==='game') h+=pgHubHtml(p); else {
     if(PET_DZ[petUI.dz]){ const D=PET_DZ[petUI.dz];
       h+=`<div class="card pcard pgw"><div class="pzh"><button class="btn mini outline" data-act="pet-dz" data-k="">‹ 不跳了</button><b>${D.n}</b><button class="btn mini outline" data-act="pet-dz" data-k="${PET_DZK[(PET_DZK.indexOf(petUI.dz)+1)%PET_DZK.length]}">下一支 ›</button></div><div class="pbub">${D.d}</div>
       <div class="pstage" style="cursor:default">${petSceneOf(p)}${petDance([p,...petFam(p)],petUI.dz)}</div>
@@ -3029,6 +3061,164 @@ function petAct(a,ds){
   else if(a==='pet-wash'){ if(s.c>=PET_FULL) petFx('','我很乾淨啦'); else petDo({c:100},s.c<70?2:0,'wash','香噴噴～'); }
   else if(a==='pet-pat'){ if(now-(+p.pt||0)>=60*60e3) petDo({pt:now,m:s.m+8},1,'pat',petCute()); else petFx('pat',petCute()); }
 }
+
+// ---------- 寵物小遊戲（2026-12-25 主任：下樓梯、接零食、推床衝刺、按鈴、急救車、翻牌、點班大挑戰、打魔王、三班接力）----------
+// 雲端 petg/：top/<週一日期>/<遊戲>/<名字>＝這週最高分；run/<日期>/<班>/<名字>＝推床衝刺的公尺數；boss/<月>/<名字>/<日班>＝準時點班打魔王一下。
+// 每人只寫自己的那一格，不會互相蓋掉。畫面只列前三名、魔王只顯示全科進度，不列出誰沒點班。
+// 這一班的單子還沒點完不能玩；點數每天只算前 3 局、比準時點班少（不要本末倒置）。全程無聲，離開畫面自動暫停。
+const PG_PT=2, PG_FREE=3, PG_BOSS=30, PG_HPD=8, PG_FROM='2026-12-26', PG_RUN=2000, PG_CAP=3000;   // PG_HPD＝魔王每天的血量（準時點班一人一班打一下）；PG_RUN＝三班接力每天的目標（公尺）
+const PG={stair:{n:'下樓梯',e:'🪜',u:'分',d:'按住畫面左邊或右邊，讓寵物往下走。碰到天花板會少一顆心，掉到底就結束。',t:['白色病床：安全','橘色彈跳墊：會彈起來','黃色濕地板：會滑','灰色推車：會移動','吃到零食 +3']},
+  snack:{n:'接零食',e:'🍪',u:'分',d:'手指左右滑，接住掉下來的零食。45 秒。',t:['零食 +1','星星 +3','針頭 −2，要閃開']},
+  run:{n:'推床衝刺',e:'🛏️',u:'公尺',d:'點一下畫面就跳，閃過走廊上的障礙。有三顆心。',t:['吃到零食 +10 公尺','距離會算進今天的三班接力']},
+  bell:{n:'按鈴快手',e:'🔔',u:'分',d:'哪一床的鈴亮了就點哪一床，會越來越快。40 秒。',t:['點對 +1','點錯 −1']},
+  cart:{n:'急救車',e:'🚑',u:'題',d:'看題目是哪一層，點出那一層要有的東西。60 秒。',t:['品項照現在的點班單','答錯少 3 秒，會告訴你正確的']},
+  memo:{n:'翻牌配對',e:'🃏',u:'分',d:'把圖片和名稱配成一對。',t:['翻越少次、越快配完，分數越高']},
+  miss:{n:'少了哪樣',e:'👀',u:'關',d:'看 5 秒記住，蓋起來以後找出少了哪一樣。有三顆心。',t:['東西會越來越多']}};
+const PG_THINGS=[['🩺','聽診器'],['💉','空針'],['😷','口罩'],['🧤','無菌手套'],['🔋','備用電池'],['🔦','手電筒'],['🌡️','溫度計'],['🩸','血糖機'],['🧯','滅火器'],['🦽','輪椅'],['🧊','冰枕'],['🧴','乾洗手'],['⚖️','磅秤'],['📢','大聲公'],['🦺','背心'],['📱','手機'],['🔌','延長線'],['🥽','護目鏡']];
+const pgWeek=()=>{ const t=ymd(new Date()); return addDays(t,-((parseD(t).getDay()+6)%7)); };
+const pgShuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const pgPick=a=>a[Math.floor(Math.random()*a.length)];
+// 這一班選了位置、還有單子沒點＝先去點班
+function pgLock(){ const c=nowShift(); if(view.d!==c.d||view.s!==c.s||!curPos()||curPos()==='*') return 0; const st=shiftStat(c.d,c.s); return Math.max(0,st.n-st.done); }
+const pgLeft=p=>Math.max(0,PG_FREE-(p.gd===ymd(new Date())?+p.gn||0:0));
+// 魔王：血量＝每天 PG_HPD × 這個月的天數（第一個月從上線那天算起）
+function pgBossOf(mk){ const from=mk===mkey(PG_FROM)?+PG_FROM.slice(8):1, hp=PG_HPD*(dim(mk)-from+1), B=getAt('petg/boss/'+mk)||{}; let hit=0, mine=0;
+  Object.keys(B).forEach(n=>{ const c=Object.keys(B[n]||{}).length; hit+=c; if(n===authKey(me())) mine=c; }); return {hp,hit,mine,left:Math.max(0,hp-hit),dead:hit>=hp}; }
+function pgHit(ot){ const [,d,k]=String(ot).split('|'); if(!d||d<PG_FROM) return; const p=`petg/boss/${mkey(d)}/${authKey(me())}/${dkey(d)+k}`; if(!getAt(p)) write('PUT',p,1); }
+async function pgLoad(){
+  const n=me(), wk=pgWeek(), mk=mkey(ymd(new Date())), pm=shiftMonth(mk,-1), day=nowShift().d, G=getAt('petg');
+  if(G){ [['top',[wk]],['run',[day]],['boss',[mk,pm]]].forEach(([k,keep])=>{ if(G[k]) Object.keys(G[k]).forEach(x=>{ if(!keep.includes(x)) delete G[k][x]; }); }); }   // 手機上只留現在用得到的
+  const months=pm>=mkey(PG_FROM)?[mk,pm]:mk>=mkey(PG_FROM)?[mk]:[];
+  const ok=await Promise.all([pull('petg/top/'+wk),pull('petg/run/'+day),...months.map(m=>pull('petg/boss/'+m))]);
+  if(me()!==n||petOK!==n) return;
+  months.forEach((m,i)=>{ const p=petRaw(); if(!p||!p.h||!ok[2+i]||!pgBossOf(m).dead||toArr(p.bk).includes(m)) return;
+    petSave({fd:Math.min(9999,(+p.fd||0)+PG_BOSS),bk:[...toArr(p.bk),m].slice(-6)}); toast(`🎉 大家打倒 ${+m.slice(5)} 月的漏點怪了！+${PG_BOSS} 點`); });
+  if(fvs&&fvs.pet&&petUI.tab==='game'&&!typing()) renderPet();
+}
+const pgMonster=dead=>`<svg viewBox="0 0 160 130" aria-hidden="true"><ellipse cx="80" cy="122" rx="50" ry="6" fill="#0002"/><path d="M28 116Q20 40 80 30 140 40 132 116L117 104 104 118 92 104 80 118 68 104 56 118 43 104Z" fill="${dead?'#b9c4c9':'#8d74d6'}"/><path d="M50 42L38 14 66 34ZM110 42L122 14 94 34Z" fill="${dead?'#98a5ab':'#6a52b3'}"/>${dead?'<g stroke="#46525a" stroke-width="5" stroke-linecap="round"><path d="M52 60l14 14M66 60l-14 14M94 60l14 14M108 60l-14 14"/></g><path d="M66 94q14 -10 28 0" fill="none" stroke="#46525a" stroke-width="4" stroke-linecap="round"/>':'<circle cx="60" cy="67" r="12" fill="#fff"/><circle cx="100" cy="67" r="12" fill="#fff"/><circle cx="62" cy="69" r="6" fill="#2b2147"/><circle cx="98" cy="69" r="6" fill="#2b2147"/><path d="M45 52l22 6M115 52l-22 6" stroke="#4a3786" stroke-width="5" stroke-linecap="round"/><path d="M60 88Q80 104 100 88Z" fill="#2b2147"/><path d="M68 90l4 7 5 -5ZM92 90l-4 7 -5 -5Z" fill="#fff"/>'}</svg>`;
+function pgHubHtml(p){
+  const lock=pgLock(), left=pgLeft(p), mk=mkey(ymd(new Date())), on=mk>=mkey(PG_FROM), B=pgBossOf(mk), day=nowShift().d, R=getAt('petg/run/'+day)||{};
+  const S=SHIFTS.map(s=>Object.values(R[s]||{}).reduce((a,v)=>a+(+v||0),0)), sum=S.reduce((a,b)=>a+b,0), C=['#e8a33d','#3f8fc4','#6a5bb5'];
+  return `${on?`<div class="card pgw pgb"><div class="pgrow"><b>${+mk.slice(5)} 月魔王：漏點怪</b><span>${B.dead?`打倒了！全員 +${PG_BOSS} 點`:`剩 ${B.left}／${B.hp}`}</span></div><div class="pgm">${pgMonster(B.dead)}</div><div class="bar pghp"><i style="width:${B.left/B.hp*100}%"></i></div><div class="hint" style="margin:6px 0 0">${B.dead?'謝謝大家準時點班，下個月再來！':`準時點班就打牠一下，月底前打倒全員 +${PG_BOSS} 點${B.mine?`。你打了 ${B.mine} 下`:''}`}</div></div>`:''}
+  <div class="card"><div class="pgrow"><b>小遊戲</b><span>${left?`今天還有 ${left} 局有點數（+${PG_PT}）`:'今天的點數拿完了，還是可以玩'}</span></div>${lock?`<div class="note warn" style="margin:8px 0 0">這一班還有 ${lock} 張沒點，點完再來玩</div>`:''}
+    <div class="pgg">${Object.keys(PG).map(k=>`<button data-act="pg-open" data-k="${k}"${lock?' disabled':''}><b>${PG[k].e}</b>${PG[k].n}</button>`).join('')}<button data-act="pet-tab" data-k="visit"><b>🏠</b>去串門</button></div></div>
+  <div class="card"><div class="pgrow"><b>今天的三班接力</b><span>${sum>=PG_RUN?'🎉 達標！':''}${fmt(sum,0)}／${fmt(PG_RUN,0)} 公尺</span></div><div class="pgr3">${S.map((v,i)=>`<i style="width:${v/Math.max(PG_RUN,sum)*100}%;background:${C[i]}"></i>`).join('')}</div><div class="pgl3">${SHIFTS.map((s,i)=>`<span><i style="background:${C[i]}"></i>${SHIFT[s].name} ${fmt(S[i],0)}</span>`).join('')}</div></div>`;
+}
+
+let G=null;   // 正在玩的遊戲；畫面是獨立的一層 #pgv，寵物頁在背後重畫也不會影響
+const pgHas=()=>{ let v=$('pgv'); if(!v){ v=document.createElement('div'); v.id='pgv'; document.body.appendChild(v); } return v; };
+function pgOpen(k){ if(!PG[k]||petOK!==me()||pgLock()) return; pgStop(); G={k,who:me(),st:'intro'}; const v=pgHas(), D=PG[k], p=petRaw(); v.classList.add('on');
+  v.innerHTML=`<div class="pgh"><button data-act="pg-x" aria-label="離開遊戲">‹</button><b>${D.n}</b><span id="pg-hud"></span><button id="pg-pz" data-act="pg-pause" aria-label="暫停" hidden>暫停</button></div><div class="pgs" id="pg-s"><div class="pgbg">${petSceneOf(p)}</div><div id="pg-c"></div><div class="pgo" id="pg-o"></div></div>`; pgIntro(); }
+const pgTop=k=>{ const T=(getAt(`petg/top/${pgWeek()}/${k}`))||{}; return Object.keys(T).filter(n=>+T[n]>0).sort((a,b)=>T[b]-T[a]).slice(0,3).map((n,i)=>`<li><span>${'🥇🥈🥉'.match(/./gu)[i]} ${esc(n)}</span><b>${T[n]} ${PG[k].u}</b></li>`).join(''); };
+const pgBoard=k=>{ const h=pgTop(k); return `<div class="pgt"><small>這週前三名</small>${h?`<ul>${h}</ul>`:'<p>還沒有人玩，來當第一個</p>'}</div>`; };
+function pgIntro(){ const D=PG[G.k], hi=(petRaw().hi||{})[G.k]; $('pg-o').innerHTML=`<div class="pgc"><h3>${D.e} ${D.n}</h3><p>${D.d}</p><ul class="pgi">${D.t.map(x=>`<li>${x}</li>`).join('')}</ul>${pgBoard(G.k)}${hi?`<p class="pgn">你的最高紀錄：${hi} ${D.u}</p>`:''}<button class="btn big" data-act="pg-go">開始</button></div>`; $('pg-o').hidden=false; }
+function pgStop(){ if(G){ G.dead=1; cancelAnimationFrame(G.raf); clearTimeout(G.tm); } G=null; }
+function pgClose(){ pgStop(); const v=$('pgv'); if(v){ v.classList.remove('on'); v.innerHTML=''; } if(fvs&&fvs.pet){ renderPet(); pgLoad().catch(()=>{}); } }
+function pgPause(){ if(!G||G.st!=='play') return; G.st='pause'; cancelAnimationFrame(G.raf); G.dir=0; $('pg-o').innerHTML='<div class="pgc"><h3>暫停中</h3><p>先去忙，回來再繼續。</p><button class="btn big" data-act="pg-res">繼續</button><button class="btn big outline" data-act="pg-x">離開</button></div>'; $('pg-o').hidden=false; }
+function pgResume(){ if(!G||G.st!=='pause') return; G.st='play'; $('pg-o').hidden=true; G.last=0; G.raf=requestAnimationFrame(pgLoop); }
+function pgHud(){ if(!G) return; const h=[]; if(G.hp!=null) h.push('❤️'.repeat(Math.max(0,G.hp))); if(G.time!=null) h.push(`${Math.max(0,Math.ceil(G.time))} 秒`); h.push(`${Math.floor(G.sc)} ${PG[G.k].u}`); const t=h.join('　'), e=$('pg-hud'); if(e&&e.textContent!==t) e.textContent=t; }
+function pgGo(){ if(!G) return; if(pgLock()){ toast('這一班還有單子沒點，點完再來玩'); pgClose(); return; } const k=G.k; pgStop(); G={k,who:me(),st:'play',sc:0,t:0,last:0,fx:[]}; $('pg-o').hidden=true; $('pg-pz').hidden=false; $('pg-c').innerHTML='';
+  PGR[k].init(); pgHud(); G.raf=requestAnimationFrame(pgLoop); }
+function pgLoop(ts){ const g=G; if(!g||g.st!=='play') return; if(g.who!==me()){ pgClose(); return; } const dt=g.last?Math.min(.033,(ts-g.last)/1000):0, real=g.last?Math.min(.5,(ts-g.last)/1000):0; g.last=ts; g.t+=dt;
+  if(g.time!=null){ g.time-=real; if(g.time<=0){ g.time=0; pgHud(); pgEnd(); return; } }
+  if(PGR[g.k].tick) PGR[g.k].tick(dt); if(G!==g||g.st!=='play') return; pgHud(); g.raf=requestAnimationFrame(pgLoop); }
+function pgEnd(){ const g=G; if(!g||g.st!=='play') return; g.st='end'; cancelAnimationFrame(g.raf); clearTimeout(g.tm); $('pg-pz').hidden=true; const k=g.k, D=PG[k], sc=Math.max(0,Math.floor(g.sc)), p=petRaw(); let got=0, rec=false;
+  if(p&&petOK===me()&&sc>0){ const t=ymd(new Date()), n=p.gd===t?+p.gn||0:0, hi=p.hi||{}; got=n<PG_FREE?PG_PT:0; rec=sc>(+hi[k]||0);
+    petSave(Object.assign({gd:t,gn:Math.min(PG_FREE,n+1),fd:Math.min(9999,(+p.fd||0)+got)},n<PG_FREE?{m:petNow(p).m+5}:{},rec?{hi:Object.assign({},hi,{[k]:sc})}:{}));
+    const tp=`petg/top/${pgWeek()}/${k}/${authKey(me())}`; if(!p.pv&&sc>(+getAt(tp)||0)) write('PUT',tp,sc);   // 關門不想被打擾的人不上榜
+    if(k==='run'){ const c=nowShift(), rp=`petg/run/${c.d}/${c.s}/${authKey(me())}`, v=Math.min(PG_CAP,sc); if(v>(+getAt(rp)||0)) write('PUT',rp,v); } }
+  $('pg-o').innerHTML=`<div class="pgc"><h3>${rec?'🎉 新紀錄！':'玩完了'}</h3><div class="pgsc">${sc}<small> ${D.u}</small></div>${g.say?`<p>${g.say}</p>`:''}<p>${got?`🪙 +${got} 點`:sc?'今天的點數拿完了':'再試一次吧'}</p>${pgBoard(k)}<button class="btn big" data-act="pg-go">再玩一次</button><button class="btn big outline" data-act="pg-x">回遊戲列表</button></div>`; $('pg-o').hidden=false; }
+function pgAct(a,ds){
+  if(a==='pg-open') pgOpen(ds.k); else if(a==='pg-x') pgClose(); else if(a==='pg-go') pgGo(); else if(a==='pg-pause') pgPause(); else if(a==='pg-res') pgResume();
+  else if(a==='pg-a'&&G&&G.st==='play'&&PGR[G.k].pick) PGR[G.k].pick(+ds.i); }
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) pgPause(); });
+window.addEventListener('resize',()=>{ if(G&&G.cv) pgFit(); });
+document.addEventListener('keydown',e=>{ if(!G||G.st!=='play') return; if(e.key==='ArrowLeft') G.dir=-1; else if(e.key==='ArrowRight') G.dir=1; else if((e.key===' '||e.key==='ArrowUp')&&G.k==='run'){ e.preventDefault(); PGR.run.jump(); } else if(e.key==='Escape') pgPause(); });
+document.addEventListener('keyup',e=>{ if(G&&/^Arrow(Left|Right)$/.test(e.key)) G.dir=0; });
+// 畫布：寬固定 360，高照螢幕
+function pgFit(){ const c=G.cv, r=$('pg-s').getBoundingClientRect(), q=Math.min(3,window.devicePixelRatio||1); if(!r.width) return; c.width=Math.round(r.width*q); c.height=Math.round(r.height*q); G.k1=c.width/360; G.H=r.height/r.width*360; }
+function pgCanvas(on){ const c=document.createElement('canvas'); $('pg-c').appendChild(c); G.cv=c; G.x=c.getContext('2d'); G.dir=0; pgFit();
+  const P=petRaw(), s=petSvg(P,{icon:1,mood:'joy'}).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="300" height="306" '); G.im=new Image(); G.im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+  const at=e=>{ const r=c.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*360,(e.clientY-r.top)/r.height*G.H]; };
+  ['down','move','up','cancel'].forEach(k=>c.addEventListener('pointer'+k,e=>{ if(!G||G.st!=='play') return; e.preventDefault(); if(k==='down'&&c.setPointerCapture) try{ c.setPointerCapture(e.pointerId); }catch(x){} const [x,y]=at(e); on(k==='cancel'?'up':k,x,y); })); }
+const pgClr=()=>{ const x=G.x; x.setTransform(G.k1,0,0,G.k1,0,0); x.clearRect(0,0,360,G.H); x.textAlign='center'; x.textBaseline='middle'; };
+const pgE=(e,x,y,s)=>{ G.x.font=`${s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; G.x.fillStyle='#000'; G.x.fillText(e,x,y); };
+const pgBox=(x,y,w,h,r,c)=>{ const q=G.x; q.fillStyle=c; q.beginPath(); q.moveTo(x+r,y); q.arcTo(x+w,y,x+w,y+h,r); q.arcTo(x+w,y+h,x,y+h,r); q.arcTo(x,y+h,x,y,r); q.arcTo(x,y,x+w,y,r); q.fill(); };
+const pgPet=(x,foot,w,flip)=>{ const q=G.x; if(!G.im.complete||!G.im.naturalWidth) return; if(G.inv>0&&Math.floor(G.inv*10)%2) return; q.save(); q.translate(x,foot); if(flip) q.scale(-1,1); q.drawImage(G.im,-w/2,-w*.99,w,w*1.02); q.restore(); };
+const pgPop=(s,x,y,c)=>G.fx.push({s,x,y,c:c||'#1f8a4c',t:.8});
+const pgFx=dt=>{ G.fx=G.fx.filter(f=>(f.t-=dt)>0); G.fx.forEach(f=>{ const q=G.x; q.globalAlpha=Math.min(1,f.t*2); q.font='bold 20px sans-serif'; q.lineWidth=4; q.strokeStyle='#fff'; q.fillStyle=f.c; const y=f.y-(.8-f.t)*40; q.strokeText(f.s,f.x,y); q.fillText(f.s,f.x,y); q.globalAlpha=1; }); };
+const pgHurt=()=>{ G.hp--; G.inv=1.2; if(G.hp<=0){ pgHud(); pgEnd(); return true; } return false; };
+const PG_SNK=['🍪','🍎','🍙','🍡','🍓'];
+
+const PGR={
+stair:{
+  init(){ pgCanvas((k,x)=>{ G.dir=k==='up'?0:x<180?-1:1; }); Object.assign(G,{hp:3,inv:0,L:[],i:0,px:180,py:G.H*.35,vy:0,fl:0,bo:0,pass:0});
+    let y=G.H*.45; G.L.push({x:130,y,w:100,t:'n',i:0}); while(y<G.H+90) y=this.add(y); },
+  // 下一階離上一階不會太遠，一定走得到
+  add(y){ const a=G.L[G.L.length-1], w=78+Math.random()*26, c=Math.max(w/2+4,Math.min(356-w/2,a.x+a.w/2+(Math.random()<.5?-1:1)*(35+Math.random()*105))), i=a.i+1, r=Math.random(), t=i<4?'n':r<.6?'n':r<.73?'b':r<.87?'s':'m';
+    G.L.push({x:c-w/2,y:y+84,w,t,i,d:Math.random()<.5?-1:1,s:Math.random()<.22?pgPick(PG_SNK):''}); return y+84; },
+  tick(dt){ const g=G, v=Math.min(150,55+g.fl*.9), cam=Math.max(0,g.py-g.H*.6)*Math.min(1,3.5*dt); g.py-=cam; g.L.forEach(a=>{ a.y-=cam; }); const old=g.py; g.inv=Math.max(0,g.inv-dt); g.pass=Math.max(0,g.pass-dt);
+    g.L.forEach(a=>{ a.oy=a.y; a.y-=v*dt; if(a.t==='m'){ a.x+=a.d*38*dt; if(a.x<4||a.x+a.w>356){ a.d=a.x<4?1:-1; a.x=Math.max(4,Math.min(356-a.w,a.x)); } } });
+    g.L=g.L.filter(a=>a.y>-20); while(g.L[g.L.length-1].y<g.H+20) this.add(g.L[g.L.length-1].y);
+    g.px+=g.dir*205*dt; if(g.dir) g.fc=g.dir; g.vy=Math.min(430,g.vy+950*dt); g.py+=g.vy*dt;
+    if(g.vy>=0&&!g.pass) for(const a of g.L){ if(old<=a.oy+1&&g.py>=a.y&&g.px>a.x-9&&g.px<a.x+a.w+9){ g.py=a.y; g.vy=a.t==='b'?-370:0; if(a.t==='s') g.px+=a.d*62*dt; if(a.t==='m') g.px+=a.d*38*dt; if(a.i>g.fl) g.fl=a.i;
+      break; } }
+    g.L.forEach(a=>{ if(a.s&&Math.abs(g.px-a.x-a.w/2)<27&&g.py<=a.y+2&&g.py>a.y-44){ a.s=''; g.bo+=3; pgPop('+3',g.px,a.y-50); } });
+    g.px=Math.max(18,Math.min(342,g.px)); g.sc=g.fl+g.bo;
+    if(g.py<62&&g.inv<=0){ if(pgHurt()) return; g.py=Math.max(g.py,62); g.vy=160; g.pass=.3; }
+    if(g.py>g.H+45){ g.say=`往下走了 ${g.fl} 層`; pgEnd(); return; }
+    pgClr(); const q=g.x; q.fillStyle='#c0392b'; for(let x=0;x<360;x+=20){ q.beginPath(); q.moveTo(x,0); q.lineTo(x+20,0); q.lineTo(x+10,14); q.fill(); }
+    g.L.forEach(a=>{ const {x,y,w}=a; if(a.t==='n'||a.t==='m'){ const m=a.t==='m'; pgBox(x,y,w,11,5,'#5d7680'); pgBox(x+1,y,w-2,8,4,m?'#b4c2c8':'#fff'); if(!m) pgBox(x+4,y-3,18,7,3,'#bfe3ea'); [x+11,x+w-11].forEach(cx=>{ q.fillStyle='#33454d'; q.beginPath(); q.arc(cx,y+15,4.5,0,7); q.fill(); }); }
+      else if(a.t==='b'){ pgBox(x,y,w,8,4,'#ef8a3c'); q.strokeStyle='#a8551a'; q.lineWidth=2; q.beginPath(); for(let i=0;i<=8;i++) q.lineTo(x+8+(w-16)*i/8,y+(i%2?18:9)); q.stroke(); }
+      else { pgBox(x,y,w,13,4,'#f7cf3e'); q.fillStyle='#5a4a08'; q.font='bold 11px sans-serif'; q.fillText(a.d>0?'› › ›':'‹ ‹ ‹',x+w/2,y+7); }
+      if(a.s) pgE(a.s,x+w/2,y-15,23); });
+    pgPet(g.px,g.py+3,54,g.fc>0); pgFx(dt); } },
+snack:{
+  init(){ pgCanvas((k,x)=>{ if(k!=='up') G.tx=x; }); Object.assign(G,{time:45,px:180,tx:180,L:[],nx:.3}); },
+  tick(dt){ const g=G, f=g.H-26, lv=g.t/45; if(g.dir) g.tx=Math.max(24,Math.min(336,g.px+g.dir*40)); const d=g.tx-g.px, m=560*dt; if(Math.abs(d)>1) g.fc=d; g.px+=Math.abs(d)<m?d:Math.sign(d)*m; g.px=Math.max(26,Math.min(334,g.px));
+    if((g.nx-=dt)<=0){ const r=Math.random(), b=r<.26; g.L.push({x:26+Math.random()*308,y:-20,v:150+lv*140+Math.random()*50,b,s:r>.95?3:1,e:b?'💉':r>.95?'⭐':pgPick(PG_SNK)}); g.nx=.75-lv*.4; }
+    g.L=g.L.filter(o=>{ o.y+=o.v*dt; if(o.y>f-58&&o.y<f-4&&Math.abs(o.x-g.px)<34){ g.sc=Math.max(0,g.sc+(o.b?-2:o.s)); pgPop(o.b?'−2':'+'+o.s,o.x,f-66,o.b?'#c0392b':''); return false; } return o.y<g.H+20; });
+    pgClr(); g.L.forEach(o=>{ if(o.b){ g.x.fillStyle='#fdd9d5'; g.x.beginPath(); g.x.arc(o.x,o.y,19,0,7); g.x.fill(); } pgE(o.e,o.x,o.y,28); }); pgPet(g.px,f,76,g.fc>0); pgFx(dt); } },
+run:{
+  jump(){ if(G.h<=0){ G.vy=565; G.h=.1; } },
+  init(){ pgCanvas(k=>{ if(k==='down') PGR.run.jump(); }); Object.assign(G,{hp:3,inv:0,h:0,vy:0,L:[],nx:1.2,m:0,bo:0,sx:0}); },
+  tick(dt){ const g=G, v=Math.min(400,215+g.m*.35), y=g.H*.74, q=g.x; g.inv=Math.max(0,g.inv-dt); g.m+=v*dt/20; g.sx=(g.sx+v*dt)%60; g.sc=g.m+g.bo;
+    if(g.h>0){ g.h+=g.vy*dt; g.vy-=1550*dt; if(g.h<=0){ g.h=0; g.vy=0; } }
+    if((g.nx-=dt)<=0){ g.L.push({x:390,e:pgPick(['📦','🪣','🚧'])}); if(Math.random()<.4) g.L.push({x:390+v*.5,e:pgPick(PG_SNK),g:1}); g.nx=1.02+Math.random()*.85; }
+    let end=false; g.L=g.L.filter(o=>{ o.x-=v*dt; const hx=Math.abs(o.x-84)<(o.g?38:33); if(o.g){ if(hx&&g.h>14){ g.bo+=10; pgPop('+10',84,y-g.h-90); return false; } }
+      else if(!end&&hx&&g.h<25&&g.inv<=0) end=pgHurt(); return o.x>-30; }); if(end) return;
+    pgClr(); q.fillStyle='#dfe9ec'; q.fillRect(0,y,360,g.H-y); q.fillStyle='#8fb3bb'; q.fillRect(0,y,360,4); q.fillStyle='#b9cfd4'; for(let x=-g.sx;x<360;x+=60) q.fillRect(x,y+26,34,5);
+    g.L.forEach(o=>pgE(o.e,o.x,o.g?y-78:y-15,o.g?26:32)); const b=y-g.h; pgPet(84,b-17,58,true); pgBox(53,b-21,62,11,5,'#5d7680'); pgBox(54,b-21,60,8,4,'#fff'); pgBox(96,b-25,16,7,3,'#bfe3ea'); [65,103].forEach(cx=>{ q.fillStyle='#33454d'; q.beginPath(); q.arc(cx,b-5,5,0,7); q.fill(); }); pgFx(dt); } },
+bell:{
+  pos(i){ const w=108, t=Math.max(12,(G.H-3*122)/2); return [14+(i%3)*112,t+Math.floor(i/3)*122,w,110]; },
+  init(){ pgCanvas((k,x,y)=>{ if(k!=='down') return; for(let i=0;i<9;i++){ const [a,b,w,h]=PGR.bell.pos(i); if(x>=a&&x<=a+w&&y>=b&&y<=b+h){ if(G.L[i]>0){ G.L[i]=0; G.sc++; pgPop('+1',x,y-20); } else if(!(G.gr[i]>0)){ G.sc=Math.max(0,G.sc-1); pgPop('−1',x,y-20,'#c0392b'); } return; } } }); Object.assign(G,{time:40,L:Array(9).fill(0),gr:Array(9).fill(0),nx:.4}); },
+  tick(dt){ const g=G, lv=g.t/40, q=g.x; g.L=g.L.map((v,i)=>{ g.gr[i]=Math.max(0,g.gr[i]-dt); if(v>0&&v-dt<=0) g.gr[i]=.25; return Math.max(0,v-dt); });   // 剛熄掉的那一瞬間點到不扣分
+    if((g.nx-=dt)<=0){ const o=[...Array(9).keys()].filter(i=>!g.L[i]&&!g.gr[i]); if(o.length&&9-o.length<4) g.L[pgPick(o)]=1.5-lv*.6; g.nx=.85-lv*.45; }
+    pgClr(); for(let i=0;i<9;i++){ const [x,y,w,h]=this.pos(i), on=g.L[i]>0; pgBox(x,y,w,h,14,on?'#e2574c':'#5d7680'); pgBox(x+3,y+3,w-6,h-6,12,on?'#ffe1a8':'#f4f9fa'); pgE(on?'🔔':'😴',x+w/2,y+44,on?44:34); q.font='bold 15px sans-serif'; q.fillStyle='#1f2d3d'; q.fillText(`${i+1} 床`,x+w/2,y+h-20); } pgFx(dt); } },
+cart:{
+  init(){ let I=activeForms().filter(f=>/^cart\d*$/.test(f.id)).flatMap(f=>f.items); const by={}; I.forEach(it=>{ (by[it.s]=by[it.s]||[]).push(it); }); if(Object.keys(by).length<3){ I=CART_SRC.items; Object.keys(by).forEach(k=>delete by[k]); I.forEach(it=>{ (by[it.s]=by[it.s]||[]).push(it); }); }
+    Object.assign(G,{time:60,by,all:I}); this.next(); },
+  // 名稱有共同的字（通條、Bite、喉頭鏡…好幾層都有）就不拿來當錯的選項，免得兩個都對
+  keys(n){ const o=new Set(); (String(n).toLowerCase().match(/[a-z]{3,}/g)||[]).forEach(w=>{ if(!/^(amp|vial|tab|cuff|meq|有|無)$/.test(w)) o.add(w); }); (String(n).replace(/（亮度正常）|小兒|急救/g,' ').match(/[\u4e00-\u9fff]+/g)||[]).forEach(w=>{ for(let i=0;i<w.length-1;i++) o.add(w.slice(i,i+2)); }); return o; },
+  next(){ const g=G, S=Object.keys(g.by); let s; do{ s=pgPick(S); }while(s===g.s&&S.length>1); g.s=s; const mine=new Set(g.by[s].flatMap(it=>[...this.keys(it.name)])), ok=pgPick(g.by[s]), bad=pgShuf(g.all.filter(it=>it.s!==s&&![...this.keys(it.name)].some(k=>mine.has(k)))).slice(0,5);
+    g.O=pgShuf([ok,...bad]); g.ok=g.O.indexOf(ok); g.wait=0; this.draw(); },
+  draw(p){ $('pg-c').innerHTML=`<div class="pgq"><h3>急救車<br>「${esc(G.s.replace(/（.*?）/g,''))}」要有哪一樣？</h3><div class="pg2">${G.O.map((it,i)=>`<button data-act="pg-a" data-i="${i}" class="${p==null?'':i===G.ok?'ok':i===p?'no':''}">${esc(it.name.replace(/^\*/,''))}</button>`).join('')}</div></div>`; },
+  pick(i){ if(G.wait) return; const r=i===G.ok; G.wait=r?.45:1.6; if(r) G.sc++; else G.time=Math.max(.1,G.time-3); this.draw(i); },
+  tick(dt){ if(G.wait&&(G.wait-=dt)<=0) this.next(); } },
+memo:{
+  init(){ const T=pgShuf(PG_THINGS).slice(0,6); Object.assign(G,{C:pgShuf(T.flatMap((t,i)=>[{i,h:`<b>${t[0]}</b>`},{i,h:t[1]}])),up:[],n:0,wait:0,left:6}); G.sc=0; this.draw(); },
+  draw(){ $('pg-c').innerHTML=`<div class="pgq"><div class="pg3">${G.C.map((c,i)=>{ const o=c.ok||G.up.includes(i); return `<button data-act="pg-a" data-i="${i}" class="${c.ok?'ok':o?'':'dn'}" aria-label="${o?'':'蓋著的牌'}">${o?c.h:'？'}</button>`; }).join('')}</div></div>`; },
+  pick(i){ const g=G; if(g.wait||g.C[i].ok||g.up.includes(i)) return; g.up.push(i); if(g.up.length===2){ g.n++; const [a,b]=g.up.map(x=>g.C[x]); if(a.i===b.i){ a.ok=b.ok=1; g.up=[]; g.left--; } else g.wait=.9; } this.draw();
+    if(!g.left){ g.sc=Math.max(10,Math.round(150-(g.n-6)*4-g.t)); g.say=`翻了 ${g.n} 次，${Math.round(g.t)} 秒`; pgHud(); g.tm=setTimeout(()=>{ if(G===g){ g.st='play'; $('pg-o').hidden=true; pgEnd(); } },500); g.fin=1; } },
+  tick(dt){ if(G.wait&&(G.wait-=dt)<=0){ G.wait=0; G.up=[]; this.draw(); } } },
+miss:{
+  init(){ Object.assign(G,{hp:3,r:0}); this.next(); },
+  next(){ const g=G, n=Math.min(9,4+Math.floor(g.r/2)), T=pgShuf(PG_THINGS); g.S=T.slice(0,n); g.gone=pgPick(g.S); g.O=pgShuf([g.gone,...T.slice(n,n+3)]); g.ph='see'; g.w=5; this.draw(); },
+  cell:t=>`<div><b>${t[0]}</b>${t[1]}</div>`,
+  draw(p){ const g=G, see=g.ph==='see'; $('pg-c').innerHTML=`<div class="pgq"><h3>${see?`第 ${g.r+1} 關，記住這 ${g.S.length} 樣　<span id="pg-w">${Math.ceil(g.w)}</span>`:'少了哪一樣？'}</h3><div class="pg3 pgsee">${(see?g.S:g.R).map(this.cell).join('')}</div>${see?'':`<div class="pg2">${g.O.map((t,i)=>`<button data-act="pg-a" data-i="${i}" class="${p==null?'':t===g.gone?'ok':i===p?'no':''}">${t[0]} ${t[1]}</button>`).join('')}</div>`}</div>`; },
+  pick(i){ const g=G; if(g.ph!=='ask') return; g.ph='done'; const r=g.O[i]===g.gone; g.w=r?.6:1.5; if(r){ g.sc++; g.r++; } else g.hp--; this.draw(i); },
+  tick(dt){ const g=G; g.w-=dt; if(g.ph==='see'){ const e=$('pg-w'), t=String(Math.max(0,Math.ceil(g.w))); if(e&&e.textContent!==t) e.textContent=t; if(g.w<=0){ g.ph='ask'; g.R=pgShuf(g.S.filter(t=>t!==g.gone)); this.draw(); } } else if(g.ph==='done'&&g.w<=0){ if(g.hp<=0) pgEnd(); else this.next(); } } }
+};
 
 // ---------- 讀資料 ----------
 let _busy=false, _cfgAt=0;
@@ -3953,6 +4143,7 @@ document.addEventListener('click',async e=>{
     catch(e){ toast('開不了通知：'+(e&&e.message||e)); } renderNurse(); return; }
   if(a==='pet'){ openPet(); return; }
   if(a==='back'&&fvs&&fvs.pet){ closePet(); return; }
+  if(a.startsWith('pg-')&&fvs&&fvs.pet){ pgAct(a,ds); return; }
   if(a.startsWith('pet-')&&fvs&&fvs.pet){ petAct(a,ds); return; }
   if(a==='back'&&fvs&&fvs.sv){ closeSv(); return; }
   if(a==='sv'){ openSv(); return; }
