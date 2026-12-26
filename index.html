@@ -892,7 +892,13 @@ body.pgon.mjrot #toast{left:50%;top:50%;transform:translate(-50%,-50%) rotate(90
 .psl .chip{border-radius:10px;padding:6px 4px;line-height:1.3}.psl small{display:block;font-size:12px;opacity:.8}
 .pshop .padd{display:flex;flex-direction:column;align-items:center;justify-content:center;border-style:dashed;min-height:96px}.padd b{font-size:24px;line-height:1.2}
 .pegg button.on{border-color:var(--navy);background:#eef6f7;box-shadow:0 0 0 1px var(--navy)}
-.ptry{display:flex;align-items:center;gap:14px}.ptv{flex:0 0 110px;height:112px}
+/* 試衣鏡：固定在上面，往下滑也看得到穿起來的樣子 */
+.ptry{position:sticky;top:-12px;z-index:5;display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:8px 14px;box-shadow:0 6px 16px #0b3b4222}.ptv{position:relative;width:132px;height:136px;padding:0;border:3px solid #e9c46a;border-radius:14px;overflow:hidden;background:#eef6f7;}.ptv .pscene{width:150%;max-height:none}.ptv>.psvg{position:absolute;left:8px;right:8px;bottom:4px;width:110px;height:112px;margin:auto}
+.pti{min-width:0}.pti p{margin:6px 0 0;font-size:14px;color:var(--mut);line-height:1.5}.pti small{display:block;margin-top:5px;font-size:12.5px;color:#a5570f}.ptl{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}.ptl::-webkit-scrollbar{display:none}.ptl button{border:1px solid #e8a13a;background:#fff6e6;color:#7a4508;border-radius:999px;padding:6px 10px;font-size:13.5px;line-height:1.35;cursor:pointer;flex:none;white-space:nowrap}.ptl u{text-decoration:none;margin-left:4px;opacity:.65}
+.ptb2{display:flex;gap:6px;margin-top:8px}.ptb2 .btn{min-height:42px;padding:6px 10px;font-size:14.5px;white-space:nowrap}.ptb2 .btn:first-child{flex:1}.ptw{align-items:center;margin-bottom:10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ptw::-webkit-scrollbar{display:none}.ptw .chip,.ptw span{flex:none}.ptw span{font-size:14px;color:var(--mut)}
+.pshop>button.try{border-color:#e8a13a;background:#fff6e6;box-shadow:0 0 0 1px #e8a13a}.pshop>button.try small{color:#a5570f;font-weight:700}
+.ptf{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14.5px}.ptf span{flex:1;white-space:nowrap}.ptf .btn{min-height:0;padding:6px 14px;font-size:14.5px;white-space:nowrap}
+.nos .pegg.pfk .psvg{height:min(86px,8.4vh)}@media (max-height:700px){.nos .pegg.pfk .psvg{height:6.4vh}.nos .pegg.pfk button{padding:2px}}
 /* 串門子 */
 .pvl{grid-template-columns:repeat(3,1fr)}.pvl>button>svg{height:76px}.pvl .ok{color:var(--ok);font-weight:700}
 .pvg{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.pvg:first-of-type{margin-top:6px}
@@ -1024,7 +1030,7 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.60.0';
+const VERSION='3.61.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2636,7 +2642,11 @@ function svCard(){
 const PET_KIND={cat:{n:'貓咪',b:'#f6b26b',d:'#d98a3d',l:'#fff1df'},dog:{n:'狗狗',b:'#d9b08c',d:'#8d6242',l:'#fff6ea'},bun:{n:'兔兔',b:'#f3e9ee',d:'#e3a9bd',l:'#ffffff'},
   bear:{n:'小熊',b:'#a9795a',d:'#7d543b',l:'#ecd3bb'},pen:{n:'企鵝',b:'#4d6b8a',d:'#35506b',l:'#ffffff'},dino:{n:'小恐龍',b:'#7cc08a',d:'#4b9560',l:'#e9f7dc'},
   pand:{n:'熊貓',b:'#fdfdfd',d:'#3a3d45',l:'#ffffff',y:'#3a3d45',a:'#3a3d45'},fox:{n:'狐狸',b:'#ee8644',d:'#b5561f',l:'#fff5ea'},pig:{n:'小豬',b:'#f9bcc9',d:'#e58ca2',l:'#ffe6ec'},
-  koal:{n:'無尾熊',b:'#abb6c1',d:'#7c8995',l:'#f0f3f6'},lion:{n:'獅子',b:'#f8c964',d:'#b96c2c',l:'#fff4d9'},hams:{n:'倉鼠',b:'#f0bd7a',d:'#c78a45',l:'#fffaf0'}};
+  koal:{n:'無尾熊',b:'#abb6c1',d:'#7c8995',l:'#f0f3f6'},lion:{n:'獅子',b:'#f8c964',d:'#b96c2c',l:'#fff4d9'},hams:{n:'倉鼠',b:'#f0bd7a',d:'#c78a45',l:'#fffaf0'},
+  rac:{n:'浣熊',b:'#a9a39d',d:'#57534f',l:'#f6f3ee'},gho:{n:'幽靈',b:'#f6f4ff',d:'#a99cda',l:'#ffffff'},poo:{n:'大便',b:'#a9744a',d:'#74492a',l:'#c99566'},cham:{n:'變色龍',b:'#8ccf6a',d:'#4f9a3c',l:'#f3fadc'}};
+// 變色龍：每個小時換一種顏色；心情也會變色（被摸變粉紅、沒精神變藍、昏倒變灰）
+const PET_CHA=[['#8ccf6a','#4f9a3c','#f3fadc'],['#5fcfc0','#2b9486','#e2faf5'],['#ffd45a','#cf961a','#fff8dc'],['#ffa45c','#d06f24','#fff0e0'],['#ff8fb8','#d3548a','#ffe9f2'],['#b795ee','#7f5ac4','#f2eaff'],['#6fb4f2','#3a7fc4','#e6f3ff'],['#c5dc4f','#879e1c','#f8fbd9']];
+const petK=(k,md)=>{ const K=PET_KIND[k]; if(k!=='cham') return K; const c=md==='love'?PET_CHA[4]:md==='low'?PET_CHA[6]:md==='ko'?['#b4bcc2','#7f8a92','#eef1f3']:PET_CHA[Math.floor(Date.now()/36e5)%8]; return Object.assign({},K,{b:c[0],d:c[1],l:c[2]}); };
 const PET_STG=[{x:0,n:'寶寶',s:.74},{x:80,n:'小朋友',s:.83},{x:300,n:'青少年',s:.91},{x:800,n:'大寶貝',s:1},{x:2000,n:'急診之寶',s:1}];
 // 每一類的數量都要是 4 的倍數（一列 4 個，不要留空白；主任 12/24），衣服、鞋子也一樣；背景一列 3 個，要 3 的倍數
 // 配件：t＝戴在哪（h 頭上、f 臉上、n 脖子、d 手上或背後），同一個地方只能戴一樣，不同地方可以一起戴。g＝長到第幾階段免費送、$＝用點數買
@@ -2718,7 +2728,7 @@ function petAward(keys){ if(petOK===me()) return petGive(keys);
   lsSet(LS_PETQ,[...(lsGet(LS_PETQ,[])||[]),...keys.map(k=>({n:me(),k}))].slice(-60)); petLoad().catch(()=>{}); return 0; }
 
 function petSvg(p,o){
-  o=o||{}; const K=PET_KIND[p.k], st=petStage(p.x), s=o.icon?1:p.sz!=null?PET_SZ[p.sz]||1:PET_STG[st].s, md=o.mood||'ok', L='#3a2c2a';
+  o=o||{}; const md=o.mood||'ok', K=petK(p.k,md), st=petStage(p.x), s=o.icon?1:p.sz!=null?PET_SZ[p.sz]||1:PET_STG[st].s, L='#3a2c2a', dim=/^(love|joy|ko)$/.test(md);
   const ear={
     cat:`<path d="M52 66 L50 22 L86 44Z M148 66 L150 22 L114 44Z" fill="${K.b}" stroke="${K.b}" stroke-width="6" stroke-linejoin="round"/><path d="M59 53 L58 34 L74 44Z M141 53 L142 34 L126 44Z" fill="${K.l}"/>`,
     dog:'',
@@ -2731,29 +2741,40 @@ function petSvg(p,o){
     pig:`<path d="M50 60 Q42 22 60 22 Q78 26 88 44Z M150 60 Q158 22 140 22 Q122 26 112 44Z" fill="${K.b}" stroke="${K.d}" stroke-width="2"/><path d="M56 48 Q52 30 62 31 Q72 34 77 44Z M144 48 Q148 30 138 31 Q128 34 123 44Z" fill="${K.d}" opacity=".7"/>`,
     koal:`<g fill="${K.b}"><circle cx="44" cy="54" r="27"/><circle cx="156" cy="54" r="27"/></g><g fill="${K.l}"><circle cx="42" cy="56" r="16"/><circle cx="158" cy="56" r="16"/></g>`,
     lion:`<g fill="${K.d}">${[...Array(14)].map((_,i)=>{ const a=i/14*Math.PI*2; return `<circle cx="${(100+58*Math.cos(a)).toFixed(1)}" cy="${(74+50*Math.sin(a)).toFixed(1)}" r="17"/>`; }).join('')}</g><g fill="${K.b}"><circle cx="62" cy="36" r="13"/><circle cx="138" cy="36" r="13"/></g><g fill="${K.l}"><circle cx="62" cy="37" r="6.5"/><circle cx="138" cy="37" r="6.5"/></g>`,
-    hams:`<circle cx="64" cy="36" r="15" fill="${K.b}" stroke="${K.d}" stroke-width="2"/><circle cx="136" cy="36" r="15" fill="${K.b}" stroke="${K.d}" stroke-width="2"/><circle cx="64" cy="37" r="8" fill="#f4a9a0"/><circle cx="136" cy="37" r="8" fill="#f4a9a0"/>`}[p.k];
+    hams:`<circle cx="64" cy="36" r="15" fill="${K.b}" stroke="${K.d}" stroke-width="2"/><circle cx="136" cy="36" r="15" fill="${K.b}" stroke="${K.d}" stroke-width="2"/><circle cx="64" cy="37" r="8" fill="#f4a9a0"/><circle cx="136" cy="37" r="8" fill="#f4a9a0"/>`,
+    rac:`<path d="M54 56Q40 14 62 14 82 20 92 38ZM146 56Q160 14 138 14 118 20 108 38Z" fill="${K.d}" stroke="${K.d}" stroke-width="4" stroke-linejoin="round"/><path d="M59 48Q51 24 63 23 75 27 82 38ZM141 48Q149 24 137 23 125 27 118 38Z" fill="${K.l}"/>`,
+    gho:'',
+    poo:petWear(p).some(k=>PET_ACC[k].t==='h'&&!['flow','halo','ear','ant','wrea'].includes(k))?'':`<path d="M62 46Q58 24 82 18 104 14 94 -6 122 -4 122 16 142 22 138 46Z" fill="${K.b}" stroke="${K.d}" stroke-width="2.5" stroke-linejoin="round"/><path d="M74 32Q80 25 92 23" fill="none" stroke="${K.l}" stroke-width="5" stroke-linecap="round"/>`,
+    cham:`<path d="M58 48Q70 20 100 -4 130 20 142 48Z" fill="${K.b}" stroke="${K.d}" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 2V28M84 18L88 32M116 18L112 32" stroke="${K.d}" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>`}[p.k];
   const tail={cat:`<path d="M142 160 Q178 160 170 126" fill="none" stroke="${K.d}" stroke-width="12" stroke-linecap="round"/>`,dog:`<path d="M140 158 Q166 152 166 134" fill="none" stroke="${K.d}" stroke-width="13" stroke-linecap="round"/>`,
     bun:`<circle cx="146" cy="164" r="12" fill="${K.l}" stroke="${K.d}" stroke-width="2"/>`,bear:'',pen:'',dino:`<path d="M134 146 Q170 150 184 176 Q156 184 126 176Z" fill="${K.b}"/>`,
     pand:'',koal:'',hams:'',fox:`<path d="M134 168 Q160 176 170 150 Q172 128 186 122 Q198 150 182 172 Q160 194 130 182Z" fill="${K.b}"/><path d="M186 122 Q198 150 184 168 Q172 156 172 138 Q176 126 186 122Z" fill="${K.l}"/>`,
     pig:`<path d="M140 158 q14 2 14 -8 q-2 -8 -9 -4 q-4 7 6 10 q10 2 15 -7" fill="none" stroke="${K.d}" stroke-width="5" stroke-linecap="round"/>`,
-    lion:`<path d="M140 162 Q170 164 170 138" fill="none" stroke="${K.b}" stroke-width="8" stroke-linecap="round"/><path d="M170 144 Q156 134 170 116 Q184 134 170 144Z" fill="${K.d}"/>`}[p.k];
+    lion:`<path d="M140 162 Q170 164 170 138" fill="none" stroke="${K.b}" stroke-width="8" stroke-linecap="round"/><path d="M170 144 Q156 134 170 116 Q184 134 170 144Z" fill="${K.d}"/>`,
+    rac:`<g fill="none" stroke-width="25"><path d="M138 168Q184 172 176 118" stroke="${K.b}" stroke-linecap="round"/><path d="M150 170Q182 168 177 122" stroke="${K.d}" stroke-dasharray="10 10"/></g>`,gho:'',poo:'',
+    cham:`<path d="M136 168Q176 176 184 146 188 116 164 116 146 120 152 138 162 148 168 134" fill="none" stroke="${K.d}" stroke-width="14" stroke-linecap="round"/><path d="M136 168Q176 176 184 146 188 116 164 116 146 120 152 138 162 148 168 134" fill="none" stroke="${K.b}" stroke-width="9" stroke-linecap="round"/>`}[p.k];
   const arm=p.k==='pen'?`<g class="xal"><path d="M60 124 Q36 138 44 162 Q58 156 66 142Z" fill="${K.d}"/></g><g class="xar"><path d="M140 124 Q164 138 156 162 Q142 156 134 142Z" fill="${K.d}"/></g>`:`<g class="xal"><ellipse cx="62" cy="142" rx="10" ry="16" fill="${K.a||K.b}" stroke="${K.d}" stroke-width="2" transform="rotate(24 62 142)"/></g><g class="xar"><ellipse cx="138" cy="142" rx="10" ry="16" fill="${K.a||K.b}" stroke="${K.d}" stroke-width="2" transform="rotate(-24 138 142)"/></g>`;
-  const fc=p.k==='pen'?'#f4a63a':K.d, foot=`<g class="xfl"><ellipse cx="80" cy="182" rx="17" ry="9" fill="${fc}"/></g><g class="xfr"><ellipse cx="120" cy="182" rx="17" ry="9" fill="${fc}"/></g>`;
+  const fc=p.k==='pen'?'#f4a63a':K.d, foot=p.k==='gho'?'':`<g class="xfl"><ellipse cx="80" cy="182" rx="17" ry="9" fill="${fc}"/></g><g class="xfr"><ellipse cx="120" cy="182" rx="17" ry="9" fill="${fc}"/></g>`;
   const face=p.k==='pen'?`<path d="M100 48 Q80 40 65 60 Q56 88 78 104 Q100 112 122 104 Q144 88 135 60 Q120 40 100 48Z" fill="${K.l}"/>`:p.k==='dog'?`<ellipse cx="122" cy="72" rx="19" ry="21" fill="${K.d}" opacity=".45"/>`
     :p.k==='pand'?`<ellipse cx="74" cy="76" rx="18" ry="20" fill="${/^(love|joy|ko)$/.test(md)?'#8b8f99':K.d}" transform="rotate(24 74 76)"/><ellipse cx="126" cy="76" rx="18" ry="20" fill="${/^(love|joy|ko)$/.test(md)?'#8b8f99':K.d}" transform="rotate(-24 126 76)"/>`
     :p.k==='fox'?`<path d="M47 82 Q66 78 82 88 Q92 96 100 82 Q108 96 118 88 Q134 78 153 82 Q146 119 100 120 Q54 119 47 82Z" fill="${K.l}"/>`
-    :p.k==='hams'?`<path d="M100 60 Q108 88 134 82 Q152 82 151 92 Q140 119 100 120 Q60 119 49 92 Q48 82 66 82 Q92 88 100 60Z" fill="${K.l}"/><path d="M90 29 Q100 48 110 29 Q100 26 90 29Z" fill="${K.d}"/>`:'';
+    :p.k==='hams'?`<path d="M100 60 Q108 88 134 82 Q152 82 151 92 Q140 119 100 120 Q60 119 49 92 Q48 82 66 82 Q92 88 100 60Z" fill="${K.l}"/><path d="M90 29 Q100 48 110 29 Q100 26 90 29Z" fill="${K.d}"/>`
+    :p.k==='rac'?`<path d="M47 82Q56 56 84 58 100 66 116 58 144 56 153 82 146 119 100 120 54 119 47 82Z" fill="${K.l}"/><path d="M100 28Q92 44 97 66h6Q108 44 100 28Z" fill="${K.d}" opacity=".75"/><path d="M49 88Q48 66 72 60 92 62 93 78 88 94 70 95 54 98 49 88ZM151 88Q152 66 128 60 108 62 107 78 112 94 130 95 146 98 151 88Z" fill="${dim?'#a39d98':K.d}"/>`
+    :p.k==='cham'?`<g fill="${K.l}" stroke="${K.d}" stroke-width="3"><circle cx="75" cy="74" r="20"/><circle cx="125" cy="74" r="20"/></g><g fill="${K.d}" opacity=".35"><circle cx="100" cy="44" r="5"/><circle cx="84" cy="40" r="3.5"/><circle cx="116" cy="40" r="3.5"/><circle cx="56" cy="104" r="4"/><circle cx="144" cy="104" r="4"/></g>`
+    :p.k==='poo'?`<path d="M56 56Q64 42 80 38" fill="none" stroke="${K.l}" stroke-width="6" stroke-linecap="round"/>`:'';
   const muz=p.k==='pen'?`<path d="M89 84 L111 84 L100 97Z" fill="#f4a63a" stroke="#f4a63a" stroke-width="3" stroke-linejoin="round"/>`
-    :p.k==='dino'?`<circle cx="94" cy="84" r="2" fill="${L}"/><circle cx="106" cy="84" r="2" fill="${L}"/>`
+    :p.k==='gho'||p.k==='poo'?'':p.k==='dino'||p.k==='cham'?`<circle cx="94" cy="84" r="2" fill="${L}"/><circle cx="106" cy="84" r="2" fill="${L}"/>`
     :p.k==='pig'?`<ellipse cx="100" cy="88" rx="19" ry="13" fill="#f294aa" stroke="${K.d}" stroke-width="2"/><ellipse cx="93" cy="88" rx="3.5" ry="5" fill="#b9566e"/><ellipse cx="107" cy="88" rx="3.5" ry="5" fill="#b9566e"/>`
     :p.k==='koal'?`<ellipse cx="100" cy="82" rx="11" ry="15" fill="#4a515a"/><ellipse cx="96.5" cy="75" rx="3" ry="4.5" fill="#fff" opacity=".45"/>`
     :`<ellipse cx="100" cy="92" rx="21" ry="15" fill="${K.l}"/><path d="M94 83 h12 l-6 7Z" fill="${p.k==='bun'?K.d:L}" stroke="${p.k==='bun'?K.d:L}" stroke-width="2" stroke-linejoin="round"/>`;
   const wh=['cat','lion','hams'].includes(p.k)?`<path d="M48 84 l16 3 M48 96 l16 -2 M152 84 l-16 3 M152 96 l-16 -2" stroke="${K.d}" stroke-width="2.5" stroke-linecap="round"/>`:'';
   const eye=md==='ko'?`<path d="M66 66l18 18M84 66l-18 18M116 66l18 18M134 66l-18 18" fill="none" stroke="${L}" stroke-width="6" stroke-linecap="round"/>`:md==='wah'?`<g fill="#fff" stroke="${L}" stroke-width="3"><circle cx="75" cy="74" r="14"/><circle cx="125" cy="74" r="14"/></g><circle cx="75" cy="74" r="4.5" fill="${L}"/><circle cx="125" cy="74" r="4.5" fill="${L}"/>`:md==='love'?`<path d="M66 74 q9 9 18 0 M116 74 q9 9 18 0" fill="none" stroke="${L}" stroke-width="4.5" stroke-linecap="round"/>`:md==='joy'?`<path d="M68 76 q8 -10 16 0 M116 76 q8 -10 16 0" fill="none" stroke="${L}" stroke-width="4.5" stroke-linecap="round"/>`
-    :`<g class="peye">${p.k==='pand'?'<g fill="#fff"><ellipse cx="75" cy="75" rx="12.5" ry="14"/><ellipse cx="125" cy="75" rx="12.5" ry="14"/></g>':''}<ellipse cx="75" cy="75" rx="10.5" ry="12" fill="${L}"/><ellipse cx="125" cy="75" rx="10.5" ry="12" fill="${L}"/><g fill="#fff"><circle cx="79" cy="70" r="4.2"/><circle cx="129" cy="70" r="4.2"/><circle cx="71.5" cy="80" r="2.2"/><circle cx="121.5" cy="80" r="2.2"/></g></g>${md==='low'?`<path d="M64 57 l13 -5 M136 57 l-13 -5" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`:''}`;
+    :`<g class="peye">${p.k==='pand'||p.k==='rac'?'<g fill="#fff"><ellipse cx="75" cy="75" rx="12.5" ry="14"/><ellipse cx="125" cy="75" rx="12.5" ry="14"/></g>':''}<ellipse cx="75" cy="75" rx="10.5" ry="12" fill="${L}"/><ellipse cx="125" cy="75" rx="10.5" ry="12" fill="${L}"/><g fill="#fff"><circle cx="79" cy="70" r="4.2"/><circle cx="129" cy="70" r="4.2"/><circle cx="71.5" cy="80" r="2.2"/><circle cx="121.5" cy="80" r="2.2"/></g></g>${md==='low'?`<path d="M64 57 l13 -5 M136 57 l-13 -5" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`:''}`;
   const mouth0=p.k==='pen'?'':md==='ko'?`<path d="M90 98q5 -5 10 0q5 5 10 0" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round"/><path d="M101 100q1 13 7 11q5 -3 1 -11Z" fill="#f27d8f" stroke="${L}" stroke-width="2"/>`:md==='wah'?`<ellipse cx="100" cy="102" rx="8" ry="10" fill="#a83a45" stroke="${L}" stroke-width="2.5"/>`:md==='low'?`<path d="M92 101 q8 -7 16 0" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`:md==='joy'||md==='love'?`<path d="M90 94 q10 16 20 0Z" fill="#c8505a" stroke="${L}" stroke-width="2.5" stroke-linejoin="round"/>`:`<path d="M90 95 q5 6 10 0 q5 6 10 0" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`;
   const mouth=['pig','koal'].includes(p.k)?`<g transform="translate(0 8)">${mouth0}</g>`:mouth0;
   const dogEar=p.k==='dog'?`<path d="M58 40 Q32 44 36 88 Q50 98 60 72Z M142 40 Q168 44 164 88 Q150 98 140 72Z" fill="${K.d}"/>`:'';
+  // 幽靈沒有腳，下擺是波浪；大便是一層一層疊起來的
+  const bod=p.k==='gho'?`<path d="M46 76Q46 27 100 27 154 27 154 76 154 100 146 122 150 152 158 174 150 188 140 177 131 168 121 180 111 191 100 180 89 191 79 180 69 168 60 177 50 188 42 174 50 152 54 122 46 100 46 76Z" fill="${K.b}" stroke="${K.d}" stroke-width="4" stroke-linejoin="round"/>`:p.k==='poo'?`<g fill="${K.b}" stroke="${K.d}" stroke-width="2.5"><ellipse cx="100" cy="162" rx="61" ry="24"/><ellipse cx="100" cy="136" rx="52" ry="30"/></g><path d="M50 160Q54 172 72 177" fill="none" stroke="${K.l}" stroke-width="5" stroke-linecap="round"/>`:`<ellipse cx="100" cy="146" rx="43" ry="40" fill="${K.y||K.b}"/>`;
   const W=petWear(p), C=petClo[p.cl]||{};
   const AC={
     bere:`<path d="M52 40 Q44 10 92 6 Q146 2 152 28 Q152 42 134 42 Q96 32 52 40Z" fill="#c9473a"/><path d="M100 7 l3 -10" stroke="#a33227" stroke-width="5" stroke-linecap="round"/>`,
@@ -2796,7 +2817,7 @@ function petSvg(p,o){
   const acc=W.map(k=>AC[k]||'').join('');
   const dirt=o.dirty?`<g fill="#8a6f55" opacity=".5"><ellipse cx="82" cy="152" rx="8" ry="5"/><ellipse cx="116" cy="136" rx="6" ry="4"/><ellipse cx="60" cy="96" rx="6" ry="4"/></g>`:'';
   const arm2=C.s&&p.k!=='pen'?arm.replace(/fill="[^"]+" stroke="[^"]+"/g,`fill="${C.s}" stroke="${C.s==='#fff'?'#c9d6dd':'#0003'}"`):arm;   // 跳舞時手畫在最前面，舉起來才看得到
-  return `<svg class="psvg" viewBox="0 -10 200 204" aria-hidden="true"><g transform="translate(${100-100*s} ${190-190*s}) scale(${s})">${C.k||''}${W.map(k=>PET_ACB[k]||'').join('')}${tail}${foot}<ellipse cx="100" cy="146" rx="43" ry="40" fill="${K.y||K.b}"/>${o.back?'':`<ellipse cx="100" cy="152" rx="28" ry="29" fill="${K.l}"/>`}${C.x||''}${petShoes(p.sh)}${o.dz?'':arm2}${p.k==='dino'?ear:''}${p.k!=='dino'?ear:''}<ellipse cx="100" cy="74" rx="54" ry="46" fill="${K.b}"${p.k==='bun'?` stroke="${K.d}" stroke-width="2"`:p.k==='pand'?' stroke="#c3cad0" stroke-width="2"':''}/>${o.back?dogEar+W.filter(k=>PET_ACC[k].t==='h').map(k=>AC[k]||'').join('')+tail+W.map(k=>PET_ACB[k]||'').join('')+'</g></svg>':`${face}${dogEar}<g fill="#f08a8a" opacity="${md==='love'?.85:.5}"><ellipse cx="60" cy="92" rx="9.5" ry="6"/><ellipse cx="140" cy="92" rx="9.5" ry="6"/></g>${muz}${wh}${eye}${mouth}${dirt}${acc}${o.dz?arm2:''}</g></svg>`}`;
+  return `<svg class="psvg" viewBox="0 -10 200 204" aria-hidden="true"><g transform="translate(${100-100*s} ${190-190*s}) scale(${s})">${C.k||''}${W.map(k=>PET_ACB[k]||'').join('')}${tail}${foot}${bod}${o.back||p.k==='gho'||p.k==='poo'?'':`<ellipse cx="100" cy="152" rx="28" ry="29" fill="${K.l}"/>`}${C.x||''}${petShoes(p.sh)}${o.dz?'':arm2}${p.k==='dino'?ear:''}${p.k!=='dino'?ear:''}<ellipse cx="100" cy="74" rx="54" ry="46" fill="${K.b}"${p.k==='bun'||p.k==='poo'||p.k==='cham'?` stroke="${K.d}" stroke-width="2"`:p.k==='pand'?' stroke="#c3cad0" stroke-width="2"':''}/>${o.back?dogEar+W.filter(k=>PET_ACC[k].t==='h').map(k=>AC[k]||'').join('')+tail+W.map(k=>PET_ACB[k]||'').join('')+'</g></svg>':`${face}${dogEar}<g fill="#f08a8a" opacity="${md==='love'?.85:.5}"><ellipse cx="60" cy="92" rx="9.5" ry="6"/><ellipse cx="140" cy="92" rx="9.5" ry="6"/></g>${muz}${wh}${eye}${mouth}${dirt}${acc}${o.dz?arm2:''}</g></svg>`}`;
 }
 function petEgg(k,cr){ const K=PET_KIND[k]; return `<svg class="psvg" viewBox="0 -10 200 204" aria-hidden="true"><path d="M100 24 C142 24 158 86 158 122 C158 162 132 184 100 184 C68 184 42 162 42 122 C42 86 58 24 100 24Z" fill="${K.l}" stroke="${K.d}" stroke-width="4"/><g fill="${K.y||K.b}"><circle cx="78" cy="72" r="11"/><circle cx="126" cy="96" r="14"/><circle cx="82" cy="134" r="16"/><circle cx="128" cy="150" r="9"/></g>${cr?`<path d="${['M100 52 l-9 14 l12 9','M100 52 l-9 14 l12 9 l-14 14','M100 52 l-9 14 l12 9 l-14 14 M64 108 l14 9 l12 -11','M100 52 l-9 14 l12 9 l-14 14 M46 112 l18 -4 l14 9 l12 -11 l16 13 l14 -12 l16 10 l18 -6'][Math.min(cr,4)-1]}" fill="none" stroke="#5a4a42" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`:''}</svg>`; }
 // 背景：可愛的急診大門（主任 12/24）。白天／傍晚／晚上天色不同；招牌的字編碼存（公開檔不放院名），執行時才換上
@@ -2960,7 +2981,7 @@ const petFam=p=>toArr(p.fam).filter(q=>q&&PET_KIND[q.k]).map(q=>Object.assign({}
 const PET_MV={}, PET_WD=[50,44,38,34,30,28,26,25];   // 隻數越多、每隻越小，才站得下
 const PET_MOVE={walk:7,run:17,hop:10,roll:13};   // 每秒走百分之幾
 const PET_ACTW={walk:34,run:8,hop:9,roll:3,idle:9,jump:7,spin:5,dance:7,nap:5,love:6,wave:6};
-const PET_LIKE={cat:{nap:9,roll:5},dog:{run:14,spin:7},bun:{hop:30,walk:-22},bear:{dance:8,nap:5},pen:{walk:12,wave:6},dino:{jump:10,run:6},pand:{nap:8,roll:10},fox:{run:10,spin:6},pig:{nap:6,dance:8},koal:{nap:16,run:-6,love:5},lion:{jump:7,wave:7},hams:{run:12,hop:8}};
+const PET_LIKE={cat:{nap:9,roll:5},dog:{run:14,spin:7},bun:{hop:30,walk:-22},bear:{dance:8,nap:5},pen:{walk:12,wave:6},dino:{jump:10,run:6},pand:{nap:8,roll:10},fox:{run:10,spin:6},pig:{nap:6,dance:8},koal:{nap:16,run:-6,love:5},lion:{jump:7,wave:7},rac:{roll:10,run:8},gho:{hop:20,walk:-20,wave:7},poo:{spin:6,nap:7,hop:6},cham:{walk:-14,run:-6,idle:14,love:5},hams:{run:12,hop:8}};
 const petScl=q=>q.sz!=null?PET_SZ[q.sz]||1:PET_STG[petStage(q.x)].s;
 const petCur=(s,now)=>{ const r=s.d?Math.min(1,Math.max(0,(now-s.t)/s.d)):1; return {x:s.x0+(s.x1-s.x0)*r,y:s.y0+(s.y1-s.y0)*r}; };
 // 找空位：和別隻（現在的位置、正要去的位置）左右都錯開；真的太擠就挑最空的
@@ -3030,45 +3051,59 @@ function petHomeHtml(p){
 function petFamForm(p){ const E=petUI.fe, nw=E.i<0;
   return `<div class="card"><b>${nw?'添加家人':'家人資料'}</b>
     <div class="edrow" style="margin-top:8px"><input type="text" id="pet-fnm" maxlength="8" placeholder="取個名字（最多 8 個字）" value="${esc(E.nm||'')}" style="flex:1;min-width:0"></div>
-    <div class="pegg" style="margin-top:10px">${Object.keys(PET_KIND).map(k=>`<button class="${E.k===k?'on':''}" data-act="pet-fk" data-k="${k}">${petSvg({k},{icon:1})}<span>${PET_KIND[k].n}</span></button>`).join('')}</div>
+    <div class="pegg pfk" style="margin-top:10px">${Object.keys(PET_KIND).map(k=>`<button class="${E.k===k?'on':''}" data-act="pet-fk" data-k="${k}">${petSvg({k},{icon:1})}<span>${PET_KIND[k].n}</span></button>`).join('')}</div>
     <div class="chips" style="margin:10px 0">${PET_SZN.map((n,i)=>`<button class="chip${E.sz===i?' on':''}" data-act="pet-fz" data-i="${i}">${n}</button>`).join('')}</div>
     <div class="edrow"><button class="btn ghost" data-act="pet-fx">取消</button><button class="btn" data-act="pet-fok" style="flex:1">${nw?`接牠回家（${PET_FAM} 點）`:'存好'}</button></div></div>`; }
 const petLv=()=>petUI.lv||0;   // 0 正常、1 少一列、2 最少；畫面放不下時 renderPet 會自己往上加
 function petZoom(p,H,i){
   const r=H['r'+i], slot=petUI.sl||'w', own=petOwn(p), at={};
   for(let j=0;j<H.n;j++) PET_SLOT.forEach(([s])=>{ const v=H['r'+j][s]; if(v) at[v]=j; });
+  const tf=petUI.tf||{}, TL=Object.values(tf).filter(k=>PET_FUR[k]), H2=Object.assign({},H,{['r'+i]:Object.assign({},r,tf)});   // tf＝試擺的家具（還沒買）
   const L=Object.keys(PET_FUR).filter(k=>petSlotOk(slot,PET_FUR[k])), vb=slot==='w'||slot==='v'?'-4 -12 68 64':slot==='r'?'-4 -24 98 66':'-4 -2 68 64';
   return `<div class="card pgw"><div class="pzh"><button class="btn mini outline" data-act="pet-zx">‹ 整間家</button><b>第 ${i+1} 間</b><span><button class="btn mini outline" data-act="pet-room" data-i="${(i+H.n-1)%H.n}" aria-label="上一間"${H.n<2?' disabled':''}>‹</button> <button class="btn mini outline" data-act="pet-room" data-i="${(i+1)%H.n}" aria-label="下一間"${H.n<2?' disabled':''}>›</button></span></div>
-    <div class="pzw"><div class="pzoom">${petRoomSvg(H,i)}${petCrowd('z'+i,[{q:p},...petIn(p,H,i)].map(petJoy),10)}</div></div>
-    <div class="pwc">${PET_WALL.map((c,j)=>`<button class="${r.c===j?'on':''}" style="background:${c}" data-act="pet-wall" data-i="${j}" aria-label="牆壁顏色 ${j+1}"></button>`).join('')}</div></div>
+    <div class="pzw"><div class="pzoom">${petRoomSvg(H2,i)}${petCrowd('z'+i,[{q:p},...petIn(p,H,i)].map(petJoy),10)}</div></div>
+    ${TL.length?`<div class="ptf"><span>試擺 ${TL.length} 樣</span><button class="btn" data-act="pet-fbuy">買下來${petBoss()?'':` ${TL.reduce((n,k)=>n+PET_FUR[k].$,0)} 點`}</button><button class="btn ghost" data-act="pet-fno">不要了</button></div></div>`:`<div class="pwc">${PET_WALL.map((c,j)=>`<button class="${r.c===j?'on':''}" style="background:${c}" data-act="pet-wall" data-i="${j}" aria-label="牆壁顏色 ${j+1}"></button>`).join('')}</div></div>`}
   <div class="card"><div class="psl">${PET_SLOT.map(([k,l])=>`<button class="chip${slot===k?' on':''}${PET_FUR[r[k]]?' has':''}" data-act="pet-slot" data-k="${k}">${l}</button>`).join('')}</div>
-    <div class="pshop phs" data-hs="f${slot==='v'?'w':'wr'.includes(slot)?slot:'a'}" style="--r:${!petLv()&&$('fv').clientHeight>=770&&L.length>5?2:1}">${L.map(k=>{ const F=PET_FUR[k], on=r[slot]===k;
-      return `<button class="${on?'on':''}" data-act="pet-fur" data-k="${k}"><svg viewBox="${vb}" aria-hidden="true">${F.s}</svg><span>${F.n}</span><small>${on?'收起來':own.has('f:'+k)?(at[k]!=null?`在第 ${at[k]+1} 間`:'擺上去'):F.$+' 點'}</small></button>`; }).join('')}</div></div>`;
+    <div class="pshop phs" data-hs="f${slot==='v'?'w':'wr'.includes(slot)?slot:'a'}" style="--r:${!petLv()&&$('fv').clientHeight>=770&&L.length>5?2:1}">${L.map(k=>{ const F=PET_FUR[k], on=r[slot]===k, ty=tf[slot]===k;
+      return `<button class="${ty?'try':on&&!tf[slot]?'on':''}" data-act="pet-fur" data-k="${k}"><svg viewBox="${vb}" aria-hidden="true">${F.s}</svg><span>${F.n}</span><small>${ty?'試擺中':on?(tf[slot]?'擺回去':'收起來'):own.has('f:'+k)?(at[k]!=null?`在第 ${at[k]+1} 間`:'擺上去'):F.$+' 點'}</small></button>`; }).join('')}</div></div>`;
 }
+// 試裝：petUI.ty＝正在試的（cl 衣服、sh 鞋子、wr 配件、bg 背景），只在畫面上，買了才存
+const petMix=(q,T)=>{ const w=toArr(T.wr); return Object.assign({},q,T.cl?{cl:T.cl}:{},T.sh?{sh:T.sh}:{},{wr:[...petWear(q).filter(k=>!w.some(x=>PET_ACC[x].t===PET_ACC[k].t)),...w]}); };
+const petTyList=()=>{ const T=petUI.ty||{}, o=(id,X)=>X?[{id,n:X.n,$:X.$}]:[]; return [...o('c:'+T.cl,PET_CL[T.cl]),...o('s:'+T.sh,PET_SH[T.sh]),...toArr(T.wr).flatMap(k=>o('a:'+k,PET_ACC[k])),...o('b:'+T.bg,PET_BG[T.bg])]; };
 function petShopHtml(p){
-  const bg=petHasBg(p,p.bg)?p.bg:'er', sc=petUI.sc||'cl', fam=petFam(p), who=Math.min(petUI.who||0,fam.length), q=who?fam[who-1]:p, own=petOwn(p), W=petWear(q), base={k:q.k,x:0};
-  let h=`<div class="chips" style="margin-bottom:10px">${[['cl','衣服'],['sh','鞋子'],['acc','配件'],['bg','背景']].map(([k,l])=>`<button class="chip${sc===k?' on':''}" data-act="pet-sc" data-k="${k}">${l}</button>`).join('')}</div>`;
-  if(sc==='bg') return h+`<div class="card"><b>背景</b><div class="pshop pbg">${Object.keys(PET_BG).map(k=>`<button class="${bg===k?'on':''}" data-act="pet-bg" data-k="${k}"><span class="pth">${petScene(k)}</span><span>${PET_BG[k].n}</span><small>${bg===k?'使用中':petHasBg(p,k)?'換這個':PET_BG[k].$+' 點'}</small></button>`).join('')}</div></div>`;
-  h+=`<div class="card ptry"><div class="ptv">${petSvg(q,{icon:1,mood:'joy'})}</div><div><b>${esc(q.nm)}</b>${fam.length?`<div class="chips" style="margin-top:6px">${[p,...fam].map((x,j)=>`<button class="chip${who===j?' on':''}" data-act="pet-who" data-i="${j}">${esc(x.nm)}</button>`).join('')}</div>`:''}<div class="hint" style="margin:6px 0 0">一件只能一位穿，想一起穿要再買一件</div></div></div>`;
-  if(sc==='cl'||sc==='sh'){ const T=sc==='cl'?PET_CL:PET_SH, pf=sc==='cl'?'c:':'s:'; return h+`<div class="card"><b>${sc==='cl'?'衣服':'鞋子'}</b><div class="pshop">${Object.keys(T).map(k=>{ const on=q[sc]===k; return `<button class="${on?'on':''}" data-act="pet-${sc}" data-k="${k}">${petSvg(Object.assign({},base,{[sc]:k}),{icon:1})}<span>${T[k].n}</span><small>${on?'脫下來':petTag(p,pf+k,who,T[k].$,'穿上')}</small></button>`; }).join('')}</div></div>`; }
-  return h+[['h','頭上'],['f','臉上'],['n','脖子'],['d','手上、背後']].map(([t,l])=>`<div class="card"><b>${l}</b><div class="pshop">${Object.keys(PET_ACC).filter(k=>PET_ACC[k].t===t).map(k=>{ const A=PET_ACC[k], on=W.includes(k);
-    return `<button class="${on?'on':''}" data-act="pet-acc" data-k="${k}">${petSvg(Object.assign({},base,{wr:[k]}),{icon:1})}<span>${A.n}</span><small>${on?'拿下來':petTag(p,'a:'+k,who,A.$,'戴上')}</small></button>`; }).join('')}</div></div>`).join('')+'<div class="hint" style="text-align:center">不同地方的配件可以一起戴。<br>蝴蝶結、聽診器、墨鏡、皇冠，寵物長大也會免費送。</div>';
+  const T=petUI.ty||{wr:[]}, bg=petHasBg(p,p.bg)?p.bg:'er', sc=petUI.sc||'cl', fam=petFam(p), who=Math.min(petUI.who||0,fam.length), q=who?fam[who-1]:p, W=petWear(q), base={k:q.k,x:0}, L=petTyList(), sum=L.reduce((n,x)=>n+x.$,0), have=+p.fd||0, free=petBoss();
+  const cls=(on,ty)=>ty?'try':on?'on':'';
+  let h=`<div class="chips" style="margin-bottom:10px">${[['cl','衣服'],['sh','鞋子'],['acc','配件'],['bg','背景']].map(([k,l])=>`<button class="chip${sc===k?' on':''}" data-act="pet-sc" data-k="${k}">${l}</button>`).join('')}</div>${fam.length?`<div class="chips ptw"><span>幫誰試</span>${[p,...fam].map((x,j)=>`<button class="chip${who===j?' on':''}" data-act="pet-who" data-i="${j}">${esc(x.nm)}</button>`).join('')}</div>`:''}
+  <div class="card ptry"><div class="ptv">${petScene(T.bg||bg)}${petSvg(petMix(q,T),{icon:1,mood:L.length?'joy':'ok'})}</div>
+    <div class="pti"><b>${esc(q.nm)}${L.length?'試穿中':'的試衣鏡'}</b>${L.length?`<p>${L.length} 樣，喜歡再買</p><div class="ptb2"><button class="btn" data-act="pet-buy">買下來${free?'':` ${sum} 點`}</button><button class="btn ghost" data-act="pet-tn">不試了</button></div>${!free&&have<sum?`<small>還差 ${sum-have} 點，先試穿看看</small>`:''}`:`<p>點喜歡的先試穿，不用點數，可以一次搭好幾樣</p>`}</div>
+    ${L.length?`<div class="ptl" data-hs="ty">${L.map(x=>`<button data-act="pet-tx" data-k="${x.id}" aria-label="不試${x.n}了">${x.n}${free?'':` ${x.$}`}<u>✕</u></button>`).join('')}</div>`:''}</div>`;
+  if(sc==='bg') return h+`<div class="card"><b>背景</b><div class="pshop pbg">${Object.keys(PET_BG).map(k=>`<button class="${cls(bg===k&&!T.bg,T.bg===k)}" data-act="pet-bg" data-k="${k}"><span class="pth">${petScene(k)}</span><span>${PET_BG[k].n}</span><small>${T.bg===k?'試用中':bg===k?'使用中':petHasBg(p,k)?'換這個':PET_BG[k].$+' 點'}</small></button>`).join('')}</div></div>`;
+  if(sc==='cl'||sc==='sh'){ const X=sc==='cl'?PET_CL:PET_SH, pf=sc==='cl'?'c:':'s:'; return h+`<div class="card"><b>${sc==='cl'?'衣服':'鞋子'}</b><div class="pshop">${Object.keys(X).map(k=>{ const on=q[sc]===k, ty=T[sc]===k; return `<button class="${cls(on&&!T[sc],ty)}" data-act="pet-${sc}" data-k="${k}">${petSvg(Object.assign({},base,{[sc]:k}),{icon:1})}<span>${X[k].n}</span><small>${ty?'試穿中':on?(T[sc]?'換回這件':'脫下來'):petTag(p,pf+k,who,X[k].$,'穿上')}</small></button>`; }).join('')}</div></div><div class="hint" style="text-align:center">一件只能一位穿，想一起穿要再買一件。</div>`; }
+  return h+[['h','頭上'],['f','臉上'],['n','脖子'],['d','手上、背後']].map(([t,l])=>{ const oth=toArr(T.wr).some(x=>PET_ACC[x].t===t); return `<div class="card"><b>${l}</b><div class="pshop">${Object.keys(PET_ACC).filter(k=>PET_ACC[k].t===t).map(k=>{ const A=PET_ACC[k], on=W.includes(k), ty=toArr(T.wr).includes(k);
+    return `<button class="${cls(on&&!oth,ty)}" data-act="pet-acc" data-k="${k}">${petSvg(Object.assign({},base,{wr:[k]}),{icon:1})}<span>${A.n}</span><small>${ty?'試戴中':on?(oth?'換回這個':'拿下來'):petTag(p,'a:'+k,who,A.$,'戴上')}</small></button>`; }).join('')}</div></div>`; }).join('')+'<div class="hint" style="text-align:center">不同地方的配件可以一起戴。<br>蝴蝶結、聽診器、墨鏡、皇冠，寵物長大也會免費送。</div>';
 }
 function petShopAct(a,ds,p){
   const own=toArr(p.own), save=ch=>{ petSave(ch); renderPet(); }, top=()=>{ $('fv').querySelector('.fb').scrollTop=0; };
   const fam=petFam(p), who=Math.min(petUI.who||0,fam.length);
   const wear=(c,ch)=>{ if(who){ Object.assign(fam[who-1],ch); save(Object.assign(c,{fam})); } else save(Object.assign(c,ch)); };   // 穿在選到的那一位身上
-  if(a==='pet-tab'){ petUI.lv=0; petUI.tab=ds.k; petUI.zm=null; petUI.fe=null; petUI.vs=null; petUI.vx=petUI.dz=''; if(ds.k==='visit'){ petUI.nv=0; petVList(); } else if(ds.k==='game'){ renderPet(); pgLoad().catch(()=>{}); } else renderPet(); top(); return; }
+  if(a==='pet-tab'){ petUI.lv=0; petUI.ty=petUI.tf=null; petUI.tab=ds.k; petUI.zm=null; petUI.fe=null; petUI.vs=null; petUI.vx=petUI.dz=''; if(ds.k==='visit'){ petUI.nv=0; petVList(); } else if(ds.k==='game'){ renderPet(); pgLoad().catch(()=>{}); } else renderPet(); top(); return; }
   if(a==='pet-sc'){ petUI.sc=ds.k; renderPet(); top(); return; }
-  if(a==='pet-who'){ petUI.who=+ds.i; renderPet(); return; }
-  if(a==='pet-bg'){ const k=ds.k, B=PET_BG[k]; if(!B) return; if(petHasBg(p,k)){ save({bg:k}); return; }
-    const c=petPay(p,B.$,`買「${B.n}」`); if(!c) return; save(Object.assign(c,{own:[...own,'b:'+k],bg:k})); toast(`買到了：${B.n}`); return; }
-  if(a==='pet-cl'||a==='pet-sh'){ const F=a.slice(4), k=ds.k, C=(F==='cl'?PET_CL:PET_SH)[k], id=(F==='cl'?'c:':'s:')+k, q=who?fam[who-1]:p; if(!C) return; if(q[F]===k){ wear({},{[F]:null}); return; }
-    let c={}; if(!petSpare(p,id,who)){ c=petPay(p,C.$,`${petCnt(p,id)?'再買一件':'買'}「${C.n}」`); if(!c) return; c.own=[...own,id]; toast(`買到了：${C.n}`); } wear(c,{[F]:k}); return; }
-  if(a==='pet-acc'){ const k=ds.k, A=PET_ACC[k], q=who?fam[who-1]:p; if(!A) return; const W=petWear(q); if(W.includes(k)){ wear({},{a:null,wr:W.filter(x=>x!==k)}); return; }
-    let c={}; if(!petSpare(p,'a:'+k,who)){ c=petPay(p,A.$,`${petCnt(p,'a:'+k)?'再買一件':'買'}「${A.n}」`); if(!c) return; c.own=[...own,'a:'+k]; toast(`買到了：${A.n}`); } wear(c,{a:null,wr:[...W.filter(x=>PET_ACC[x].t!==A.t),k]}); return; }
+  if(a==='pet-who'){ petUI.who=+ds.i; if(petUI.ty) petUI.ty={wr:[],bg:petUI.ty.bg}; renderPet(); return; }
+  // 試裝（主任 12/26）：沒有的先穿在鏡子裡看，不用點數，可以一次試好幾樣；喜歡再按「買下來」。已經有的直接穿
+  const T=petUI.ty=petUI.ty||{wr:[]}, wq=who?fam[who-1]:p;
+  if(a==='pet-tn'){ petUI.ty=null; renderPet(); return; }
+  if(a==='pet-tx'){ const [t,k]=ds.k.split(':'); if(t==='a') T.wr=T.wr.filter(x=>x!==k); else T[{c:'cl',s:'sh',b:'bg'}[t]]=''; renderPet(); return; }
+  if(a==='pet-buy'){ const L=petTyList(), sum=L.reduce((n,x)=>n+x.$,0); if(!L.length) return; const c=petPay(p,sum,`買「${L.map(x=>x.n).join('、')}」`); if(!c) return;
+    const ch={}, m=petMix(wq,T); if(T.cl) ch.cl=T.cl; if(T.sh) ch.sh=T.sh; if(T.wr.length) Object.assign(ch,{a:null,wr:m.wr}); c.own=[...own,...L.map(x=>x.id)]; if(T.bg) c.bg=T.bg; petUI.ty=null; toast(`買到了：${L.map(x=>x.n).join('、')}`); wear(c,ch); return; }
+  if(a==='pet-bg'){ const k=ds.k, B=PET_BG[k]; if(!B) return; if(petHasBg(p,k)){ T.bg=''; save({bg:k}); } else { T.bg=T.bg===k?'':k; renderPet(); } return; }
+  if(a==='pet-cl'||a==='pet-sh'){ const F=a.slice(4), k=ds.k; if(!(F==='cl'?PET_CL:PET_SH)[k]) return; if(T[F]===k){ T[F]=''; renderPet(); return; }
+    if(wq[F]===k){ if(T[F]){ T[F]=''; renderPet(); } else wear({},{[F]:null}); return; }
+    if(petSpare(p,(F==='cl'?'c:':'s:')+k,who)){ T[F]=''; wear({},{[F]:k}); } else { T[F]=k; renderPet(); } return; }
+  if(a==='pet-acc'){ const k=ds.k, A=PET_ACC[k]; if(!A) return; const W=petWear(wq), same=x=>PET_ACC[x].t===A.t, had=T.wr.some(same); if(T.wr.includes(k)){ T.wr=T.wr.filter(x=>x!==k); renderPet(); return; }
+    if(W.includes(k)){ if(had){ T.wr=T.wr.filter(x=>!same(x)); renderPet(); } else wear({},{a:null,wr:W.filter(x=>x!==k)}); return; }
+    T.wr=T.wr.filter(x=>!same(x)); if(petSpare(p,'a:'+k,who)) wear({},{a:null,wr:[...W.filter(x=>!same(x)),k]}); else { T.wr.push(k); renderPet(); } return; }
   const H=petHome(p);
-  if(a.startsWith('pet-f')&&a!=='pet-fur'){ const E=petUI.fe, el=$('pet-fnm'); if(E&&el) E.nm=el.value;
+  if(/^pet-f(e|x|k|z|ok)$/.test(a)){ const E=petUI.fe, el=$('pet-fnm'); if(E&&el) E.nm=el.value;
     if(a==='pet-fe'){ const i=+ds.i, q=fam[i]; if(i<0&&fam.length>=H.n-1) return; petUI.fe=q?{i,k:q.k,sz:+q.sz||0,nm:q.nm}:{i:-1,k:'bun',sz:0,nm:''}; renderPet(); top(); }
     else if(a==='pet-fx'){ petUI.fe=null; renderPet(); }
     else if(a==='pet-fk'&&E){ E.k=ds.k; renderPet(); }
@@ -3078,16 +3113,21 @@ function petShopAct(a,ds,p){
       if(fam.length>=H.n-1) return; const c=petPay(p,PET_FAM,`接「${nm}」回家`); if(!c) return; petUI.fe=null; save(Object.assign(c,{fam:[...fam,{k:E.k,sz:E.sz,nm}]})); toast(`💕 ${nm} 搬進來了！`); }
     return; }
   const i=Math.min(petUI.zm||0,H.n-1), r=H['r'+i];
-  if(a==='pet-room'){ petUI.zm=+ds.i; renderPet(); top(); }
-  else if(a==='pet-zx'){ petUI.zm=null; renderPet(); top(); }
+  if(a==='pet-fno'){ petUI.tf=null; renderPet(); return; }
+  if(a==='pet-fbuy'){ const tf=petUI.tf||{}, K=Object.keys(tf).filter(x=>PET_FUR[tf[x]]); if(!K.length) return; const c=petPay(p,K.reduce((n,x)=>n+PET_FUR[tf[x]].$,0),`買「${K.map(x=>PET_FUR[tf[x]].n).join('、')}」`); if(!c) return;
+    K.forEach(x=>{ r[x]=tf[x]; }); petUI.tf=null; toast(`買到了：${K.map(x=>PET_FUR[r[x]].n).join('、')}`); save(Object.assign(c,{own:[...own,...K.map(x=>'f:'+r[x])],home:H})); return; }
+  if(a==='pet-room'){ petUI.tf=null; petUI.zm=+ds.i; renderPet(); top(); }
+  else if(a==='pet-zx'){ petUI.zm=petUI.tf=null; renderPet(); top(); }
   else if(a==='pet-slot'){ petUI.sl=ds.k; renderPet(); }
   else if(a==='pet-wall'){ r.c=+ds.i; save({home:H}); }
   else if(a==='pet-build'){ if(H.n>=PET_ROOMS) return; const c=petPay(p,PET_LVP[H.n],`加蓋第 ${H.n+1} 間`); if(!c) return; H.n++; save(Object.assign(c,{home:H})); toast(`🏠 蓋好了！現在是「${PET_LV[H.n-1]}」，可以再接一位家人`); }
-  else if(a==='pet-fur'){ const F=PET_FUR[ds.k], sl=petUI.sl||'w'; if(!F||!petSlotOk(sl,F)) return; let c={};
-    if(r[sl]===ds.k){ r[sl]=''; save({home:H}); return; }
-    if(!own.includes('f:'+ds.k)){ c=petPay(p,F.$,`買「${F.n}」`); if(!c) return; c.own=[...own,'f:'+ds.k]; }
+  else if(a==='pet-fur'){ const F=PET_FUR[ds.k], sl=petUI.sl||'w'; if(!F||!petSlotOk(sl,F)) return; const tf=petUI.tf=petUI.tf||{}, was=tf[sl];
+    if(was===ds.k){ delete tf[sl]; renderPet(); return; }
+    if(r[sl]===ds.k){ if(was){ delete tf[sl]; renderPet(); } else { r[sl]=''; save({home:H}); } return; }
+    if(!own.includes('f:'+ds.k)){ Object.keys(tf).forEach(x=>{ if(tf[x]===ds.k) delete tf[x]; }); tf[sl]=ds.k; renderPet(); return; }   // 還沒買的先試擺，不用點數
+    delete tf[sl];
     for(let j=0;j<PET_ROOMS;j++) PET_SLOT.forEach(([s])=>{ if(H['r'+j][s]===ds.k) H['r'+j][s]=''; });   // 每樣一件：擺到新的地方就從舊的地方搬走
-    r[sl]=ds.k; save(Object.assign(c,{home:H})); }
+    r[sl]=ds.k; save({home:H}); }
 }
 // ---------- 串門子（2026-12-24 主任：去別人家互動，寵物會跟著去）----------
 // 紀錄放 petv/<屋主>/<日期>_<客人>（一位客人一天一筆），不直接改屋主的寵物；屋主下次打開時自己收點數。
@@ -3261,7 +3301,7 @@ function petAct(a,ds){
   const p=petRaw(), now=Date.now();
   if(a==='pet-k'){ if(!PET_KIND[ds.k]) return; if(petUI.sw){ petUI.sw=0; if(p) petSave({k:ds.k}); } else if(!p) write('PUT',petPath(me()),{k:ds.k,h:0,x:0,fd:PET_BASE+PET_DAY,b0:2,ow:1,f:60,m:70,c:90,t:now,at:now,ld:ymd(new Date())}); renderPet(); return; }
   if(!p) return;
-  if(/^pet-(tab|bg|acc|cl|sh|sc|who|room|zx|slot|wall|build|fur|fe|fx|fk|fz|fok)$/.test(a)){ if(p.h) petShopAct(a,ds,p); return; }
+  if(/^pet-(tab|bg|acc|cl|sh|sc|who|room|zx|slot|wall|build|fur|fbuy|fno|buy|tx|tn|fe|fx|fk|fz|fok)$/.test(a)){ if(p.h) petShopAct(a,ds,p); return; }
   if(/^pet-c(g|p|v|draw)$/.test(a)){ if(p.h&&p.nm) pcAct(a,ds,p); return; }
   if(a==='pet-gp'){ petUI.gp=Math.max(0,+ds.i); renderPet(); return; }
   if(/^pet-v/.test(a)){ if(p.h&&p.nm) petVAct(a,ds,p); return; }
@@ -3295,7 +3335,8 @@ function pcLoad(force){ if(_pcP) return _pcP; if(!force&&pcN.at&&Date.now()-pcN.
     N.doc=pcClean(N.doc); N.np=pcClean(N.np); if(!N.doc.length&&!N.np.length) N.at=0; pcN=N; if(!MANAGE) lsSet(LS_PC,N); })().finally(()=>{ _pcP=null; }); }
 // 全部的人：主任排最前面，護理長排護理的最前面；同一個人只算一次
 let _pcK='', _pcL=[];
-function pcAll(){ const st=staffNames(), hd=hiddenStaff(), key=JSON.stringify([pcN.doc,pcN.np,pcN.pet,st]); if(key===_pcK) return _pcL; _pcK=key; const cmp=(a,b)=>a.localeCompare(b,'zh-Hant'), seen=new Set(), L=[], K=Object.keys(PET_KIND).filter(k=>k!=='pig'&&k!=='lion');
+function pcAll(){ const st=staffNames(), hd=hiddenStaff(), key=JSON.stringify([pcN.doc,pcN.np,pcN.pet,st]); if(key===_pcK) return _pcL; _pcK=key; const cmp=(a,b)=>a.localeCompare(b,'zh-Hant'), seen=new Set(), L=[], K=Object.keys(PET_KIND).filter(k=>!['pig','lion','rac','gho','poo','cham'].includes(k));   // 只從原本那幾種挑：多了新寵物，大家的卡也不會換一隻
+ 
   const add=(n,tab,role,i)=>{ if(seen.has(n)||hd.has(n)&&tab==='nur') return; seen.add(n); const h=petHash(n), v=parseInt(h,36)||0; if(PET_BOSS.includes(h)){ role='dir'; tab='doc'; } else if(h===PC_HEAD) role='head'; L.push({n,h,tab,role,i,v,k:pcN.pet[authKey(n)]||(role==='dir'?'lion':K[v%K.length])}); };
   pcN.doc.slice().sort((a,b)=>PET_BOSS.includes(petHash(b))-PET_BOSS.includes(petHash(a))||cmp(a,b)).forEach((n,i)=>add(n,'doc','doc',i)); pcN.np.slice().sort(cmp).forEach((n,i)=>add(n,'np','np',i));
   const on=new Set(sched.nurses.map(x=>x.name)); st.slice().sort((a,b)=>(petHash(b)===PC_HEAD)-(petHash(a)===PC_HEAD)||on.has(b)-on.has(a)||cmp(a,b)).forEach((n,i)=>add(n,'nur',on.has(n)?'nur':'oth',i)); return _pcL=L; }
@@ -3396,7 +3437,7 @@ function pcArt(c,tf){ const p=c.p, a=c.a, np=p.role==='np', md=/^(dir|doc)$/.tes
   ['fl','fr'].forEach(k=>{ if(a[k]) s=s.split(`<g class="x${k}">`).join(`<g transform="${a[k]}">`); });
   if(a.bx) s=s.replace('<g class="xfl"><g transform="translate(79 181)">',a.bx()+'$&'); const inner=s.replace(/^<svg[^>]*><g[^>]*>/,'').replace(/<\/g><\/svg>$/,''), cape=a.cp?petClo.cape.k.split('#e0433b').join(a.cc||'#e0433b'):'', body=`<g transform="translate(100 190)"><g class="cpm"><g transform="translate(-100 -190)"><g${a.b?` transform="${a.b}"`:''}>${cape}${inner}</g></g></g></g>`;
   const gh=a.ghost?`<g class="gh1" opacity=".42"><g transform="translate(-46 10) scale(.86) translate(16 22)">${inner}</g></g><g class="gh2" opacity=".42"><g transform="translate(74 10) scale(.86) translate(16 22)">${inner}</g></g>`:'';
-  const K=PET_KIND[p.k]; return `<g transform="${tf||'translate(14 34) scale(.86)'}">${a.y?a.y({t:t||T[0],f:K.a||K.b}):''}${gh}${body}${a.x?a.x():''}</g>`; }
+  const K=petK(p.k,a.md||'ok'); return `<g transform="${tf||'translate(14 34) scale(.86)'}">${a.y?a.y({t:t||T[0],f:K.a||K.b}):''}${gh}${body}${a.x?a.x():''}</g>`; }
 // 一張卡：viewBox 120×168；mini＝卡冊小圖
 let _pcn=0;
 // ---------- SSR：每個人一張，滿版、會動、彩虹邊框（2026-12-26 主任：加 SSR 卡，看起來要特別厲害）----------
@@ -3900,7 +3941,7 @@ async function unAns(v,ok){ const n=me(), key=authKey(n); if(ok&&v.b&&mjFd()<5*v
     const a=Object.assign(unSeat(),{s:ok?'y':'n'}); delete a.key; await fb('PUT',UNP+v.hk+'/j/'+key,a); if(!ok||me()!==n) return; if(!fvs||!fvs.pet) await openPet(); pgOpen('un'); const g=G; if(!g||g.k!=='un') return;
     x.j=Object.assign({},x.j,{[key]:a}); g.room=x; g.st='guest'; unList(); mjBeat(); g.live=mjLive(UNP+v.hk,y=>{ if(G===g) unSync(y); }); }catch(e){ toast('連不上雲端，等一下再試'); } }
 async function unGo(){ const g=G; if(pgLock()){ toast('這一班還有單子沒點，點完再來玩'); return; } const J=unJoin(g); if(!J.length){ unSolo(g.nm); return; } if(g.going) return; g.going=1; const s=[unSeat(),...J.map(x=>({n:x.n,key:x.key,f:+x.f||0,o:x.o||null}))]; await unPut(s,Math.max(g.nm,s.length),g.room.b); g.going=0; }
-const unFill=(s,N)=>{ const K=pgShuf(Object.keys(PET_KIND)), B=['電腦小護','電腦專師','電腦主任'], O=['nur','surg','coat']; while(s.length<N){ const i=s.filter(x=>!x.key).length; s.push({n:B[i],o:{k:K[i],cl:O[i]}}); } return s; };
+const unFill=(s,N)=>{ const K=pgShuf(Object.keys(PET_KIND).filter(k=>k!=='poo')), B=['電腦小護','電腦專師','電腦主任'], O=['nur','surg','coat']; while(s.length<N){ const i=s.filter(x=>!x.key).length; s.push({n:B[i],o:{k:K[i],cl:O[i]}}); } return s; };
 async function unPut(s,N,b){ const g=G, hk=authKey(me()), v={v:MJV,id:mjId(),hk,h:me(),o:unLook(),st:'on',b:b||0,sd:mjSeed(),s:unFill(s,N)}; try{ await fb('PUT',UNP+hk,v); if(G===g) unStart(v,0); }catch(e){ toast('連不上雲端，等一下再試'); } }
 function unSolo(N){ unStart({solo:1,id:mjId(),hk:'',sd:mjSeed(),b:0,s:unFill([unSeat()],N)},0); }
 // ---- 開打 ----
