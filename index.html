@@ -894,6 +894,14 @@ body.pgon.mjrot #toast{left:50%;top:50%;transform:translate(-50%,-50%) rotate(90
 .mjz{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;background:#1d6152;border-radius:12px;padding:8px 6px;margin:6px 0}.mjz>span{display:inline-flex;flex-wrap:wrap;justify-content:center}.mjz .mjt{width:25px;height:34px}
 .mjy{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}.mjy span{background:#fff3da;color:#7a4a00;border-radius:999px;padding:2px 10px;font-size:14px}
 .mjs{display:flex;justify-content:center;gap:34px}.mjs span{font-size:14px;color:var(--mut)}.mjs b{display:block;font-size:30px;line-height:1.2;color:var(--navy)}
+/* 喊話 */
+.sayb{font-weight:700}@media(max-width:369px){.sayb span{display:none}}
+#say{position:fixed;left:10px;right:10px;top:calc(64px + env(safe-area-inset-top));z-index:95;max-width:460px;margin:0 auto;display:grid;gap:8px;pointer-events:none}#say>div{display:flex;align-items:center;gap:10px;background:#fffaf0;border:2px solid #ffb03c;border-radius:16px;padding:8px 13px 9px 9px;box-shadow:0 8px 26px rgba(60,40,0,.32);transition:opacity .3s,transform .3s;animation:sayin .38s cubic-bezier(.2,1.4,.5,1) both}@keyframes sayin{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}#say>.off{opacity:0;transform:translateY(-14px);animation:none}
+#say p{margin:0;flex:1;min-width:0;font-size:18px;font-weight:700;line-height:1.35;color:#3a2a12;overflow-wrap:anywhere}#say small{display:block;font-size:14px;font-weight:700;color:#a5570f}#say .mjf{width:44px;height:44px;background:#fff1d6}.sayi{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;font-size:26px}
+body.pgon #say>div:not(:last-child){display:none}
+@media(orientation:portrait){body.pgon.mjrot #say{left:50%;right:auto;top:50%;width:min(76vh,460px);transform:translate(-50%,-50%) rotate(90deg) translateY(calc(50% - 50vw + 54px))}body.pgon.mjrot #say p{font-size:16.5px}}
+#sayw{position:fixed;inset:0;z-index:94;background:rgba(12,50,60,.5);display:flex;align-items:flex-start;justify-content:center;padding:calc(66px + env(safe-area-inset-top)) 14px 14px}#sayw>div{width:100%;max-width:440px;background:#fff;border-radius:18px;padding:15px 16px 16px;box-shadow:0 14px 40px rgba(0,0,0,.35)}#sayw b{font-size:19px;color:var(--navy-dark)}#sayw p{margin:4px 0 10px;color:var(--mut);font-size:15px}#sayw input{width:100%;box-sizing:border-box;font-size:18px;padding:11px 12px;border:2px solid var(--line);border-radius:12px}#sayw input:focus{outline:none;border-color:var(--navy)}#sayw small{display:block;text-align:right;color:var(--mut);font-size:13.5px;margin:3px 2px 8px}#sayw>div>div{display:grid;grid-template-columns:1fr 2fr;gap:9px}#sayw .btn{padding:11px 0;font-size:17px}
+@media (prefers-reduced-motion:reduce){#say>div{animation:none;transition:none}}
 #mj-ask{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:60;max-width:460px;margin:0 auto;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:9px 11px;box-shadow:0 8px 26px rgba(12,70,81,.3)}#mj-ask b{flex:1;min-width:0;font-size:16px}#mj-ask small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
 /* 走來走去 */
 .pstrip,.pstage,.proom,.pzoom{isolation:isolate}   /* 寵物的前後順序只在自己的框裡算，不要浮到別的畫面上 */
@@ -1072,7 +1080,7 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.69.1';
+const VERSION='3.70.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3312,7 +3320,7 @@ function petSay(p,s){
 }
 function renderPet(){
   { const el=$('pet-msg'); if(el&&petUI.vs) petUI.vmt=el.value; }   // 打到一半的留言先記著
-  const p=petRaw(); let h=`<div class="fh"><button class="back" data-act="back" aria-label="返回">‹</button><div class="ft"><b>${petUI.help?'點數說明':'點班寵物'}</b></div><button class="phb" data-act="pet-help">${petUI.help?'關閉':'說明'}</button>${p&&p.h?`<span class="ppts" aria-label="點數">🪙 ${petPts(p)}</span>`:''}</div><div class="fb"><div class="in petin">`;
+  const p=petRaw(); let h=`<div class="fh"><button class="back" data-act="back" aria-label="返回">‹</button><div class="ft"><b>${petUI.help?'點數說明':'點班寵物'}</b></div><button class="phb sayb" data-act="say" aria-label="喊話給現在在線上的人">📢<span> 喊話</span></button><button class="phb" data-act="pet-help">${petUI.help?'關閉':'說明'}</button>${p&&p.h?`<span class="ppts" aria-label="點數">🪙 ${petPts(p)}</span>`:''}</div><div class="fb"><div class="in petin">`;
   if(petUI.help) h+=petHelpHtml();
   else if(petUI.load) h+='<div class="empty">讀取中…</div>';
   else if(petUI.off) h+='<div class="empty">現在連不上網路，寵物在雲端睡覺。<br>連上網路後再來看牠。</div>';
@@ -4136,16 +4144,33 @@ const mjBn=b=>b?`1 分 ${b} 點`:'不賭', mjFd=()=>petBoss()?9999:+(petRaw()||{
 const mjId=()=>Math.random().toString(36).slice(2,9), mjSeed=()=>Math.floor(Math.random()*4294967296), mjKind=k=>PET_KIND[k]?k:'cat';
 // 即時接收（Firebase REST 串流）；斷線自動重連
 function mjLive(path,cb){ let es=null, dead=0, tm=0, val=null, n=0, at=Date.now(), run=0;
-  const emit=()=>{ if(!dead) try{ cb(val); }catch(e){ console.error(e); } };
+  const emit=sn=>{ if(!dead) try{ cb(val,!!sn); }catch(e){ console.error(e); } };
   const set=(p,d,mg)=>{ const ks=p.split('/').filter(Boolean), put=(o,k,v)=>{ if(v==null) delete o[k]; else o[k]=v; }; if(!ks.length&&!mg){ val=d; return; } if(!val||typeof val!=='object') val={}; let o=val; const last=mg?null:ks.pop(); ks.forEach(k=>{ if(!o[k]||typeof o[k]!=='object') o[k]={}; o=o[k]; }); if(mg) Object.keys(d||{}).forEach(k=>put(o,k,d[k])); else put(o,last,d); };
   const shut=()=>{ run++; clearTimeout(tm); if(es) es.close(); es=null; };
   const again=()=>{ shut(); if(!dead) tm=setTimeout(open,Math.min(15000,1200*++n)); };
   async function open(){ shut(); const r=run; at=Date.now(); try{ const t=await idToken(n>0&&n%4===3); if(dead||r!==run) return; es=new EventSource(`${FB_DB}/${NODE}/${path}.json?auth=${encodeURIComponent(t)}`);
-      const on=mg=>e=>{ at=Date.now(); n=0; let x=null; try{ x=JSON.parse(e.data); }catch(_){} if(x){ set(x.path,x.data,mg); emit(); } };
+      const on=mg=>e=>{ at=Date.now(); n=0; let x=null; try{ x=JSON.parse(e.data); }catch(_){} if(x){ set(x.path,x.data,mg); emit(!mg&&x.path==='/'); } };
       es.addEventListener('put',on(0)); es.addEventListener('patch',on(1)); es.addEventListener('keep-alive',()=>{ at=Date.now(); }); es.addEventListener('cancel',again); es.addEventListener('auth_revoked',()=>{ _tok=null; again(); }); es.onerror=again;
     }catch(e){ if(r===run) again(); } }
   open();
-  return {close(){ dead=1; shut(); }, kick(){ if(!dead){ n=0; open(); } }, get old(){ return Date.now()-at; }, pull(){ return fb('GET',path).then(v=>{ if(!dead){ val=v; emit(); } }).catch(()=>{}); }}; }
+  return {close(){ dead=1; shut(); }, kick(){ if(!dead){ n=0; open(); } }, get old(){ return Date.now()-at; }, pull(){ return fb('GET',path).then(v=>{ if(!dead){ val=v; emit(1); } }).catch(()=>{}); }}; }
+
+// ---- 喊話（主任 12/27：打字給所有人看，只有當下開著 App 的人看得到）----
+// 只有一格 petg/mj/inv/_say＝{id,n,k,t,x}，後面的蓋掉前面的；送出的手機 20 秒後清掉，不留紀錄。喊的時候沒開著 App 的人，之後打開也看不到；只有訊號斷一下又連回來的人，12 秒內的會補給他看。
+// 和遊戲邀請（inv/<名字>）共用同一條即時連線：雲端同時連線數有上限，每支手機只開一條。
+const SAY_MAX=40, SAY_GAP=10, SAY_P=()=>MJP+'inv/_say';
+let shOn={who:'',live:null,v:null}, shId='', shAt=0;
+function shGot(v,snap){ shOn.v=v; if(mjCan()) mjGot(v&&v[authKey(me())]); const s=v&&v._say, first=!shOn.got; shOn.got=1; if(!s||!s.id||s.id===shId) return; shId=s.id; if(first||document.hidden||snap&&Math.abs(Date.now()-s.t)>12e3) return; sayShow(s); }
+function sayShow(s){ const x=String(s.x||'').slice(0,SAY_MAX), n=String(s.n||'').slice(0,12); if(!x) return; let b=$('say'); if(!b){ b=document.createElement('div'); b.id='say'; b.setAttribute('role','status'); document.body.appendChild(b); } while(b.children.length>2) b.firstChild.remove();
+  const e=document.createElement('div'); e.innerHTML=`${s.k&&PET_KIND[s.k]?`<span class="mjf">${petSvg({k:s.k},{icon:1,mood:'joy'})}</span>`:'<span class="sayi">📢</span>'}<p><small>${esc(n)}</small>${esc(x)}</p>`; b.appendChild(e); setTimeout(()=>{ e.classList.add('off'); setTimeout(()=>e.remove(),petStill()?0:350); },8000); }
+function sayClose(){ const e=$('sayw'); if(e) e.remove(); }
+function sayOpen(){ if(!me()){ toast('先登入再喊話'); return; } sayClose(); const w=document.createElement('div'); w.id='sayw'; w.innerHTML=`<div role="dialog" aria-label="喊話"><b>📢 喊話</b><p>現在開著 App 的人都看得到，不會留紀錄。</p><input type="text" id="say-in" maxlength="${SAY_MAX}" autocomplete="off" enterkeyhint="send" placeholder="想說什麼？"><small id="say-n">0／${SAY_MAX}</small><div><button class="btn outline" data-y="0">取消</button><button class="btn" data-y="1">送出</button></div></div>`; document.body.appendChild(w); const i=$('say-in');
+  i.addEventListener('input',()=>{ $('say-n').textContent=`${i.value.length}／${SAY_MAX}`; }); i.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); saySend(); } });
+  w.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('button'); if(b) b.dataset.y==='1'?saySend():sayClose(); else if(e.target===w&&!i.value.trim()) sayClose(); }); i.focus(); }
+async function saySend(){ const w=$('sayw'), i=$('say-in'); if(!w||w.dataset.go) return; const x=i.value.replace(/\s+/g,' ').trim().slice(0,SAY_MAX), n=me(); if(!x){ toast('先打幾個字'); return; } const l=Math.ceil(SAY_GAP-(Date.now()-shAt)/1000); if(l>0){ toast(`${l} 秒後可以再喊`); return; }
+  const p=petOK===n&&petRaw(), s={id:mjId(),n,k:p&&p.h?p.k:'',t:Date.now(),x}, b=w.querySelector('[data-y="1"]'); w.dataset.go=1; b.disabled=true; b.textContent='送出中…';
+  try{ const o=shId; shId=s.id; try{ await fb('PUT',SAY_P(),s); }catch(e){ if(shId===s.id) shId=o; throw e; } shAt=Date.now(); sayClose(); sayShow(s); setTimeout(()=>fb('GET',SAY_P()).then(v=>{ if(v&&v.id===s.id) return fb('DELETE',SAY_P()); }).catch(()=>{}),20e3); }
+  catch(e){ delete w.dataset.go; b.disabled=false; b.textContent='送出'; toast('連不上雲端，沒有送出去'); } }
 
 // ---- 誰在線上、收邀請（登入、有養寵物的人才有；「關門」不想被打擾的人不列出） ----
 function mjMove(id,x){ const p=petRaw(); if(!p||petOK!==me()) return false; const L=toArr(p.mb); if(L.includes(id)) return false; petSave(Object.assign({mb:[...L,id].slice(-40)},petBoss()?{}:{fd:Math.max(0,Math.min(9999,(+p.fd||0)+x))})); return true; }
@@ -4155,13 +4180,14 @@ const mjOpK=g=>g.seat?g.v.hk:g.v.gk, mjBase=g=>Math.min(g.cap,3*g.b);
 // 一局結束馬上結算：贏的人把對方要付的寫到 due；輸的人自己先扣，再把那一筆清掉
 function mjSettle(g){ const F=g.S.fin; if(!g.b||g.bot||g.sd||!F||F.w<0) return; g.sd=1; const x=Math.min(g.cap,F.pt*g.b), w=F.w===g.seat; g.win=w?x:-x; mjMove(g.v.id,g.win); if(w) write('PUT',`${MJP}due/${mjOpK(g)}/${g.v.id}`,{x:-x,n:me(),t:Date.now()}); else mjClr(g.v.id); }
 const mjClr=id=>{ const p=`${MJP}due/${authKey(me())}/${id}`; setTimeout(()=>fb('DELETE',p).catch(()=>{}),6000); };
-let mjOn={who:'',at:0,s:'',live:null}, mjAsk=null;
+let mjOn={who:'',at:0,s:''}, mjAsk=null;
 const mjCan=()=>{ const p=!MANAGE&&me()&&petOK===me()&&petRaw(); return !!(p&&p.h&&!p.pv); };
 const mjBusy=()=>G&&/^(mj|un)$/.test(G.k)&&(G.S||G.wait||G.room)?'p':pgLock()||(fvs&&!fvs.pet)||(G&&G.st==='play')?'b':'y';
-function mjBeat(){ if(MANAGE) return; const n=mjCan()?me():'';
-  if(mjOn.who!==n){ if(mjOn.who) fb('DELETE',MJP+'on/'+authKey(mjOn.who)).catch(()=>{}); if(mjOn.live) mjOn.live.close(); mjHide(); mjOn={who:n,at:0,s:'',live:n?mjLive(MJP+'inv/'+authKey(n),mjGot):null}; }
+function mjBeat(){ if(MANAGE) return; const n=mjCan()?me():'', w=me()||'';
+  if(shOn.who!==w){ if(shOn.live) shOn.live.close(); shOn={who:w,live:null,v:null}; if(w) shOn.live=mjLive(MJP+'inv',shGot); }
+  if(mjOn.who!==n){ if(mjOn.who) fb('DELETE',MJP+'on/'+authKey(mjOn.who)).catch(()=>{}); mjHide(); mjOn={who:n,at:0,s:''}; if(n&&shOn.v) mjGot(shOn.v[authKey(n)]); }
   { const u=me()&&petOK===me()?me():''; if(u!==mjDueOf){ mjDueOf=u; if(u) mjDue(); } }
-  if(!n||document.hidden) return; if(mjOn.live&&mjOn.live.old>70e3) mjOn.live.kick(); if(mjAsk&&Date.now()-mjAsk.t>MJ_INV*1000) mjHide();
+  if(document.hidden) return; if(shOn.live&&shOn.live.old>70e3) shOn.live.kick(); if(!n) return; if(mjAsk&&Date.now()-mjAsk.t>MJ_INV*1000) mjHide();
   const s=mjBusy(); if(s===mjOn.s&&Date.now()-mjOn.at<45e3) return; mjOn.s=s; mjOn.at=Date.now(); fb('PUT',MJP+'on/'+authKey(n),{n,k:petRaw().k,s,t:Date.now(),v:MJV}).catch(()=>{ mjOn.at=0; }); }
 function mjHide(){ mjAsk=null; const e=$('mj-ask'); if(e) e.remove(); }
 function mjGot(v){ if(!v||!v.id||v.v!==MJV||Date.now()-v.t>MJ_INV*1000||(G&&/^(mj|un)$/.test(G.k)&&(G.S&&!G.bot||G.room))){ mjHide(); return; } if(mjAsk&&mjAsk.id===v.id) return; mjHide(); mjAsk=v;
@@ -4251,7 +4277,7 @@ function mjDraw(){ const g=G, S=g.S; if(!S||!$('pg-c')) return; mjDefs(); const 
   const msg=end?'':g.gone?`<div class="mjg"><span>${esc(g.op.n)} ${g.gone===2?'先離開了'+(g.win>0?`，你贏 ${g.win} 點`:''):'好像去忙了'}</span><button class="btn mini" data-act="pg-m" data-m="take">換電腦接手</button></div>`:`<div class="mjg"><span>${g.net?'網路不穩，重新傳送中…':my?(S.ph==='dis'?'<b>換你出牌</b>':S.ph==='rob'?`<b>${esc(g.op.n)} 加槓，要搶嗎？</b>`:`<b>要${mjName(S.last.x)}嗎？</b>`):`${esc(g.op.n)} 想牌中…`}</span><em id="mj-tm"></em></div>`;
   $('pg-c').innerHTML=`<div class="mj">${side(b,1)}<div class="mjc">${dis(b)}${dis(a)}</div><div class="mja">${msg}${B.join('')}${W.length?`<div class="mjn">聽 ${W.map(t=>`<span>${mjT(t)}<small>${4-seen(t)}</small></span>`).join('')}</div>`:''}</div>${side(a)}<div class="mjh">${H.map((t,i)=>`<button class="${i===g.sel?'up':''}${S.dr!=null&&my&&S.ph==='dis'&&i===H.length-1?' nw':''}" data-act="pg-m" data-m="t" data-i="${i}" aria-label="${mjName(t)}">${mjT(t)}</button>`).join('')}</div></div>`; }
 if(!MANAGE){ setInterval(()=>{ try{ mjBeat(); }catch(e){} },4000);
-  document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&G&&G.k==='un'){ if(G.S&&G.S.t===G.seat) G.at=Date.now(); if(G.live) G.live.kick(); } if(document.hidden){ if(mjOn.who){ mjOn.at=0; fb('DELETE',MJP+'on/'+authKey(mjOn.who)).catch(()=>{}); } return; } if(mjOn.live) mjOn.live.kick(); if(G&&G.k==='mj'){ G.at=Date.now(); if(G.live) G.live.kick(); if(G.wait&&G.wait.live) G.wait.live.kick(); } try{ mjBeat(); }catch(e){} }); }
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&G&&G.k==='un'){ if(G.S&&G.S.t===G.seat) G.at=Date.now(); if(G.live) G.live.kick(); } if(document.hidden){ if(mjOn.who){ mjOn.at=0; fb('DELETE',MJP+'on/'+authKey(mjOn.who)).catch(()=>{}); } return; } if(shOn.live) shOn.live.kick(); if(G&&G.k==='mj'){ G.at=Date.now(); if(G.live) G.live.kick(); if(G.wait&&G.wait.live) G.wait.live.kick(); } try{ mjBeat(); }catch(e){} }); }
 
 // ---------- 寵物優諾（2026-12-26 主任：多人的 UNO 玩法，可以賭點數）----------
 // 108 張：每色 0 一張、1–9 各兩張、跳過／轉向／+2 各兩張；變色 4 張、變色 +4 4 張。四個顏色＝四隻寵物。
@@ -5800,6 +5826,7 @@ document.addEventListener('click',async e=>{
   }
   const a=t.dataset.act, ds=t.dataset;
   if(!MANAGE&&PET_ONLY_NO.test(a)&&petOnly(me())){ toast('你的帳號只能玩寵物，不能點班'); return; }
+  if(a==='say'){ sayOpen(); return; }
   // ---- 護理師頁 ----
   if(a==='setme'){ whoPick(ds.n); return; }
   if(a==='setme-ok'){ closeDlg(); uiOther.who=false; authReset('pin1'); authUI.n=ds.n; renderNurse(); window.scrollTo({top:0}); return; }   // 第一次：設定密碼
