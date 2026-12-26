@@ -750,6 +750,30 @@ body.pgon .fv,body.pgon>main,body.pgon>header,body.pgon>#fest-layer,body.pgon>#f
 #pcv.see{cursor:pointer}#pcv.see .btn{min-width:200px}
 @media (prefers-reduced-motion:reduce){#pcv *,#pcv:before,.pcd.go .pcm,.kl.win svg{animation:none!important;transition:none!important}.tear .pcc{opacity:1}.tear .pck{display:none}}
 .pgg button{white-space:nowrap;font-size:13px;letter-spacing:-.2px}
+
+/* 急診同仁卡 */
+.pcg{grid-template-columns:repeat(3,1fr)}.pcg button{--g:var(--navy)}
+.pcl{gap:9px 7px}.pcl button{filter:none}.pcl button>.pcv,.pcl button>.no{filter:drop-shadow(0 2px 3px #0003)}.pcl em{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:3px;font-style:normal}.pcl u{text-decoration:none;font-size:10.5px;font-weight:800;line-height:15px;border-radius:4px;background:#e6ecef;color:#a9b7be}.pcl u.on{background:var(--g);color:#fff}
+.pcl .no{display:block}.pcl .no b{left:0;right:0;top:auto;bottom:9%;width:auto;height:auto;margin:0;border-radius:0;background:#5d7680;font-size:14px;padding:2px 0;white-space:nowrap}
+.pcf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;max-width:min(100%,58vh);margin-left:auto;margin-right:auto}.pcf button,.pcf .no{position:relative;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 3px 6px #0003)}.pcf i{position:absolute;right:-4px;top:-5px;font-style:normal;font-weight:800;font-size:14px;background:#e2574c;color:#fff;border-radius:999px;padding:1px 8px}.pcf .no .pcv{opacity:.35;filter:grayscale(1)}.pcf .no b{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff}
+.pgrow b small{font-weight:400;font-size:14px;color:var(--mut);margin-left:7px}
+/* 大圖會動：手（cxl、cxr）、身體（cpm）、腳（xfl、xfr）、特效（pfl） */
+.mv-nod .cpm{animation:cnod 1.5s ease-in-out infinite alternate}@keyframes cnod{from{transform:rotate(-2.500deg)}to{transform:rotate(2.500deg)}}
+.mv-sip .cxr{animation:csip 2.2s ease-in-out infinite}@keyframes csip{0%,30%,100%{transform:none}50%,75%{transform:rotate(-24deg)}}
+.mv-write .cxr{animation:cwri .28s ease-in-out infinite alternate}@keyframes cwri{from{transform:translate(-2px,-1px)}to{transform:translate(3px,3px) rotate(3deg)}}
+.mv-type .cxl{animation:cwri .2s infinite alternate}.mv-type .cxr{animation:cwri .2s .1s infinite alternate}
+.mv-wave .cxr,.mv-shake .cxr{animation:cwav .5s ease-in-out infinite alternate}.mv-wavel .cxl{animation:cwav .55s ease-in-out infinite alternate}.mv-shake .cxr{animation-duration:.12s}@keyframes cwav{from{transform:rotate(-8deg)}to{transform:rotate(9deg)}}
+.mv-shake .cxr{animation-name:cshk}@keyframes cshk{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.mv-both .cxl{animation:cupl .5s ease-in-out infinite alternate}.mv-both .cxr{animation:cupr .5s ease-in-out infinite alternate}@keyframes cupl{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}@keyframes cupr{from{transform:rotate(10deg)}to{transform:rotate(-12deg)}}.mv-both .cpm,.mv-shout .cpm{animation:cbob .5s ease-in-out infinite alternate}@keyframes cbob{from{transform:scale(1.02,.97)}to{transform:translateY(-5px)}}
+.mv-shout .cxl{animation:cupl .25s ease-in-out infinite alternate}.mv-shout .cxr{animation:cshk .12s infinite alternate}
+.mv-walk .cpm{animation:cwlk .7s ease-in-out infinite alternate}@keyframes cwlk{from{transform:translateX(-5px) rotate(-3deg)}to{transform:translateX(5px) rotate(3deg)}}.mv-walk .xfl{animation:cft .35s ease-in-out infinite alternate}.mv-walk .xfr{animation:cft .35s .35s ease-in-out infinite alternate}@keyframes cft{to{transform:translateY(-7px)}}
+.mv-run .cpm{animation:crun .2s ease-in-out infinite alternate}@keyframes crun{from{transform:none}to{transform:translateY(-9px)}}.mv-run .cxl{animation:cupl .2s infinite alternate}.mv-run .cxr{animation:cupr .2s .1s infinite alternate}
+.mv-press .cpm{animation:cprs .3s ease-in infinite alternate}@keyframes cprs{to{transform:translateY(10px) scale(1.02,.96)}}
+.mv-jump .cpm{animation:cjmp .55s cubic-bezier(.3,0,.6,1) infinite alternate}@keyframes cjmp{from{transform:translateY(8px) scale(1.04,.94)}to{transform:translateY(-16px)}}
+.mv-float .cpm{animation:cflt 1.6s ease-in-out infinite alternate}@keyframes cflt{from{transform:translate(-5px,6px) rotate(-3deg)}to{transform:translate(6px,-8px) rotate(3deg)}}.mv-float .cxr,.mv-split .cxr{animation:cupr .8s ease-in-out infinite alternate}.mv-split .cxl{animation:cupl .8s ease-in-out infinite alternate}
+.mv-zap .cpm{animation:czap 1.3s linear infinite}@keyframes czap{0%,60%,100%{transform:none}64%,72%,80%{transform:translate(-3px,-5px)}68%,76%,84%{transform:translate(3px,1px)}}.pfl{animation:none}.mv-zap .pfl{animation:cfl 1.3s linear infinite}@keyframes cfl{0%,55%{opacity:.25}60%,86%{opacity:1}100%{opacity:.25}}.mv-both .pfl,.mv-float .pfl,.mv-jump .pfl{animation:ctw .7s ease-in-out infinite alternate}@keyframes ctw{from{opacity:.35}to{opacity:1}}
+.mv-split .gh1{animation:cgh1 1.1s ease-in-out infinite alternate}.mv-split .gh2{animation:cgh2 1.1s ease-in-out infinite alternate}@keyframes cgh1{from{transform:translateX(40px)}to{transform:none}}@keyframes cgh2{from{transform:translateX(-40px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){[class*="mv-"] g{animation:none!important}}
 /* 兩人對戰麻將 */
 body.pgon #toast{top:34%;bottom:auto;pointer-events:none}
 .mj{position:absolute;inset:0;display:flex;flex-direction:column;gap:4px;background:radial-gradient(circle at 50% 40%,#2f8a72,#1d6152);color:#fff;padding:6px calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}
@@ -958,7 +982,7 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.58.0';
+const VERSION='3.59.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3054,7 +3078,7 @@ const petBeen=(p,k)=>toArr(p.g).includes(`v|${ymd(new Date())}|${k}`);
 // 點數說明：數字都讀上面的設定，改了設定說明會跟著改
 function petHelpHtml(){
   const T=R=>`<table class="phl">${R.map(([a,b,c])=>`<tr><td>${a}${c?`<small>${c}</small>`:''}</td><td>${b}</td></tr>`).join('')}</table>`, rng=o=>{ const v=Object.values(o).map(x=>x.$).filter(Boolean); return `${Math.min(...v)}～${Math.max(...v)} 點`; };
-  const hp=petUI.hp||0, C=[`<div class="card"><b>怎麼拿到點數</b>${T([['第一次領養寵物','+'+PET_BASE,'每人一次'],['每天第一次登入','+'+PET_DAY,'密碼登入後自動給'],['送出一張點班單','+'+PET_ONE,`✓ 或 ✗ 都一樣，每天最多算 ${PET_SHEETS} 張`],['準時點班','+'+PET_OT,`每班一次，上班前 2 小時內送出第一張`],['去同事家串門','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['留言鼓勵同事','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['同事來我家串門','+'+PET_VPT,`每天前 ${PET_VHOST} 位`],['收到同事送的點心','+'+PET_VGIFT,'下次打開時自動入帳'],['抽到重複的卡',`+${PC_G.D.r}～+${PC_G.S.r}`,'每天可以抽一張急診寵物卡'],['玩小遊戲','+'+PG_PT,`每天前 ${PG_FREE} 局，這一班點完才能玩`],['全科打倒魔王','+'+PG_BOSS,'每月一次，準時點班就打牠一下']])}</div>`,`<div class="card"><b>點數可以做什麼</b>${T([['餵點心','1 點','飽足 +30，也會長大'],['衣服、鞋子',rng(Object.assign({},PET_CL,{_:PET_SH.sock},PET_SH)),'一件只能一位穿，想一起穿要再買一件'],['配件',rng(PET_ACC),'也是一件只能一位戴，不同地方可以一起戴'],['背景',rng(PET_BG),''],['家具',rng(PET_FUR),'買過的可以隨時搬到別間'],['加蓋房間',`${PET_LVP[1]}～${PET_LVP[PET_ROOMS-1]} 點`,`最多 ${PET_ROOMS} 間，越蓋越貴`],['添加家人',PET_FAM+' 點',`第 2 間以後，每多一間可以多一位`],['送點心給同事',PET_VGIFT+' 點','每家每天一次']])}</div>`,`<div class="card"><b>這些情況沒有點數</b><ul class="phq"><li>過了那一班才補點的單子</li><li>修改紀錄，或取消以後重點同一張</li><li>別人已經點過的單子，再蓋過去</li></ul></div>
+  const hp=petUI.hp||0, C=[`<div class="card"><b>怎麼拿到點數</b>${T([['第一次領養寵物','+'+PET_BASE,'每人一次'],['每天第一次登入','+'+PET_DAY,'密碼登入後自動給'],['送出一張點班單','+'+PET_ONE,`✓ 或 ✗ 都一樣，每天最多算 ${PET_SHEETS} 張`],['準時點班','+'+PET_OT,`每班一次，上班前 2 小時內送出第一張`],['去同事家串門','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['留言鼓勵同事','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['同事來我家串門','+'+PET_VPT,`每天前 ${PET_VHOST} 位`],['收到同事送的點心','+'+PET_VGIFT,'下次打開時自動入帳'],['抽到重複的卡',`+${PC_G.C.r}～+${PC_G.S.r}`,'每天可以抽一張急診同仁卡'],['玩小遊戲','+'+PG_PT,`每天前 ${PG_FREE} 局，這一班點完才能玩`],['全科打倒魔王','+'+PG_BOSS,'每月一次，準時點班就打牠一下']])}</div>`,`<div class="card"><b>點數可以做什麼</b>${T([['餵點心','1 點','飽足 +30，也會長大'],['衣服、鞋子',rng(Object.assign({},PET_CL,{_:PET_SH.sock},PET_SH)),'一件只能一位穿，想一起穿要再買一件'],['配件',rng(PET_ACC),'也是一件只能一位戴，不同地方可以一起戴'],['背景',rng(PET_BG),''],['家具',rng(PET_FUR),'買過的可以隨時搬到別間'],['加蓋房間',`${PET_LVP[1]}～${PET_LVP[PET_ROOMS-1]} 點`,`最多 ${PET_ROOMS} 間，越蓋越貴`],['添加家人',PET_FAM+' 點',`第 2 間以後，每多一間可以多一位`],['送點心給同事',PET_VGIFT+' 點','每家每天一次']])}</div>`,`<div class="card"><b>這些情況沒有點數</b><ul class="phq"><li>過了那一班才補點的單子</li><li>修改紀錄，或取消以後重點同一張</li><li>別人已經點過的單子，再蓋過去</li></ul></div>
   <div class="card"><b>小提醒</b><ul class="phq"><li>請照實點班。打 ✗ 不會少拿點數。</li><li>助理上班時間不固定，有點班就算準時。</li><li>玩球、洗澡、摸摸、跳舞不用點數。</li><li>留言會顯示你的名字，請不要寫病人資料。</li><li>休假沒來看牠也沒關係，寵物不會生病。</li><li>沒有網路時點班，點數會在連上網路後補給你。</li><li>點數和寵物存在雲端，換手機登入也在。</li><li>背景會跟著時間和天氣變。天氣資料：Open-Meteo.com（CC BY 4.0）</li></ul></div>`];
   return `<div class="chips" style="margin-bottom:10px">${['怎麼拿','怎麼用','注意事項'].map((n,i)=>`<button class="chip${hp===i?' on':''}" data-act="pet-hp" data-i="${i}">${n}</button>`).join('')}</div>${C[hp]}`;
 }
@@ -3127,7 +3151,7 @@ function petRow(){
   else fs=p?'快孵出來了':`領養送 ${PET_BASE} 點`;
   return `<div class="grp">休息一下</div><div class="flist" style="margin-bottom:8px"><button class="frow" data-act="pet">${ic}<span class="fn">${esc(nm)}${p&&p.nm?`<small>${esc(petNm())}，你辛苦了，來摸摸我嘛</small>`:''}</span><span class="fs">${fs}</span><span class="chev">›</span></button></div>${pcTip(p)}`;
 }
-const pcTip=p=>pcCan(p)?`<button class="pcn" data-act="pet" data-tab="card"><span>${pcBack()}</span>今天的急診寵物卡還沒抽</button>`:'';
+const pcTip=p=>pcCan(p)?`<button class="pcn" data-act="pet" data-tab="card"><span>${pcBack()}</span>今天的急診同仁卡還沒抽</button>`:'';
 function petLogin(){ petLoad().then(ok=>{ if(ok&&!fvs&&!typing()) renderNurse(); }).catch(()=>{}); }
 async function openPet(){ const n=me(); petUI={load:petOK!==n}; fvs={pet:1}; $('fv').classList.add('on'); document.body.style.overflow='hidden'; renderPet();
   const ok=await petLoad(); if(!fvs||!fvs.pet||me()!==n) return; petUI.load=false; petUI.off=!ok&&petOK!==n; if(typing()) return;
@@ -3196,7 +3220,7 @@ function petAct(a,ds){
   if(a==='pet-k'){ if(!PET_KIND[ds.k]) return; if(petUI.sw){ petUI.sw=0; if(p) petSave({k:ds.k}); } else if(!p) write('PUT',petPath(me()),{k:ds.k,h:0,x:0,fd:PET_BASE+PET_DAY,b0:2,ow:1,f:60,m:70,c:90,t:now,at:now,ld:ymd(new Date())}); renderPet(); return; }
   if(!p) return;
   if(/^pet-(tab|bg|acc|cl|sh|sc|who|room|zx|slot|wall|build|fur|fe|fx|fk|fz|fok)$/.test(a)){ if(p.h) petShopAct(a,ds,p); return; }
-  if(/^pet-c(g|v|draw)$/.test(a)){ if(p.h&&p.nm) pcAct(a,ds,p); return; }
+  if(/^pet-c(g|p|v|draw)$/.test(a)){ if(p.h&&p.nm) pcAct(a,ds,p); return; }
   if(a==='pet-gp'){ petUI.gp=Math.max(0,+ds.i); renderPet(); return; }
   if(/^pet-v/.test(a)){ if(p.h&&p.nm) petVAct(a,ds,p); return; }
   const s=petNow(p);
@@ -3212,65 +3236,32 @@ function petAct(a,ds){
   else if(a==='pet-pat'){ if(now-(+p.pt||0)>=60*60e3) petDo({pt:now,m:s.m+8},1,'pat',petCute()); else petFx('pat',petCute()); }
 }
 
-// ---------- 急診寵物卡（2026-12-26 主任：50 種卡片，每天上線抽一張，分 S A B C D，主角是寵物版的急診主任、護理人員、專師）----------
-// 存在寵物資料裡：cd＝{卡號:張數}、cdd＝最後抽卡的日期、cdp＝離上次抽到 A 以上幾抽。每級張數都是 5 的倍數（一列 5 張不留空白）
-const PC_G={S:{c:'#e0a015',c2:'#fff1b8',p:4,r:30,n:'傳說'},A:{c:'#8a55c9',c2:'#ecdcff',p:11,r:10,n:'超稀有'},B:{c:'#2b78c4',c2:'#d6eafc',p:21,r:5,n:'稀有'},C:{c:'#2f9e6e',c2:'#d8f3e5',p:30,r:3,n:'少見'},D:{c:'#7d8b94',c2:'#e9eef1',p:34,r:2,n:'常見'}}, PC_PITY=10;
-// [等級, 名字, 職稱, 種類, 衣服, 配件, 道具, 場景, 台詞]
-const PC=[
-['S','獅王主任','急診主任','lion','coat','crown ste','','gold','牠一走進急診，監視器都不敢亂叫'],
-['S','超人主任','急診主任','bear','supr','sun','mega','sky','醫師袍底下，永遠穿著超人裝'],
-['S','傳說護理長','護理人員','cat','nur','ncap meda wing','','gold','一個眼神，全科的單子都點完了'],
-['S','神之手專師','專師','fox','surg','halo ste','needle','gold','縫得太漂亮，傷口捨不得好'],
-['S','點班守護神','寵物','pand','cape','halo wand','','sky','準時點班的人，都被牠摸過頭'],
-['A','三杯咖啡主任','急診主任','lion','coat','glas ste','coffee','night','第三杯了，還在幫大家看片子'],
-['A','巡房主任','急診主任','bear','coat','tie ste','chart','ward','走得很慢，因為每一床都要聊一下'],
-['A','資深學姊','護理人員','bun','nur','ncap ste','tube','ward','血管再細，牠都找得到'],
-['A','縫合專師','專師','cat','surg','mask badg','needle','or','不留疤，是牠的浪漫'],
-['A','急救小隊長','護理人員','dog','vest','ste','defib','amb','「大家離開！」這句喊得最帥'],
-['B','簡報主任','急診主任','pand','tux','tie glas','chart','meet','投影片最後一頁，一定有寵物'],
-['B','半夢半醒主任','急診主任','koal','coat','ste','coffee','night','眼睛閉著，腦袋醒著'],
-['B','檢傷高手','護理人員','fox','nur','badg','thermo','tri','看一眼就知道誰最急'],
-['B','打針不痛','護理人員','bun','nur','mask','syr','ward','「不痛不痛，已經打好囉」'],
-['B','大夜守門員','護理人員','koal','nur','bean','clock','night','天亮就可以睡了，真的'],
-['B','小夜開心果','護理人員','hams','nur','boba','','night','有珍奶，就有小夜的靈魂'],
-['B','外傷專師','專師','dino','surg','mask','box','or','傷口交給牠，你負責勇敢'],
-['B','內科專師','專師','pen','coat','ste glas','ecg','ward','聽一下，就聽懂你哪裡不舒服'],
-['B','防護衣勇者','護理人員','pig','isol','mask','','iso','脫下來那一刻，全身都是勇氣的汗'],
-['B','救護車隊長','寵物','dog','jers','cap','mega','amb','喔咿喔咿，麻煩讓一讓！'],
-['C','便當主任','急診主任','pig','coat','ste','bento','staff','打開三次，才吃到第一口'],
-['C','衛教主任','急診主任','bear','coat','must','mega','tri','多喝水、多休息、記得回診'],
-['C','交班達人','護理人員','cat','nur','glas','chart','staff','講完了……啊，還有一件事'],
-['C','三讀五對','護理人員','pen','nur','badg','pill','ward','一顆都不能錯，牠會數三遍'],
-['C','推床飛毛腿','護理人員','bear','nur','','bed','tri','轉彎要先喊：「借過！」'],
-['C','心電圖快手','護理人員','fox','nur','','ecg','ward','十個貼片，一次到位'],
-['C','抽血不手抖','護理人員','hams','nur','glas','tube','tri','深呼吸，看旁邊，好了'],
-['C','換藥專師','專師','bun','surg','mask','gauze','or','說好數到三，二就撕了'],
-['C','石膏專師','專師','dino','surg','badg','cast','or','打好石膏，順便幫你畫笑臉'],
-['C','學長專師','專師','lion','surg','ste','coffee','staff','什麼都會，包括修影印機'],
-['C','超音波專師','專師','koal','surg','glas','screen','ward','凝膠有點涼，忍一下喔'],
-['C','總機小姐姐','寵物','dog','dres','ear','phone','staff','急診您好，請問哪裡不舒服？'],
-['C','庫房管家','寵物','hams','over','cap','box','store','少一個都睡不著的那種'],
-['C','清潔小天使','寵物','pand','over','wing','bubble','ward','地板亮到可以照鏡子'],
-['C','急診志工','寵物','fox','vest','flow','wheel','tri','迷路的人，牠都帶到門口'],
-['D','迷路的主任','急診主任','koal','coat','','map','tri','會議室……是在哪一棟？'],
-['D','找筆的護理師','護理人員','cat','nur','ncap','pen','staff','剛剛還夾在耳朵上的呀'],
-['D','新手護理師','護理人員','hams','nur','badg','chart','store','今天學會了：庫房怎麼走'],
-['D','找手機的專師','專師','dog','surg','','phone','staff','一直響，可是在哪個口袋？'],
-['D','午睡的專師','專師','pand','surg','','pillow','night','瞇五分鐘，就五分鐘'],
-['D','掛號小狗','寵物','dog','tee','','ticket','tri','乖乖排隊，尾巴搖不停'],
-['D','點滴貓咪','寵物','cat','pj','','iv','ward','盯著點滴看，一滴、兩滴'],
-['D','發燒小熊','寵物','bear','pj','scar','thermo','ward','頭熱熱的，蜂蜜也不想吃'],
-['D','哈啾小豬','寵物','pig','knit','mask','tissue','tri','哈……哈……哈啾！'],
-['D','吃太飽倉鼠','寵物','hams','tee','','cookie','tri','臉頰裡還有兩塊沒吞'],
-['D','扭到腳兔兔','寵物','bun','jers','','cast','ward','跳太高了，下次跳低一點'],
-['D','等報告企鵝','寵物','pen','knit','','clock','tri','快了快了，再等一下下'],
-['D','魚刺狐狸','寵物','fox','sail','','fish','tri','下次會慢慢吃的'],
-['D','被蜜蜂追小熊','寵物','bear','bee','','bubble','tri','好像穿錯衣服出門了'],
-['D','出院小恐龍','寵物','dino','hood','ball','','sky','謝謝大家，我好了！']
-].map((a,i)=>({id:'c'+String(i+1).padStart(2,'0'),no:i+1,g:a[0],n:a[1],r:a[2],k:a[3],cl:a[4],wr:a[5].split(' ').filter(Boolean),pr:a[6],bg:a[7],s:a[8]}));
-const pcOf=id=>PC.find(c=>c.id===id), pcOwn=p=>p&&p.cd&&typeof p.cd==='object'?p.cd:{}, pcCan=p=>!!(p&&p.h&&p.nm&&p.cdd!==ymd(new Date()));
-// 先決定等級（連續 9 抽沒有 A 以上，第 10 抽保證），同一級先給還沒有的；整級都有了才會重複，重複的換點數
-function pcRoll(p,rnd){ rnd=rnd||Math.random; const own=pcOwn(p), pity=(+p.cdp||0)+1>=PC_PITY; let r=rnd()*(pity?PC_G.S.p+PC_G.A.p:100), g='D'; for(const k of Object.keys(PC_G)){ r-=PC_G[k].p; if(r<0){ g=k; break; } } const L=PC.filter(c=>c.g===g), N=L.filter(c=>!own[c.id]), P=N.length?N:L, c=P[Math.floor(rnd()*P.length)]; return {c,nw:!!N.length,cdp:/[SA]/.test(g)?0:(+p.cdp||0)+1}; }
+// ---------- 急診同仁卡（2026-12-26 主任：全單位每個人都做成卡片，醫師、專師、點班系統裡所有的人；每人分 S A B C 四張，不同等級動作不同；每天上線抽一張）----------
+// 公開的程式檔不寫名字：醫師讀急診醫師班表、專師讀專師班表的雲端備份、其他人＝點班名單（都是登入後才讀，唯讀）。管理頁可以另外指定（cfg/cards＝{doc:[],np:[]}）。
+// 每個人在卡片上的樣子＝他自己在這裡養的寵物；還沒養的依名字固定配一種。
+// 存在寵物資料裡：ce＝{卡號:張數}、ced＝最後抽卡的日期、cep＝離上次抽到 A 以上幾抽。卡號＝名字的代碼_等級（12/26 第一版的 cd／cdd／cdp 不再用）
+const PC_G={S:{c:'#e0a015',c2:'#fff1b8',p:5,r:30,n:'傳說'},A:{c:'#8a55c9',c2:'#ecdcff',p:15,r:10,n:'超稀有'},B:{c:'#2b78c4',c2:'#d6eafc',p:30,r:5,n:'稀有'},C:{c:'#2f9e6e',c2:'#d8f3e5',p:50,r:3,n:'常見'}}, PC_PITY=10, PC_GK=Object.keys(PC_G);
+const PC_ROLE={dir:'急診主任',doc:'急診醫師',np:'專科護理師',head:'護理長',nur:'護理師',oth:'急診同仁'}, PC_TAB=[['doc','醫師'],['np','專師'],['nur','護理']], PC_HEAD='zz4cxo', LS_PC='erCheck_pcn';
+let pcN=lsGet(LS_PC,{doc:[],np:[],pet:{},at:0}), _pcP=null;
+const pcClean=L=>[...new Set((L||[]).map(x=>String(x&&x.name||x||'').trim()).filter(x=>x&&x.length<12))];
+// 讀名單：一天內讀過就不重讀（force＝重讀）；讀不到就用上次的
+function pcLoad(force){ if(_pcP) return _pcP; if(!force&&pcN.at&&Date.now()-pcN.at<6*3600e3&&pcN.doc.length&&getAt('cfg/cards')!==undefined) return Promise.resolve();
+  return _pcP=(async()=>{ const c=await pull('cfg/cards').then(()=>getAt('cfg/cards')||{}).catch(()=>({})), N={doc:toArr(c.doc),np:toArr(c.np),pet:pcN.pet||{},at:Date.now()};
+    if(!N.doc.length) N.doc=await fb('GET','doctors',undefined,'erScheduleData').then(v=>Object.values(v||{}).filter(x=>x&&x.name)).catch(()=>pcN.doc);
+    if(!N.np.length) N.np=await fb('GET','npCache',undefined,'erScheduleData').then(v=>{ const P=[]; Object.keys(v||{}).sort().reverse().slice(0,3).forEach(k=>{ try{ (JSON.parse(v[k].data).people||[]).forEach(x=>P.push(x)); }catch(e){} }); return P.length?P:pcN.np; }).catch(()=>pcN.np);
+    await fb('GET','pet').then(all=>{ const o={}; Object.keys(all||{}).forEach(k=>{ const q=all[k]; if(q&&q.h&&PET_KIND[q.k]) o[k]=q.k; }); N.pet=o; }).catch(()=>{});
+    N.doc=pcClean(N.doc); N.np=pcClean(N.np); if(!N.doc.length&&!N.np.length) N.at=0; pcN=N; if(!MANAGE) lsSet(LS_PC,N); })().finally(()=>{ _pcP=null; }); }
+// 全部的人：主任排最前面，護理長排護理的最前面；同一個人只算一次
+let _pcK='', _pcL=[];
+function pcAll(){ const st=staffNames(), hd=hiddenStaff(), key=JSON.stringify([pcN.doc,pcN.np,pcN.pet,st]); if(key===_pcK) return _pcL; _pcK=key; const cmp=(a,b)=>a.localeCompare(b,'zh-Hant'), seen=new Set(), L=[], K=Object.keys(PET_KIND).filter(k=>k!=='pig'&&k!=='lion');
+  const add=(n,tab,role,i)=>{ if(seen.has(n)||hd.has(n)&&tab==='nur') return; seen.add(n); const h=petHash(n), v=parseInt(h,36)||0; if(PET_BOSS.includes(h)){ role='dir'; tab='doc'; } else if(h===PC_HEAD) role='head'; L.push({n,h,tab,role,i,v,k:pcN.pet[authKey(n)]||(role==='dir'?'lion':K[v%K.length])}); };
+  pcN.doc.slice().sort((a,b)=>PET_BOSS.includes(petHash(b))-PET_BOSS.includes(petHash(a))||cmp(a,b)).forEach((n,i)=>add(n,'doc','doc',i)); pcN.np.slice().sort(cmp).forEach((n,i)=>add(n,'np','np',i));
+  const on=new Set(sched.nurses.map(x=>x.name)); st.slice().sort((a,b)=>(petHash(b)===PC_HEAD)-(petHash(a)===PC_HEAD)||on.has(b)-on.has(a)||cmp(a,b)).forEach((n,i)=>add(n,'nur',on.has(n)?'nur':'oth',i)); return _pcL=L; }
+const pcCard=(p,g)=>({id:p.h+'_'+g,g,p,a:pcAct0(p,g)}), pcOf=id=>{ const [h,g]=String(id).split('_'), p=pcAll().find(x=>x.h===h); return p&&PC_G[g]?pcCard(p,g):null; };
+const pcOwn=p=>p&&p.ce&&typeof p.ce==='object'?p.ce:{}, pcCan=p=>!!(p&&p.h&&p.nm&&p.ced!==ymd(new Date()));
+// 每天抽到的一定是還沒有的（人多、一人四張，會重複的話要抽好幾年）：先決定等級，只算還有缺的等級；連續 9 抽沒有 A 以上，第 10 抽保證。全部收齊以後才會重複，換點數
+function pcRoll(p,rnd){ rnd=rnd||Math.random; const own=pcOwn(p), all=pcAll(), miss=g=>all.filter(q=>!own[q.h+'_'+g]), full=!PC_GK.some(g=>miss(g).length), K=PC_GK.filter(g=>full||miss(g).length), top=K.filter(g=>/[SA]/.test(g)), U=(+p.cep||0)+1>=PC_PITY&&top.length?top:K; let r=rnd()*U.reduce((a,g)=>a+PC_G[g].p,0), g=U[U.length-1]; for(const k of U){ r-=PC_G[k].p; if(r<0){ g=k; break; } }
+  const P=full?all:miss(g), q=P[Math.floor(rnd()*P.length)]; return {c:pcCard(q,g),nw:!full,cep:/[SA]/.test(g)?0:(+p.cep||0)+1}; }
 const PC_BG={gold:['#ffe9a8','#f5b942','<g stroke="#fff" stroke-opacity=".55" stroke-width="7">'+Array.from({length:12},(_,i)=>`<path d="M100 110L${(100+190*Math.cos(i*.5236)).toFixed(0)} ${(110+190*Math.sin(i*.5236)).toFixed(0)}"/>`).join('')+'</g>'],
   sky:['#a9dcfb','#eaf8ff','<g fill="#fff"><ellipse cx="38" cy="46" rx="28" ry="12"/><ellipse cx="54" cy="38" rx="17" ry="12"/><ellipse cx="164" cy="74" rx="26" ry="11"/><ellipse cx="150" cy="67" rx="15" ry="11"/></g><path d="M0 214Q50 180 100 206T200 196V220H0Z" fill="#9fd694"/>'],
   night:['#1f2b56','#4a5a99','<circle cx="160" cy="36" r="17" fill="#ffeeb0"/><circle cx="153" cy="31" r="14" fill="#2a386a"/><g fill="#fff"><circle cx="30" cy="28" r="2.500"/><circle cx="66" cy="16" r="1.800"/><circle cx="108" cy="30" r="2"/><circle cx="24" cy="78" r="1.800"/><circle cx="180" cy="86" r="2"/></g><rect y="186" width="200" height="34" fill="#35427a"/>'],
@@ -3312,22 +3303,81 @@ const PC_PR=(()=>{ const W='#fff', L='#4a5a63', R='#e8604f'; return {
   tissue:`<rect x="130" y="156" width="54" height="28" rx="5" fill="#7fc4e6"/><path d="M144 158q4 -22 14 -20 12 -2 12 20Z" fill="${W}" stroke="#c9d6dd" stroke-width="2.500"/>`,
   cookie:`<circle cx="158" cy="162" r="22" fill="#e0a45a" stroke="#b9772f" stroke-width="4"/><circle cx="178" cy="146" r="9" fill="#fff" opacity="0"/><g fill="#6b3f16"><circle cx="150" cy="156" r="3.500"/><circle cx="165" cy="154" r="3.500"/><circle cx="157" cy="168" r="3.500"/><circle cx="169" cy="168" r="3"/></g>`,
   fish:`<path d="M128 160Q148 138 170 160Q148 182 128 160ZM166 160l20 -14v28Z" fill="#7fb6d8" stroke="#4d86a8" stroke-width="3" stroke-linejoin="round"/><circle cx="140" cy="157" r="3" fill="#22343c"/>`}; })();
-// 一張卡：viewBox 120×168；小圖、大圖共用
+// 動作：n＝名稱、al／ar＝左右手的角度（正＝左手往外抬、負＝右手往外抬）、l／r＝手上拿的、y／x＝身體後面／前面多畫的、b＝身體姿勢、fl／fr＝腳、mv＝大圖怎麼動、bg＝場景、w＝多戴的、cp＝披風
+const pcMini=(k,x,y,w,m)=>petSvg({k},{icon:1,mood:m||'ok'}).replace('<svg class="psvg"',`<svg x="${x}" y="${y}" width="${w}" height="${w*1.02}"`);
+const PC_X={
+  bed:'<path d="M-46 176h84" stroke="#5d7680" stroke-width="6"/><path d="M-40 176v18M32 176v18" stroke="#5d7680" stroke-width="5"/><rect x="-48" y="162" width="88" height="14" rx="6" fill="#fff" stroke="#b9c7ce" stroke-width="2"/>',
+  bolt:(x,y,s,r)=>`<path transform="translate(${x} ${y}) rotate(${r||0}) scale(${s})" d="M6 -26L-14 4H-2L-8 26 14 -6H2Z" fill="#ffe14a" stroke="#e08a12" stroke-width="3" stroke-linejoin="round"/>`,
+  star:(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -10L2.500 -2.500 10 0 2.500 2.500 0 10 -2.500 2.500 -10 0 -2.500 -2.500Z" fill="${c||'#fff'}"/>`,
+  xray:'<rect x="-30" y="-42" width="60" height="72" rx="5" fill="#1c2f3d" stroke="#9fb1ba" stroke-width="3"/><path d="M0 -34v54" stroke="#cfe6f2" stroke-width="5"/><g fill="none" stroke="#cfe6f2" stroke-width="4" stroke-linecap="round"><path d="M-4 -24q-17 2 -18 14M4 -24q17 2 18 14M-4 -10q-16 2 -17 14M4 -10q16 2 17 14M-4 4q-13 2 -14 12M4 4q13 2 14 12"/></g>',
+  board:'<rect x="-16" y="16" width="86" height="66" rx="5" fill="#fff" stroke="#8d85b8" stroke-width="4"/><path d="M12 38c-9 -12 -1 -19 5 -15q4 3 5 6q1 -3 5 -6c6 -4 14 3 5 15l-10 11Z" fill="#e8604f"/><path d="M-6 66h16l5 -10 7 18 6 -8h32" fill="none" stroke="#2b78c4" stroke-width="3.500"/>',
+  lap:'<rect x="60" y="146" width="80" height="50" rx="5" fill="#dfe7ea" stroke="#9fb1ba" stroke-width="3"/><circle cx="100" cy="170" r="7" fill="#e8604f"/><path d="M97 170h6M100 167v6" stroke="#fff" stroke-width="2.500"/><rect x="48" y="193" width="104" height="8" rx="4" fill="#b9c7ce"/>',
+  sciss:'<g stroke="#9aa8b0" stroke-width="5" stroke-linecap="round"><path d="M-9 14L13 -20M9 14L-13 -20"/></g><g fill="none" stroke="#e8604f" stroke-width="5"><circle cx="-12" cy="20" r="7"/><circle cx="12" cy="20" r="7"/></g>',
+  bell:'<path d="M-18 12q5 -5 5 -17a13 13 0 0 1 26 0q0 12 5 17Z" fill="#ffd23e" stroke="#c98a10" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="17" r="5" fill="#c98a10"/>',
+  pad:(f)=>`<rect x="-13" y="-10" width="26" height="20" rx="5" fill="#f2b233" stroke="#4a5a63" stroke-width="3"/><path d="M-7 -10v-9H7v9" fill="none" stroke="#4a5a63" stroke-width="5"/>`,
+  cal:'<rect x="-25" y="-27" width="50" height="52" rx="5" fill="#fff" stroke="#8fa3ad" stroke-width="3"/><path d="M-25 -13h50" stroke="#e8604f" stroke-width="12"/><g fill="#9fd6c2"><rect x="-18" y="-2" width="9" height="8"/><rect x="-5" y="-2" width="9" height="8" fill="#ffd23e"/><rect x="8" y="-2" width="9" height="8"/><rect x="-18" y="10" width="9" height="8" fill="#b9a9e6"/><rect x="-5" y="10" width="9" height="8"/><rect x="8" y="10" width="9" height="8" fill="#ffd23e"/></g>',
+  throne:'<path d="M34 52Q36 -14 100 -22 164 -14 166 52V190H34Z" fill="#b3263a" stroke="#e0a015" stroke-width="9"/><path d="M100 -44l7 14 15 2 -11 10 3 15 -14 -7 -14 7 3 -15 -11 -10 15 -2Z" fill="#ffd23e" stroke="#c98a10" stroke-width="2.500"/><rect x="16" y="132" width="26" height="62" rx="8" fill="#e0a015"/><rect x="158" y="132" width="26" height="62" rx="8" fill="#e0a015"/>',
+  shield:'<path d="M0 -34L28 -24V-2Q28 24 0 38 -28 24 -28 -2V-24Z" fill="#ffd23e" stroke="#c98a10" stroke-width="3.500"/><path d="M-6 -16H6V-6H16V6H6V16H-6V6H-16V-6H-6Z" fill="#e8604f"/>',
+  halo:'<circle r="26" fill="#fff6b8" opacity=".55"/><circle r="17" fill="#fffbe0" opacity=".85"/>',
+  note:'<g fill="#ffd23e"><circle cx="0" cy="0" r="5"/><circle cx="16" cy="-4" r="5"/></g><path d="M5 0V-20L21 -24V-4" fill="none" stroke="#ffd23e" stroke-width="3.500"/>'
+};
+const PC_ACT={
+  dir:{C:[{n:'巡診',al:20,ar:-70,r:'chart',bg:'ward',mv:'walk',x:c=>pcMini('hams',-14,128,66,'joy')}],B:[{n:'開會簡報',al:28,ar:-112,bg:'meet',mv:'wave',x:()=>'<path d="M151 100L182 40" stroke="#7d4f25" stroke-width="5" stroke-linecap="round"/>'}],
+    A:[{n:'指揮急救',al:112,ar:-78,r:'mega',bg:'amb',mv:'shout',md:'joy'}],S:[{n:'鎮守急診',al:62,ar:-62,bg:'gold',mv:'both',md:'joy',cp:1,w:['crown'],y:()=>PC_X.throne,x:()=>PC_X.star(20,20,1.500)+PC_X.star(182,30,1.200)+PC_X.star(178,96,.9)}]},
+  head:{C:[{n:'排班表',al:30,ar:-72,r:()=>PC_X.cal,bg:'staff',mv:'write'}],B:[{n:'交班',al:58,ar:-58,l:'chart',bg:'ward',mv:'nod',x:()=>pcMini('bun',142,132,62,'ok')}],
+    A:[{n:'帶隊出動',al:26,ar:-80,r:'mega',bg:'amb',mv:'walk',md:'joy',y:()=>pcMini('hams',-22,104,72,'joy')+pcMini('pen',-6,136,60,'joy')}],S:[{n:'守護全科',al:118,ar:-52,r:()=>PC_X.shield,bg:'gold',mv:'float',md:'joy',w:['crown','wing'],x:()=>PC_X.star(16,34,1.500)+PC_X.star(184,28,1.300)+PC_X.star(14,150,1)}]},
+  doc:{C:[{n:'提神咖啡',al:14,ar:-88,r:'coffee',bg:'staff',mv:'sip'},{n:'看片子',al:16,ar:-88,r:()=>PC_X.xray,bg:'night',mv:'nod'},{n:'打病歷',al:-26,ar:26,bg:'staff',mv:'type',x:()=>PC_X.lap}],
+    B:[{n:'聽診',al:20,ar:-46,bg:'ward',mv:'nod',x:()=>pcMini('hams',138,124,70,'joy')+'<path d="M120 140q18 24 40 18" fill="none" stroke="#2f4858" stroke-width="4.500"/><circle cx="164" cy="164" r="8" fill="#cfd8dc" stroke="#2f4858" stroke-width="3"/>'},{n:'說明病情',al:104,ar:-20,b:'translate(26 0)',bg:'staff',mv:'wavel',y:()=>`<g transform="translate(6 -8)">${PC_X.board}</g>`},{n:'接急救專線',al:18,ar:-122,r:'phone',bg:'amb',mv:'shake'}],
+    A:[{n:'做超音波',al:24,ar:-70,r:'screen',bg:'ward',mv:'write'},{n:'縫合傷口',al:-14,ar:-52,r:'needle',bg:'or',mv:'write',w:['mask']},{n:'衝上救護車',al:52,ar:-66,b:'rotate(9 100 190)',fl:'translate(-14 -10) rotate(24 80 182)',fr:'translate(12 -3) rotate(-14 120 182)',bg:'amb',mv:'run',md:'joy',y:()=>'<path d="M-6 96h30M-14 126h32M-4 156h26" stroke="#fff" stroke-width="7" stroke-linecap="round"/>'}],
+    S:[{n:'電擊急救',al:74,ar:-74,l:()=>PC_X.pad(),r:()=>PC_X.pad(),bg:'zap',mv:'zap',md:'joy',cp:1,x:()=>`<g class="pfl">${PC_X.bolt(14,82,1.150,-16)}${PC_X.bolt(188,82,1.150,16)}${PC_X.bolt(100,-26,.8,4)}</g>`},{n:'超人出動',al:34,ar:-150,b:'translate(6 -22) rotate(24 100 110)',fl:'translate(-6 8)',fr:'translate(4 12)',bg:'sky',mv:'float',md:'joy',cp:1,w:['sun'],y:()=>'<path d="M-10 170q40 -14 66 -44M14 196q40 -14 66 -44" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>'},{n:'妙手回春',al:104,ar:-104,l:()=>PC_X.halo,r:()=>PC_X.halo,bg:'gold',mv:'both',md:'love',w:['halo'],x:()=>`<g class="pfl">${PC_X.star(28,60,1.900)}${PC_X.star(172,60,1.900)}${PC_X.star(14,110,1)}${PC_X.star(188,112,1.100)}</g>`}]},
+  np:{C:[{n:'推換藥車',al:-22,ar:-58,bg:'ward',mv:'walk',x:()=>'<g transform="translate(136 118) scale(.95)"><rect x="0" y="10" width="54" height="8" rx="3" fill="#8fa3ad"/><rect x="0" y="50" width="54" height="8" rx="3" fill="#8fa3ad"/><path d="M4 10v62M50 10v62" stroke="#8fa3ad" stroke-width="5"/><circle cx="6" cy="76" r="6" fill="#33454d"/><circle cx="48" cy="76" r="6" fill="#33454d"/><rect x="6" y="-8" width="18" height="18" rx="3" fill="#fff" stroke="#c9d6dd" stroke-width="2"/><rect x="28" y="-3" width="18" height="13" rx="3" fill="#7fc4cf"/><rect x="9" y="34" width="34" height="16" rx="3" fill="#ffd98a"/></g>'},{n:'整理敷料',al:52,ar:-52,bg:'store',mv:'nod',x:()=>`<g transform="translate(-62 -6)">${PC_PR.box}</g><g transform="translate(-58 -20)">${PC_PR.gauze}</g>`},{n:'寫紀錄',al:16,ar:-66,r:'chart',bg:'staff',mv:'write'}],
+    B:[{n:'換藥',al:20,ar:-64,r:'gauze',bg:'or',mv:'write',w:['mask']},{n:'打石膏',al:12,ar:-60,r:'cast',bg:'or',mv:'nod'},{n:'抽血',al:22,ar:-70,r:'tube',bg:'tri',mv:'nod'}],
+    A:[{n:'縫合高手',al:-12,ar:-56,r:'needle',bg:'or',mv:'write',w:['mask']},{n:'超音波導引',al:26,ar:-70,r:'screen',bg:'ward',mv:'write'},{n:'拆線快手',al:72,ar:-72,l:()=>PC_X.sciss,r:()=>PC_X.sciss,bg:'or',mv:'both',md:'joy'}],
+    S:[{n:'神之手',al:92,ar:-92,l:()=>PC_X.halo,r:()=>PC_X.halo,bg:'gold',mv:'both',md:'love',w:['halo'],x:()=>`<g class="pfl">${PC_X.star(24,72,1.900)}${PC_X.star(176,72,1.900)}${PC_X.star(8,126,1)}${PC_X.star(192,126,1.100)}</g>`},{n:'分身術',al:70,ar:-70,bg:'zap',mv:'split',md:'joy',ghost:1},{n:'超人支援',al:34,ar:-150,b:'translate(6 -22) rotate(24 100 110)',fl:'translate(-6 8)',fr:'translate(4 12)',bg:'sky',mv:'float',md:'joy',cp:1,y:()=>'<path d="M-10 170q40 -14 66 -44M14 196q40 -14 66 -44" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>'}]},
+  nur:{C:[{n:'點班',al:16,ar:-66,r:'chart',bg:'store',mv:'write'},{n:'推床',al:-20,ar:-54,bg:'tri',mv:'walk',x:()=>`<g transform="translate(150 0)">${PC_X.bed}${pcMini('hams',-42,112,52,'joy')}</g>`},{n:'配藥',al:18,ar:-70,r:'pill',bg:'ward',mv:'nod'},{n:'量體溫',al:18,ar:-74,r:'thermo',bg:'tri',mv:'shake'}],
+    B:[{n:'抽血',al:20,ar:-68,r:'tube',bg:'tri',mv:'nod'},{n:'打針',al:14,ar:-72,r:'syr',bg:'ward',mv:'shake',w:['mask']},{n:'做心電圖',al:24,ar:-62,r:'ecg',bg:'ward',mv:'nod'},{n:'打點滴',al:20,ar:-84,bg:'ward',mv:'wave',x:()=>`<g transform="translate(16 -14)">${PC_PR.iv}</g>`}],
+    A:[{n:'壓胸急救',al:-34,ar:34,b:'translate(0 -18)',bg:'or',mv:'press',x:()=>'<g><rect x="22" y="172" width="156" height="26" rx="13" fill="#f4c79a"/><circle cx="26" cy="180" r="19" fill="#f4c79a"/><path d="M18 176q4 4 8 0" fill="none" stroke="#7d543b" stroke-width="3" stroke-linecap="round"/><path d="M52 172h70v26H52Z" fill="#7fc4cf"/><path d="M80 178c-6 -4 -5 -9 -2 -9q2 0 2 2q0 -2 2 -2c3 0 4 5 -2 9Z" fill="#fff"/></g>'},{n:'檢傷指揮',al:112,ar:-78,r:'mega',bg:'tri',mv:'shout',md:'joy'},{n:'聞鈴就到',al:50,ar:-104,r:()=>PC_X.bell,b:'rotate(9 100 190)',fl:'translate(-14 -10) rotate(24 80 182)',fr:'translate(12 -3) rotate(-14 120 182)',bg:'ward',mv:'run',md:'joy'}],
+    S:[{n:'守護天使',al:88,ar:-88,bg:'sky',mv:'float',md:'love',w:['halo','wing'],b:'translate(0 -14)',x:()=>`<g class="pfl">${PC_X.star(18,30,1.500,'#ffd23e')}${PC_X.star(182,22,1.300,'#ffd23e')}${PC_X.star(186,170,1.200,'#ffd23e')}</g>`},{n:'超人出動',al:34,ar:-150,b:'translate(6 -22) rotate(24 100 110)',fl:'translate(-6 8)',fr:'translate(4 12)',bg:'sky',mv:'float',md:'joy',cp:1,y:()=>'<path d="M-10 170q40 -14 66 -44M14 196q40 -14 66 -44" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>'},{n:'急診之星',al:116,ar:-116,b:'translate(0 -20)',fl:'translate(-12 -4) rotate(22 80 182)',fr:'translate(12 -4) rotate(-22 120 182)',bg:'gold',mv:'jump',md:'joy',w:['crown'],cp:1,x:()=>`<g class="pfl">${PC_X.star(20,40,1.700)}${PC_X.star(182,44,1.500)}</g><ellipse cx="100" cy="196" rx="46" ry="6" fill="#a86a10" opacity=".35"/>`}]}
+};
+PC_ACT.oth=PC_ACT.nur; PC_BG.zap=['#5b3fb0','#a58cf0','<g fill="#fff" fill-opacity=".16">'+Array.from({length:10},(_,i)=>`<path d="M100 120L${(100+260*Math.cos(i*.6283)).toFixed(0)} ${(120+260*Math.sin(i*.6283)).toFixed(0)}L${(100+260*Math.cos(i*.6283+.24)).toFixed(0)} ${(120+260*Math.sin(i*.6283+.24)).toFixed(0)}Z"/>`).join('')+'</g>'];
+// 同一組裡輪流分配，隔壁的人動作不一樣
+const pcAct0=(p,g)=>{ const L=(PC_ACT[p.role]||PC_ACT.nur)[g]; return L[(p.i+PC_GK.indexOf(g))%L.length]; };
+// 制服顏色：護理和專師每人固定一種
+const PC_TINT={nur:[['#8fd0d8','#7bbfc8'],['#f3b7a6','#dd9782'],['#b9b0ea','#9c90d8'],['#9cc7ee','#7badd9'],['#a5d9a9','#83c088'],['#f1cf83','#d9b05c']],np:[['#5fae8c','#4a9676'],['#5b8fc7','#4476ad'],['#8a78c4','#7160ac'],['#4fa3a8','#3a898e']]};
+// 畫一個人做動作（200×220 的場景）
+function pcArt(c){ const p=c.p, a=c.a, np=p.role==='np', md=/^(dir|doc)$/.test(p.role), cl=md?'coat':np?'surg':'nur', face=/mask/.test(a.w||'')?'':['','glas','','','glas','','badg'][p.v%7], own=md?['ste']:p.role==='head'?['ncap','badg']:[np?'ste':'badg'], hat=(a.w||[]).some(x=>PET_ACC[x]&&PET_ACC[x].t==='h'), wr=[...new Set([...own.filter(x=>!(hat&&PET_ACC[x].t==='h')),face,...(a.w||[])])].filter(x=>x&&PET_ACC[x]).filter((x,i,L)=>L.findIndex(y=>PET_ACC[y].t===PET_ACC[x].t)===i||(a.w||[]).includes(x)&&PET_ACC[x].t==='d');
+  let s=petSvg({k:p.k,cl,wr,sh:'nshoe'},{icon:1,mood:a.md||'ok',dz:1}); const T=PC_TINT[np?'np':'nur'], t=!md&&T[Math.floor(p.v/7)%T.length]; if(t) s=s.split(T[0][0]).join(t[0]).split(T[0][1]).join(t[1]);
+  const hand=(R,ang)=>{ const x=R?16:-16, y=38, r=ang*Math.PI/180; return [(R?132:68)+x*Math.cos(r)-y*Math.sin(r),126+x*Math.sin(r)+y*Math.cos(r)]; }, prop=(q,R,ang)=>{ if(!q) return ''; const [x,y]=hand(R,ang); return typeof q==='function'?`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${q()}</g>`:`<g transform="translate(${(x+(R?6:-6)-158*.86).toFixed(1)} ${(y-157*.86).toFixed(1)}) scale(.86)">${PC_PR[q]}</g>`; };
+  const arm=(R,ang,q)=>(m,sh)=>{ const X=R?132:68; return `<g transform="translate(${X} 126)"><g class="${R?'cxr':'cxl'}"><g transform="translate(${-X} -126)"><g transform="rotate(${ang} ${X} 126) translate(${X} 126) scale(1.250) translate(${-X} -126)">${sh}</g>${prop(q,R,ang)}</g></g></g>`; };
+  s=s.replace(/<g class="xal">([\s\S]*?\/>)<\/g>/,arm(0,a.al||0,a.l)).replace(/<g class="xar">([\s\S]*?\/>)<\/g>/,arm(1,a.ar||0,a.r));
+  ['fl','fr'].forEach(k=>{ if(a[k]) s=s.split(`<g class="x${k}">`).join(`<g transform="${a[k]}">`); });
+  const inner=s.replace(/^<svg[^>]*><g[^>]*>/,'').replace(/<\/g><\/svg>$/,''), cape=a.cp?petClo.cape.k+(''):'', body=`<g transform="translate(100 190)"><g class="cpm"><g transform="translate(-100 -190)"><g${a.b?` transform="${a.b}"`:''}>${cape}${inner}</g></g></g></g>`;
+  const gh=a.ghost?`<g class="gh1" opacity=".42"><g transform="translate(-46 10) scale(.86) translate(16 22)">${inner}</g></g><g class="gh2" opacity=".42"><g transform="translate(74 10) scale(.86) translate(16 22)">${inner}</g></g>`:'';
+  return `<g transform="translate(14 34) scale(.86)">${a.y?a.y():''}${gh}${body}${a.x?a.x():''}</g>`; }
+// 一張卡：viewBox 120×168；mini＝卡冊小圖
 let _pcn=0;
-function pcSvg(c,mini){ const G0=PC_G[c.g], B=PC_BG[c.bg], u='pc'+(++_pcn), F="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif", low=/發燒|哈啾|扭到|魚刺/.test(c.n), md=/午睡|半夢/.test(c.n)?'love':low?'low':'joy';
-  const pet=petSvg({k:c.k,cl:c.cl,wr:c.wr},{icon:1,mood:md}).replace('<svg class="psvg" viewBox="0 -10 200 204"','<svg x="0" y="16" width="200" height="204" viewBox="0 -10 200 204" overflow="visible"');
-  return `<svg class="pcv" viewBox="0 0 120 168" role="img" aria-label="${c.g} 級 ${esc(c.n)}"><defs><linearGradient id="${u}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${G0.c2}"/><stop offset=".45" stop-color="${G0.c}"/><stop offset=".6" stop-color="${G0.c2}"/><stop offset="1" stop-color="${G0.c}"/></linearGradient><linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${B[0]}"/><stop offset="1" stop-color="${B[1]}"/></linearGradient><clipPath id="${u}c"><rect width="200" height="220" rx="12"/></clipPath></defs>
-    <rect width="120" height="168" rx="10" fill="url(#${u}a)"/><rect x="5" y="5" width="110" height="158" rx="7" fill="#fff"/><svg x="8" y="${mini?8:22}" width="104" height="114.400" viewBox="0 0 200 220"><g clip-path="url(#${u}c)"><rect width="200" height="220" fill="url(#${u}b)"/>${B[2]}${pet}${PC_PR[c.pr]?`<g transform="translate(0 16)">${PC_PR[c.pr]}</g>`:''}</g></svg>
-    ${mini?`<text x="60" y="149" font-size="${c.n.length>5?16.5:19}" font-weight="800" fill="#22343c" text-anchor="middle" font-family="${F}">${esc(c.n)}</text><circle cx="19" cy="19" r="13" fill="${G0.c}" stroke="#fff" stroke-width="2.500"/><text x="19" y="25.500" font-size="18" font-weight="800" fill="#fff" text-anchor="middle" font-family="${F}">${c.g}</text>`
-    :`<circle cx="17" cy="16" r="9" fill="${G0.c}"/><text x="17" y="20.500" font-size="12.500" font-weight="800" fill="#fff" text-anchor="middle" font-family="${F}">${c.g}</text><text x="29" y="17.500" font-size="${c.n.length>5&&c.r.length>3?8.8:10.5}" font-weight="800" fill="#22343c" font-family="${F}">${esc(c.n)}</text><text x="112" y="17" font-size="6.500" font-weight="700" fill="${G0.c}" text-anchor="end" font-family="${F}">${c.r}</text><text x="60" y="148" font-size="6.600" fill="#22343c" text-anchor="middle" font-family="${F}">${esc(c.s)}</text><text x="112" y="159" font-size="5.500" fill="#8a9aa3" text-anchor="end" font-family="${F}">No.${String(c.no).padStart(2,'0')}／${PC.length}</text><text x="9" y="159" font-size="5.500" fill="${G0.c}" font-family="${F}">${'★'.repeat('DCBAS'.indexOf(c.g)+1)}</text>`}</svg>`; }
+function pcSvg(c,mini){ const G0=PC_G[c.g], B=PC_BG[c.a.bg]||PC_BG.staff, u='pc'+(++_pcn), F="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif", nm=esc(c.p.n), L=[...c.p.n].length;
+  return `<svg class="pcv${mini?'':' mv-'+(c.a.mv||'nod')}" viewBox="0 0 120 168" role="img" aria-label="${c.g} 級 ${nm} ${c.a.n}"><defs><linearGradient id="${u}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${G0.c2}"/><stop offset=".45" stop-color="${G0.c}"/><stop offset=".6" stop-color="${G0.c2}"/><stop offset="1" stop-color="${G0.c}"/></linearGradient><linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${B[0]}"/><stop offset="1" stop-color="${B[1]}"/></linearGradient><clipPath id="${u}c"><rect width="200" height="220" rx="12"/></clipPath></defs>
+    <rect width="120" height="168" rx="10" fill="url(#${u}a)"/><rect x="5" y="5" width="110" height="158" rx="7" fill="#fff"/><svg x="8" y="${mini?8:22}" width="104" height="114.400" viewBox="0 0 200 220"><g clip-path="url(#${u}c)"><rect width="200" height="220" fill="url(#${u}b)"/>${B[2]}${pcArt(c)}</g></svg>
+    ${mini?`<text x="60" y="${mini===2?142:149}" font-size="${mini===2?15:L>4?17:23}" font-weight="800" fill="#22343c" text-anchor="middle" font-family="${F}">${mini===2?c.a.n:nm}</text><circle cx="19" cy="19" r="13" fill="${G0.c}" stroke="#fff" stroke-width="2.500"/><text x="19" y="25.500" font-size="18" font-weight="800" fill="#fff" text-anchor="middle" font-family="${F}">${c.g}</text>${mini===2?`<text x="60" y="157" font-size="9" fill="${G0.c}" text-anchor="middle" font-family="${F}">${'★'.repeat(4-PC_GK.indexOf(c.g))}</text>`:''}`
+    :`<circle cx="17" cy="14" r="9" fill="${G0.c}"/><text x="17" y="18.500" font-size="12.500" font-weight="800" fill="#fff" text-anchor="middle" font-family="${F}">${c.g}</text><text x="30" y="18" font-size="${L>4?9:12}" font-weight="800" fill="#22343c" font-family="${F}">${nm}</text><text x="112" y="17" font-size="7" font-weight="700" fill="${G0.c}" text-anchor="end" font-family="${F}">${PC_ROLE[c.p.role]}</text><text x="60" y="150" font-size="11" font-weight="800" fill="#22343c" text-anchor="middle" font-family="${F}">${c.a.n}</text><text x="60" y="159.500" font-size="6.500" fill="${G0.c}" text-anchor="middle" font-family="${F}">${'★'.repeat(4-PC_GK.indexOf(c.g))}</text>`}</svg>`; }
 const pcBack=()=>`<svg class="pcv" viewBox="0 0 120 168" aria-hidden="true"><rect width="120" height="168" rx="10" fill="#e9c46a"/><rect x="4" y="4" width="112" height="160" rx="7" fill="#0f4f5b"/><g fill="#ffffff17">${Array.from({length:28},(_,i)=>{ const x=16+(i%4)*29+(Math.floor(i/4)%2)*7, y=16+Math.floor(i/4)*23; return `<g transform="translate(${x} ${y}) scale(.7)"><ellipse cx="0" cy="4" rx="7" ry="5.500"/><circle cx="-8" cy="-2.500" r="2.900"/><circle cx="-3" cy="-7" r="3"/><circle cx="3" cy="-7" r="3"/><circle cx="8" cy="-2.500" r="2.900"/></g>`; }).join('')}</g><circle cx="60" cy="84" r="33" fill="#e8604f" stroke="#e9c46a" stroke-width="4"/><path d="M53 62h14v15h15v14H67v15H53V91H38V77h15Z" fill="#fff"/></svg>`;
-// ---- 卡冊頁 ----
-function pcHtml(p){ const own=pcOwn(p), tot=PC.filter(c=>own[c.id]).length, g=PC_G[petUI.cg]?petUI.cg:'S', L=PC.filter(c=>c.g===g), can=pcCan(p);
-  return `<button class="pcd${can?' go':''}" data-act="pet-cdraw"${can?'':' disabled'}><span class="pcm">${pcBack()}</span><span><b>${can?'抽今天的卡':'今天抽過了'}</b><small>${can?`再 ${Math.max(1,PC_PITY-(+p.cdp||0))} 抽內必有 A 以上`:'明天再來抽一張'}</small></span></button>
-  <div class="card"><div class="pgrow"><b>卡片收集冊</b><span>${tot}／${PC.length}</span></div><div class="bar pcb"><i style="width:${tot/PC.length*100}%"></i></div>
-  <div class="pcg">${Object.keys(PC_G).map(k=>{ const A=PC.filter(c=>c.g===k), n=A.filter(c=>own[c.id]).length; return `<button class="${k===g?'on':''}" data-act="pet-cg" data-k="${k}" style="--g:${PC_G[k].c}"><b>${k}</b>${n}／${A.length}</button>`; }).join('')}</div>
-  <div class="pcl">${L.map(c=>own[c.id]?`<button data-act="pet-cv" data-k="${c.id}" aria-label="看 ${esc(c.n)}">${pcSvg(c,1)}${own[c.id]>1?`<i>×${own[c.id]}</i>`:''}</button>`:`<span class="no">${pcBack()}<b>${c.no}</b></span>`).join('')}</div></div>`; }
-function pcAct(a,ds,p){ if(a==='pet-cg'){ petUI.cg=ds.k; renderPet(); return; } if(a==='pet-cv'){ const c=pcOf(ds.k); if(c) pcView(c); return; } if(a==='pet-cdraw'&&pcCan(p)) pcDraw(); }
+// ---- 卡冊頁：先看人，點進去看他的四張 ----
+const pcBest=(p,own)=>PC_GK.find(g=>own[p.h+'_'+g]);
+function pcHtml(p){ const own=pcOwn(p), all=pcAll(), can=pcCan(p), has=all.reduce((n,q)=>n+PC_GK.filter(g=>own[q.h+'_'+g]).length,0), tot=all.length*4, tab=PC_TAB.some(t=>t[0]===petUI.cg)?petUI.cg:'doc', L=all.filter(q=>q.tab===tab), one=petUI.cp&&all.find(q=>q.h===petUI.cp);
+  if(!petUI.cl){ petUI.cl=1; pcLoad().then(()=>{ petUI.cl=2; if(fvs&&fvs.pet&&petUI.tab==='card'&&!$('pcv')&&!typing()) renderPet(); }).catch(()=>{ petUI.cl=2; }); }
+  const pips=q=>`<em>${PC_GK.map(g=>`<u class="${own[q.h+'_'+g]?'on':''}" style="--g:${PC_G[g].c}">${g}</u>`).join('')}</em>`;
+  if(one) return `<div class="card"><div class="pgrow"><button class="btn mini outline" data-act="pet-cp" data-k="">‹ 全部</button><b>${esc(one.n)}<small>${PC_ROLE[one.role]}</small></b><span>${PC_GK.filter(g=>own[one.h+'_'+g]).length}／4</span></div><div class="pcf">${PC_GK.map(g=>{ const id=one.h+'_'+g, n=own[id]; return n?`<button data-act="pet-cv" data-k="${id}" aria-label="看 ${g} 級">${pcSvg(pcCard(one,g),2)}${n>1?`<i>×${n}</i>`:''}</button>`:`<span class="no">${pcBack()}<b style="background:${PC_G[g].c}">${g}</b></span>`; }).join('')}</div></div>`;
+  return `<button class="pcd${can?' go':''}" data-act="pet-cdraw"${can&&all.length?'':' disabled'}><span class="pcm">${pcBack()}</span><span><b>${can?'抽今天的卡':'今天抽過了'}</b><small>${can?`再 ${Math.max(1,PC_PITY-(+p.cep||0))} 抽內必有 A 以上`:'明天再來抽一張'}</small></span></button>
+  <div class="card"><div class="pgrow"><b>急診同仁卡</b><span>${has}／${tot}</span></div><div class="bar pcb"><i style="width:${tot?has/tot*100:0}%"></i></div>
+  <div class="pcg">${PC_TAB.map(([k,l])=>{ const A=all.filter(q=>q.tab===k); return `<button class="${k===tab?'on':''}" data-act="pet-cg" data-k="${k}"><b>${l}</b>${A.length} 位</button>`; }).join('')}</div>
+  ${L.length?`<div class="pcl">${L.map(q=>{ const g=pcBest(q,own); return `<button data-act="pet-cp" data-k="${q.h}" aria-label="${esc(q.n)} 的卡片">${g?pcSvg(pcCard(q,g),1):`<span class="no">${pcBack()}<b>${esc(q.n)}</b></span>`}${pips(q)}</button>`; }).join('')}</div>`:`<p class="mut">${petUI.cl===2?'讀不到這一組的名單':'讀取名單…'}</p>`}</div>`; }
+function pcAct(a,ds,p){ if(a==='pet-cg'){ petUI.cg=ds.k; petUI.cp=''; renderPet(); return; } if(a==='pet-cp'){ petUI.cp=ds.k; renderPet(); return; } if(a==='pet-cv'){ const c=pcOf(ds.k); if(c) pcView(c); return; } if(a==='pet-cdraw'&&pcCan(p)&&pcAll().length) pcDraw(); }
+// 管理頁：醫師、專師名單（平常自動讀班表；在這裡改過就以這裡為準）
+function pcEditor(){ const c=getAt('cfg/cards')||{}, row=(k,l,src)=>{ const own=toArr(c[k]).length; return `<div class="grp">${l}（${pcN[k].length} 位）・${own?'自己指定':src}</div><div class="chips" style="margin:6px 0">${pcN[k].map(n=>`<span class="chip on" style="display:inline-flex;gap:6px;align-items:center">${esc(n)}<button data-act="pcdel" data-k="${k}" data-n="${esc(n)}" title="移除" style="background:none;border:none;color:#fff;cursor:pointer;font-size:15px">✕</button></span>`).join('')||'<span class="mut">讀不到名單，可以直接在下面加</span>'}</div><div class="edrow"><input type="text" id="pc-${k}" placeholder="名字" style="flex:1;min-width:0"><button class="btn" data-act="pcadd" data-k="${k}">加入</button>${own?`<button class="btn outline" data-act="pcauto" data-k="${k}">改回自動</button>`:''}</div>`; };
+  return row('doc','醫師','照醫師班表')+row('np','專師','照專師班表')+'<p class="mut">護理和其他同仁照上面「設定：名單」。每人有 S、A、B、C 四張。</p>'; }
+function pcMng(a,ds){ const k=ds.k==='np'?'np':'doc', save=L=>{ write('PUT','cfg/cards/'+k,L&&L.length?L:null); if(L) pcN[k]=L; renderManage(); }; if(a==='pcauto'){ if(!confirm('改回自動讀班表？')) return; save(null); pcN[k]=[]; pcLoad(1).then(()=>renderManage()); return; }
+  if(a==='pcdel'){ if(!confirm(`把「${ds.n}」從卡片名單移除？`)) return; save(pcN[k].filter(x=>x!==ds.n)); return; } const v=($('pc-'+k).value||'').trim(); if(v&&!pcN[k].includes(v)) save([...pcN[k],v]); }
 // ---- 全螢幕：看大圖、抽卡儀式 ----
 let pcS=null;
 const pcLay=()=>{ let v=$('pcv'); if(!v){ v=document.createElement('div'); v.id='pcv'; document.body.appendChild(v); v.addEventListener('contextmenu',e=>e.preventDefault()); } return v; };
@@ -3335,16 +3385,16 @@ function pcClose(){ const v=$('pcv'); if(pcS){ clearTimeout(pcS.tm); cancelAnima
 function pcView(c){ const v=pcLay(); v.className='on see g'+c.g; v.innerHTML=`<div class="pcw"><div class="pcc in"><div class="ft">${pcSvg(c)}${/[SA]/.test(c.g)?'<i class="hl"></i>':''}</div></div></div><button class="btn big">放回卡冊</button>`; v.onclick=e=>{ if(!e.target.closest('.pcc')) pcClose(); }; }
 // 1 按住卡包（心電圖越跳越快）→ 2 撕開 → 3 卡背發光（顏色透露等級）→ 4 點一下翻開
 function pcDraw(){ const p=petRaw(), v=pcLay(), nm=esc(p.nm); pcS={st:'pack',pw:0,on:0,last:0}; v.className='on pack'; v.onclick=null;
-  v.innerHTML=`<button class="pcx" aria-label="先不抽">✕</button><p class="pct">${nm}幫你抱來今天的卡包</p><div class="pcw"><i class="ray"></i><i class="glow"></i><div class="pck"><div class="tp"></div><div class="bd"><span>${pcBack()}</span><b>急診寵物卡</b><small>${ymd(new Date()).slice(5).replace('-','／')}</small></div></div><div class="pcc"><div class="bk">${pcBack()}</div><div class="ft"></div></div></div>
+  v.innerHTML=`<button class="pcx" aria-label="先不抽">✕</button><p class="pct">${nm}幫你抱來今天的卡包</p><div class="pcw"><i class="ray"></i><i class="glow"></i><div class="pck"><div class="tp"></div><div class="bd"><span>${pcBack()}</span><b>急診同仁卡</b><small>${ymd(new Date()).slice(5).replace('-','／')}</small></div></div><div class="pcc"><div class="bk">${pcBack()}</div><div class="ft"></div></div></div>
     <svg class="pce" viewBox="0 0 300 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28H50L58 20 66 28H86L93 34 104 4 115 46 122 28H146L156 18 166 28H200L207 34 218 4 229 46 236 28H300" pathLength="100"/></svg><p class="pch">按住卡包</p><div class="pcp">${petSvg(p,{icon:1,mood:'joy'})}</div>`;
   const S=pcS, pk=v.querySelector('.pck'), line=v.querySelector('.pce path'), hint=v.querySelector('.pch');
   const loop=t=>{ if(pcS!==S||S.st!=='pack') return; const dt=S.last?Math.min(.05,(t-S.last)/1000):0; S.last=t; S.pw=Math.max(0,Math.min(1,S.pw+(S.on?dt/1.5:-dt*1.6))); v.style.setProperty('--p',S.pw.toFixed(3)); line.style.strokeDashoffset=String(100-S.pw*100); if(!petStill()) pk.style.transform=`translate(${(Math.sin(t/19)*S.pw*5).toFixed(1)}px,${(Math.cos(t/23)*S.pw*4).toFixed(1)}px) scale(${(1+S.pw*.08).toFixed(3)})`; hint.textContent=S.on?(S.pw>.66?'要開了……':S.pw>.33?'心跳加速……':'深呼吸……'):'按住卡包'; if(S.pw>=1){ pcTear(); return; } S.raf=requestAnimationFrame(loop); };
   S.raf=requestAnimationFrame(loop); const dn=e=>{ e.preventDefault(); S.on=1; }, up=()=>{ S.on=0; }; pk.addEventListener('pointerdown',dn); ['pointerup','pointercancel','pointerleave'].forEach(k=>pk.addEventListener(k,up)); pk.tabIndex=0; pk.setAttribute('role','button'); pk.setAttribute('aria-label','按住打開卡包'); pk.addEventListener('keydown',e=>{ if(/^(Enter| )$/.test(e.key)) dn(e); }); pk.addEventListener('keyup',up); v.querySelector('.pcx').onclick=pcClose; }
 function pcTear(){ const v=$('pcv'), p=petRaw(), S=pcS; if(!p||petOK!==me()||!pcCan(p)){ pcClose(); return; } const r=pcRoll(p), c=r.c, own=Object.assign({},pcOwn(p)); own[c.id]=(+own[c.id]||0)+1; const pt=r.nw?0:PC_G[c.g].r;
-  petSave({cd:own,cdd:ymd(new Date()),cdp:r.cdp,fd:Math.min(9999,(+p.fd||0)+pt)});   // 撕開那一刻就存好，中途關掉也不會不見
+  petSave({ce:own,ced:ymd(new Date()),cep:r.cep,fd:Math.min(9999,(+p.fd||0)+pt)});   // 撕開那一刻就存好，中途關掉也不會不見
   S.st='tear'; S.c=c; v.className='on tear g'+c.g; v.querySelector('.pch').textContent=''; v.querySelector('.pcx').remove(); v.querySelector('.pck').style.transform=''; v.querySelector('.pcc .ft').innerHTML=pcSvg(c)+(/[SA]/.test(c.g)?'<i class="hl"></i>':'');
   S.tm=setTimeout(()=>{ if(pcS!==S) return; S.st='back'; v.classList.replace('tear','back'); v.querySelector('.pct').textContent=c.g==='S'?'等等，這個光是……！':c.g==='A'?'咦，好亮！':'是誰來了呢？'; v.querySelector('.pch').textContent='點一下翻開';
-    v.querySelector('.pcw').onclick=()=>{ if(S.st!=='back') return; S.st='show'; v.classList.replace('back','show'); v.querySelector('.pch').textContent=''; v.querySelector('.pct').textContent=''; S.tm=setTimeout(()=>{ if(pcS!==S) return; if(/[SAB]/.test(c.g)) pcConf(v,c.g==='S'?70:c.g==='A'?40:18); v.classList.add('pcdn'); v.querySelector('.pct').innerHTML=`<b>${c.g} 級・${PC_G[c.g].n}</b>`; v.querySelector('.pch').innerHTML=`${r.nw?'<em>新卡片！</em>':`<span>已經有了，換成 🪙 +${pt} 點</span>`}<button class="btn big">收進卡冊</button>`; v.querySelector('.pch button').onclick=()=>{ if(S.st==='bye') return; S.st='bye'; v.classList.add('bye'); petUI.tab='card'; petUI.cg=c.g; setTimeout(pcClose,petStill()?0:520); }; },petStill()?0:950); }; },petStill()?0:1150); }
+    v.querySelector('.pcw').onclick=()=>{ if(S.st!=='back') return; S.st='show'; v.classList.replace('back','show'); v.querySelector('.pch').textContent=''; v.querySelector('.pct').textContent=''; S.tm=setTimeout(()=>{ if(pcS!==S) return; if(/[SAB]/.test(c.g)) pcConf(v,c.g==='S'?70:c.g==='A'?40:18); v.classList.add('pcdn'); v.querySelector('.pct').innerHTML=`<b>${c.g} 級・${PC_G[c.g].n}</b>`; v.querySelector('.pch').innerHTML=`${r.nw?'<em>新卡片！</em>':`<span>已經有了，換成 🪙 +${pt} 點</span>`}<button class="btn big">收進卡冊</button>`; v.querySelector('.pch button').onclick=()=>{ if(S.st==='bye') return; S.st='bye'; v.classList.add('bye'); petUI.tab='card'; petUI.cg=c.p.tab; petUI.cp=c.p.h; setTimeout(pcClose,petStill()?0:520); }; },petStill()?0:950); }; },petStill()?0:1150); }
 function pcConf(v,n){ if(petStill()) return; const C=['#ffd23e','#ff8fab','#7fe0ff','#8d74d6','#6fdc9a','#fff']; let h=''; for(let i=0;i<n;i++) h+=`<i class="cf" style="left:${(Math.random()*100).toFixed(1)}%;background:${C[i%6]};animation-delay:${(Math.random()*.9).toFixed(2)}s;animation-duration:${(1.8+Math.random()*1.6).toFixed(2)}s;--r:${Math.floor(Math.random()*720-360)}deg"></i>`; const d=document.createElement('div'); d.className='cfs'; d.innerHTML=h; v.appendChild(d); }
 
 // ---------- 寵物小遊戲（2026-12-25 主任：下樓梯、夾娃娃機、推床衝刺、按鈴、打棒球、急診快跑、彈珠台、兩人麻將、寵物優諾、寵物接龍、打魔王、三班接力）----------
@@ -4536,6 +4586,8 @@ function renderManage(){
   h+=svCard();
   // 設定
   h+=card('staff','設定：名單','',staffEditor());
+  if(!pcMg){ pcMg=1; pcLoad(1).then(()=>{ const f=document.activeElement; if(!f||!/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) renderManage(); }).catch(()=>{}); }
+  h+=card('pcards','設定：急診同仁卡','',pcEditor());
   // 點班分工（哪個位置點哪些項目）
   const una=FORMS.filter(f=>f.on!==false&&!f.who).reduce((a,f)=>a+f.items.filter(it=>!it.p).length,0);   // 指定負責人的單子不照位置分，不算還沒分
   h+=card('pos','點班分工（哪個位置點）',edDirty?'<span class="tag w">有未儲存的修改</span>':una?`${una} 項還沒分`:'全部分好了',posEditor());
@@ -5111,6 +5163,7 @@ function posEditor(){
   h+=`<div class="edrow"><button class="btn" data-act="edsave"${edDirty?'':' disabled'}>儲存</button><button class="btn ghost" data-act="edcancel"${edDirty?'':' disabled'}>放棄修改</button>${edDirty?'<span class="tag w">有未儲存的修改</span>':''}</div>`;
   return h;
 }
+let pcMg=0;
 function staffEditor(){
   const extra=(getAt('cfg/staff')||[]).filter(Boolean).map(String), hide=[...hiddenStaff()], cmp=(a,b)=>a.localeCompare(b,'zh-Hant');
   const fromS=[...new Set(sched.nurses.map(n=>n.name))].filter(n=>n&&!hide.includes(n)&&!extra.includes(n)).sort(cmp);
@@ -5389,6 +5442,7 @@ document.addEventListener('click',async e=>{
   if(a==='fxoth'){ renderFixAsk(_fxDef,true); return; }
   if(a==='fxok'){ const v=($('fx-in').value||'').trim(); if(!v){ toast('請寫處理情形'); return; } fixDone(v); return; }
   if(a==='fxcancel'){ fixDone(''); return; }
+  if(/^pc(add|del|auto)$/.test(a)){ pcMng(a,ds); return; }
   if(a==='stadd'){ const v=($('st-in').value||'').trim(); if(!v) return; if(!confirm(`把「${v}」加入名單？`)) return; const hd=[...hiddenStaff()];
     if(hd.includes(v)) write('PUT','cfg/staffHide',hd.filter(x=>x!==v).length?hd.filter(x=>x!==v):null);
     if(!sched.nurses.some(n=>n.name===v)){ const L=(getAt('cfg/staff')||[]).filter(Boolean); if(!L.includes(v)){ L.push(v); write('PUT','cfg/staff',L); } }
