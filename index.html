@@ -1109,7 +1109,7 @@ body.cov .grp{margin-top:4px}body.cov .names{grid-template-columns:repeat(3,1fr)
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.75.0';
+const VERSION='3.75.1';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4204,7 +4204,7 @@ function pcConf(v,n){ if(petStill()) return; const C=['#ffd23e','#ff8fab','#7fe0
 // 每人只寫自己的那一格，不會互相蓋掉。畫面只列前三名、魔王只顯示全科進度，不列出誰沒點班。
 // 這一班的單子還沒點完不能玩；點數每天只算前 3 局、比準時點班少（不要本末倒置）。全程無聲，離開畫面自動暫停。
 const PG_PT=2, PG_FREE=3, PG_BOSS=30, PG_HPD=8, PG_FROM='2026-12-26', PG_RUN=2000, PG_CAP=3000, PG_TOP=[30,20,10], PG_DFROM='2026-12-27';   // PG_HPD＝魔王每天的血量（準時點班一人一班打一下）；PG_RUN＝三班接力每天的目標（公尺）
-const PG={stair:{n:'下樓梯',e:'🐾',u:'分',d:'按住下面的左右按鈕往下走，越深越快。碰到天花板或尖刺少一顆心，掉到底就結束。',t:['手指不用放開，往反方向滑一下就轉向','橘色會彈、黃色會滑、灰色會動','咖啡色有裂痕：站一下就垮','吃到愛心補一顆心，最多 5 顆','餅乾 +3，盾牌可以擋一次','每 20 層 +10 分']},
+const PG={stair:{n:'下樓梯',e:'🐾',u:'分',d:'按住畫面左邊或右邊往下走，越深越快。碰到天花板或尖刺少一顆心，掉到底就結束。',t:['手指不用放開，往反方向滑一下就轉向','橘色會彈、黃色會滑、灰色會動','咖啡色有裂痕：站一下就垮','吃到愛心補一顆心，最多 5 顆','餅乾 +3，盾牌可以擋一次','每 20 層 +10 分']},
   sling:{n:'寵物彈弓',e:'🎯',u:'分',d:'把寵物拉開彈出去，撞倒同事家的寵物和牠們躲的木架。手機橫著拿。',t:['按住寵物往左下拉，放開就飛出去','飛出去後點一下用絕招：衝刺、分身、泰山壓頂、爆炸、穿牆','彈弓上有自己的寵物、家人，還會借同事家的','冰塊最脆、石頭最硬，「炸」字箱會爆炸','全部撞倒就過關，沒用到的寵物一隻 +40']},
   run:{n:'推床衝刺',e:'🛏️',u:'分',d:'夥伴推床，寵物坐在上面。點一下跳，空中再點一下可以二段跳。有三顆心。',t:['跳上護理站櫃台，上面有整排餅乾','差一點點撞到：驚險 +5','每 200 公尺到下一區，+20 分、補一顆心','跑的距離會算進今天的三班接力']},
   bell:{n:'按鈴快手',e:'🔔',u:'分',d:'鈴亮了就點，你的寵物會跑過去照顧，越來越快。45 秒，有三顆心。',t:['點對 15 床集滿能量，點寵物就「全家出動」，亮的床一次處理完','紫色是兩床一起叫，兩床都按到多 +4','綠色炸彈不要按，按了會爆炸，少一顆心','連按 8 下分數 ×2，20 下 ×3']},
@@ -4771,11 +4771,10 @@ kl:{
     const P=petRaw(), n=q.F.reduce((a,b)=>a+b,0); el.style.setProperty('--w',w+'px'); el.innerHTML=`<div class="klt">${q.F.map((x,i)=>`<div data-z="f">${x?B(i*13+x-1,'f'+i):`<span class="klc">${this.c('s'+i)}</span>`}</div>`).join('')}<div class="klw">${W.map((c,i)=>i===W.length-1?B(c,'w'):`<span class="klc un">${this.c(c)}</span>`).join('')}</div><div>${q.K.length?B('b','k'):`<button class="klc re" data-c="k" aria-label="重新翻一輪">↻</button>`}</div></div><div class="kls">${col}</div>
       <div class="klf"><span class="klm">${petSvg(P||{k:'cat'},{icon:1,mood:n>51?'love':n>12?'joy':'ok'})}</span><div class="bar"><i style="width:${n/52*100}%"></i></div><button class="btn mini outline" data-act="pg-a" data-i="1"${q.un.length?'':' disabled'}>復原</button>${this.ready()?'<button class="btn mini" data-act="pg-a" data-i="2">自動收好</button>':`<button class="btn mini outline" data-act="pg-a" data-i="3">${g.nw?'確定換？':'換一副'}</button>`}</div>`; } },
 stair:{
-  // 左右（主任 12/28：不好按）：下面有兩顆大按鈕，按畫面左半、右半也算；手指不用放開，往反方向滑 PULL 就轉向（單手也能玩）；兩隻手指都按著時聽最後按的，放開一隻就聽另一隻
+  // 左右（主任 12/28）：畫面上不放按鈕（會擋住視線），按畫面左半、右半就往那邊走；手指不用放開，往反方向滑 PULL 就轉向（單手也能玩）；兩隻手指都按著時聽最後按的，放開一隻就聽另一隻
   // FALL＝往下掉最快的速度：很快就到這個速度，之後一直維持，不會越掉越快；畫面跟著往上捲（g.cs）也是慢慢加、慢慢減（主任 12/28：跳下去不要突然加速）
   FALL:230, PULL:26, ctl(k,x,id){ const g=G, H=g.hd, o=H.find(a=>a.id===id); if(k==='down'){ if(o) H.splice(H.indexOf(o),1); H.push({id,x,d:x<180?-1:1}); } else if(!o) return; else if(k==='up') H.splice(H.indexOf(o),1); else if((x-o.x)*o.d>0) o.x=x; else if((o.x-x)*o.d>this.PULL){ o.d=-o.d; o.x=x; } const l=H[H.length-1]; g.dir=l?l.d:0; },
-  pads(){ const g=G, q=g.x, h=84, y=g.H-h-g.sb-10; [-1,1].forEach(d=>{ const on=g.dir===d, x=d<0?10:185, cx=x+82.5, cy=y+h/2; q.globalAlpha=on?.62:g.t<4?.6:.4; pgBox(x,y,165,h,20,on?'#f2a62e':'#14606e'); q.globalAlpha=on?1:.9; q.strokeStyle='#fff'; q.lineWidth=9; q.lineCap='round'; q.lineJoin='round'; q.beginPath(); q.moveTo(cx-d*9,cy-20); q.lineTo(cx+d*11,cy); q.lineTo(cx-d*9,cy+20); q.stroke(); q.lineCap='butt'; }); q.globalAlpha=1; },
-  init(){ pgCanvas((k,x,y,id)=>this.ctl(k,x,id)); G.cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false}); const c0=document.createElement('i'); c0.style.cssText='position:absolute;height:env(safe-area-inset-bottom);width:0'; $('pg-s').appendChild(c0); const sb=c0.offsetHeight*G.H/($('pg-s').offsetHeight||1); c0.remove(); Object.assign(G,{hd:[],sb,hp:3,inv:0,sh:0,L:[],px:180,py:G.H*.35,vy:0,fl:0,bo:0,pass:0,zone:0});
+  init(){ pgCanvas((k,x,y,id)=>this.ctl(k,x,id)); G.cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false}); Object.assign(G,{hd:[],hp:3,inv:0,sh:0,L:[],px:180,py:G.H*.35,vy:0,fl:0,bo:0,pass:0,zone:0});
     let y=G.H*.45; G.L.push({x:130,y,w:100,t:'n',i:0}); while(y<G.H+90) y=this.add(y); },
   // 下一階一定跟這一階錯開（中間有空隙），要往對的方向走才接得到；gap 是跳得到的距離
   add(y0){ const L=G.L, a=L.filter(o=>o.t!=='x').pop(), i=a.i+1, hard=Math.min(1,i/60), w=86-hard*26+Math.random()*14, gap=8+Math.random()*(22+hard*24), y=y0+84, lf=a.x-gap-w>=4, rt=a.x+a.w+gap+w<=356, left=lf&&rt?Math.random()<.5:lf, x=Math.max(4,Math.min(356-w,left?a.x-gap-w:a.x+a.w+gap)), r=Math.random();
@@ -4802,7 +4801,7 @@ stair:{
       else if(a.t==='c'){ if(a.br) x+=Math.sin(g.t*70)*2; pgBox(x,y,w,11,3,a.br?'#c98f63':'#d9b48f'); q.strokeStyle='#8a5a34'; q.lineWidth=2; q.beginPath(); [0,.16,.3,.42,.58,.7,.86,1].forEach((k,i)=>q.lineTo(x+w*k,y+[6,3,8,4,9,3,7,5][i])); q.moveTo(x+w*.42,y+4); q.lineTo(x+w*.47,y); q.moveTo(x+w*.58,y+9); q.lineTo(x+w*.55,y+15); q.stroke(); }
       else { pgBox(x,y,w,13,4,'#f7cf3e'); q.fillStyle='#8a6d06'; const o=((g.t*30*a.d)%18+18)%18; for(let i=0;i<w/18-1;i++){ const cx=x+7+i*18+o*.6; if(cx>x+w-8) continue; q.beginPath(); q.moveTo(cx-a.d*4,y+2.5); q.lineTo(cx+a.d*4,y+6.5); q.lineTo(cx-a.d*4,y+10.5); q.fill(); } }
       if(a.s==='k') pgCookie(a.x+w/2,y-14,10); else if(a.s==='h') pgShield(a.x+w/2,y-15,12); else if(a.s==='l') pgHeart(a.x+w/2,y-17,11+Math.sin(g.t*7)*1.5); });
-    pgPet(g.px,g.py+3,54,g.fc>0); if(g.sh) pgBub(g.px,g.py-24,34); if((g.big=(g.big||0)-dt)>0) pgTxt(`地下 ${g.zone*20} 層！越來越快`,180,g.H*.3,24); pgFx(dt); this.pads(); } },
+    pgPet(g.px,g.py+3,54,g.fc>0); if(g.sh) pgBub(g.px,g.py-24,34); if((g.big=(g.big||0)-dt)>0) pgTxt(`地下 ${g.zone*20} 層！越來越快`,180,g.H*.3,24); pgFx(dt); } },
 run:{
   AR:[['檢傷區','#d3ecef','#13808f'],['診間走廊','#dbe8f8','#3f78bd'],['留觀區','#dff1dc','#3c9a5f'],['放射科','#e6def5','#7a5bb8'],['急救區','#fae0da','#d0503f']], S:1.14, PX:74,
   jump(){ const g=G; if(g.h<=g.su){ g.vy=570; g.h=g.su+.1; g.dj=1; g.su=0; } else if(g.dj&&g.vy<360){ g.dj=0; g.vy=500; pgBoom(this.PX*this.S,this.gy()-g.h*this.S,['#fff','#bfe3ea'],8); } },
