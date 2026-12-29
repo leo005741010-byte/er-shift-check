@@ -1,7 +1,7 @@
 // 急診點班 Service Worker
-// 改版後手機還看到舊畫面：把 CACHE 版本號 +1 再推
-const CACHE='er-shift-check-v160';
-const CORE=['./','./index.html','./manage.html','./supplies.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./matter.min.js','./cards/lim2026-b.webp','./cards/lim2026-c.webp','./cards/lim2026-f.webp','./cards/lim2026-s.webp','./cards/ty2027-b.webp','./cards/ty2027-c.webp','./cards/ty2027-f.webp','./cards/ty2027-s.webp'];
+// 改版後手機還看到舊畫面：把 CACHE 版本號 +1 再推；cook.js?v= 後面要跟 index.html 的 VERSION 一樣
+const CACHE='er-shift-check-v161';
+const CORE=['./','./index.html','./manage.html','./supplies.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./matter.min.js','./cook.js?v=3.82.0','./cards/lim2026-b.webp','./cards/lim2026-c.webp','./cards/lim2026-f.webp','./cards/lim2026-s.webp','./cards/ty2027-b.webp','./cards/ty2027-c.webp','./cards/ty2027-f.webp','./cards/ty2027-s.webp'];
 
 self.addEventListener('install', e=>{
   self.skipWaiting();
