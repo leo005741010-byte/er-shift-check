@@ -12,7 +12,7 @@ const MON=()=>im('mon',()=>pgMonster(false).replace('<svg ','<svg xmlns="http://
 const others=()=>PGR.sling.who().map(v=>({n:v.n||'',nm:v.n||v.q.nm||'路過的',q:look(v.q)}));
 const rr=(q,x,y,w,h,r,c)=>{ q.beginPath(); q.moveTo(x+r,y); q.arcTo(x+w,y,x+w,y+h,r); q.arcTo(x+w,y+h,x,y+h,r); q.arcTo(x,y+h,x,y,r); q.arcTo(x,y,x+w,y,r); q.closePath(); if(c){ q.fillStyle=c; q.fill(); } };
 const ci=(q,x,y,r,c)=>{ q.beginPath(); q.arc(x,y,Math.max(0,r),0,TAU); if(c){ q.fillStyle=c; q.fill(); } };
-const el=(q,x,y,a,b,c)=>{ q.beginPath(); q.ellipse(x,y,a,b,0,0,TAU); if(c){ q.fillStyle=c; q.fill(); } };
+const el=(q,x,y,a,b,c)=>{ q.beginPath(); q.ellipse(x,y,Math.max(0,a),Math.max(0,b),0,0,TAU); if(c){ q.fillStyle=c; q.fill(); } };
 const txt=(q,s,x,y,z,c,st,al)=>{ q.font=`800 ${z}px ${FF}`; q.textAlign=al||'center'; q.textBaseline='middle'; if(st){ q.lineJoin='round'; q.lineWidth=z*.24; q.strokeStyle=st===1?'#fff':st; q.strokeText(s,x,y); } q.fillStyle=c; q.fillText(s,x,y); };
 const cv=(w,h,k,f)=>{ const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w*k)); c.height=Math.max(1,Math.round(h*k)); const q=c.getContext('2d'); q.scale(k,k); f(q); return c; };
 const cut5=s=>{ const a=[...String(s||'')]; return a.length>5?a.slice(0,5).join('')+'…':a.join(''); };
@@ -533,7 +533,7 @@ const ten={
   init(){ const g=G; try{ slPets(); }catch(e){} pgCanvas((k,x,y,id)=>this.touch(k,x,y,id)); Object.assign(g,{hp:3,lv:0,BL:[],px:0,pr:0,sw:0,cd:0,en:0,pf:0,bestR:0,won:0,V:others(),aud:others().slice(0,7),me:look(petRaw()),pm:'joy',mt:0,big:0});
     ['joy','wah','love'].forEach(m=>petI(g.me,m)); g.aud.forEach(v=>{ PF(v.q,'joy'); PF(v.q,'love'); }); MON(); g.onpz=on=>{ if(on) g.pd=null; }; this.next(); },
   // ---- 投影 ----
-  pj(x,z,h){ const g=G, s=1/(1+1.5*z), hy=g.H*.06, ny=g.H-84, c=.45+.55*s; return [180+x*(47+111*s),hy+(ny-hy)*s-(h||0)*165*c,c]; },
+  pj(x,z,h){ z=Math.max(-.32,z); const g=G, s=1/(1+1.5*z), hy=g.H*.06, ny=g.H-84, c=.45+.55*s; return [180+x*(47+111*s),hy+(ny-hy)*s-(h||0)*165*c,c]; },
   // ---- 一場一場 ----
   next(){ const g=G; g.lv++; g.bs=g.lv%4===0; g.pt0=0; g.a=0; g.b=0; g.BL=[]; g.ph='card'; g.w=2.1; g.it=null; g.bk=null; g.hud=`第 ${g.lv} 場`; const L=g.lv-1; if(!g.V.length) g.V=others(); const v=g.bs?{nm:'漏點怪'}:g.V.pop(), S=g.bs?['一次丟好幾顆，漏點單不要打','#8d74d6',{}]:g.lv===1?NY[0]:pgPick(NY); g.fo={nm:v.nm,q:v.q,S,x:0,z:1,tx:0,sp:Math.min(1.85,(.92+L*.075)*(S[2].sp||1)),er:Math.max(.02,(.1-L*.012)*(S[2].er||1)),sw:0,st:0,m:'joy',mx:g.bs?9+g.lv:0}; g.fo.hp=g.fo.mx; if(v.q) ['joy','wah','love'].forEach(m=>petI(v.q,m)); g.sc0=g.sc; },
   serve(){ const g=G, f=g.fo; g.BL=[]; g.ral=0; g.ph='play'; g.x2=!g.bs&&g.lv>1&&Math.random()<.16?1:0; if(g.x2) ban(g,'主任來看球了！','這一分加倍','#c9730a'); if(g.bs){ this.volley(); return; } f.st=0; f.m='joy'; if(!g.it&&Math.random()<.55){ const K=['star','star','wet','bolt',...(g.hp<3?['heart','heart']:[])]; g.it={k:pgPick(K),x:rnd(-.75,.75),z:rnd(.72,.9),t:0}; } this.back(1); },
