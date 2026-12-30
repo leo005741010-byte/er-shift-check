@@ -1094,7 +1094,7 @@ button.pgl{width:100%;background:none;border:0;padding:4px 0;font-family:inherit
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='4.7.0';
+const VERSION='4.8.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4898,7 +4898,7 @@ const PG={o2:{n:'手忙腳亂雙人',e:'🚑',u:'分',hid:1,d:'找一位線上�
   ten:{n:'打網球',e:'🎾',u:'分',d:'跟同事的寵物打網球！圈圈縮到球上的時候，往想打的方向劃。先拿 4 分贏一場，有三顆心。',t:['寵物會自己跑，你只要看準時機揮拍','打到對手跑不到的地方就得分','往下劃是放小球，點一下是打中間','正中會集氣，滿了就是電擊球','高高慢慢的球可以殺；出界的球不要打','每 4 場遇到漏點怪，牠丟的漏點單不要打']},
   twr:{n:'急診蓋大樓',e:'🏗️',u:'分',d:'急診要加蓋！直升機吊著病房飛來飛去，對準了點一下放下去。有三顆心。',t:['放得超準分數加倍，連續 5 次整棟扶正','放歪了大樓會晃，越高越難','每 10 層完工，補一顆心','漏點怪爬上來就放一間壓扁牠','旺來房：後面 4 間會很趕，分數加倍']},
   germ:{n:'細菌大戰',e:'🦠',u:'分',d:'寵物隊跟細菌隊輪流出手！按住往後拉，放開就打。寵物全部倒下就結束。',t:['選好武器再打，有數字的用完就沒了','打到哪裡，地就被挖掉哪裡；掉進消毒水就出局','電擊器近身用，可以把細菌推下去','石膏可以蓋牆擋住，冰枕讓牠停一次','會有補給箱掉下來，走過去撿；針筒會被風吹偏']},
-  pno:{n:'急診鋼琴',e:'🎹',u:'分',d:'病床照著拍子掉下來，碰到心電圖就按那一排。一共五關，有三顆心。',t:['越準分數越高，連續 25 下開始加倍，30 下補一顆心','拖著點滴管的要按住','漏點單不要按；過關會把心補滿','從選的那一關往下彈，五關都過了有安可'] },
+  pno:{n:'急診鋼琴',e:'🎹',u:'分',d:'病床照著拍子掉下來，碰到心電圖就按那一排。不會沒命，一定可以彈完。',t:['越準分數越高，滿分每一關 1000～1800，越難越高','拖著點滴管的要按住','漏點單不要按，按空也會扣分'] },
   v2:{n:'排球對戰',e:'🏐',u:'勝',hid:1,d:'找一位線上的同事，兩個人連線打排球。先拿 5 分贏。',t:['操作跟自己玩一樣，每種寵物有自己的大絕','打到氣球：對方腳滑，或自己大絕集滿','有人先去忙，這場就不算；領先過半的算贏'],},
   n2:{n:'網球對戰',e:'🎾',u:'勝',hid:1,d:'找一位線上的同事，兩個人連線打網球。先拿 4 分贏。',t:['圈圈縮到球上的時候，往想打的方向劃','寵物跑步有速度，把對方調開就搆不到','打到肥皂，對方會跑不快；打到閃電，電擊球集滿','有人先去忙，這場就不算；領先過半的算贏'],},
   mj:{n:'兩人麻將',e:'🀄',u:'勝',t:['台灣 16 張，可以吃碰槓；只有萬、筒、字、花，沒有條','點一下牌選起來，再點一下打出去','先湊成 5 組加一對的人胡牌','胡了得 3 分，加上台數','賭點數：輸的人給贏的人「分數×賭注」，一局最多 100 點','賭點數時中途離開算輸 3 分','手機關掉再打開，可以接著打']},
@@ -4914,7 +4914,7 @@ const PG_N=10, PG_STEP=7, PG_D0='2026-12-31', PG_ROT=['snk','twr','germ','brk','
 const pgDays=d=>{ const n=PG_ROT.length, i=Math.round((parseD(d||ymd(new Date()))-parseD(PG_D0))/864e5), L=Array.from({length:Math.min(n,PG_N)},(_,j)=>PG_ROT[(((i*PG_STEP+j)%n)+n)%n]); return Object.keys(PG).filter(k=>L.includes(k)); };
 const PG_OLD=[['ball2','打棒球'],['claw2','夾娃娃機'],['merge3','寵物合體'],['memo2','翻牌配對'],['rich2','寵物大亨'],['tet2','俄羅斯方塊']];   // 改掉、拿掉的遊戲：那天的前三名隔天照樣領獎勵
 const pgNmOf=k=>PG[k]?PG[k].n:(PG_OLD.find(x=>x[0]===k)||[])[1]||(PG[k.replace(/2$/,'')]||{}).n||'';
-const pgKey=k=>k+(k==='stair'?4:/^(stair|run|dash|pin|ball|tet)$/.test(k)?3:2);   // 改玩法、難度時加一號：排行榜和個人紀錄重新算
+const pgKey=k=>k+(k==='stair'?4:/^(stair|run|dash|pin|ball|tet|pno)$/.test(k)?3:2);   // 改玩法、難度時加一號：排行榜和個人紀錄重新算
 const pgWeek=()=>{ const t=ymd(new Date()); return addDays(t,-((parseD(t).getDay()+6)%7)); };
 const pgShuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const pgPick=a=>a[Math.floor(Math.random()*a.length)];
@@ -4929,7 +4929,7 @@ function pgHit(ot){ const [,d,k]=String(ot).split('|'); if(!d||d<PG_FROM) return
 // 每天從當天上場的遊戲選一個（自動輪流；管理者可以改），大夜、白班、小夜的分數加起來到目標，全員每人 +PG_RPT 點，自己的手機各自領。
 // 雲端 petg/rly/<日期>/：<遊戲>/<班>/<名字>＝那一班的最高分、t/<遊戲>＝那天的目標（第一個打開的人算好存起來，大家看到的才會一樣）、ok＝達標的遊戲（達標以後不能再改）。petg/rset/<日期>＝管理者指定的遊戲。
 // 每個遊戲的分數差很多：目標＝最近兩週大家最高分的中位數 × 2.5；玩過的不到 4 個人就用 PG_RT。每人每班最多算目標的四成，一個人玩再多也要靠大家。日期用日曆日，跟每天換的遊戲一致。
-const PG_RPT=10, PG_RFROM='2026-12-31', PG_RCAP=.4, PG_RS=['N','D','E'], PG_RT={oc:600,stair:500,sling:2500,run:2000,bell:300,ball:150,dash:2000,pin:100000,snk:3000,vb:150,brk:2500,worm:2500,tet:1500,ten:2000,twr:1200,germ:900,pno:2500,peg:5000,snack:300,miss:50,cart:50,kl:1000};
+const PG_RPT=10, PG_RFROM='2026-12-31', PG_RCAP=.4, PG_RS=['N','D','E'], PG_RT={oc:600,stair:500,sling:2500,run:2000,bell:300,ball:150,dash:2000,pin:100000,snk:3000,vb:150,brk:2500,worm:2500,tet:1500,ten:2000,twr:1200,germ:900,pno:2200,peg:5000,snack:300,miss:50,cart:50,kl:1000};
 const pgRlL=d=>pgDays(d).filter(k=>PG[k].u!=='勝');
 function pgRlK(d){ const o=getAt(`petg/rly/${d}/ok`), L=pgRlL(d); if(o&&PG[o]) return o; const s=getAt('petg/rset/'+d); if(L.includes(s)) return s; const n=PG_ROT.length, i=Math.round((parseD(d)-parseD(PG_D0))/864e5); for(let j=0;j<PG_N;j++){ const k=PG_ROT[(((i*PG_STEP+j)%n)+n)%n]; if(L.includes(k)) return k; } return L[0]; }
 function pgRl(d){ const k=pgRlK(d), t=+getAt(`petg/rly/${d}/t/${pgKey(k)}`)||0, R=getAt(`petg/rly/${d}/${pgKey(k)}`)||{}, cap=Math.ceil(t*PG_RCAP), S=PG_RS.map(s=>Object.values(R[s]||{}).reduce((a,v)=>a+(t?Math.min(cap,+v||0):+v||0),0)), sum=S.reduce((a,b)=>a+b,0); return {k,t,S,sum,done:!!getAt(`petg/rly/${d}/ok`)||t>0&&sum>=t}; }
@@ -5042,7 +5042,7 @@ let _ocP=null; const ocLib=()=>PGR.oc?Promise.resolve():_ocP||(_ocP=new Promise(
 // 其他另外放的遊戲：k＝在哪個檔案
 const PG_JS={snk:'play',vb:'play',brk:'play',worm:'play',tet:'play',ten:'play',v2:'play',n2:'play',twr:'play',germ:'play',pno:'play',snack:'old',cart:'old',miss:'old',peg:'old',mj:'mj'}, _plP={};
 const plLib=k=>{ const f=PG_JS[k]; return !f||PGR[k]?Promise.resolve():_plP[f]||(_plP[f]=new Promise((ok,no)=>{ const e=document.createElement('script'); e.src=f+'.js?v='+VERSION; e.onload=()=>PGR[k]?ok():no(); e.onerror=()=>{ _plP[f]=null; e.remove(); no(); }; document.head.appendChild(e); })); };
-// 急診鋼琴選關：五關都可以直接選，從那一關往下彈；每一首的分數算法都一樣，排行榜不分從哪一關開始
+// 急診鋼琴選關：五關都可以直接選，選哪一首就彈哪一首；越難滿分越高，排行榜五首一起排
 const PNO_S=[['小星星',1],['給愛麗絲',2],['土耳其進行曲',3],['康康舞',4],['威廉泰爾',5]], pnoL=()=>Math.min(4,Math.max(0,+lsGet('erCheck_pnolv',0)||0));
 const pnoPick=()=>`<div class="pnl" id="pnl">${PNO_S.map(([n,s],i)=>`<button data-act="pg-pnl" data-i="${i}"${i===pnoL()?' class="on"':''}><b>${i+1}</b><span>${n}</span><i>${'★'.repeat(s)}</i></button>`).join('')}</div>`;
 // 急診鋼琴的聲音。一定要在手指按下去的當下就打開（不能等 play.js 載完），不然 iPhone 會擋；playback＝手機開靜音鍵也聽得到（iOS 16.4 以上），更舊的 iPhone 用一段無聲音檔頂著，效果一樣
@@ -5073,9 +5073,9 @@ function pgEnd(){ const g=G; if(!g||g.st!=='play') return; g.st='end'; cancelAni
     petSave(Object.assign({gd:t,gn:Math.min(PG_FREE,n+1),fd:Math.min(9999,(+p.fd||0)+got)},n<PG_FREE?{m:petNow(p).m+5}:{},rec?{hi:Object.assign({},hi,{[pgKey(k)]:sc})}:{}));
     if(!p.pv) pgPut(k,sc);   // 關門不想被打擾的人不上榜
     pgRlPut(k,sc); }
-  koShow(ko,()=>{ const art=ko.k==='win'||rec?'win':/^(fall|spike|hit|boom|out|oc|snk|vb|brk|worm|tet|ten|twr|germ|pno)$/.test(ko.k)?'bed':'sad'; const X2=$('pgv').classList.contains('mjx'), h=[`${koArt(art)}${rec?'<span class="krec">新紀錄！</span>':`<h3>${ko.k==='win'?'過關了！':art==='bed'?'送急診休息中':'下次再來'}</h3>`}<div class="pgsc"><span id="ko-n">${sc}</span><small> ${D.u}</small></div>${g.say?`<p>${g.say}</p>`:''}${!rec&&best>sc?`<p class="kbst">最高 ${best}，還差 ${best-sc}</p>`:''}<p>${got?`🪙 +${got} 點`:sc?'今天的點數拿完了':'再試一次吧'}</p>`,`${pgBoard(k)}<button class="btn big" data-act="pg-go">再玩一次</button>${k==='pno'?'<button class="btn big outline" data-act="pg-open" data-k="pno">選關卡</button>':''}<button class="btn big outline" data-act="pg-x">回遊戲列表</button>`]; $('pg-o').innerHTML=`<div class="pgc kup">${X2?`<div class="mjo2"><div>${h[0]}</div><div>${h[1]}</div></div>`:h.join('')}</div>`; $('pg-o').hidden=false; koCount(sc); }); }
+  koShow(ko,()=>{ const art=ko.k==='win'||rec?'win':/^(fall|spike|hit|boom|out|oc|snk|vb|brk|worm|tet|ten|twr|germ)$/.test(ko.k)?'bed':'sad'; const X2=$('pgv').classList.contains('mjx'), h=[`${koArt(art)}${rec?'<span class="krec">新紀錄！</span>':`<h3>${ko.k==='win'?'過關了！':art==='bed'?'送急診休息中':'下次再來'}</h3>`}<div class="pgsc"><span id="ko-n">${sc}</span><small> ${D.u}</small></div>${g.say?`<p>${g.say}</p>`:''}${!rec&&best>sc?`<p class="kbst">最高 ${best}，還差 ${best-sc}</p>`:''}<p>${got?`🪙 +${got} 點`:sc?'今天的點數拿完了':'再試一次吧'}</p>`,`${pgBoard(k)}<button class="btn big" data-act="pg-go">再玩一次</button>${k==='pno'?`${g.L<4?`<button class="btn big" data-act="pg-pnl" data-i="${g.L+1}" data-go="1">下一關：${PNO_S[g.L+1][0]}</button>`:''}<button class="btn big outline" data-act="pg-open" data-k="pno">選關卡</button>`:''}<button class="btn big outline" data-act="pg-x">回遊戲列表</button>`]; $('pg-o').innerHTML=`<div class="pgc kup">${X2?`<div class="mjo2"><div>${h[0]}</div><div>${h[1]}</div></div>`:h.join('')}</div>`; $('pg-o').hidden=false; koCount(sc); }); }
 function pgAct(a,ds){
-  if(a==='pg-open') pgOpen(ds.k); else if(a==='pg-x'){ if(!(PGR.mj&&PGR.mj.back())&&!unBack()) pgClose(); } else if(a==='pg-u') unAct(ds.m,ds); else if(a==='pg-m'){ if(PGR.mj) PGR.mj.act(ds.m,ds); } else if(a==='pg-o'){ if(PGR.oc) PGR.oc.act(ds.m,ds); } else if(a==='pg-pnl'){ lsSet('erCheck_pnolv',+ds.i); document.querySelectorAll('#pnl button').forEach((b,i)=>b.classList.toggle('on',i===+ds.i)); } else if(a==='pg-snd'){ PGA.set(+ds.v); pgGo(); } else if(a==='pg-d'){ if(G&&PGR[G.k]&&PGR[G.k].dact) PGR[G.k].dact(ds.m,ds); } else if(a==='pg-go') pgGo(); else if(a==='pg-pause') pgPause(); else if(a==='pg-res') pgResume();
+  if(a==='pg-open') pgOpen(ds.k); else if(a==='pg-x'){ if(!(PGR.mj&&PGR.mj.back())&&!unBack()) pgClose(); } else if(a==='pg-u') unAct(ds.m,ds); else if(a==='pg-m'){ if(PGR.mj) PGR.mj.act(ds.m,ds); } else if(a==='pg-o'){ if(PGR.oc) PGR.oc.act(ds.m,ds); } else if(a==='pg-pnl'){ lsSet('erCheck_pnolv',+ds.i); if(ds.go){ pgGo(); return; } document.querySelectorAll('#pnl button').forEach((b,i)=>b.classList.toggle('on',i===+ds.i)); } else if(a==='pg-snd'){ PGA.set(+ds.v); pgGo(); } else if(a==='pg-d'){ if(G&&PGR[G.k]&&PGR[G.k].dact) PGR[G.k].dact(ds.m,ds); } else if(a==='pg-go') pgGo(); else if(a==='pg-pause') pgPause(); else if(a==='pg-res') pgResume();
   else if(a==='pg-a'&&G&&G.st==='play'&&PGR[G.k].pick) PGR[G.k].pick(+ds.i); }
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) pgPause(); });
 window.addEventListener('resize',()=>{ if(G&&G.cv) pgFit(); });
