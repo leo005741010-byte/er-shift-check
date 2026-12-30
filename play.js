@@ -1,4 +1,4 @@
-// 滷味切切、頂樓排球（2026-12-30 主任：再做兩個好玩的，之後每天只放 10 個輪流）。第一次玩才載入，不拖慢點班。
+// 滷味切切、頂樓排球（2026-12-30 主任：再做兩個好玩的，之後每天只放 10 個輪流）、快打磚塊、貪食蛇（2026-12-31 主任：要好玩、跟急診有關）。第一次玩才載入，不拖慢點班。
 // 滷味切切＝大夜的滷味攤：料從鍋裡跳出來，手指劃過去切，照客人的單子出餐。頂樓排球＝拿床單當球網，對手是同事的寵物，每種寵物有自己的大絕。
 (()=>{
 'use strict';
@@ -205,5 +205,228 @@ const svgF=(k,x,y,w,r)=>{ const c=cv(84,84,2,q=>{ q.translate(42,42); FD[k].d(q)
 KO_T.snk=1.05; KO.snk={bg:'linear-gradient(#141a3c,#4a3a6a 65%,#2a1a2a)',s:()=>`<rect x="-300" y="286" width="900" height="200" fill="#3a2430"/><path d="M-300 286H600" stroke="#c9803c" stroke-width="5"/><ellipse cx="205" cy="306" rx="120" ry="17" fill="#7a3f1c"/><g transform="translate(232 262) rotate(72)"><path d="M-44 -30Q-42 34 -20 36H20Q42 34 44 -30Z" fill="#c3ccd4" stroke="#3a2a2a" stroke-width="4"/><ellipse cy="-30" rx="44" ry="11" fill="#5a2f18" stroke="#3a2a2a" stroke-width="4"/></g>${[['egg',14,284,-20],['tofu',52,300,24],['corn',96,312,-12],['ball',170,300,8],['kelp',206,316,30],['broc',262,302,-24],['rice',134,318,14]].map(([k,x,y,r])=>svgF(k,x,y,40,r)).join('')}${koBody()}${koPuff(150,288)}${koStar(92,222)}${koSoul()}`};
 KO_T.vb=.75; KO.vb={bg:'linear-gradient(#ff9a6a,#ffd9a0 72%,#9fb0b8 72%,#7f929c)',dk:1,s:()=>{ const f=G&&G.fo; let e=''; if(f) e=(f.boss?pgMonster(false).replace('<svg ','<svg x="196" y="200" width="104" height="84" '):unPet(f.q,'love').replace('<svg class="psvg"','<svg x="206" y="196" width="88" height="90"')); return `<rect x="-300" y="286" width="900" height="200" fill="#8ea0aa"/><path d="M-300 300H600" stroke="#ffd23e" stroke-width="5"/><g><rect x="194" y="176" width="6" height="116" fill="#c98d45"/><path d="M187 184h20v72q-10 8 -20 0Z" fill="#f6fbff" stroke="#5f86a4" stroke-width="2"/></g><g class="kjp">${e}</g><g transform="translate(-52 0)">${koBody('',116)}${koPuff(150,288)}${koStar(92,222)}</g><g class="kcd" style="--r:200deg;animation-delay:.1s"><circle cx="160" cy="276" r="15" fill="#fffaf0" stroke="#4a3a3a" stroke-width="2.500"/><path d="M155 266h10v5h5v10h-5v5h-10v-5h-5v-10h5Z" fill="#e2574c"/></g>`; }};
 
-PGR.snk=snk; PGR.vb=vb;
+// ==================== 快打磚塊 ====================
+// 磚塊＝躺在床上的病人，顏色和數字是檢傷 1～5 級：打一下降一級，降完就出院。寵物把推床頂在頭上接球，球是自己的寵物；多出來的球是同事家的寵物。
+const PF=(q,m)=>im('f'+m+JSON.stringify(q),()=>petSvg(q,{icon:1,mood:m,hd:1}).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" ').replace(/viewBox="[^"]+"/,'viewBox="32 4 136 136"'));
+const TC=[null,['#e23b3b','#a81f24'],['#f2842a','#b9570d'],['#f4c22b','#b78708'],['#43b566','#23803f'],['#4a9fe0','#2269a6']];   // 檢傷 1～5 級的顏色
+const BW=48, BH=27, BX=12, PWK={}, bY=()=>clamp(G.H*.17,82,128);   // 床從哪裡開始排：畫面高的手機往下一點，球才不用飛太遠
+const BLV=[
+  {n:'檢傷區',c:['#dff1f4','#a9d3dc','#7fb4c0'],m:['.44444.','5555555','5.5?5.5','4444444']},
+  {n:'候診區',d:'病人坐不住，走來走去',c:['#fdeccb','#f3cf9a','#d9a566'],mv:1,m:['4444444','55?5555','4444444','5555?55']},
+  {n:'小兒急診',d:'哭聲很大，先安撫',c:['#ffe3ee','#fbc0d6','#e592b3'],m:['.44.44.','4334334','43?3?34','.43334.','..434..','...4...']},
+  {n:'急救室',d:'氧氣筒打到會爆，旁邊的一起好',c:['#e4e6f4','#b3b9dd','#8a91c2'],m:['3.2.2.3','33o3o33','4444444','4o4?4o4','5555555']},
+  {n:'漏點怪來了',d:'打牠！小心牠丟的漏點單',c:['#3a2c6e','#5a47a0','#2b2054'],bs:1,dk:1,m:['','','','','5.5.5.5']},
+  {n:'大量傷患',d:'119 一直送來，別讓床壓到線',c:['#ffe0d6','#f6b39f','#d98872'],dn:1,m:['4545454','5454545','4545454']},
+  {n:'留觀區',d:'鐵櫃打不動，繞過去',c:['#e2f2e4','#b5d9bb','#86b790'],m:['4343434','x.4?4.x','4444444','.x5x5x.','5555555']},
+  {n:'停電了',d:'發電機啟動中，只看得到球附近',c:['#4a5a72','#35435a','#222d40'],lo:1,dk:1,m:['4.434.4','5443445','5?434?5','4443444','5.5.5.5']},
+  {n:'隔離病房',d:'最裡面的最嚴重',c:['#e9f0dc','#c9dba6','#9db575'],m:['xx.4.xx','x33?33x','.32123.','x33o33x','5555555']},
+  {n:'漏點怪又來了',d:'這次牠帶更多單子',c:['#4a1f3f','#8a3a66','#381430'],bs:2,dk:1,m:['','','','','4x5?5x4','5555555']}
+];
+// 掉下來的東西：w 出現的機會
+const PU={ball:{e:'🐾',n:'同事支援',c:'#13808f',w:3},wide:{e:'🛏️',n:'加長病床',c:'#3f8fc4',w:2.4},fire:{e:'💉',n:'腎上腺素',c:'#e2574c',w:2},net:{e:'🧤',n:'學姊罩你',c:'#2fa866',w:1.8},slow:{e:'🍪',n:'綠色餅乾',c:'#5f9a2a',w:1.4},life:{e:'❤️',n:'補一顆心',c:'#e2574c',w:0},pine:{e:'🍍',n:'旺來',c:'#d9930a',w:1.7},mt:{e:'📄',n:'漏點單',c:'#6a52b3',w:0}};
+const BNEED=12;   // 救幾個人電擊器就充飽
+
+const brk={
+  init(){ const g=G; try{ slPets(); }catch(e){} pgCanvas((k,x,y,id)=>this.touch(k,x,y,id)); const p=petRaw(), f=petFam(p)[0]||{k:p.k==='bear'?'cat':'bear'};
+    Object.assign(g,{hp:3,lv:0,B:[],P:[],out:[],px:180,pw:84,pv:0,en:0,saved:0,co:0,best:0,wide:0,fire:0,net:0,slow:0,stun:0,z:null,bs:null,kx:0,me:look(p),fr:look(f),V:others(),K:pgShuf(Object.keys(PET_KIND).filter(k=>!['gho','poo','cham'].includes(k))),sl:0,ss:0});
+    ['joy','wah','love'].forEach(m=>{ PF(g.me,m); petI(g.fr,m); g.K.forEach(k=>{ if(m!=='wah') PF({k},m); }); }); PF({k:'cat'},'low'); g.K.forEach(k=>PF({k},'low')); MON(); g.onpz=on=>{ if(on){ g.pd=null; g.kx=0; } }; this.level(); },
+  py(){ return G.H-112; },
+  L(){ return BLV[(G.lv-1)%BLV.length]; },
+  bed(c,r,L,t){ return {c,r,x:BX+c*BW+BW/2,y:bY()+r*30-60,ty:bY()+r*30,L:L||5,t:t||'p',k:pgPick(G.K),b:0,s:Math.random()*6}; },
+  level(){ const g=G; g.lv++; const D=this.L(), lap=Math.floor((g.lv-1)/BLV.length); g.R=[]; D.m.forEach((s,r)=>[...s].forEach((ch,c)=>{ if(ch==='.') return; const n=+ch; if(n) g.R.push(this.bed(c,r,Math.max(1,n-(lap&&Math.random()<.5?lap:0)))); else g.R.push(this.bed(c,r,ch==='?'?4:5,ch)); }));
+    g.bs=D.bs?{x:180,y:-60,ty:bY()+46,hp:0,mx:16+D.bs*7+lap*8,t:0,th:2.4,b:0,sm:5}:null; if(g.bs) g.bs.hp=g.bs.mx; g.wv=0; g.dt=9; g.P=[]; g.lt=0; g.net=Math.max(g.net,0); g.bk=null; g.hud=`第 ${g.lv} 關`; ban(g,D.n,D.d||'',D.dk?'#6a52b3':'#13808f'); g.bn.d=2.1; this.serve(); },
+  serve(){ const g=G; g.B=[{q:g.me,x:g.px,y:0,vx:0,vy:0,r:11,a:0,tr:[],me:1}]; g.sv=1; g.svt=0; g.nb=0; g.sp=Math.min(600,405+g.lv*15); g.co=0; g.ch=null; g.wide=0; g.fire=0; },
+  shoot(){ const g=G; if(!g.sv) return; g.sv=0; const b=g.B[0], a=rnd(-.42,.42); b.vx=Math.sin(a)*g.sp; b.vy=-Math.cos(a)*g.sp; g.tut=1; g.lt=0; },
+  // ---- 操作：左右滑＝推床（在哪裡滑都可以），右下角＝電擊 ----
+  touch(k,x,y,id){ const g=G; if(k==='down'){ if(Math.hypot(x-318,y-(g.H-40))<40){ this.zap(); return; } g.pd={id,x}; return; } if(!g.pd||g.pd.id!==id) return; if(k==='up'){ g.pd=null; if(g.sv&&g.svt>.25) this.shoot(); return; } if(g.stun<=0) g.px+=(x-g.pd.x)*1.25; g.pd.x=x; },
+  kd(k,on){ const g=G; if(k==='ArrowLeft'||k==='ArrowRight'){ const v=k==='ArrowLeft'?-1:1; if(on) g.kx=v; else if(g.kx===v) g.kx=0; return 1; } if(k===' '||k==='ArrowUp'){ if(on&&!g.kh){ if(g.sv) this.shoot(); else this.zap(); } g.kh=on; return 1; } return 0; },
+  // ---- 打到病人 ----
+  hit(o,dm,b){ const g=G; if(o.dead||o.t==='x'){ o.b=.12; return; } o.b=.16; g.lt=0; const m=Math.min(5,1+Math.floor(g.co/6)); g.co++; g.best=Math.max(g.best,g.co);
+    if(o.t==='o'){ this.cure(o,m); g.ex=(g.ex||[]); g.ex.push({x:o.x,y:o.y,t:.45}); pgShake(.3); pgBoom(o.x,o.y,PG_FIRE,30); pgPop('砰！',o.x,o.y-12,'#d2541b'); g.R.slice().forEach(q=>{ if(q!==o&&!q.dead&&Math.abs(q.x-o.x)<BW*1.4&&Math.abs(q.y-o.y)<46){ if(q.t==='x'){ q.dead=1; pgBoom(q.x,q.y,['#9aa7b0','#5e6b77'],10); } else this.hit(q,3); } }); return; }
+    o.L+=dm; g.sc+=m; if(o.L>5) this.cure(o,m); else pgBoom(o.x,o.y,[TC[o.L][0],'#fff'],4); if(g.co%6===0&&m<=5&&g.co<=24) pgPop(`連續 ${g.co} 下　分數 ×${Math.min(5,1+Math.floor(g.co/6))}`,180,this.py()-70,'#a85800'); },
+  cure(o,m){ const g=G; o.dead=1; g.saved++; g.sc+=2*m; g.out.push({k:o.k,x:o.x,y:o.y,t:0,s:Math.random()<.5?-1:1}); pgBoom(o.x,o.y,['#ffd23e','#fff','#ff8fab'],7); if(g.en<BNEED&&++g.en===BNEED) pgPop('電擊器充飽了',270,g.H-88,'#c0392b');
+    g.nb=(g.nb||0)+1; if(g.nb===3&&g.B.length<2&&!g.P.some(p=>p.k==='ball')) this.drop(o.x,o.y,'ball'); else if(o.t==='?'||Math.random()<.15) this.drop(o.x,o.y); },
+  drop(x,y,k){ const g=G; if(!k){ const K=Object.keys(PU).filter(z=>PU[z].w||z==='life'&&g.hp<3), W=z=>z==='life'?1.2:PU[z].w; let r=Math.random()*K.reduce((a,z)=>a+W(z),0); k=K.find(z=>(r-=W(z))<0)||'ball'; } g.P.push({k,x:clamp(x,26,334),y,vy:k==='mt'?170+g.lv*5:118,a:0}); },
+  take(o){ const g=G, D=PU[o.k], py=this.py(); if(o.k==='mt'){ g.stun=1.1; g.pw=54; pgPop('漏點單！卡住了',g.px,py-34,'#6a52b3'); pgShake(.2); pgBoom(g.px,py,['#8d74d6','#c9b8ff','#fff'],16); return; }
+    g.sc+=3; pgBoom(o.x,py-6,[D.c,'#fff','#ffd23e'],14); pgPop(o.k==='pine'?'旺來了！':D.n,clamp(o.x,70,290),py-30,D.c);
+    if(o.k==='ball'){ const s=g.B[0]; for(let i=0;i<2&&g.B.length<7;i++){ if(!g.V.length) g.V=others(); const v=g.V.pop(), a=(i?1:-1)*rnd(.25,.7); PF(v.q,'joy'); g.B.push({q:v.q,x:g.sv?g.px:s.x,y:g.sv?py-14:s.y,vx:Math.sin(a)*g.sp,vy:-Math.cos(a)*g.sp,r:11,a:0,tr:[]}); if(v.n) pgPop(`${cut5(v.nm)}來了`,i?250:110,py-54-i*22,'#13808f'); } if(g.sv) this.shoot(); }
+    else if(o.k==='wide') g.wide=14; else if(o.k==='fire') g.fire=6; else if(o.k==='net') g.net=Math.min(2,g.net+1); else if(o.k==='slow') g.slow=9; else if(o.k==='life') g.hp=Math.min(3,g.hp+1);
+    else if(o.k==='pine'){ ban(g,'旺來了！','一次來一整排病人','#d9930a'); const E=[]; for(let r=0;r<7;r++) for(let c=0;c<7;c++) if(!g.R.some(q=>q.c===c&&q.r===r)&&!(g.bs&&r<4)) E.push([c,r]); pgShuf(E).slice(0,7).forEach(([c,r])=>g.R.push(this.bed(c,r,Math.random()<.4?4:5))); } },
+  zap(){ const g=G; if(g.en<BNEED||g.sv||g.z||g.ph==='clear') return; g.en=0; g.z={t:.55,x:g.px}; pgShake(.35); ban(g,'電擊！','大家離開！','#c0392b'); g.bn.d=.9; g.R.slice().forEach(o=>{ if(!o.dead&&Math.abs(o.x-g.px)<BW*.95) this.hit(o,3); }); const s=g.bs; if(s&&!s.dead&&Math.abs(s.x-g.px)<78) this.bhit(6); g.P=g.P.filter(o=>!(o.k==='mt'&&Math.abs(o.x-g.px)<60)); },
+  bhit(n){ const g=G, s=g.bs; s.hp-=n; s.b=.18; g.lt=0; g.sc+=3*n; g.co++; if(s.hp>0) return; s.dead=1; s.t=0; g.sc+=60+g.lv*4; g.sl=1; pgShake(.6); ban(g,'漏點怪打倒了！',`+${60+g.lv*4}`,'#d2541b'); for(let i=0;i<4;i++) pgBoom(s.x+rnd(-50,50),s.y+rnd(-30,30),[...PG_FIRE,'#8d74d6','#c9b8ff'],20); g.P=g.P.filter(o=>o.k!=='mt'); [-50,0,50].forEach(d=>this.drop(s.x+d,s.y)); },
+  // 剩沒幾個病人時，從床上彈出去的球會自己往病人那邊偏，免得一直打不到
+  aim(b,off){ const g=G, L=g.R.filter(o=>!o.dead&&o.t!=='x'); if(g.bs&&!g.bs.dead||L.length>4||g.lt<2.5) return null; const o=L.sort((p,q)=>Math.abs(p.x-b.x)-Math.abs(q.x-b.x))[0]; return o?clamp(Math.atan2(o.x-b.x,b.y-o.y)+off*.12,-1.1,1.1):null; },
+  ball(b,dt){ const g=G, py=this.py(), T=48, n=Math.max(1,Math.ceil(Math.hypot(b.vx,b.vy)*dt/5)), h=dt/n;
+    for(let i=0;i<n;i++){ b.x+=b.vx*h; b.y+=b.vy*h; if(b.x<b.r){ b.x=b.r; b.vx=Math.abs(b.vx); } if(b.x>360-b.r){ b.x=360-b.r; b.vx=-Math.abs(b.vx); } if(b.y<T+b.r){ b.y=T+b.r; b.vy=Math.abs(b.vy); }
+      const s=g.bs; if(s&&!s.dead){ const dx=(b.x-s.x)/62, dy=(b.y-s.y)/46, D=Math.hypot(dx,dy); if(D<1.12){ let nx=dx/62, ny=dy/46; const z=Math.hypot(nx,ny)||1; nx/=z; ny/=z; const v=b.vx*nx+b.vy*ny; if(v<0){ b.vx-=2*v*nx; b.vy-=2*v*ny; this.bhit(g.fire>0?2:1); pgBoom(b.x,b.y,['#c9b8ff','#fff'],6); if(g.ph==='clear') return; } } }
+      let hx=0, hy=0; for(const o of g.R){ if(o.dead) continue; const dx=b.x-o.x, dy=b.y-o.y, ox=BW/2-1+b.r-Math.abs(dx), oy=BH/2+b.r-Math.abs(dy); if(ox<=0||oy<=0) continue; if(ox<b.r&&oy<b.r&&Math.hypot(b.r-ox,b.r-oy)>b.r) continue; if(g.fire>0&&o.t!=='x'){ if(o.ft===b&&g.t-o.fl<.3) continue; o.ft=b; o.fl=g.t; this.hit(o,2); continue; }
+        if(ox<oy){ if(!hx){ hx=Math.sign(dx)||1; b.x+=hx*ox; } } else if(!hy){ hy=Math.sign(dy)||1; b.y+=hy*oy; } this.hit(o,1); if(hx&&hy) break; }
+      if(hx) b.vx=Math.abs(b.vx)*hx; if(hy) b.vy=Math.abs(b.vy)*hy;
+      if(b.vy>0&&b.y>py-b.r&&b.y<py+12&&Math.abs(b.x-g.px)<g.pw/2+b.r*.7){ const off=clamp((b.x-g.px)/(g.pw/2),-1,1), a=this.aim(b,off), u=a==null?clamp(off*1.05+clamp(g.pv*.0004,-.18,.18),-1.12,1.12):a; b.y=py-b.r; b.vx=Math.sin(u)*g.sp; b.vy=-Math.cos(u)*g.sp; g.sq=.16; if(g.co>=8){ g.sc+=g.co; pgPop(`一趟打了 ${g.co} 下 +${g.co}`,clamp(b.x,90,270),py-42,'#c0392b'); } g.co=0; } }
+    // 速度固定、不要一直橫著跑
+    const S=g.sp*(g.slow>0?.68:1), v=Math.hypot(b.vx,b.vy)||1; b.vx*=S/v; b.vy*=S/v; if(Math.abs(b.vy)<S*.26){ b.vy=(b.vy<0?-1:1)*S*.27; b.vx=Math.sign(b.vx||1)*Math.sqrt(S*S-b.vy*b.vy); } b.a+=b.vx*dt*.03; b.tr.push([b.x,b.y]); if(b.tr.length>7) b.tr.shift(); },
+  ko:g=>({k:'brk',t:g.why==='line'?'床排到門口了！':'沒接到！',s:g.say||'',x:clamp((g.lx||180)/360,0,1),y:.95}),
+  tick(dt){ const g=G, H=g.H, py=this.py(), D=this.L(); let d=dt; if(g.sl>0){ g.sl-=dt; d*=.35; }
+    ['wide','fire','slow','stun'].forEach(k=>{ g[k]=Math.max(0,g[k]-d); }); g.sq=Math.max(0,(g.sq||0)-dt); const pw=g.stun>0?54:g.wide>0?132:84; g.pw+=(pw-g.pw)*Math.min(1,dt*12); const x0=g.ox==null?g.px:g.ox; if(g.kx&&g.stun<=0) g.px+=g.kx*430*dt; g.px=clamp(g.px,g.pw/2+3,357-g.pw/2); g.pv=dt?(g.px-x0)/dt:0; g.ox=g.px; g.say=`到第 ${g.lv} 關（${D.n}），${g.saved} 位病人出院`;
+    // 病人的床：滑到定位、候診區左右走、大量傷患一直往下
+    if(D.mv) g.ss+=d; g.R.forEach(o=>{ o.b=Math.max(0,o.b-dt); o.y+=(o.ty-o.y)*Math.min(1,dt*7); if(D.mv) o.x=BX+o.c*BW+BW/2+Math.sin(g.ss*(.9+Math.min(.8,g.lv*.02))+(o.r%2?Math.PI:0))*11; }); g.R=g.R.filter(o=>!o.dead);
+    if(D.dn&&!g.sv&&g.ph!=='clear'){ if((g.dt-=d)<=0&&g.wv<5){ g.wv++; g.dt=Math.max(5.5,9-g.lv*.12); g.R.forEach(o=>{ o.r++; o.ty+=30; }); for(let c=0;c<7;c++) if(Math.random()<.86) g.R.push(this.bed(c,0,Math.random()<.2?3:Math.random()<.5?4:5,Math.random()<.08?'?':'')); ban(g,'119 到院！',`第 ${g.wv}／5 批`,'#e2323f'); g.bn.d=1.1; }
+      if(g.R.some(o=>o.t!=='x'&&o.ty>py-62)){ g.R=g.R.filter(o=>o.ty<=py-122); g.why='line'; g.lx=180; pgPop('床壓到線了！',180,py-90,'#c0392b'); if(pgHurt()) return; } }
+    const s=g.bs; if(s&&!s.dead&&!g.sv){ s.t+=d; s.b=Math.max(0,s.b-dt); s.x=180+Math.sin(s.t*(.7+D.bs*.14))*104; if((s.th-=d)<=0){ s.th=Math.max(1.1,2.7-D.bs*.35-g.lv*.03); this.drop(s.x,s.y+34,'mt'); } if((s.sm-=d)<=0){ s.sm=9; const C=pgShuf([0,1,2,3,4,5,6]).filter(c=>!g.R.some(o=>o.c===c&&o.r===5)).slice(0,3); C.forEach(c=>g.R.push(this.bed(c,5,Math.random()<.4?4:5))); } } if(s) s.y+=(s.ty-s.y)*Math.min(1,dt*4);
+    // 球
+    if(g.sv){ g.svt+=dt; const b=g.B[0]; b.x=g.px; b.y=py-b.r; b.a=0; b.tr=[]; if(g.svt>6&&!g.pd) this.shoot(); }
+    else if(g.ph!=='clear'){ g.lt+=d; g.sp=Math.min(660,g.sp+d*2.6); if(g.lt>9){ g.lt=5; g.B.forEach(b=>{ const a=Math.atan2(b.vx,-b.vy)+rnd(-.5,.5); b.vx=Math.sin(a)*g.sp; b.vy=-Math.cos(a)*g.sp; }); }
+      g.B.forEach(b=>{ if(g.st==='play') this.ball(b,d); }); g.B=g.B.filter(b=>{ if(b.y<H-60) return true; g.lx=b.x; if(g.net>0){ g.net--; b.y=H-62; b.vy=-Math.abs(b.vy); pgBoom(b.x,H-62,['#2fa866','#9be5b8','#fff'],16); pgPop('學姊接住了！',clamp(b.x,80,280),H-96,'#1f8a4c'); return true; } pgBoom(b.x,H-50,['#fff','#9fb6be'],8); return false; });
+      if(!g.B.length){ g.why='fall'; if(pgHurt()) return; pgPop('掉下去了',clamp(g.lx,70,290),H-96,'#c0392b'); this.serve(); } }
+    g.P=g.P.filter(o=>{ if(g.ph!=='clear'||o.k!=='mt') o.y+=o.vy*d; o.a+=dt; if(o.y>py-16&&o.y<py+18&&Math.abs(o.x-g.px)<g.pw/2+13){ this.take(o); return false; } if(o.y>H-52){ if(o.k==='pine'){ g.sc+=5; pgPop('閃過旺來 +5',clamp(o.x,80,280),H-92,'#a85800'); } return false; } return true; });
+    // 過關
+    if(g.ph!=='clear'&&!g.R.some(o=>!o.dead&&o.t!=='x')&&(!s||s.dead)&&!(D.dn&&g.wv<5)){ g.ph='clear'; g.ct=2; const b=20+g.lv*5; g.sc+=b; g.sl=.5; ban(g,'全部出院！',`+${b}`,'#d2541b'); for(let i=0;i<4;i++) pgBoom(50+i*87,H*.32,[...PG_GOLD,'#ff8fab','#7fe0ff'],18); }
+    if(D.dn&&g.wv<5&&!g.sv&&!g.R.some(o=>!o.dead)) g.dt=Math.min(g.dt,.4);
+    if(g.ph==='clear'){ g.B.forEach(b=>{ b.y-=dt*260; b.a+=dt*9; }); g.P.forEach(o=>{ o.x+=(g.px-o.x)*Math.min(1,dt*6); }); if((g.ct-=dt)<=0){ g.ph=''; if(g.lv%3===0&&g.hp<3){ g.hp++; pgPop('補一顆心',180,H*.55,'#e2574c'); } this.level(); } }
+    this.draw(dt); },
+  // ---- 畫面 ----
+  scene(){ const g=G, H=g.H, D=this.L(), key=H+D.n+g.k1; if(g.bk===key) return g.bg; g.bk=key; const py=this.py(); return g.bg=cv(360,H,g.k1,q=>{ const a=q.createLinearGradient(0,0,0,H); a.addColorStop(0,D.c[0]); a.addColorStop(1,D.c[1]); q.fillStyle=a; q.fillRect(0,0,360,H);
+      const w=D.dk?'rgba(255,255,255,.05)':'rgba(255,255,255,.35)'; for(let y=64;y<py;y+=46) for(let x=(y/46|0)%2?-23:0;x<360;x+=46){ q.fillStyle=w; q.fillRect(x+1,y+1,44,44); }
+      q.fillStyle=D.dk?'#1c2338':'#fff'; q.fillRect(0,0,360,40); q.fillStyle='#e2323f'; q.fillRect(0,40,360,6); rr(q,84,6,192,29,7,'#13808f'); txt(q,(D.bs?'':'急診　')+D.n,180,21.5,17,'#fff'); [30,330].forEach(x=>{ q.fillStyle='#e2323f'; q.fillRect(x-4,9,8,24); q.fillRect(x-12,17,24,8); });
+      // 地板、放床的地方
+      q.fillStyle=D.c[2]; q.fillRect(0,H-58,360,60); q.fillStyle=D.dk?'rgba(255,255,255,.16)':'rgba(255,255,255,.6)'; q.fillRect(0,H-58,360,4); for(let x=8;x<360;x+=44){ q.fillStyle='rgba(255,255,255,.2)'; q.fillRect(x,H-30,24,4); } if(D.dn){ q.strokeStyle='#e2323f'; q.lineWidth=3; q.setLineDash([10,7]); q.beginPath(); q.moveTo(0,py-46); q.lineTo(360,py-46); q.stroke(); q.setLineDash([]); } }); },
+  bd(L){ return PWK['b'+L+G.k1]||(PWK['b'+L+G.k1]=cv(BW,BH+4,Math.max(2,G.k1)*1.2,q=>{ const w=BW-3, h=BH-1; q.translate(1.5,1.5); q.fillStyle='rgba(20,40,60,.22)'; rr(q,0,3,w,h,7); q.fill(); if(L==='x'){ rr(q,0,0,w,h,4,'#9aa7b0'); q.lineWidth=2; q.strokeStyle='#56636e'; q.stroke(); q.fillStyle='#c4ced5'; q.fillRect(3,3,w-6,4); [0,1].forEach(i=>{ q.strokeRect(5+i*18.5,10,16,11); q.fillStyle='#56636e'; q.fillRect(10+i*18.5,14,6,2.5); }); return; }
+      if(L==='o'){ rr(q,0,0,w,h,7,'#fff3e2'); q.lineWidth=2; q.strokeStyle='#d2541b'; q.stroke(); rr(q,5,6,29,14,7,'#2fa0c4'); q.stroke(); q.fillStyle='#7fd3ea'; q.fillRect(9,8.5,20,3); rr(q,34,9,7,8,2,'#5e6b77'); txt(q,'O₂',19,14.5,10,'#fff'); return; }
+      const [c,e]=TC[L]; rr(q,0,0,w,h,7,'#fff'); q.save(); q.clip(); q.fillStyle=c; q.fillRect(21,0,w,h); q.fillStyle='rgba(255,255,255,.35)'; q.fillRect(21,0,w,5); q.fillStyle='rgba(255,255,255,.7)'; q.fillRect(21,0,3.5,h); q.restore(); rr(q,0,0,w,h,7); q.lineWidth=2; q.strokeStyle=e; q.stroke(); txt(q,String(L),34.5,14.5,17,'#fff',e); })); },
+  head(k,m,x,y,r,a){ const I=PF(typeof k==='string'?{k}:k,m); if(!ok(I)) return; const q=G.x; q.save(); q.translate(x,y); if(a) q.rotate(a); q.drawImage(I,-r,-r,r*2,r*2); q.restore(); },
+  draw(dt){ const g=G, q=g.x, H=g.H, py=this.py(), D=this.L(), still=petStill(), s=g.bs; pgClr(); q.fillStyle=D.c[1]; q.fillRect(-20,-20,400,H+40); q.drawImage(this.scene(),0,0,360,H);
+    // 床上的病人
+    g.R.forEach(o=>{ if(o.dead) return; const j=o.b>0&&!still?Math.sin(o.b*90)*2:0, z=o.b>0?1+o.b*.5:1; q.save(); q.translate(o.x+j,o.y); q.scale(z,z); q.drawImage(this.bd(o.t==='x'||o.t==='o'?o.t:o.L),-BW/2,-BH/2-1.5,BW,BH+4); if(o.t==='p'||o.t==='?'||!o.t) this.head(o.k,o.L<=3?'low':'joy',-13,-2,11.5); if(o.t==='?'){ ci(q,18,-10,7.5+Math.sin(g.t*6+o.s),'#ffd23e'); q.lineWidth=1.5; q.strokeStyle='#b9770e'; q.stroke(); txt(q,'?',18,-9.5,11,'#7a4a05'); } q.restore(); });
+    // 漏點怪
+    if(s&&!(s.dead&&(s.t+=dt)>.9)){ const M=MON(); q.save(); q.translate(s.x+(s.b>0&&!still?Math.sin(s.b*80)*4:0),s.y+(still?0:Math.sin(g.t*3)*4)); if(s.dead){ q.globalAlpha=Math.max(0,1-s.t/.9); q.rotate(s.t*2); q.scale(1+s.t*.5,1+s.t*.5); } if(ok(M)) q.drawImage(M,-74,-62,148,120); q.restore(); if(!s.dead){ rr(q,s.x-46,s.y-68,92,9,4.5,'rgba(0,0,0,.45)'); rr(q,s.x-45,s.y-67,Math.max(7,90*s.hp/s.mx),7,3.5,s.hp/s.mx<.35?'#ff5a4a':'#ffb03a'); } }
+    // 好了的病人飛走
+    g.out=g.out.filter(o=>{ o.t+=dt; if(o.t>.95) return false; q.globalAlpha=clamp((.95-o.t)*3,0,1); this.head(o.k,'love',o.x+o.s*o.t*34,o.y-Math.sin(Math.min(1,o.t*1.4)*Math.PI*.6)*46,12+o.t*5,still?0:o.s*o.t*5); q.globalAlpha=1; return true; });
+    // 掉下來的東西
+    g.P.forEach(o=>{ const P=PU[o.k], b=Math.sin(o.a*7)*1.5; if(o.k==='mt'){ q.save(); q.translate(o.x,o.y); q.rotate(Math.sin(o.a*6)*.3); rr(q,-13,-16,26,32,3,'#fff'); q.lineWidth=2.5; q.strokeStyle='#6a52b3'; q.stroke(); txt(q,'漏點',0,-5,10,'#6a52b3'); q.fillStyle='#e2574c'; q.fillRect(-7,4,14,2.5); q.fillRect(-7,9,9,2.5); q.restore(); return; } ci(q,o.x,o.y+2,19,'rgba(20,40,60,.2)'); ci(q,o.x,o.y,18+b*.4,'#fff'); q.lineWidth=4; q.strokeStyle=P.c; q.stroke(); pgE(P.e,o.x,o.y+1,20); txt(q,P.n,o.x,o.y+28,12,P.c,1); });
+    if(g.net>0){ const y=H-56; q.strokeStyle='#2fa866'; q.lineWidth=5; q.lineCap='round'; q.beginPath(); for(let x=0;x<=360;x+=12) q.lineTo(x,y+Math.sin(x*.08+g.t*4)*2.5); q.stroke(); q.strokeStyle='rgba(255,255,255,.8)'; q.lineWidth=2; q.stroke(); if(g.net>1) txt(q,'×2',18,y-14,13,'#1f8a4c',1); }
+    // 推床：寵物頂在頭上
+    const w=g.pw, sy=py+(g.sq>0?g.sq*26:0), hx=g.px, mv=Math.abs(g.pv)>30&&!still, I=petI(g.fr,g.stun>0?'wah':g.co>9||g.ph==='clear'?'love':'joy'); el(q,hx,H-54,27,5,'rgba(20,30,50,.25)'); if(ok(I)){ q.save(); q.translate(hx,H-52-(mv?Math.abs(Math.sin(g.t*18))*3:0)); if(g.pv<-20) q.scale(-1,1); q.rotate(mv?.07:0); q.drawImage(I,-23,-46,46,47); q.restore(); }
+    q.save(); q.translate(hx,sy); if(g.wide>0&&g.wide<2.5&&Math.floor(g.t*8)%2) q.globalAlpha=.65; [-1,1].forEach(z=>{ ci(q,z*(w/2-11),17,4.5,'#22313a'); ci(q,z*(w/2-11),17,1.8,'#9fb6be'); }); rr(q,-w/2,6,w,8,4,'#7b8c97'); q.lineWidth=2; q.strokeStyle='#36464f'; q.stroke(); rr(q,-w/2+1,-1,w-2,11,5,g.stun>0?'#b9a8e6':'#fff'); q.stroke(); rr(q,-w/2+24,0,w-27,9,4,g.stun>0?'#8d74d6':g.fire>0?'#e2574c':'#5cc0cf'); rr(q,-w/2+4,-4,18,9,4,'#e8f4f7'); q.lineWidth=1.5; q.stroke(); q.restore(); if(g.stun>0) txt(q,'卡住了',hx,py-20,14,'#6a52b3',1);
+    // 電擊
+    if(g.z){ g.z.t-=dt; const z=g.z; q.globalAlpha=clamp(z.t*3,0,1); q.fillStyle='rgba(255,240,150,.35)'; q.fillRect(z.x-BW*.95,46,BW*1.9,py-46); [['#ffd23e',11],['#fff',5]].forEach(([c,lw])=>{ q.strokeStyle=c; q.lineWidth=lw; q.lineJoin='round'; [-22,16].forEach((o,n)=>{ q.beginPath(); for(let y=py-6,i=0;y>46;y-=26,i++) q.lineTo(z.x+o+(i%2?14:-14)*(1+Math.sin(i*3+n+Math.floor(g.t*20))*.5),y); q.stroke(); }); }); q.globalAlpha=1; if(z.t<=0) g.z=null; }
+    // 球
+    g.B.forEach(b=>{ if(!still) b.tr.forEach(([x,y],i)=>{ ci(q,x,y,b.r*(.3+i*.08),g.fire>0?`rgba(255,${90+i*18},40,${.1+i*.07})`:`rgba(255,255,255,${.06+i*.05})`); }); if(g.fire>0){ ci(q,b.x,b.y,b.r+5+Math.sin(g.t*30)*1.5,'rgba(255,110,40,.65)'); } ci(q,b.x,b.y,b.r+1.5,'#fff'); q.lineWidth=2.5; q.strokeStyle=g.fire>0?'#e2321f':b.me?'#e0861c':'#13808f'; q.stroke(); this.head(b.q,g.fire>0?'wah':'joy',b.x,b.y,b.r+.5,still?0:b.a); });
+    if(g.ex) g.ex=g.ex.filter(e=>{ e.t-=dt; q.globalAlpha=clamp(e.t*3,0,1); ci(q,e.x,e.y,(1-e.t/.45)*70+12,'rgba(255,170,60,.45)'); q.lineWidth=5; q.strokeStyle='#fff3c4'; q.stroke(); q.globalAlpha=1; return e.t>0; });
+    // 停電：只有球和床附近看得到
+    if(D.lo){ const c=g.dkc||(g.dkc=document.createElement('canvas')), W=180, h=Math.round(H/2); if(c.width!==W||c.height!==h){ c.width=W; c.height=h; } const z=c.getContext('2d'); z.globalCompositeOperation='source-over'; z.clearRect(0,0,W,h); z.fillStyle=`rgba(8,12,28,${g.z||g.ph==='clear'?.2:.8})`; z.fillRect(0,0,W,h); z.globalCompositeOperation='destination-out'; const L=(x,y,r)=>{ const a=z.createRadialGradient(x/2,y/2,r*.18,x/2,y/2,r/2); a.addColorStop(0,'#000'); a.addColorStop(1,'transparent'); z.fillStyle=a; z.fillRect(0,0,W,h); }; g.B.forEach(b=>L(b.x,b.y,g.fire>0?170:122)); L(g.px,py,120); g.P.forEach(o=>L(o.x,o.y,52)); q.drawImage(c,0,0,360,H); }
+    // 電擊按鈕
+    const u=g.en/BNEED, on=u>=1, bx=318, by=H-40, R=27+(on&&!still?Math.sin(g.t*9)*2:0); if(on) ci(q,bx,by,R+7,'rgba(255,210,62,.5)'); ci(q,bx,by,R,on?'#e2323f':'#4d5d68'); q.lineWidth=5; q.strokeStyle='rgba(255,255,255,.35)'; q.stroke(); if(u){ q.beginPath(); q.arc(bx,by,R,-Math.PI/2,-Math.PI/2+TAU*u); q.strokeStyle='#ffd23e'; q.stroke(); } txt(q,'⚡',bx,by-6,20,on?'#ffe45c':'#c3ccd3'); txt(q,'電擊',bx,by+13,12,'#fff');
+    const st=[]; if(g.fire>0) st.push(['腎上腺素',g.fire,'#e2574c']); if(g.wide>0) st.push(['加長病床',g.wide,'#3f8fc4']); if(g.slow>0) st.push(['大家都乖乖的',g.slow,'#5f9a2a']); st.forEach(([n,t,c],i)=>txt(q,`${n} ${Math.ceil(t)}`,10,H-42+i*17,13,c,1,'left')); if(D.dn&&g.wv<5&&!g.sv) txt(q,`下一批 ${Math.ceil(Math.max(0,g.dt))}`,180,62,14,'#c0392b',1);
+    if(g.co>=6) txt(q,`×${Math.min(5,1+Math.floor(g.co/6))}`,g.px,py-44,22,'#c0392b',1);
+    if(g.sv&&!(g.bn&&g.bn.t<g.bn.d-.4)){ if(!g.tut) pgE('👆',g.px+Math.sin(g.t*3)*46,H-22,28); txt(q,g.tut?'放開發球':'左右滑動，放開發球',180,py-86,20,D.dk?'#5a47a0':'#13808f',1); }
+    pgFx(dt); drawBan(g,dt,H*.5); }
+};
+
+// ==================== 貪食蛇 ====================
+// 帶隊送檢查：碰到病人就排到隊伍後面，人數夠了門才會開，隊伍越長分數越多。撞牆、撞到自己的隊伍少一顆心，隊伍會散掉。
+const WC=11, WS=31, WX0=(360-WC*WS)/2, DR=[[1,0],[0,1],[-1,0],[0,-1]];
+const WT={5:['#43b566',2],3:['#f2b21c',4],1:['#e23b3b',10]};   // 檢傷 5／3／1 級：顏色、分數
+const WD=['X 光室','CT 室','超音波','病房','手術室','心導管室','加護病房','出院'];
+// 每三趟換一區；o＝東西擺哪裡（0～1 的位置，照畫面大小換算）
+const WZ=[
+  {n:'急診大廳',c:['#e6f3f5','#d3e8ec','#13808f'],o:[]},
+  {n:'候診區',c:['#fdf3df','#f7e6c4','#b97a2a'],k:'chair',o:[[.2,.28],[.3,.28],[.7,.28],[.8,.28],[.2,.68],[.3,.68],[.7,.68],[.8,.68]]},
+  {n:'留觀區',c:['#e9f4e6','#d4e8cf','#4b8a48'],k:'iv',o:[[.1,.2],[.5,.2],[.9,.2],[.3,.5],[.7,.5],[.1,.8],[.5,.8],[.9,.8]]},
+  {n:'小兒急診',c:['#ffeef5','#fbdbe7','#c2577f'],k:'toy',o:[[.3,.2],[.7,.2],[.3,.35],[.7,.35],[.1,.55],[.9,.55],[.3,.78],[.5,.84],[.7,.78]]},
+  {n:'急救室',c:['#eceaf8','#d8d4ef','#5b4ba0'],k:'box',o:[[.2,.2],[.2,.32],[.8,.2],[.8,.32],[.5,.5],[.4,.5],[.6,.5],[.2,.72],[.8,.72],[.2,.84],[.8,.84]]},
+  {n:'停電的走廊',c:['#5b6885','#4d5975','#232c44'],k:'box',dk:1,o:[[.3,.25],[.7,.25],[.5,.45],[.3,.68],[.7,.68]]}
+];
+const WI={amb:['🚨','借過借過','#e2323f'],call:['📢','叫號','#13808f'],tea:['🧋','慢慢來','#8a5528'],sh:['🦺','防護衣','#3f8fc4'],pine:['🍍','旺來','#d9930a'],life:['❤️','補一顆心','#e2574c']};
+const wOb={ chair:q=>{ q.lineWidth=2.2; q.strokeStyle='#8a5a1c'; q.fillStyle='#22313a'; q.fillRect(-9,7,3,7); q.fillRect(6,7,3,7); rr(q,-11,-13,22,14,5,'#f0a640'); q.stroke(); rr(q,-12,0,24,9,4,'#ffc266'); q.stroke(); },
+  iv:q=>{ q.lineCap='round'; q.strokeStyle='#7b8c97'; q.lineWidth=3; q.beginPath(); q.moveTo(0,-13); q.lineTo(0,11); q.moveTo(-8,13); q.lineTo(8,13); q.moveTo(-8,-13); q.lineTo(8,-13); q.stroke(); q.lineWidth=2; q.strokeStyle='#3f8fc4'; rr(q,-12,-12,9,14,3,'#bfe6f8'); q.stroke(); rr(q,3,-12,9,14,3,'#ffe0a8'); q.strokeStyle='#d99a2a'; q.stroke(); },
+  toy:q=>{ q.lineWidth=2; q.strokeStyle='#5a3a4a'; rr(q,-12,1,12,12,3,'#4aa3d8'); q.stroke(); rr(q,1,1,12,12,3,'#ffd23e'); q.stroke(); rr(q,-6,-12,12,12,3,'#ff7a9a'); q.stroke(); txt(q,'A',-6,7.5,9,'#fff'); txt(q,'B',7,7.5,9,'#7a5a05'); txt(q,'C',0,-5.5,9,'#fff'); },
+  box:q=>{ rr(q,-13,-11,26,24,3,'#d9a866'); q.lineWidth=2.2; q.strokeStyle='#8a5a2a'; q.stroke(); q.fillStyle='#f3dcae'; q.fillRect(-3.5,-10,7,22); q.beginPath(); q.moveTo(-13,-3); q.lineTo(13,-3); q.stroke(); } };
+
+const worm={
+  init(){ const g=G; try{ slPets(); }catch(e){} pgCanvas((k,x,y,id)=>this.touch(k,x,y,id)); g.WR=Math.max(11,Math.floor((g.H-56-14)/WS)); g.WY=52+(g.H-56-10-g.WR*WS)/2; const m=5, r=Math.floor(g.WR/2);
+    Object.assign(g,{hp:3,tr:0,P:[[m,r],[m-1,r]],M:[],u:1,ar:1,d:0,tq:[],wait:1,W:[],O:[],mon:[],it:null,iw:7,sw:.2,fly:[],sent:0,mxl:0,gr:0,sh:0,amb:0,tea:0,me:look(petRaw()),V:others(),zone:-1,x2:0});
+    ['joy','wah','love'].forEach(k=>petI(g.me,k)); MON(); this.trip(); for(let i=0;i<3;i++) this.spawn(); ban(g,'帶隊送檢查','碰到病人就會跟著走','#13808f'); g.bn.d=2; },
+  xy(c){ return [WX0+c[0]*WS+WS/2,G.WY+c[1]*WS+WS/2]; },
+  inn:c=>c[0]>=0&&c[1]>=0&&c[0]<WC&&c[1]<G.WR,
+  ob:c=>G.O.find(o=>o.c[0]===c[0]&&o.c[1]===c[1]),
+  on(c){ const g=G; return g.P.slice(0,g.M.length+2).some(p=>p[0]===c[0]&&p[1]===c[1]); },
+  // 隨機找一格空的；far＝離寵物至少幾格
+  free(far,ed){ const g=G, h=g.P[0]; for(let i=0;i<90;i++){ const e=ed||0, c=[e+Math.floor(Math.random()*(WC-e*2)),e+Math.floor(Math.random()*(g.WR-e*2))]; if(Math.abs(c[0]-h[0])+Math.abs(c[1]-h[1])<(i<60?far:2)||this.on(c)||this.ob(c)||g.W.some(w=>w.c[0]===c[0]&&w.c[1]===c[1])||g.D&&Math.abs(g.D.c[0]-c[0])+Math.abs(g.D.c[1]-c[1])<2||g.it&&g.it.c[0]===c[0]&&g.it.c[1]===c[1]) continue; return c; } return null; },
+  need(){ return Math.min(15,2+G.tr); },
+  spd(){ const g=G; return Math.min(8.4,4.5+g.tr*.2)*(g.amb>0?1.35:1)*(g.tea>0?.62:1); },
+  // ---- 新的一趟：換門、每三趟換一區 ----
+  trip(){ const g=G; g.tr++; const z=Math.floor((g.tr-1)/3)%WZ.length; g.D=null; if(z!==g.zone){ g.zone=z; g.bk=null; const Z=WZ[z], S=new Set(); g.O=[]; Z.o.forEach(([a,b])=>{ const c=[Math.round(a*(WC-1)),Math.round(b*(g.WR-1))]; if(S.has(c+'')||this.on(c)||Math.abs(c[0]-g.P[0][0])+Math.abs(c[1]-g.P[0][1])<3) return; S.add(c+''); g.W=g.W.filter(w=>w.c+''!==c+''); if(g.it&&g.it.c+''===c+'') g.it=null; g.O.push({c,k:Z.k,t:0}); }); if(g.tr>1){ const hl=g.hp<3&&g.tr<20; g.sc+=20; ban(g,Z.n,'+20'+(hl?'，補一顆心':''),Z.dk?'#5a47a0':Z.c[2]); if(hl) g.hp++; } }
+    g.x2=g.tr%4===0?1:0; if(g.x2) ban(g,'主任來巡房了！','這一趟分數加倍','#c9730a');
+    const h=g.P[0]; let c, s, i=0; do{ s=Math.floor(Math.random()*4); c=s===0?[2+Math.floor(Math.random()*(WC-4)),0]:s===1?[WC-1,2+Math.floor(Math.random()*(g.WR-4))]:s===2?[2+Math.floor(Math.random()*(WC-4)),g.WR-1]:[0,2+Math.floor(Math.random()*(g.WR-4))]; }while(++i<60&&(s===g.ds||this.ob(c)||this.on(c)||Math.abs(c[0]-h[0])+Math.abs(c[1]-h[1])<6)); if(this.ob(c)) g.O=g.O.filter(o=>o.c+''!==c+''); g.W=g.W.filter(w=>w.c+''!==c+''); if(g.it&&g.it.c+''===c+'') g.it=null; g.ds=s; g.D={c,s,n:pgPick(WD.filter(x=>x!==g.dn)),t:0}; g.dn=g.D.n; g.hud=`第 ${g.tr} 趟`;
+    const mn=g.tr>=10?2:g.tr>=4?1:0; while(g.mon.length<mn){ const f=this.free(7); if(!f) break; g.mon.push({c:f,p:f,u:1,t:0,z:0}); } },
+  spawn(c0,q,L){ const g=G, c=c0||this.free(3); if(!c) return; if(!g.V.length) g.V=others(); const v=q?null:g.V.pop(), k=L||(Math.random()<(g.tr>1?.13:0)?1:Math.random()<.36?3:5); petI(q||v.q,'joy'); petI(q||v.q,'low'); g.W.push({c,q:q||v.q,L:k,t:0,pt:k===1?13:0,p0:13}); },
+  // ---- 操作：往哪裡滑就往哪裡走，手指不用放開 ----
+  touch(k,x,y,id){ const g=G; if(k==='down'){ g.pd={id,x,y}; return; } if(!g.pd||g.pd.id!==id) return; if(k==='up'){ g.pd=null; return; } const dx=x-g.pd.x, dy=y-g.pd.y; if(Math.max(Math.abs(dx),Math.abs(dy))<15) return; this.turn(Math.abs(dx)>Math.abs(dy)?dx>0?0:2:dy>0?1:3); g.pd.x=x; g.pd.y=y; },
+  turn(d){ const g=G; if(g.wait){ const n=[g.P[0][0]+DR[d][0],g.P[0][1]+DR[d][1]]; if(!this.inn(n)||this.ob(n)){ return; } g.wait=0; g.d=d; g.tq=[]; g.u=1; g.ar=1; g.gr=0; return; } const l=g.tq.length?g.tq[g.tq.length-1]:g.d; if(d===l||g.tq.length>2) return; if((d+2)%4===l&&(g.M.length||g.tq.length)) return; g.tq.push(d); },
+  kd(k,on){ const i={ArrowRight:0,ArrowDown:1,ArrowLeft:2,ArrowUp:3}[k]; if(i==null) return 0; if(on) this.turn(i); return 1; },
+  // ---- 走到一格 ----
+  arrive(){ const g=G, h=g.P[0], [x,y]=this.xy(h); const i=g.W.findIndex(w=>w.c[0]===h[0]&&w.c[1]===h[1]); if(i>=0) this.join(g.W.splice(i,1)[0]);
+    if(g.it&&g.it.c[0]===h[0]&&g.it.c[1]===h[1]){ const k=g.it.k, I=WI[k]; g.it=null; g.sc+=3; pgBoom(x,y,[I[2],'#fff','#ffd23e'],16); pgPop(I[1],clamp(x,60,300),y-26,I[2]); if(k==='amb'){ g.amb=6; ban(g,'借過借過！','撞什麼都不會怕','#e2323f'); g.bn.d=1.1; } else if(k==='tea') g.tea=7; else if(k==='sh') g.sh=1; else if(k==='life') g.hp=Math.min(3,g.hp+1); else if(k==='call'){ const L=g.W; g.W=[]; L.forEach(w=>{ const [a,b]=this.xy(w.c); pgBoom(a,b,['#13808f','#fff'],5); this.join(w,1); }); ban(g,'叫號！',L.length?`${L.length} 位都跟上來了`:'沒有人在等','#13808f'); g.bn.d=1.1; } else if(k==='pine'){ ban(g,'旺來了！','一次來 7 位','#d9930a'); g.bn.d=1.2; for(let j=0;j<7;j++) this.spawn(); } }
+    if(g.D&&g.D.c[0]===h[0]&&g.D.c[1]===h[1]&&g.M.length) this.send(); },
+  join(w,fc){ const g=G, [x,y]=this.xy(w.c); g.M.push({q:w.q,L:w.L,v:WT[w.L][1],j:.3}); g.mxl=Math.max(g.mxl,g.M.length); g.sc+=1; if(!fc) pgBoom(x,y,[WT[w.L][0],'#fff'],7); if(w.L===1&&!fc) pgPop('急救優先！',clamp(x,60,300),y-24,'#c0392b'); if(g.M.length===this.need()){ pgPop('門開了！',180,g.WY+24,'#1f8a4c'); } },
+  send(){ const g=G, n=g.M.length, nd=this.need(), [x,y]=this.xy(g.D.c); if(n<nd){ if(g.t-(g.nt||-9)>1){ g.nt=g.t; pgPop(`還差 ${nd-n} 位`,clamp(x,60,300),y+(g.D.s===0?34:-30),'#c0392b'); } return; }
+    const v=g.M.reduce((a,m)=>a+m.v,0), s=Math.round((v*(1+(n-1)*.12)+(n-nd)*3)*(g.x2?2:1)); g.sc+=s; g.sent+=n; g.M.forEach((m,i)=>{ const p=this.xy(g.P[Math.min(i+1,g.P.length-1)]); g.fly.push({q:m.q,x:p[0],y:p[1],X:x,Y:y,t:-i*.05}); }); g.M=[]; g.P.length=Math.min(2,g.P.length); pgShake(.15); pgBoom(x,y,[...PG_GOLD,'#7be08f','#fff'],26); ban(g,`${g.D.n}　+${s}`,n>nd?`一次送 ${n} 位，多帶 ${n-nd} 位`:`送到 ${n} 位`,g.x2?'#c9730a':'#1f8a4c'); g.bn.d=1.5; g.nx=.9; g.D=null; },
+  scatter(i,fc){ const g=G, L=g.M.splice(i); L.forEach((m,j)=>{ const c=g.P[Math.min(i+j+1,g.P.length-1)].slice(); if(this.ob(c)||!this.inn(c)||g.W.some(w=>w.c+''===c+'')||g.P[0]+''===c+'') { const f=this.free(2); if(f) g.W.push({c:f,q:m.q,L:m.L===1?3:m.L,t:0,pt:0,p0:1}); } else g.W.push({c,q:m.q,L:m.L===1?3:m.L,t:0,pt:0,p0:1}); petI(m.q,'joy'); }); g.P.length=Math.min(g.P.length,g.M.length+2); return L.length; },
+  crash(w){ const g=G, [x,y]=this.xy(g.P[0]); g.lastM=g.M.map(m=>m.q); if(g.sh){ g.sh=0; g.gr=0; pgBoom(x,y,['#7fc4f0','#fff'],20); pgPop('防護衣擋住了',clamp(x,80,280),y-26,'#2b78ab'); const F=[1,3,2].map(k=>(g.d+k)%4).filter(k=>{ const n=[g.P[0][0]+DR[k][0],g.P[0][1]+DR[k][1]]; return this.inn(n)&&!this.ob(n)&&!this.hitB(n); }); g.tq=[]; g.d=F.length?F[0]:g.d; if(!F.length){ this.scatter(0); g.wait=1; } return; }
+    g.why=w; pgBoom(x,y,['#e2574c','#ffd23e','#fff'],22); const n=this.scatter(0); g.gr=0; g.tq=[]; g.wait=1; g.u=1; g.amb=0; g.P.length=1; if(pgHurt()) return; g.inv=1.6; pgPop({wall:'撞牆了',body:'撞到自己的隊伍',ob:'撞到東西了',mon:'被漏點怪嚇到'}[w],clamp(x,80,280),y-28,'#c0392b'); if(n) ban(g,'隊伍散掉了！','再去把人帶回來','#c0392b'); g.mon.forEach(m=>{ if(Math.abs(m.c[0]-g.P[0][0])+Math.abs(m.c[1]-g.P[0][1])<4){ const f=this.free(6); if(f){ m.c=m.p=f; m.u=1; } } }); },
+  hitB(c){ const g=G, n=g.M.length; for(let i=0;i<Math.min(n,g.P.length);i++) if(i>0&&g.P[i][0]===c[0]&&g.P[i][1]===c[1]) return true; return false; },
+  ko:g=>({k:'worm',t:{wall:'撞牆了！',body:'撞成一團了！',ob:'撞翻了！',mon:'被漏點怪嚇暈了！'}[g.why]||'撞到了！',s:g.say||'',x:.5,y:.6}),
+  tick(dt){ const g=G; g.inv=Math.max(0,g.inv||0)-dt; ['amb','tea'].forEach(k=>{ g[k]=Math.max(0,g[k]-dt); }); g.say=`送了 ${g.sent} 位病人，最長帶 ${g.mxl} 位`; g.O.forEach(o=>{ o.t+=dt; }); if(g.D) g.D.t+=dt; if(!g.D&&(g.nx-=dt)<=0) this.trip();
+    // 走
+    if(!g.wait){ g.u+=dt*this.spd(); let gd=0; while(g.u>=1&&gd++<4){ if(!g.ar){ g.ar=1; this.arrive(); if(g.wait||g.st!=='play') break; } let d=g.d; if(g.tq.length) d=g.tq[0]; let n=[g.P[0][0]+DR[d][0],g.P[0][1]+DR[d][1]], w=!this.inn(n)?'wall':this.ob(n)?'ob':this.hitB(n)?'body':''; if(w==='body'&&g.amb>0) w=''; if(w==='ob'&&g.amb>0){ const o=this.ob(n), [a,b]=this.xy(n); g.O=g.O.filter(q=>q!==o); g.sc+=3; pgBoom(a,b,PG_FIRE,18); pgShake(.15); w=''; }
+        if(w){ if(g.tq.length&&g.gr<.02&&d!==g.d){ const e=[g.P[0][0]+DR[g.d][0],g.P[0][1]+DR[g.d][1]]; if(this.inn(e)&&!this.ob(e)&&!this.hitB(e)){ g.qh=(g.qh||0)+1; if(g.qh>2){ g.qh=0; g.tq.shift(); } g.gr=0; g.u-=1; g.ar=0; g.P.unshift(e); g.P.length=Math.min(g.P.length,g.M.length+2); continue; } }   // 太早轉、那格被擋住：先直走，下一格再轉
+          g.u=1; g.gr+=dt; if(g.amb>0&&w==='wall'){ const F=[1,3].map(k=>(d+k)%4).filter(k=>{ const e=[g.P[0][0]+DR[k][0],g.P[0][1]+DR[k][1]]; return this.inn(e); }); g.tq=[]; g.d=pgPick(F); g.gr=0; continue; } if(g.tq.length>1&&g.gr>.02){ g.tq.shift(); continue; } if(g.gr>.2) this.crash(w); break; }
+        if(g.tq.length) g.tq.shift(); g.qh=0; g.d=d; g.gr=0; g.u-=1; g.ar=0; g.P.unshift(n); const mx=g.M.length+2; if(g.P.length>mx) g.P.length=mx; } if(g.st!=='play') return; }
+    g.M.forEach(m=>{ m.j=Math.max(0,m.j-dt); });
+    // 病人、東西
+    const tg=Math.min(8,3+Math.floor(g.tr/3)); if((g.sw-=dt)<=0){ g.sw=g.W.length<2?.5:1.5; if(g.W.length<tg) this.spawn(); }
+    g.W=g.W.filter(w=>{ w.t+=dt; if(w.pt&&!g.wait&&(w.pt-=dt)<=0){ const [a,b]=this.xy(w.c); pgPop('轉院了',clamp(a,50,310),b-18,'#667785'); return false; } return true; });
+    if(!g.wait){ if(!g.it&&(g.iw-=dt)<=0){ const c=this.free(3); if(c) g.it={c,k:pgPick(['amb','call','tea','sh','pine','amb','call',...(g.hp<3?['life','life']:[])]),t:9}; g.iw=rnd(7,11); } else if(g.it&&(g.it.t-=dt)<=0) g.it=null; }
+    // 漏點怪：慢慢走，碰到隊伍就把後面的嚇跑
+    if(!g.wait) g.mon.forEach(m=>{ m.t+=dt; m.z=Math.max(0,m.z-dt); if(m.z>0) return; m.u+=dt*(1.5+g.tr*.04); if(m.u>=1){ m.u=0; m.p=m.c; const N=DR.map(([a,b])=>[m.c[0]+a,m.c[1]+b]).filter(c=>this.inn(c)&&!this.ob(c)&&!(g.D&&g.D.c+''===c+'')); if(N.length){ const bk=N.filter(c=>c+''!==m.l); m.l=m.c+''; m.c=pgPick(bk.length?bk:N); } }
+      const [ax,ay]=this.xy(m.p), [bx,by]=this.xy(m.c), X=ax+(bx-ax)*m.u, Y=ay+(by-ay)*m.u; m.x=X; m.y=Y; const [hx,hy]=this.pos(0); if(Math.hypot(hx-X,hy-Y)<22){ if(g.amb>0||g.inv>0){ if(g.amb>0){ g.sc+=15; pgBoom(X,Y,['#8d74d6','#c9b8ff','#fff'],28); pgPop('撞飛漏點怪 +15',clamp(X,90,270),Y-20,'#6a52b3'); pgShake(.2); const f=this.free(6); if(f){ m.c=m.p=f; m.z=5; m.u=1; m.x=-99; } } return; } this.crash('mon'); if(g.st!=='play') return; const f=this.free(6); if(f){ m.c=m.p=f; m.z=3; m.x=-99; } return; }
+      for(let i=1;i<=g.M.length;i++){ const [px,py]=this.pos(i); if(Math.hypot(px-X,py-Y)<19){ if(g.amb>0) break; const n=this.scatter(i-1); pgPop(`後面 ${n} 位嚇跑了`,clamp(X,80,280),Y-22,'#6a52b3'); pgBoom(X,Y,['#8d74d6','#fff'],14); const f=this.free(6); if(f){ m.c=m.p=f; m.z=3; m.x=-99; } break; } } }); if(g.st!=='play') return;
+    this.draw(dt); },
+  // 第 i 個（0＝自己）現在畫在哪裡
+  pos(i){ const g=G, a=g.P[Math.min(i,g.P.length-1)], b=g.P[Math.min(i+1,g.P.length-1)], u=clamp(g.u,0,1), [ax,ay]=this.xy(a), [bx,by]=this.xy(b); return [bx+(ax-bx)*u,by+(ay-by)*u]; },
+  // ---- 畫面 ----
+  scene(){ const g=G, H=g.H, Z=WZ[g.zone], key=H+'|'+g.zone+'|'+g.k1; if(g.bk===key) return g.bg; g.bk=key; const Y=g.WY, h=g.WR*WS; return g.bg=cv(360,H,g.k1,q=>{ q.fillStyle=Z.c[2]; q.fillRect(0,0,360,H); q.fillStyle='rgba(255,255,255,.14)'; for(let x=0;x<360;x+=24) q.fillRect(x,0,12,H); q.fillStyle=Z.c[2]; q.globalAlpha=.7; q.fillRect(0,0,360,H); q.globalAlpha=1; rr(q,WX0-5,Y-5,WC*WS+10,h+10,8,Z.dk?'#8d9ab8':'#fff'); for(let r=0;r<g.WR;r++) for(let c=0;c<WC;c++){ q.fillStyle=Z.c[(r+c)%2]; q.fillRect(WX0+c*WS,Y+r*WS,WS,WS); }
+      q.save(); q.globalAlpha=Z.dk?.16:.22; q.fillStyle='#fff'; q.translate(180,Y+h/2); q.fillRect(-16,-52,32,104); q.fillRect(-52,-16,104,32); q.restore(); }); },
+  pet(I,x,y,w,f,r){ const q=G.x; if(!ok(I)||w<3) return; q.save(); q.translate(x,y); if(f) q.scale(-1,1); if(r) q.rotate(r); q.drawImage(I,-w/2,-w*.99,w,w*1.02); q.restore(); },
+  tag(x,y,L){ const q=G.x; ci(q,x,y,7.5,WT[L][0]); q.lineWidth=1.8; q.strokeStyle='#fff'; q.stroke(); txt(q,String(L),x,y+.5,10,'#fff'); },
+  draw(dt){ const g=G, q=g.x, H=g.H, still=petStill(), Z=WZ[g.zone], n=g.M.length, nd=this.need(), op=n>=nd; pgClr(); q.fillStyle=Z.c[2]; q.fillRect(-20,-20,400,H+40); q.drawImage(this.scene(),0,0,360,H);
+    // 門
+    if(g.D){ const D=g.D, [x,y]=this.xy(D.c), s=D.s, pu=still?.5:.5+Math.sin(g.t*7)*.5; q.fillStyle=op?`rgba(67,197,110,${.55+pu*.35})`:'rgba(120,135,150,.45)'; rr(q,x-WS/2,y-WS/2,WS,WS,6); q.fill(); q.lineWidth=op?3.5:2; q.strokeStyle=op?'#1f8a4c':'#7b8c97'; q.stroke(); if(op&&!still){ q.lineWidth=3; q.strokeStyle=`rgba(67,197,110,${1-pu})`; q.beginPath(); q.arc(x,y,16+pu*24,0,TAU); q.stroke(); }
+      if(op) pgE('🚪',x,y+1,22); else txt(q,`${n}/${nd}`,x,y+.5,13,'#fff','#56636e'); const lx=clamp(x,48,312), ly=s===0?y+27:s===2?y-27:y-27; txt(q,D.n,lx,ly,14,op?'#1f8a4c':'#4a5a66',1); }
+    g.O.forEach(o=>{ const [x,y]=this.xy(o.c), s=still?1:o.t<.4?bk(clamp(o.t/.4,0,1)):1; q.save(); q.translate(x,y); q.scale(s,s); el(q,0,13,13,4,'rgba(20,30,50,.2)'); wOb[o.k](q); q.restore(); });
+    if(g.it){ const [x,y]=this.xy(g.it.c), I=WI[g.it.k], b=still?0:Math.sin(g.t*5)*2; if(g.it.t>2.5||Math.floor(g.t*7)%2){ ci(q,x,y+b,17,'#fff'); q.lineWidth=3.5; q.strokeStyle=I[2]; q.stroke(); pgE(I[0],x,y+b+1,19); } }
+    // 等的病人
+    g.W.forEach(w=>{ const [x,y]=this.xy(w.c), s=still?1:w.t<.3?bk(clamp(w.t/.3,0,1)):1; el(q,x,y+12,13,4.5,'rgba(20,30,50,.22)'); if(w.pt){ q.beginPath(); q.arc(x,y,17,-Math.PI/2,-Math.PI/2+TAU*w.pt/w.p0); q.lineWidth=4; q.strokeStyle=w.pt<4&&Math.floor(g.t*6)%2?'#fff':'#e23b3b'; q.stroke(); } this.pet(petI(w.q,w.L===1?'low':'joy'),x,y+14-(still?0:Math.abs(Math.sin(g.t*3+w.c[0]))*2),29*s); this.tag(x+10,y-10,w.L); });
+    // 隊伍：地上一條牽繩，後面的人一個接一個
+    if(n){ q.lineCap='round'; q.lineJoin='round'; const pts=[]; for(let i=0;i<=n;i++){ pts.push(this.pos(i)); const c=g.P[Math.min(i+1,g.P.length-1)]; if(i<n) pts.push(this.xy(c)); } [[Z.dk?'rgba(255,255,255,.4)':'rgba(30,60,80,.22)',20],[op?'#7bdc95':'#ffe08a',12]].forEach(([c,w])=>{ q.strokeStyle=c; q.lineWidth=w; q.beginPath(); pts.forEach(([x,y],i)=>i?q.lineTo(x,y+5):q.moveTo(x,y+5)); q.stroke(); }); }
+    for(let i=n;i>0;i--){ const m=g.M[i-1], [x,y]=this.pos(i), a=g.P[Math.min(i,g.P.length-1)], b=g.P[Math.min(i+1,g.P.length-1)], hop=still?0:Math.abs(Math.sin(g.t*9-i*.9))*4; this.pet(petI(m.q,'joy'),x,y+13-hop,30*(1+(still?0:m.j)),a[0]<b[0]); if(m.L!==5) this.tag(x+9,y-12-hop,m.L); }
+    { const [x,y]=this.pos(0), hop=still||g.wait?0:Math.abs(Math.sin(g.t*9))*4; if(g.amb>0){ ci(q,x,y,24+Math.sin(g.t*16)*2,Math.floor(g.t*8)%2?'rgba(255,70,70,.55)':'rgba(70,130,255,.55)'); } ci(q,x,y+3,16.5,'rgba(255,255,255,.75)'); q.lineWidth=3; q.strokeStyle='#e0861c'; q.stroke(); if(!(g.inv>0&&Math.floor(g.inv*10)%2)) this.pet(petI(g.me,g.gr>0?'wah':g.amb>0||op?'love':'joy'),x,y+15-hop,39,g.d===2); if(g.amb>0) pgE('🚨',x,y-28-hop,15); if(g.sh) pgBub(x,y-2,23);
+      if(g.wait) DR.forEach(([a,b],k)=>{ const c=[g.P[0][0]+a,g.P[0][1]+b]; if(!this.inn(c)||this.ob(c)) return; const o=still?0:Math.sin(g.t*6)*3; q.save(); q.translate(x+a*(30+o),y+b*(30+o)); q.rotate(k*Math.PI/2); q.beginPath(); q.moveTo(-5,-9); q.lineTo(8,0); q.lineTo(-5,9); q.closePath(); q.fillStyle='#e0861c'; q.fill(); q.lineWidth=2.5; q.strokeStyle='#fff'; q.stroke(); q.restore(); }); }
+    g.mon.forEach(m=>{ if(m.x==null||m.z>0) return; const M=MON(); el(q,m.x,m.y+13,14,4,'rgba(20,30,50,.25)'); if(ok(M)) q.drawImage(M,m.x-21,m.y-20-(still?0:Math.sin(m.t*6)*2),42,34); });
+    g.fly=g.fly.filter(f=>{ f.t+=dt*2.6; if(f.t>=1) return false; const u=clamp(f.t,0,1), x=f.x+(f.X-f.x)*u, y=f.y+(f.Y-f.y)*u-Math.sin(u*Math.PI)*34; this.pet(petI(f.q,'joy'),x,y+13,30*(1-u*.45)); return true; });
+    if(Z.dk){ const c=g.dkc||(g.dkc=document.createElement('canvas')), W=180, h=Math.round(H/2); if(c.width!==W||c.height!==h){ c.width=W; c.height=h; } const z=c.getContext('2d'); z.globalCompositeOperation='source-over'; z.clearRect(0,0,W,h); z.fillStyle='rgba(8,12,28,.78)'; z.fillRect(0,0,W,h); z.globalCompositeOperation='destination-out'; const L=(x,y,r)=>{ const a=z.createRadialGradient(x/2,y/2,r*.2,x/2,y/2,r/2); a.addColorStop(0,'#000'); a.addColorStop(1,'transparent'); z.fillStyle=a; z.fillRect(0,0,W,h); }; const [x,y]=this.pos(0); L(x,y,190); for(let i=2;i<=n;i+=2) L(...this.pos(i),64); g.W.forEach(w=>L(...this.xy(w.c),46)); if(g.D) L(...this.xy(g.D.c),84); if(g.it) L(...this.xy(g.it.c),50); g.mon.forEach(m=>{ if(m.x>0) L(m.x,m.y,52); }); q.drawImage(c,0,0,360,H); }
+    // 上面：要送去哪裡、還差幾位
+    rr(q,WX0,8,360-WX0*2,32,16,g.x2?'#fff0c2':'#fff'); if(g.x2){ q.lineWidth=3; q.strokeStyle='#e0a21c'; q.stroke(); } if(g.D){ const w=360-WX0*2-8; rr(q,WX0+4,12,Math.max(24,w*Math.min(1,n/nd)),24,12,op?'#8be0a4':'#ffe08a'); txt(q,op?`${g.D.n==='出院'?'可以出院了':g.D.n+'開了'}，快送過去！${n>nd?`（${n} 位）`:''}`:`送 ${nd} 位${g.D.n==='出院'?'':/^[A-Z]/.test(g.D.n)?'去 ':'去'}${g.D.n}　${n}／${nd}`,180,24.5,16,op?'#12663a':'#33454d'); } else txt(q,'下一趟準備中',180,24.5,16,'#33454d'); if(g.x2&&g.D) txt(q,'×2',WX0+WC*WS-22,24.5,16,'#c9730a',1);
+    const st=[]; if(g.amb>0) st.push(['借過借過',g.amb,'#e2323f']); if(g.tea>0) st.push(['慢慢來',g.tea,'#8a5528']); st.forEach(([a,b,c],i)=>txt(q,`${a} ${Math.ceil(b)}`,180,g.WY+18+i*18,14,c,1)); if(g.wait&&!(g.bn&&g.bn.t<g.bn.d-.4)) txt(q,g.sent||g.hp<3?'滑一下重新出發':'往哪裡滑，就往哪裡走',180,this.pos(0)[1]>H*.55?H*.32:H*.7,20,Z.dk?'#5a47a0':'#13808f',1);
+    pgFx(dt); drawBan(g,dt,H*.38); }
+};
+
+{ const e=document.createElement('style'); e.textContent=`#pg-ko.k-brk .kp{animation:kofall 1.75s linear both}.kbkb{animation:kbkb 1.1s ease-in both}@keyframes kbkb{0%{transform:none}55%{transform:translate(-14px,0)}100%{transform:translate(96px,0)}}
+#pg-ko.k-worm .kp{animation:kwmp .9s .1s ease-in both}@keyframes kwmp{0%{transform:translateX(-210px)}60%{transform:translateX(16px) rotate(8deg);animation-timing-function:ease-out}80%{transform:translateX(-10px) rotate(-6deg)}100%{transform:none}}
+.kwmo{transform-box:fill-box;transform-origin:50% 100%;animation:kwmo .6s cubic-bezier(.3,0,.7,1) both}@keyframes kwmo{0%{transform:translate(-330px,0)}70%{transform:translate(12px,-26px) rotate(calc(var(--r)*1.4))}100%{transform:rotate(var(--r))}}`; document.head.appendChild(e); }
+const koBed=(x,y,w,L,k,m)=>`<g transform="translate(${x} ${y}) scale(${w/60})"><path d="M8 34v14M52 34v14" stroke="#36464f" stroke-width="4"/><circle cx="8" cy="50" r="4" fill="#22313a"/><circle cx="52" cy="50" r="4" fill="#22313a"/><rect x="0" y="26" width="60" height="9" rx="3" fill="#7b8c97"/><rect x="1" y="14" width="24" height="13" rx="5" fill="#fff" stroke="#c9d6dd" stroke-width="1.500"/>${petSvg({k},{icon:1,mood:m,hd:1}).replace(/viewBox="[^"]+"/,'viewBox="32 4 136 136"').replace('<svg class="psvg"','<svg x="0" y="-3" width="28" height="28"')}<path d="M22 27q2 -14 16 -14h18q4 0 4 14Z" fill="${TC[L][0]}"/><text x="42" y="25" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">${L}</text></g>`;
+KO_T.brk=1.15; KO.brk={bg:'linear-gradient(#dff1f4,#b5dbe3 70%,#7fb4c0)',dk:1,s:()=>{ const K=pgShuf(['dog','bun','pig','fox','hams','koal']); return `<rect x="-300" y="286" width="900" height="200" fill="#7d95a0"/><path d="M-300 286H600" stroke="#5d7680" stroke-width="6"/>${koBed(4,150,70,3,K[0],'wah')}${koBed(226,150,70,4,K[1],'wah')}<path d="M-300 202H94M206 202H600" stroke="#5d7680" stroke-width="5"/><g class="kbkb"><g transform="translate(150 246)"><circle cx="-34" cy="36" r="7" fill="#22313a"/><circle cx="34" cy="36" r="7" fill="#22313a"/><rect x="-48" y="18" width="96" height="11" rx="5" fill="#7b8c97" stroke="#36464f" stroke-width="2"/><rect x="-46" y="8" width="92" height="13" rx="6" fill="#fff" stroke="#36464f" stroke-width="2"/><rect x="-20" y="9" width="65" height="11" rx="5" fill="#5cc0cf"/></g></g>${koBody()}${koPuff(150,288)}${koStar(92,222)}${koSoul()}`; }};
+KO_T.worm=.65; KO.worm={bg:'linear-gradient(#fdf3df,#f0d9ad 72%,#a98a5c)',dk:1,s:()=>{ const L=(G&&G.lastM&&G.lastM.length?G.lastM:pgShuf(['dog','bun','pig','fox','hams','koal']).map(k=>({k}))).slice(0,5), P=[[34,292,-14],[206,292,16],[70,232,-22],[176,226,20],[122,178,6]]; return `<rect x="-300" y="286" width="900" height="200" fill="#a98a5c"/><path d="M-300 286H600" stroke="#7d6238" stroke-width="6"/><rect x="262" y="96" width="340" height="192" fill="#13808f"/><rect x="262" y="96" width="9" height="192" fill="#0c5a66"/>${koBody('',118)}${koPuff(150,288)}${L.map((q,i)=>{ const [x,y,r]=P[i]; return `<g class="kwmo" style="--r:${r}deg;animation-delay:${.55+i*.16}s">${unPet(q,'ko').replace('<svg class="psvg"',`<svg x="${x}" y="${y-66}" width="66" height="67" overflow="visible"`)}</g>`; }).join('')}${koStar(92,150)}`; }};
+
+PGR.snk=snk; PGR.vb=vb; PGR.brk=brk; PGR.worm=worm;
 })();
