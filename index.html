@@ -485,6 +485,9 @@ body.manage #fest-tree{bottom:calc(12px + env(safe-area-inset-bottom))}
 @keyframes fest-pop{0%{transform:scale(1.7);opacity:0}30%{opacity:1}100%{transform:scale(1)}}
 #fest-cel{position:fixed;inset:0;z-index:97;background:#050718;opacity:0;transition:opacity .5s;overflow:hidden}
 #fest-cel.on{opacity:1}
+#fest-ny{display:block;position:relative;width:100%;height:132px;padding:0;border:0;background:#050718;overflow:hidden;cursor:pointer}
+#fest-ny canvas{position:absolute;inset:0;width:100%;height:100%}
+#fest-ny span{position:absolute;right:8px;bottom:7px;width:26px;height:26px;line-height:26px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:11px;text-align:center}
 #fest-cel canvas{position:absolute;inset:0;width:100%;height:100%}
 #fest-cel .pt i{position:absolute;animation:fest-bob 1.1s ease-in-out infinite}
 #fest-cel .pt svg{display:block;width:100%;height:auto}
@@ -1089,7 +1092,7 @@ button.pgl{width:100%;background:none;border:0;padding:4px 0;font-family:inherit
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.96.0';
+const VERSION='3.97.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7331,18 +7334,35 @@ const FEST=(()=>{
     };
     tick(); timer=setInterval(tick,250);
   }
-  // 1/1 的煙火（主任 12/30）：畫面上沒有字，背景是 101 夜景，最後一發炸開變成自己的名字；約 10 秒，點一下提早關
-  function celebrate(name){
+  // 1/1 的煙火（主任 12/30）：101 夜景，旁邊是天晟急診；大家的名字一個一個放上天，最後最大一發是自己的名字，約 19 秒，點一下提早關。
+  // 放完之後，首頁標題下面留一條小的夜景（mini），大家的名字輪流放，放到 1/1 結束；點一下再看一次全螢幕
+  const nyStill=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const nyNames=n=>{ let L=[]; try{ L=pcAll().map(x=>x.n); }catch(e){} if(!L.length) try{ L=staffNames(); }catch(e){} const me0=pcKey(n); L=[...new Set(L)].filter(x=>x&&pcKey(x)!==me0); for(let i=L.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [L[i],L[j]]=[L[j],L[i]]; } return L; };
+  function celebrate(name,then){
     const old=$('fest-cel'); if(old) old.remove();
-    const n=String(name||'').trim(), still=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const w=document.createElement('div'); w.id='fest-cel'; w.setAttribute('role','img'); w.setAttribute('aria-label',n+'，新年快樂');
-    w.innerHTML='<canvas></canvas><canvas></canvas><div class="pt"></div>'; document.body.appendChild(w);
-    const [cb,cf]=w.querySelectorAll('canvas'), W=w.clientWidth, H=w.clientHeight, D=Math.min(2,window.devicePixelRatio||1), U=Math.min(W,H*.62), TAU=Math.PI*2;
+    const n=String(name||'').trim(), w=document.createElement('div'); w.id='fest-cel'; w.setAttribute('role','img'); w.setAttribute('aria-label',n+'，新年快樂');
+    w.innerHTML='<canvas></canvas><canvas></canvas><div class="pt"></div>'; document.body.appendChild(w); try{ pcLoad().catch(()=>{}); }catch(e){}
+    let closed=false; const close=()=>{ if(closed) return; closed=true; w.classList.remove('on'); setTimeout(()=>{ w.remove(); if(then) then(); },500); };
+    nyScene(w,n,{done:close}); requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('on')));
+    w.addEventListener('click',close); setTimeout(close,26000);   // 手機很慢時也一定會關
+  }
+  // 首頁那一條：只有 1/1；換人、過了 1/1 就拿掉；App 在背景、正在點班時暫停
+  function nyStrip(n,pv){
+    const old=$('fest-ny'); if(old) old.remove(); const top=document.querySelector('header.top'); if(!top||!n||nyStill()) return;
+    const w=document.createElement('button'); w.id='fest-ny'; w.type='button'; w.setAttribute('aria-label','再看一次跨年煙火'); w.innerHTML='<canvas></canvas><canvas></canvas><span>▶</span>'; top.after(w);
+    const ok=()=>{ const g=tw(new Date()); return me()===n&&(pv||g.m===1&&g.d===1); };
+    nyScene(w,n,{mini:1,ok,pause:()=>document.hidden||!!fvs||!!$('fest-cel')}); w.addEventListener('click',()=>celebrate(n));
+  }
+  // 畫面：w 裡面有兩張 canvas（背景、煙火）
+  function nyScene(w,n,o){
+    const mini=!!o.mini, still=nyStill();
+    const [cb,cf]=w.querySelectorAll('canvas'), W=w.clientWidth, H=w.clientHeight, D=Math.min(2,window.devicePixelRatio||1), U=mini?Math.min(W*.42,190):Math.min(W,H*.62), TAU=Math.PI*2;
     [cb,cf].forEach(c=>{ c.width=W*D; c.height=H*D; });
     const B=cb.getContext('2d'), X=cf.getContext('2d'); B.scale(D,D); X.scale(D,D);
     const R=(a,b)=>a+Math.random()*(b-a), pick=L=>L[Math.floor(Math.random()*L.length)];
+    const FF='"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif';
     // ---- 夜景 ----
-    const gy=H*.9, top=H*.37, bh=gy-top, cx=W/2, bw=Math.min(bh*.15,W*.15);   // 101：gy 是地面、top 是塔尖
+    const gy=H*(mini?.94:.9), top=H*(mini?.1:.37), bh=gy-top, cx=W*(mini?.46:.5), bw=mini?bh*.15:Math.min(bh*.15,W*.15);   // 101：gy 是地面、top 是塔尖
     { let s=20270101; const r=()=>(s=(s*16807)%2147483647)/2147483647;   // 固定的亂數，每次畫出來都一樣
       let g=B.createLinearGradient(0,0,0,H); g.addColorStop(0,'#050718'); g.addColorStop(.5,'#141a4a'); g.addColorStop(.86,'#4a3278'); g.addColorStop(1,'#1a1433'); B.fillStyle=g; B.fillRect(0,0,W,H);
       for(let i=0;i<90;i++){ B.globalAlpha=.25+r()*.6; B.fillStyle='#fff'; const q=r()<.12?1.7:1; B.fillRect(r()*W,r()*H*.6,q,q); } B.globalAlpha=1;
@@ -7362,10 +7382,15 @@ const FEST=(()=>{
       B.fillStyle='#ffd76a'; B.beginPath(); B.arc(cx,Y(.71),bw*.12,0,TAU); B.fill(); B.fillStyle='#1d5a5c'; B.fillRect(cx-bw*.045,Y(.71)-bw*.045,bw*.09,bw*.09);
       glass(bw*.4,bw*.46,Y(.2),Y(.255)); rows(bw*.4,bw*.46,Y(.2),Y(.255),3); glass(bw*.24,bw*.3,Y(.155),Y(.2)); glass(bw*.12,bw*.16,Y(.12),Y(.155));
       q(bw*.012,bw*.06,Y(0),Y(.12),'#cfeee6'); B.fillStyle='#ff6b6b'; B.beginPath(); B.arc(cx,Y(0),2.4,0,TAU); B.fill();
+      // 天晟急診：101 右邊那一棟
+      { const fs=mini?Math.min(17,W*.046):Math.min(U*.066,bw*.5), hw=fs*4.9, hx=Math.min(cx+bw*1.22,W-hw-fs*.3), hh=mini?H*.5:U*.34, hy=gy-hh, sg=fs*1.55; g=B.createLinearGradient(hx,0,hx+hw,0); g.addColorStop(0,'#eef3fb'); g.addColorStop(1,'#a9b6d4'); B.fillStyle=g; B.fillRect(hx,hy,hw,hh+H*.05); B.fillStyle='#8593b8'; B.fillRect(hx-fs*.15,hy-fs*.18,hw+fs*.3,fs*.2);
+        for(let y=hy+sg+fs*.75;y<gy-fs*.9;y+=fs*.95) for(let i=0;i<6;i++){ B.fillStyle=r()<.72?'#ffd97a':'#5d6c96'; B.fillRect(hx+hw*(.07+i*.15),y,hw*.1,fs*.5); }
+        B.fillStyle='#fff'; B.fillRect(hx+hw/2-fs*.62,hy-fs*1.4,fs*1.24,fs*1.24); B.fillStyle='#e2323f'; B.fillRect(hx+hw/2-fs*.13,hy-fs*1.22,fs*.26,fs*.88); B.fillRect(hx+hw/2-fs*.44,hy-fs*.91,fs*.88,fs*.26);
+        B.save(); B.shadowColor='#ff4a5a'; B.shadowBlur=fs*.9*D; B.fillStyle='#d3202f'; B.fillRect(hx+fs*.12,hy+fs*.22,hw-fs*.24,sg); B.restore(); B.fillStyle='#fff'; B.font=`800 ${fs}px ${FF}`; B.textAlign='center'; B.textBaseline='middle'; B.fillText('天晟急診',hx+hw/2,hy+fs*.22+sg*.53); }
       // 前面的草坡
-      B.fillStyle='#0a0a20'; B.beginPath(); B.moveTo(0,H); B.lineTo(0,H*.925); B.quadraticCurveTo(W*.5,H*.885,W,H*.93); B.lineTo(W,H); B.fill(); }
+      B.fillStyle='#0a0a20'; B.beginPath(); B.moveTo(0,H); B.lineTo(0,H*(mini?.95:.925)); B.quadraticCurveTo(W*.5,H*(mini?.92:.885),W,H*(mini?.95:.93)); B.lineTo(W,H); B.fill(); }
     // ---- 大家的寵物站在草坡上看 ----
-    try{ const p=petRaw(), me1=p&&p.h&&p.nm?p:{k:'bun',cl:'',wr:[]}, K=Object.keys(PET_KIND).filter(k=>k!==me1.k&&!['gho','poo','cham'].includes(k)), s=U*.17, L=[[.12,.8],[.29,.9],[.5,1.25],[.71,.9],[.88,.8]];
+    if(!mini) try{ const p=petRaw(), me1=p&&p.h&&p.nm?p:{k:'bun',cl:'',wr:[]}, K=Object.keys(PET_KIND).filter(k=>k!==me1.k&&!['gho','poo','cham'].includes(k)), s=U*.17, L=[[.12,.8],[.29,.9],[.5,1.25],[.71,.9],[.88,.8]];
       w.querySelector('.pt').innerHTML=L.map(([x,z],i)=>`<i style="left:${x*100}%;width:${(s*z).toFixed(0)}px;margin-left:${(-s*z/2).toFixed(0)}px;bottom:${(H*(i===2?.004:.012)).toFixed(0)}px;animation-delay:-${i*.23}s">${petSvg(i===2?me1:{k:K.splice(Math.floor(Math.random()*K.length),1)[0],cl:'',wr:[]},{icon:1,mood:'joy'})}</i>`).join(''); }catch(e){}
     // ---- 火花 ----
     let P=[], FL=[], RK=[]; const HUE=[['#ff5a6b','#ffd0d6'],['#ffd23e','#fff3b8'],['#4fd8ff','#d6f6ff'],['#b48bff','#eadfff'],['#5dffa8','#d9ffe9'],['#ff7ac6','#ffe0f2'],['#ff9a3c','#ffe3c2']];
@@ -7378,40 +7403,49 @@ const FEST=(()=>{
       if(k==='paw'){ [[0,.28,.42,34],[-.56,-.2,.2,15],[-.2,-.55,.2,15],[.2,-.55,.2,15],[.56,-.2,.2,15]].forEach(([px,py,pr,m])=>{ for(let i=0;i<m;i++){ const a=i/m*TAU, hx=px+Math.cos(a)*pr, hy=py+Math.sin(a)*pr*.86; add(x,y,Math.atan2(hy,hx),Math.hypot(hx,hy)*V,'#ffb03c',{s:3,l:2,g:U*.07}); } }); return; }
       const m=Math.round(170*Math.min(1.2,z+.15)); for(let i=0;i<m;i++){ const e=Math.sqrt(1-R(-1,1)**2), o=i%3?1:.55; add(x,y,R(0,TAU),V*(.35+.65*e)*o,o<1?c2:c,{l:R(1.2,1.8),ck:k==='crack'&&i%5===0}); } };
     // 升空：從兩旁或 101 後面上去，拖一條金色尾巴
-    const rise=(x0,x,y,dur,fn,big)=>RK.push({x0,x,y0:gy-U*.05,y,dur,t:0,fn,big});
+    const rise=(x0,x,y,dur,fn,big,y0)=>RK.push({x0,x,y0:y0||gy-U*.05,y,dur,t:0,fn,big});
     const side=()=>{ for(let i=0;i<8;i++){ const y=top+bh*(.255+.0556*(i+.2)), [c]=HUE[i%7]; [-1,1].forEach(d=>{ for(let j=0;j<5;j++) add(cx+d*bw*.76,y,d>0?R(-.62,-.12):Math.PI+R(.12,.62),U*R(.5,.95),j%2?c:'#ffe9a8',{l:R(.7,1.15),d:1.3,g:U*.42,s:2.2,tl:.13}); }); } };
     // 名字：把字變成一點一點的位置，最後一發炸開後飛過去排好
-    const nmPts=()=>{ if(!n) return []; const c=document.createElement('canvas'), g=c.getContext('2d',{willReadFrequently:true}), F='"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif'; let f=Math.min(H*.2,170); g.font=`700 ${f}px ${F}`; f=Math.min(f,f*W*.88/g.measureText(n).width); c.width=Math.ceil(W); c.height=Math.ceil(f*1.5); g.font=`700 ${f}px ${F}`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(n,W/2,c.height/2);
+    const nmPts=()=>{ if(!n) return []; const c=document.createElement('canvas'), g=c.getContext('2d',{willReadFrequently:true}), F=FF; let f=Math.min(H*.2,170); g.font=`700 ${f}px ${F}`; f=Math.min(f,f*W*.88/g.measureText(n).width); c.width=Math.ceil(W); c.height=Math.ceil(f*1.5); g.font=`700 ${f}px ${F}`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(n,W/2,c.height/2);
       const d=g.getImageData(0,0,c.width,c.height).data; let st=Math.max(2,f/46), L=[]; const scan=()=>{ L=[]; for(let y=0;y<c.height;y+=st) for(let x=0;x<c.width;x+=st) if(d[(Math.floor(y)*c.width+Math.floor(x))*4+3]>120) L.push([x,y-c.height/2]); }; scan(); while(L.length>2600){ st*=1.12; scan(); } return L.map(([x,y])=>[x,y,st]); };
-    const NP=nmPts(), ny=H*.2; let NM=[];
+    const NP=mini?[]:nmPts(), ny=H*.2; let NM=[];
     const nameGo=()=>{ flash(cx,ny,U*1.25,'#ffe9a8'); NM=NP.map(([x,y,st])=>({x:cx,y:ny,a:R(0,TAU),r:U*R(.12,.5),tx:x,ty:ny+y,s:st,dl:R(0,.22),ph:R(0,TAU),c:(v=>v<.45?'#ffd75a':v<.8?'#fff0b0':'#ffffff')(Math.random()),t:0,vx:R(-1,1)*U*.09,vy:R(-.25,.05)*U*.2})); for(let i=0;i<150;i++) add(cx,ny,R(0,TAU),U*R(.55,1.15),pick(['#ffd23e','#fff3b8','#ff9a3c','#ff7ac6']),{l:R(1,1.9),tl:.12}); };
-    // ---- 時間表（秒）：慢慢開始 → 101 兩側噴發 → 連發 → 最後一發是名字 ----
-    const L=still?[[.4,()=>nameGo()]]:[
-      [.35,()=>rise(W*.2,W*.24,H*.2,.75,()=>burst(W*.24,H*.2,'peony',.8))],[1,()=>rise(W*.82,W*.77,H*.15,.8,()=>burst(W*.77,H*.15,'ring',.85))],
-      [1.65,()=>rise(W*.4,W*.44,H*.23,.75,()=>burst(W*.44,H*.23,'willow',1))],[2.3,()=>rise(W*.86,W*.8,H*.3,.65,()=>burst(W*.8,H*.3,'heart',.62))],
-      [2.8,()=>rise(W*.12,W*.2,H*.33,.6,()=>burst(W*.2,H*.33,'paw',.6))],[3.3,()=>rise(W*.6,W*.56,H*.13,.75,()=>burst(W*.56,H*.13,'crack',1))],
-      [3.75,side],[4.05,side],[4.35,side],...Array.from({length:9},(_,i)=>[4.4+i*.17,()=>{ const x=W*[.16,.84,.38,.66,.24,.78,.5,.12,.88][i], y=H*[.16,.2,.28,.12,.3,.32,.18,.24,.12][i]; rise(x+(x<cx?-1:1)*W*.04,x,y,.5,()=>burst(x,y,['peony','ring','crack'][i%3],R(.5,.78))); }]),
-      [5.2,side],[5.5,side],[5.75,side],[5.8,()=>rise(cx-bw*1.4,cx,ny,.85,nameGo,1)]];
-    const END=still?5:10, HOLD=still?3.6:8.9; let T=0, i0=0, last=0, raf=0, closed=false; L.sort((a,b)=>a[0]-b[0]);
-    const close=()=>{ if(closed) return; closed=true; w.classList.remove('on'); setTimeout(()=>{ cancelAnimationFrame(raf); w.remove(); },500); };
+    // 大家的名字：小煙火炸開，中間亮出名字，停一下再散掉
+    let TX=[]; const label=(s,x,y,f,c,hold)=>{ const q=document.createElement('canvas'), g=q.getContext('2d'); g.font=`800 ${f}px ${FF}`; const ww=g.measureText(s).width, pd=f*.55; q.width=(ww+pd*2)*D; q.height=(f*1.3+pd*2)*D; g.scale(D,D); g.font=`800 ${f}px ${FF}`; g.textAlign='center'; g.textBaseline='middle'; const X0=ww/2+pd, Y0=(f*1.3)/2+pd; g.shadowColor=c; g.shadowBlur=f*.42*D; g.fillStyle=c; g.fillText(s,X0,Y0); g.fillText(s,X0,Y0); g.shadowBlur=0; g.fillStyle='#fffdf2'; g.fillText(s,X0,Y0);
+      x=Math.max(ww/2+6,Math.min(W-ww/2-6,x)); flash(x,y,f*3.2,c); for(let i=0;i<44;i++) add(x,y,i/44*TAU,f*R(4,6.4),i%3?c:'#fff',{l:R(.5,.95),d:2.6,g:f*1.6,s:mini?1.5:2,tl:.07}); TX.push({q,x,y,w:ww+pd*2,h:f*1.3+pd*2,ww,f,c,t:0,hold}); };
+    let NQ=[]; const next=()=>{ if(!NQ.length) NQ=nyNames(n); return NQ.shift(); };
+    // ---- 時間表（秒）：開場 → 大家的名字 → 101 兩側噴發、連發 → 最大一發是自己的名字 ----
+    const N0=3.1, N1=12.7; let END=still?5:19.2, HOLD=still?3.6:17.5, T=0, i0=0, last=0, raf=0, nx=N0, k0=0, gap=.24, SL=[], ALL=null;
+    const slot=()=>{ if(!SL.length){ SL=mini?[[.15,.24],[.8,.17],[.29,.5],[.87,.52],[.13,.72]]:[[.18,.065],[.5,.1],[.82,.065],[.18,.165],[.5,.2],[.82,.165],[.18,.265],[.5,.3],[.82,.265],[.17,.365],[.83,.365],[.15,.46],[.85,.46],[.14,.55],[.86,.55]].slice(); if(!mini) SL=[0,4,8,9,2,3,10,7,5,11,1,6,12,13,14].map(i=>SL[i]); } return SL.shift(); };
+    const L=mini?[]:still?[[.4,()=>nameGo()]]:[
+      [.35,()=>rise(W*.2,W*.24,H*.2,.75,()=>burst(W*.24,H*.2,'peony',.8))],[.95,()=>rise(W*.82,W*.77,H*.15,.8,()=>burst(W*.77,H*.15,'ring',.85))],
+      [1.45,()=>rise(W*.4,W*.44,H*.23,.75,()=>burst(W*.44,H*.23,'willow',1))],[1.95,()=>rise(W*.86,W*.8,H*.3,.65,()=>burst(W*.8,H*.3,'heart',.62))],[2.3,()=>rise(W*.12,W*.2,H*.33,.6,()=>burst(W*.2,H*.33,'paw',.6))],
+      [5.5,side],[8.5,side],[11.5,side],
+      [13,side],[13.3,side],[13.6,side],...Array.from({length:10},(_,i)=>[13.1+i*.16,()=>{ const x=W*[.16,.84,.38,.66,.24,.78,.5,.12,.88,.4][i], y=H*[.16,.2,.28,.12,.3,.32,.18,.24,.12,.1][i]; rise(x+(x<cx?-1:1)*W*.04,x,y,.5,()=>burst(x,y,['peony','ring','crack'][i%3],R(.5,.78))); }]),
+      [13.95,side],[14.25,side],[14.55,side],[14.45,()=>rise(cx-bw*1.4,cx,ny,.85,nameGo,1)]];
+    L.sort((a,b)=>a[0]-b[0]);
+    const names=()=>{ if(still) return;
+      if(mini){ if(T<nx) return; nx=T+1.25; k0++; const own=k0%7===3, nm=own?n:next(), [sx,sy]=own?[.2,.4]:slot(), [c]=HUE[k0%7]; if(own) nx=T+2.6; if(k0%3===0){ const x=W*R(.08,.92), y=H*R(.12,.4); burst(x,y,pick(['peony','ring','willow','crack']),R(.26,.4)); } if(nm) rise(W*sx,W*sx,H*sy,.45,()=>label(nm,W*sx,H*sy,own?Math.min(30,W*.075):Math.min(19,W*.05),own?'#ffb52e':c,own?2.2:1.5),0,H*.96); return; }
+      if(T<N0||T>N1+.2) return; if(!ALL){ ALL=nyNames(n); gap=Math.max(.13,(N1-N0)/Math.max(1,ALL.length)); if(ALL.length<30) gap=Math.min(gap,.34); }   // 人多就放快一點，一定每個人都放到
+      while(ALL.length&&T>=nx){ nx+=gap; const nm=ALL.shift(), [sx,sy]=slot(), [c]=HUE[k0++%7], x=W*sx, y=H*sy; rise(x+(x<cx?-1:1)*W*.02,x,y,.4,()=>label(nm,x,y,Math.min(W*.074,H*.045,44),c,Math.min(1.5,gap*9.5)),0,Math.min(gy,y+H*.24)); } };
     const line=(x1,y1,x2,y2,c,s,a)=>{ X.globalAlpha=a; X.strokeStyle=c; X.lineWidth=s; X.beginPath(); X.moveTo(x1,y1); X.lineTo(x2,y2); X.stroke(); };
-    const step=dt=>{ T+=dt; while(i0<L.length&&L[i0][0]<=T){ L[i0][1](); i0++; }
+    const step=dt=>{ T+=dt; names(); while(i0<L.length&&L[i0][0]<=T){ L[i0][1](); i0++; }
       X.globalCompositeOperation='source-over'; X.globalAlpha=1; X.clearRect(0,0,W,H); X.globalCompositeOperation='lighter'; X.lineCap='round';
       FL=FL.filter(f=>(f.t+=dt)<.55); FL.forEach(f=>{ const k=1-f.t/.55, g=X.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r); g.addColorStop(0,'#ffffff'); g.addColorStop(.12,f.c); g.addColorStop(1,'rgba(0,0,0,0)'); X.globalAlpha=k*k*.5; X.fillStyle=g; X.fillRect(f.x-f.r,f.y-f.r,f.r*2,f.r*2); });
       RK=RK.filter(r=>{ r.t+=dt; const v=Math.min(1,r.t/r.dur), e=1-(1-v)**2, x=r.x0+(r.x-r.x0)*e, y=r.y0+(r.y-r.y0)*e, e2=1-(1-Math.max(0,v-.16))**2, x2=r.x0+(r.x-r.x0)*e2, y2=r.y0+(r.y-r.y0)*e2; line(x2,y2,x,y,'#ffd98a',r.big?4:2.2,.85); line(x,y,x,y,'#fff',r.big?6:3.4,1); for(let i=0;i<(r.big?4:2);i++) add(x,y,R(0,TAU),U*R(.01,.07),'#ffc45a',{l:R(.25,.6),s:1.3}); if(v>=1){ r.fn(); return false; } return true; });
       const N2=[]; P=P.filter(p=>{ p.t+=dt; if(p.t>=p.l) return false; const k=Math.exp(-p.d*dt); p.vx*=k; p.vy=p.vy*k+p.g*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; const v=p.t/p.l, tl=p.tl||.085, a=(v<.55?1:(1-v)/.45)*(p.tw&&v>.5?.45+.55*Math.abs(Math.sin(p.t*23+p.x)):1); line(p.x-p.vx*tl,p.y-p.vy*tl,p.x,p.y,p.c,p.s,a); if(p.ck&&v>.62){ p.ck=0; for(let i=0;i<5;i++) N2.push([p.x,p.y]); } return true; }); N2.forEach(([x,y])=>add(x,y,R(0,TAU),U*R(.08,.2),'#fff',{l:R(.2,.45),s:1.4}));
       NM.forEach(q=>{ q.t+=dt; const v=Math.max(0,Math.min(1,(q.t-q.dl)/.85)), e=v<.5?4*v*v*v:1-(-2*v+2)**3/2, o=1-(1-Math.min(1,q.t/.4))**3, bx=cx+Math.cos(q.a)*q.r*o, by=ny+Math.sin(q.a)*q.r*o; let x=bx+(q.tx-bx)*e, y=by+(q.ty-by)*e, a=v<1?1:.86+.14*Math.sin(q.t*9+q.ph); const f=T-HOLD-q.dl*2.2; if(f>0){ x+=q.vx*f; y+=q.vy*f+U*.34*f*f; a*=Math.max(0,1-f/1.15); } if(a>.01){ X.globalAlpha=a; X.fillStyle=q.c; X.fillRect(x-q.s/2,y-q.s/2,q.s,q.s); if(v>.6){ X.globalAlpha=a*.13; X.fillStyle='#ff9a2e'; X.fillRect(x-q.s*2,y-q.s*2,q.s*4,q.s*4); } } });
       if(NM.length){ const f=Math.max(0,T-HOLD), g=X.createRadialGradient(cx,ny,0,cx,ny,W*.55); g.addColorStop(0,'#ffb84a'); g.addColorStop(1,'rgba(0,0,0,0)'); X.globalAlpha=.2*Math.max(0,1-f); X.fillStyle=g; X.fillRect(0,ny-W*.55,W,W*1.1); }
-      if(T>=END) close(); };
-    const loop=t=>{ const dt=last?Math.min(.05,(t-last)/1000):0; last=t; step(dt); if(w.isConnected) raf=requestAnimationFrame(loop); };
-    raf=requestAnimationFrame(t=>{ w.classList.add('on'); loop(t); });
-    w.addEventListener('click',close); setTimeout(close,14000);   // 手機很慢時也一定會關
+      TX=TX.filter(q=>{ q.t+=dt; const a=q.t<.12?0:Math.min(1,(q.t-.12)/.22), f=q.t-.34-q.hold; if(f>.45) return false; const z=(1+.35*(1-Math.min(1,q.t/.34)))*(1+Math.max(0,f)*.12); if(f>0&&!q.x2){ q.x2=1; for(let i=0;i<26;i++) add(q.x+R(-.5,.5)*q.ww,q.y+R(-.4,.4)*q.f,R(0,TAU),q.f*R(.2,1),i%2?q.c:'#fff',{l:R(.5,1),s:mini?1.3:1.8,g:q.f*3,tw:1}); } X.globalCompositeOperation='source-over'; X.globalAlpha=a*(f>0?1-f/.45:1); X.drawImage(q.q,q.x-q.w*z/2,q.y-q.h*z/2,q.w*z,q.h*z); return true; });
+      if(!mini&&T>=END) o.done(); };
+    let ck=0; const loop=t=>{ if(!w.isConnected) return; raf=requestAnimationFrame(loop); if(mini){ if(t-ck>1000){ ck=t; if(!o.ok()){ w.remove(); return; } } if(o.pause()){ last=0; return; } if(last&&t-last<30) return; } const dt=last?Math.min(.05,(t-last)/1000):0; last=t; step(dt); };   // 小的那條一秒 30 格就好，省電
+    raf=requestAnimationFrame(loop);
   }
-  // 2026-12-30 主任：1/1 當天每個人第一次登入放煙火，大約 10 秒（一年一次，記在這支手機）
+  // 2026-12-30 主任：1/1 當天每個人第一次登入放全螢幕煙火（一年一次，記在這支手機），之後首頁上方繼續放到 1/1 結束
   function nyFire(n){
     const P=pickDate(), g=tw(P.d); if(g.m!==1||g.d!==1) return false;
-    const K='erNY_'+g.y+'_'+nh(n); if(!P.q){ try{ if(localStorage.getItem(K)) return false; localStorage.setItem(K,'1'); }catch(e){} }
-    celebrate(n); return true;
+    const K='erNY_'+g.y+'_'+nh(n); if(!P.q){ try{ if(localStorage.getItem(K)){ nyStrip(n); return false; } localStorage.setItem(K,'1'); }catch(e){} }
+    celebrate(n,()=>nyStrip(n,P.q)); return true;
   }
   const bdHit=n=>n&&bdNames.includes(nh(n))?n:null;
   function bdGreet(n){
