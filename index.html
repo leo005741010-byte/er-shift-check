@@ -478,7 +478,7 @@ body.manage #fest-tree{bottom:calc(12px + env(safe-area-inset-bottom))}
 @keyframes fest-burst{0%{transform:rotate(var(--a)) translateX(0);opacity:1}70%{opacity:1}100%{transform:rotate(var(--a)) translateX(var(--r,52px));opacity:0}}
 /* 12/31 小夜、大夜：在醫院跨年的特別版 */
 #fest-cd{background:linear-gradient(90deg,#1a1a2e,#4a148c);color:#ffe082;text-align:center;font-weight:700;font-size:14.5px;padding:6px 10px;font-variant-numeric:tabular-nums;letter-spacing:.5px;-webkit-transform:translateZ(0);transform:translateZ(0)}
-#fest-cd b{color:#fff;font-size:17px;margin-left:4px}
+#fest-cd b{display:inline-block;min-width:1.5em;box-sizing:border-box;background:rgba(255,255,255,.16);border-radius:6px;padding:1px 5px;color:#fff;font-size:17px;line-height:1.35;margin:0 3px}
 #fest-big{position:fixed;inset:0;z-index:96;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,10,30,.55);pointer-events:none}
 #fest-big .n{font-size:150px;line-height:1;font-weight:900;color:#ffe082;text-shadow:0 0 34px rgba(255,214,0,.75);animation:fest-pop .9s ease-out}
 #fest-big small{color:#fff;font-size:18px;margin-top:10px;font-weight:700}
@@ -490,6 +490,7 @@ body.manage #fest-tree{bottom:calc(12px + env(safe-area-inset-bottom))}
 #fest-cel small{position:relative;z-index:1;margin-top:18px;color:#b8b4d0;font-size:13px}
 #fest-cel .fw b{width:8px;height:8px}
 .fbadge{display:inline-block;margin-top:12px;background:linear-gradient(90deg,#ffd54f,#ffb300);color:#4a2c00;font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px;position:relative;z-index:1}
+@media (max-width:359px){#fest-cd{font-size:13px;padding:6px 4px;letter-spacing:0}#fest-cd b{font-size:15px;padding:1px 3px;margin:0 2px}}
 /* 同事生日 */
 #fest-bd{background:linear-gradient(90deg,#ec407a,#ab47bc);color:#fff;text-align:center;font-weight:700;font-size:14.5px;padding:6px 10px;-webkit-transform:translateZ(0);transform:translateZ(0)}
 #fest-greet.bday .fg{background:linear-gradient(180deg,#fff 0%,#fff 62%,#fdeef5 100%)}
@@ -1089,7 +1090,7 @@ button.pgl{width:100%;background:none;border:0;padding:4px 0;font-family:inherit
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.87.0';
+const VERSION='3.88.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7213,7 +7214,7 @@ const FEST=(()=>{
     let cd=null; try{ cd=new URLSearchParams(location.search).get('cd'); }catch(e){}
     if(T[q]||ALIAS[q]) return {d:now,k:T[q]?q:ALIAS[q],q:1,cd:cd!=null?+cd:null};
     const m=q.match(/^(?:(\d{4})[-\/])?(\d{1,2})[-\/](\d{1,2})$/);
-    if(m) return {d:new Date(`${m[1]||tw(now).y}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}T12:00:00+08:00`),q:1};
+    if(m) return {d:new Date(`${m[1]||tw(now).y}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}T12:00:00+08:00`),q:1,cd:cd!=null?+cd:null};
     return {d:now};
   }
   // 標題列正中間顯示今天的特別日
@@ -7252,6 +7253,8 @@ const FEST=(()=>{
     // 今天誰生日（大夜算隔天：12/24 大夜就是 12/25）
     { let bd=P.d; if(!P.q){ try{ const c=nowShift(); bd=new Date((c.s==='N'?addDays(c.d,1):c.d)+'T12:00:00+08:00'); }catch(e){} }
       const g=tw(bd), md=String(g.m).padStart(2,'0')+'-'+String(g.d).padStart(2,'0'); bdNames=Object.keys(BDAY).filter(h=>BDAY[h]===md); bdY=g.y; }
+    // 2026-12-30 主任：跨年倒數每個人都看得到（12/30、12/31 全天）；12/31 小夜、大夜另外有值班版
+    { const g=tw(P.d); if(k!=='nyshift'&&g.m===12&&g.d>=30) countdown(P.cd,g.y,1); }
     if(!k) return;
     cur=T[k]; curY=tw(kd).y; cur.k=k;
     document.body.classList.add('fest','fest-'+k, ...(k==='cny'||k==='eve'?['fest-cny']:[]));
@@ -7278,7 +7281,7 @@ const FEST=(()=>{
     document.addEventListener('load',e=>{ const f=e.target; if(!f||!f.matches||!f.matches('.fv iframe.supf')) return;
       try{ const d=f.contentDocument, st=d.createElement('style'); st.textContent=`html,body{background:transparent!important} header.top{background:${cur.head}!important}`; d.head.appendChild(st); }catch(err){} },true);
     if(cur.tree){ const t=document.createElement('div'); t.id='fest-tree'; t.innerHTML=xmasTree('xtree',58,74).replace('class="xtree"','class="xtree" style="width:58px;height:74px"'); document.body.appendChild(t); }
-    if(k==='nyshift') countdown(P.cd);
+    if(k==='nyshift') countdown(P.cd,curY);
     if(MANAGE){ let tries=0; const show=()=>{ let d=''; try{ d=nowShift().d; }catch(e){} if(!PRIZE_DAYS[d]) return; const w=dayWinners(d);
       if(!w.length){ if(++tries<20) setTimeout(show,1500); return; }
       const top=document.querySelector('header.top'); if(top&&!$('fest-pzw')){ const b=document.createElement('div'); b.id='fest-pzw'; b.style.cssText='background:#ffca28;color:#4a2c00;text-align:center;font-weight:800;font-size:14px;padding:6px 10px';
@@ -7286,26 +7289,26 @@ const FEST=(()=>{
     if(MANAGE){ let s=''; try{ s=sessionStorage.getItem('erFestGreet')||''; }catch(e){} const id=k+curY; if(s!==id){ try{ sessionStorage.setItem('erFestGreet',id); }catch(e){} setTimeout(()=>greet(''),600); } }
   }
   // 倒數計時：標題列下面一條「距離 2027 還有 hh:mm:ss」；最後 10 秒大數字；00:00 全螢幕煙火（過了 00:00 才打開 App，5 分鐘內也會放）
-  function countdown(cdSec){
-    const y1=curY+1, target=cdSec!=null?Date.now()+cdSec*1e3:Date.parse(`${y1}-01-01T00:00:00+08:00`);
+  function countdown(cdSec,y0,all){   // all＝給每個人看的，不是值班版
+    const y1=y0+1, target=cdSec!=null?Date.now()+cdSec*1e3:Date.parse(`${y1}-01-01T00:00:00+08:00`);
     const top=document.querySelector('header.top'); if(!top) return;
     const bar=document.createElement('div'); bar.id='fest-cd'; top.after(bar);
     const pad2=n=>String(n).padStart(2,'0'); let big=null, done=false, timer=null;
-    const after=()=>{ bar.innerHTML=`🎆 ${y1} 第一班，謝謝你守護大家，辛苦了！`; };
+    let last=-1; const after=()=>{ bar.innerHTML=all?`🎆 ${y1} 新年快樂！今年也請多多指教`:`🎆 ${y1} 第一班，謝謝你守護大家，辛苦了！`; };
     const tick=()=>{
       const r=target-Date.now();
-      if(r>0){ const t=Math.ceil(r/1e3), h=Math.floor(t/3600), m=Math.floor(t%3600/60), sec=t%60;
-        bar.innerHTML=`🎆 距離 ${y1} 還有<b>${h?pad2(h)+':':''}${pad2(m)}:${pad2(sec)}</b>`;
+      if(r>0){ const t=Math.ceil(r/1e3), dd=Math.floor(t/86400), h=Math.floor(t%86400/3600), m=Math.floor(t%3600/60), sec=t%60;
+        if(t!==last){ last=t; bar.innerHTML=`🎆 ${y1} 倒數${dd?`<b>${dd}</b>天`:''}${dd||h?`<b>${pad2(h)}</b>時`:''}<b>${pad2(m)}</b>分<b>${pad2(sec)}</b>秒`; }
         if(t<=10&&!document.hidden){ if(!big){ big=document.createElement('div'); big.id='fest-big'; document.body.appendChild(big); }
           if(big.dataset.t!==String(t)){ big.dataset.t=t; big.innerHTML=`<div class="n">${t}</div><small>${y1} 倒數中…</small>`; } }
         return; }
       if(big){ big.remove(); big=null; }
       after();
-      if(!done){ done=true; clearInterval(timer); if(r>-5*60e3) celebrate(y1); }
+      if(!done){ done=true; clearInterval(timer); if(r>-5*60e3) celebrate(y1,all); }
     };
     tick(); timer=setInterval(tick,250);
   }
-  function celebrate(y1){
+  function celebrate(y1,all){
     const old=$('fest-cel'); if(old) old.remove();
     const C=['#ffd54f','#ff5252','#40c4ff','#e040fb','#69f0ae','#ffab40','#ffffff'];
     let fw=''; for(let j=0;j<9;j++){ const x=10+Math.random()*80, y=6+(j%3)*12+Math.random()*10,   // 煙火放在上半部，不蓋到字
@@ -7313,7 +7316,7 @@ const FEST=(()=>{
       fw+=`<div class="fw" style="left:${x.toFixed(0)}%;top:${y.toFixed(0)}%">${Array.from({length:16},(_,i)=>`<b style="--a:${i*22.5}deg;--c:${C[(i+j)%C.length]};--dl:${dl}s;--r:${r.toFixed(0)}px"></b>`).join('')}</div>`; }
     let n=''; try{ n=me()||''; }catch(e){}
     const w=document.createElement('div'); w.id='fest-cel';
-    w.innerHTML=fw+`<h2>🎉 ${y1} 新年快樂！</h2><p>${n?esc(n)+'，':''}跨年值班的你<br>是今晚最亮的煙火 ✨</p><div class="fbadge">🏅 ${y1-1}→${y1} 跨年守護者</div><small>點一下關閉</small>`;
+    w.innerHTML=fw+`<h2>🎉 ${y1} 新年快樂！</h2><p>${n?esc(n)+'，':''}${all?`${y1-1} 辛苦了<br>新的一年平安順心 ✨`:'跨年值班的你<br>是今晚最亮的煙火 ✨'}</p>${all?'':`<div class="fbadge">🏅 ${y1-1}→${y1} 跨年守護者</div>`}<small>點一下關閉</small>`;
     document.body.appendChild(w); requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('on')));
     let closed=false; const close=()=>{ if(closed) return; closed=true; w.classList.remove('on'); setTimeout(()=>w.remove(),500); };
     w.addEventListener('click',close); setTimeout(close,12000);
