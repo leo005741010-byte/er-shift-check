@@ -1090,7 +1090,7 @@ button.pgl{width:100%;background:none;border:0;padding:4px 0;font-family:inherit
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='3.90.0';
+const VERSION='3.91.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4882,14 +4882,24 @@ const PG={o2:{n:'手忙腳亂雙人',e:'🚑',u:'分',hid:1,d:'找一位線上�
   un:{n:'寵物優諾',e:'🃏',u:'勝',t:['2～4 人輪流出牌，顏色或數字一樣就能出，先出完的贏','剩兩張時先按「喊優諾」再出，忘了喊多拿 2 張','不能出就抽一張，抽到能出的可以馬上出','賭點數：輸的人剩幾張就給贏的人幾分，每人一局最多 100 點','離開或太久沒動，電腦先幫你打，按「取消代打」就換回自己打；輸贏照算']},
   snk:{n:'滷味切切',e:'🍢',u:'分',d:'大夜的滷味攤開張！料從鍋裡跳出來，手指劃過去切，照客人的單子出餐。有三顆心。',t:['單子上要什麼就先切什麼，等太久客人會走，少一顆心','混在裡面、發紫光的漏點怪不要切','一刀切到 3 塊以上有加分','辣椒：大火爆香，什麼料都能出餐；珍奶：時間變慢','大雞腿出來就快剁，剁越多刀分越多','撐到早上 8 點交班 +100，之後算加班']},
   vb:{n:'頂樓排球',e:'🏐',u:'分',d:'在醫院頂樓拿床單當球網，跟同事的寵物打排球。先拿 3 分贏一場，有兩顆心。',t:['左邊滑動跑位置，右邊按鈕跳，空中再按一次殺球','往前推殺平的、不推殺斜的、往後拉放小球','碰球會集氣，滿了殺球就是大絕；每種寵物不一樣','打到氣球：球變大、對手腳滑、大絕集滿','來回越久球越快；還有颳風、下雨、直升機，第 5 場是漏點怪']},
+  claw:{n:'夾娃娃機',e:'🧸',u:'分',d:'按住左右移動爪子，放開就下爪。60 秒。',t:['對得越準，越不會滑掉','夾到「想要這隻」+30 分、+4 秒','連續夾到，分數最多 ×4','金色星星 50 分，別夾到炸彈']},
+  mj:{n:'兩人麻將',e:'🀄',u:'勝',t:['台灣 16 張，可以吃碰槓；只有萬、筒、字、花，沒有條','點一下牌選起來，再點一下打出去','先湊成 5 組加一對的人胡牌','胡了得 3 分，加上台數','賭點數：輸的人給贏的人「分數×賭注」，一局最多 100 點','賭點數時中途離開算輸 3 分','手機關掉再打開，可以接著打']},
+  merge:{n:'寵物合體',e:'🐼',u:'分',d:'手指左右移動，放開就丟下去。兩隻一樣的碰在一起，會變成更大的一隻。',t:['連續合體，分數最多 ×5','圈圈跑完會自己掉下去，越來越快','連鎖 4 次送萬用星，碰到誰都能合','快滿時可以搖一搖，每局兩次','超過紅線太久就結束']},
+  peg:{n:'寵物彈珠',e:'🔮',u:'分',d:'按住瞄準，放開把寵物彈出去，撞掉所有漏點怪就過關。一開始有 8 球。',t:['下面的病床接到，多一球','綠色有驚喜：分身、變大、爆炸','同一球撞越多下，分數最多 ×5']},
+  rich:{n:'寵物大亨',e:'🎲',u:'元',d:'擲骰子繞急診一圈，買地、蓋房、收過路費。跟兩隻電腦寵物比 12 回合。',t:['同一邊的地都買到，過路費 ×1.5','輪到你時可以先用一張卡片','遊戲裡的錢只在這一局用']},
+  snack:{n:'接零食',e:'🍪',u:'分',d:'手指左右滑，接住掉下來的零食。45 秒。',t:['連接 15 個：零食大放送，分數加倍','星星 +5、時鐘 +5 秒、磁鐵會吸零食','針頭 −3，連接也會中斷']},
+  memo:{n:'翻牌配對',e:'🎴',u:'分',d:'把圖片和名稱配成一對，過關加時間。從 60 秒開始。',t:['連續配對，分數最多 ×5','配到星星可以偷看，配到時鐘 +10 秒','第 4 關起，翻錯太多牌會換位置']},
+  miss:{n:'記憶挑戰',e:'👀',u:'分',d:'記住畫面上的東西，再找出少了或多了哪一樣。有三顆心。',t:['越後面東西越多、時間越短','4 秒內答對 +2 分']},
+  cart:{n:'急救車',e:'🧰',u:'題',d:'看題目是哪一層，點出那一層要有的東西。60 秒。',t:['品項照現在的點班單','答錯少 3 秒，會告訴你正確的']},
   kl:{n:'寵物接龍',e:'🦴',u:'分',d:'紅黑交錯、從大排到小；A 開始收到上面，全部收完就過關。',t:['點一下牌會自動放到能放的地方，也可以拖','空的那一排只能放 K（急診主任）','沒玩完會幫你留著，下次接著玩','越快收完，分數越多']}};
-// 每天只放 10 個、其他的休息，照這個順序輪，每天換（2026-12-30 主任）。新遊戲加在 PG 以後，這裡也要加；手忙腳亂雙人跟著手忙腳亂
-const PG_N=10, PG_ROT=['kl','ball','bell','dash','pin','oc','sling','run','stair','snk','un','vb'];
-const pgOff=d=>{ const n=PG_ROT.length, m=Math.max(0,n-PG_N), i=Math.round((parseD(d||ymd(new Date()))-parseD('2026-12-30'))/864e5); return Array.from({length:m},(_,j)=>PG_ROT[(((i*m+j)%n)+n)%n]); };
-const pgOn=d=>{ const o=pgOff(d); return Object.keys(PG).filter(k=>!PG[k].hid&&!o.includes(k)); };
-const PG_OLD=[['claw2','夾娃娃機'],['ball2','打棒球'],['mj2','兩人麻將']];   // 12/27、12/29 改掉的遊戲：那天的前三名隔天照樣領獎勵
-const pgNmOf=k=>PG[k]?PG[k].n:(PG_OLD.find(x=>x[0]===k)||[])[1]||'';
-const pgKey=k=>k+(k==='stair'?4:/^(stair|run|dash|pin|ball)$/.test(k)?3:2);   // 改玩法、難度時加一號：排行榜和個人紀錄重新算
+// 每天只放 10 個，其他的休息，照這個順序輪（2026-12-30 主任）：每天從上一天往後 PG_STEP 個開始，連續兩天最多重複 2 個，沒有遊戲會連休超過 2 天。
+// 新遊戲加在 PG 以後，這裡也要加；總數不能被 PG_STEP 的因數整除（不然有些遊戲永遠輪不到）。可以找同事一起玩的三個隔開放。
+const PG_N=10, PG_STEP=8, PG_ROT=['oc','stair','dash','pin','run','bell','sling','un','snk','vb','claw','kl','merge','memo','mj','ball','peg','snack','rich','miss','cart'];
+const pgDays=d=>{ const n=PG_ROT.length, i=Math.round((parseD(d||ymd(new Date()))-parseD('2026-12-30'))/864e5), L=Array.from({length:Math.min(n,PG_N)},(_,j)=>PG_ROT[(((i*PG_STEP+j)%n)+n)%n]); return Object.keys(PG).filter(k=>L.includes(k)); };
+const pgNext=k=>{ const t=ymd(new Date()); for(let i=1;i<40;i++){ const d=addDays(t,i); if(pgDays(d).includes(k)) return i===1?'明天':`${parseD(d).getMonth()+1}/${parseD(d).getDate()}`; } return ''; };
+const PG_OLD=[['ball2','打棒球']];   // 12/27、12/29 改掉的遊戲：那天的前三名隔天照樣領獎勵
+const pgNmOf=k=>PG[k]?PG[k].n:(PG_OLD.find(x=>x[0]===k)||[])[1]||(PG[k.replace(/2$/,'')]||{}).n||'';
+const pgKey=k=>k+(k==='stair'?4:/^(stair|run|dash|pin|ball|merge)$/.test(k)?3:2);   // 改玩法、難度時加一號：排行榜和個人紀錄重新算
 const pgWeek=()=>{ const t=ymd(new Date()); return addDays(t,-((parseD(t).getDay()+6)%7)); };
 const pgShuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const pgPick=a=>a[Math.floor(Math.random()*a.length)];
@@ -4916,8 +4926,8 @@ function pgHubHtml(p){
   const S=SHIFTS.map(s=>Object.values(R[s]||{}).reduce((a,v)=>a+(+v||0),0)), sum=S.reduce((a,b)=>a+b,0), C=['#e8a33d','#3f8fc4','#6a5bb5'];
   return `${on?`<div class="card pgw pgb"><div class="pgrow"><b>${+mk.slice(5)} 月魔王：漏點怪</b><span>${B.dead?`打倒了！全員 +${PG_BOSS} 點`:`剩 ${B.left}／${B.hp}`}</span></div><div class="pgm">${pgMonster(B.dead)}</div><div class="bar pghp"><i style="width:${B.left/B.hp*100}%"></i></div><div class="hint" style="margin:6px 0 0">${B.dead?'謝謝大家準時點班，下個月再來！':`準時點班就打牠一下，月底前打倒全員 +${PG_BOSS} 點${B.mine?`。你打了 ${B.mine} 下`:''}`}</div></div>`:''}
   <div class="card"><div class="pgrow"><b>小遊戲</b><span>${left?`今天還有 ${left} 局有點數（+${PG_PT}）`:'今天的點數拿完了，還是可以玩'}</span></div>${lock?`<div class="note warn" style="margin:8px 0 0">這一班還有 ${lock} 張沒點，點完再來玩</div>`:''}${pgWon(p)}
-    <div class="pgg">${pgOn().map(k=>`<button data-act="pg-open" data-k="${k}"${lock?' disabled':''}><b>${PG[k].e}</b>${PG[k].n}</button>`).join('')}</div>${pgOff().length?`<div class="hint" style="margin:8px 0 0">每天換一批。今天休息：${pgOff().map(k=>PG[k].n).join('、')}</div>`:''}</div>
-  <div class="card"><div class="pgrow"><b>今天的三班接力</b><span>${sum>=PG_RUN?'🎉 達標！':''}${fmt(sum,0)}／${fmt(PG_RUN,0)} 公尺</span></div>${pgOff().includes('run')?'<div class="hint" style="margin:4px 0 0">今天推床衝刺休息，明天再接力</div>':''}<div class="pgr3">${S.map((v,i)=>`<i style="width:${v/Math.max(PG_RUN,sum)*100}%;background:${C[i]}"></i>`).join('')}</div><div class="pgl3">${SHIFTS.map((s,i)=>`<span><i style="background:${C[i]}"></i>${SHIFT[s].name} ${fmt(S[i],0)}</span>`).join('')}</div></div>`;
+    <div class="pgg">${pgDays().map(k=>`<button data-act="pg-open" data-k="${k}"${lock?' disabled':''}><b>${PG[k].e}</b>${PG[k].n}</button>`).join('')}</div><div class="hint" style="margin:8px 0 0">一共 ${PG_ROT.length} 個，每天換 ${PG_N} 個。明天上場：${pgDays(addDays(ymd(new Date()),1)).map(k=>PG[k].n).join('、')}</div></div>
+  <div class="card"><div class="pgrow"><b>今天的三班接力</b><span>${sum>=PG_RUN?'🎉 達標！':''}${fmt(sum,0)}／${fmt(PG_RUN,0)} 公尺</span></div>${pgDays().includes('run')?'':`<div class="hint" style="margin:4px 0 0">今天推床衝刺休息，${pgNext('run')}再接力</div>`}<div class="pgr3">${S.map((v,i)=>`<i style="width:${v/Math.max(PG_RUN,sum)*100}%;background:${C[i]}"></i>`).join('')}</div><div class="pgl3">${SHIFTS.map((s,i)=>`<span><i style="background:${C[i]}"></i>${SHIFT[s].name} ${fmt(S[i],0)}</span>`).join('')}</div></div>`;
 }
 
 let G=null;   // 正在玩的遊戲；畫面是獨立的一層 #pgv，寵物頁在背後重畫也不會影響
@@ -4986,18 +4996,20 @@ function pgDaily(k,win){ const p=petRaw(); if(!p||petOK!==me()) return 0; const 
 // 手忙腳亂在另一個檔案（cook.js），第一次玩才載入；網址帶版號，改版後不會拿到舊的
 let _ssP=0; const ssLib=()=>{ if(window.PCF||_ssP) return; _ssP=1; const e=document.createElement('script'); e.src='ssr.js?v='+VERSION; e.onerror=()=>{ _ssP=0; e.remove(); }; document.head.appendChild(e); };   // SSR、傳說卡登場短片：打開卡包或看卡片才載
 let _ocP=null; const ocLib=()=>PGR.oc?Promise.resolve():_ocP||(_ocP=new Promise((ok,no)=>{ const e=document.createElement('script'); e.src='cook.js?v='+VERSION; e.onload=()=>PGR.oc?ok():no(); e.onerror=()=>{ _ocP=null; e.remove(); no(); }; document.head.appendChild(e); }));
-let _plP=null; const plK=k=>k==='snk'||k==='vb', plLib=()=>PGR.vb?Promise.resolve():_plP||(_plP=new Promise((ok,no)=>{ const e=document.createElement('script'); e.src='play.js?v='+VERSION; e.onload=()=>PGR.vb?ok():no(); e.onerror=()=>{ _plP=null; e.remove(); no(); }; document.head.appendChild(e); }));   // 滷味切切、頂樓排球在 play.js
-function pgIntro(){ if(G.k==='o2'){ const g=G; $('pg-o').innerHTML='<div class="pgc"><p>載入中…</p></div>'; $('pg-o').hidden=false; ocLib().then(()=>{ if(G===g&&g.st==='intro') PGR.oc.lobby(); }).catch(()=>{ if(G===g) $('pg-o').innerHTML='<div class="pgc"><p>連不上網路，等一下再試</p></div>'; }); return; } if(G.k==='oc') ocLib().catch(()=>{}); if(plK(G.k)){ slPets(); plLib().catch(()=>{}); } if(G.k==='sling'){ slPets(); slLib().catch(()=>{}); } if(G.k==='un'){ unLobby(); return; } const D=PG[G.k], hi=(petRaw().hi||{})[pgKey(G.k)]; $('pg-o').innerHTML=`<div class="pgc"><h3>${D.e} ${D.n}</h3><p>${D.d}</p><ul class="pgi">${D.t.map(x=>`<li>${x}</li>`).join('')}</ul>${pgBoard(G.k)}${G.k==='ball'?`<p class="pgn">好笑球圖鑑：${toArr(petRaw().bb).filter(k=>PGR.ball.FUN[k]).map(k=>PGR.ball.FUN[k].n).join('、')||'還沒有收集到'}</p>`:''}${hi?`<p class="pgn">你的最高紀錄：${hi} ${D.u}</p>`:''}<button class="btn big" data-act="pg-go">${G.k==='oc'?'自己玩':'開始'}</button>${G.k==='oc'?'<button class="btn big outline" data-act="pg-open" data-k="o2">找同事一起玩（雙人）</button>':''}</div>`; $('pg-o').hidden=false; }
+// 其他另外放的遊戲：k＝在哪個檔案
+const PG_JS={snk:'play',vb:'play',snack:'old',cart:'old',memo:'old',miss:'old',rich:'old',merge:'old',peg:'old',claw:'old',mj:'mj'}, _plP={};
+const plLib=k=>{ const f=PG_JS[k]; return !f||PGR[k]?Promise.resolve():_plP[f]||(_plP[f]=new Promise((ok,no)=>{ const e=document.createElement('script'); e.src=f+'.js?v='+VERSION; e.onload=()=>PGR[k]?ok():no(); e.onerror=()=>{ _plP[f]=null; e.remove(); no(); }; document.head.appendChild(e); })); };
+function pgIntro(){ if(G.k==='o2'){ const g=G; $('pg-o').innerHTML='<div class="pgc"><p>載入中…</p></div>'; $('pg-o').hidden=false; ocLib().then(()=>{ if(G===g&&g.st==='intro') PGR.oc.lobby(); }).catch(()=>{ if(G===g) $('pg-o').innerHTML='<div class="pgc"><p>連不上網路，等一下再試</p></div>'; }); return; } if(G.k==='oc') ocLib().catch(()=>{}); if(G.k==='mj'){ const g=G; $('pg-o').innerHTML='<div class="pgc"><p>載入中…</p></div>'; $('pg-o').hidden=false; plLib('mj').then(()=>{ if(G===g&&g.st==='intro') PGR.mj.lobby(); }).catch(()=>{ if(G===g) $('pg-o').innerHTML='<div class="pgc"><p>連不上網路，等一下再試</p></div>'; }); return; } if(PG_JS[G.k]==='play') slPets(); plLib(G.k).catch(()=>{}); if(G.k==='sling'){ slPets(); slLib().catch(()=>{}); } if(G.k==='un'){ unLobby(); return; } const D=PG[G.k], hi=(petRaw().hi||{})[pgKey(G.k)]; $('pg-o').innerHTML=`<div class="pgc"><h3>${D.e} ${D.n}</h3><p>${D.d}</p><ul class="pgi">${D.t.map(x=>`<li>${x}</li>`).join('')}</ul>${pgBoard(G.k)}${G.k==='ball'?`<p class="pgn">好笑球圖鑑：${toArr(petRaw().bb).filter(k=>PGR.ball.FUN[k]).map(k=>PGR.ball.FUN[k].n).join('、')||'還沒有收集到'}</p>`:''}${hi?`<p class="pgn">你的最高紀錄：${hi} ${D.u}</p>`:''}<button class="btn big" data-act="pg-go">${G.k==='oc'?'自己玩':'開始'}</button>${G.k==='oc'?'<button class="btn big outline" data-act="pg-open" data-k="o2">找同事一起玩（雙人）</button>':''}</div>`; $('pg-o').hidden=false; }
 function pgStop(){ koX(); if(G){ (G.kot||[]).forEach(clearTimeout); G.dead=1; if(G.bye) G.bye(); cancelAnimationFrame(G.raf); clearTimeout(G.tm); } G=null; }
 function pgClose(){ pgStop(); const v=$('pgv'); if(v){ v.classList.remove('on'); v.innerHTML=''; } document.body.classList.remove('pgon','mjrot'); if(v) v.classList.remove('mjx'); if(fvs&&fvs.pet){ renderPet(); pgLoad().catch(()=>{}); } }
-function pgPause(){ if(!G||G.st!=='play') return; G.st='pause'; if(G.onpz) G.onpz(1); cancelAnimationFrame(G.raf); G.dir=0; if(G.hd) G.hd=[]; if(G.kf){ G.kf={}; G.ptr={}; G.ch=0; G.pw=0; } $('pg-o').innerHTML='<div class="pgc"><h3>暫停中</h3><p>先去忙，回來再繼續。</p><button class="btn big" data-act="pg-res">繼續</button><button class="btn big outline" data-act="pg-x">離開</button></div>'; $('pg-o').hidden=false; }
+function pgPause(){ if(!G||G.st!=='play') return; G.st='pause'; if(G.onpz) G.onpz(1); cancelAnimationFrame(G.raf); G.dir=0; G.hold=G.am=0; if(G.k==='stair'&&G.hd) G.hd=[]; if(G.kf){ G.kf={}; G.ptr={}; G.ch=0; G.pw=0; } $('pg-o').innerHTML='<div class="pgc"><h3>暫停中</h3><p>先去忙，回來再繼續。</p><button class="btn big" data-act="pg-res">繼續</button><button class="btn big outline" data-act="pg-x">離開</button></div>'; $('pg-o').hidden=false; }
 function pgResume(){ if(!G||G.st!=='pause') return; G.st='play'; $('pg-o').hidden=true; G.last=0; if(G.onpz) G.onpz(0); G.raf=requestAnimationFrame(pgLoop); }
 function pgHud(){ if(!G) return; const h=[]; if(G.hud) h.push(G.hud); if(G.hp!=null) h.push(/^o[c2]$/.test(G.k)&&G.hp>3?'❤️×'+G.hp:'❤️'.repeat(Math.max(0,G.hp))); if(G.time!=null) h.push(`${Math.max(0,Math.ceil(G.time))} 秒`); h.push(`${Math.floor(G.sc)} ${PG[G.k].u}`); const t=h.join('　'), e=$('pg-hud'); if(e&&e.textContent!==t) e.textContent=t; }
 // 彈弓用的物理引擎（第一次玩才載入）、可以當目標的同事寵物（沒關門的；讀不到就用路過的動物）
 let _slL=[], _slT=0, _slP=null;
 const slLib=()=>window.Matter?Promise.resolve():_slP||(_slP=new Promise((ok,no)=>{ const e=document.createElement('script'); e.src='matter.min.js'; e.onload=()=>window.Matter?ok():no(); e.onerror=()=>{ _slP=null; e.remove(); no(); }; document.head.appendChild(e); }));
 function slPets(){ if(Date.now()-_slT<6e5&&_slL.length) return; _slT=Date.now(); fb('GET','pet').then(all=>{ const my=authKey(me()); _slL=Object.keys(all||{}).filter(k=>k!==my&&petOkDoc(all[k])&&!all[k].pv).map(k=>({n:k,q:all[k]})); }).catch(()=>{ _slT=0; }); }
-function pgGo(){ if(!G) return; if(pgLock()){ toast('這一班還有單子沒點，點完再來玩'); pgClose(); return; } const k=G.k; if(k==='oc'&&!PGR.oc){ const g=G; toast('載入中…'); ocLib().then(()=>{ if(G===g) pgGo(); }).catch(()=>toast('連不上網路，等一下再試')); return; } if(plK(k)&&!PGR[k]){ const g=G; toast('載入中…'); plLib().then(()=>{ if(G===g) pgGo(); }).catch(()=>toast('連不上網路，等一下再試')); return; } if(k==='o2'&&!(PGR.oc&&PGR.oc.rdy())){ pgOpen('o2'); return; } pgStop(); G={k,who:me(),st:'play',sc:0,t:0,last:0,fx:[],pt:[],shk:0,fn:0,fa:0}; $('pgv').classList.remove('mjx'); document.body.classList.remove('mjrot'); $('pgv').classList.toggle('opq',/^(run|dash|ball|sling|pin|kl|oc|o2|snk|vb)$/.test(k)); $('pg-o').hidden=true; $('pg-pz').hidden=false; $('pg-c').innerHTML='';
+function pgGo(){ if(!G) return; if(pgLock()){ toast('這一班還有單子沒點，點完再來玩'); pgClose(); return; } const k=G.k; if(k==='oc'&&!PGR.oc){ const g=G; toast('載入中…'); ocLib().then(()=>{ if(G===g) pgGo(); }).catch(()=>toast('連不上網路，等一下再試')); return; } if(PG_JS[k]&&!PGR[k]){ const g=G; toast('載入中…'); plLib(k).then(()=>{ if(G===g) pgGo(); }).catch(()=>toast('連不上網路，等一下再試')); return; } if(k==='o2'&&!(PGR.oc&&PGR.oc.rdy())){ pgOpen('o2'); return; } pgStop(); G={k,who:me(),st:'play',sc:0,t:0,last:0,fx:[],pt:[],shk:0,fn:0,fa:0}; $('pgv').classList.remove('mjx'); document.body.classList.remove('mjrot'); $('pgv').classList.toggle('opq',/^(run|dash|ball|sling|pin|kl|oc|o2|snk|vb|claw|peg)$/.test(k)); $('pg-o').hidden=true; $('pg-pz').hidden=false; $('pg-c').innerHTML='';
   PGR[k].init(); pgHud(); G.raf=requestAnimationFrame(pgLoop); }
 function pgLoop(ts){ const g=G; if(!g||g.st!=='play') return; if(g.who!==me()){ pgClose(); return; } if(g.last&&g.cv&&g.t>.8){ g.fa=(g.fa||0)+ts-g.last; if(++g.fn>=40||!g.fn){ if(g.fn){ const a=g.fa/g.fn; if(pgQ0&&a>pgQ0.a*.9){ pgQ=pgQ0.q; pgQ0=0; pgQL=1; pgFit(); } else if(a>21&&pgQ>1&&!pgQL){ pgQ0={a,q:pgQ}; pgQ=Math.max(1,pgQ-.35); pgFit(); } else pgQ0=0; } g.fa=0; g.fn=0; } } const dt=g.last?Math.min(.05,(ts-g.last)/1000):0, real=g.last?Math.min(.5,(ts-g.last)/1000):0; g.last=ts; g.t+=dt;
   if(g.time!=null){ g.time-=real; if(g.time<=0){ g.time=0; pgHud(); pgEnd(); return; } }
@@ -5009,7 +5021,7 @@ function pgEnd(){ const g=G; if(!g||g.st!=='play') return; g.st='end'; cancelAni
     if(k==='run'){ const c=nowShift(), rp=`petg/run/${c.d}/${c.s}/${authKey(me())}`, v=Math.min(PG_CAP,Math.floor(g.m||0)); if(v>(+getAt(rp)||0)) write('PUT',rp,v); } }
   koShow(ko,()=>{ const art=ko.k==='win'||rec?'win':/^(fall|spike|hit|boom|out|oc|snk|vb)$/.test(ko.k)?'bed':'sad'; const X2=$('pgv').classList.contains('mjx'), h=[`${koArt(art)}${rec?'<span class="krec">新紀錄！</span>':`<h3>${ko.k==='win'?'過關了！':art==='bed'?'送急診休息中':'下次再來'}</h3>`}<div class="pgsc"><span id="ko-n">${sc}</span><small> ${D.u}</small></div>${g.say?`<p>${g.say}</p>`:''}${!rec&&best>sc?`<p class="kbst">最高 ${best}，還差 ${best-sc}</p>`:''}<p>${got?`🪙 +${got} 點`:sc?'今天的點數拿完了':'再試一次吧'}</p>`,`${pgBoard(k)}<button class="btn big" data-act="pg-go">再玩一次</button><button class="btn big outline" data-act="pg-x">回遊戲列表</button>`]; $('pg-o').innerHTML=`<div class="pgc kup">${X2?`<div class="mjo2"><div>${h[0]}</div><div>${h[1]}</div></div>`:h.join('')}</div>`; $('pg-o').hidden=false; koCount(sc); }); }
 function pgAct(a,ds){
-  if(a==='pg-open') pgOpen(ds.k); else if(a==='pg-x'){ if(!unBack()) pgClose(); } else if(a==='pg-u') unAct(ds.m,ds); else if(a==='pg-o'){ if(PGR.oc) PGR.oc.act(ds.m,ds); } else if(a==='pg-go') pgGo(); else if(a==='pg-pause') pgPause(); else if(a==='pg-res') pgResume();
+  if(a==='pg-open') pgOpen(ds.k); else if(a==='pg-x'){ if(!(PGR.mj&&PGR.mj.back())&&!unBack()) pgClose(); } else if(a==='pg-u') unAct(ds.m,ds); else if(a==='pg-m'){ if(PGR.mj) PGR.mj.act(ds.m,ds); } else if(a==='pg-o'){ if(PGR.oc) PGR.oc.act(ds.m,ds); } else if(a==='pg-go') pgGo(); else if(a==='pg-pause') pgPause(); else if(a==='pg-res') pgResume();
   else if(a==='pg-a'&&G&&G.st==='play'&&PGR[G.k].pick) PGR[G.k].pick(+ds.i); }
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) pgPause(); });
 window.addEventListener('resize',()=>{ if(G&&G.cv) pgFit(); });
@@ -5018,7 +5030,7 @@ document.addEventListener('keyup',e=>{ if(G&&G.st==='play'&&PGR[G.k]&&PGR[G.k].k
 // 畫布：寬固定 360，高照螢幕
 let pgQ=2, pgQ0=0, pgQL=0;   // 畫布解析度倍數：跑不順時自動降（最低 1）；降了也沒變快（例如手機省電模式固定 30 幀）就改回來，不再降
 function pgFit(){ const c=G.cv, r=(b=>({width:b.offsetWidth,height:b.offsetHeight}))($('pg-s')), q=Math.min(pgQ,window.devicePixelRatio||1); if(!r.width) return; c.width=Math.round(r.width*q); c.height=Math.round(r.height*q); G.k1=c.width/360; G.H=r.height/r.width*360; }
-function pgCanvas(on){ const c=document.createElement('canvas'); $('pg-c').appendChild(c); G.cv=c; G.x=c.getContext('2d',{alpha:!/^(run|dash|ball|sling|pin|oc|o2|snk|vb)$/.test(G.k)}); G.dir=0; pgFit();
+function pgCanvas(on){ const c=document.createElement('canvas'); $('pg-c').appendChild(c); G.cv=c; G.x=c.getContext('2d',{alpha:!/^(run|dash|ball|sling|pin|oc|o2|snk|vb|claw|peg)$/.test(G.k)}); G.dir=0; pgFit();
   // 向量圖（寵物、漏點怪）先轉成點陣存起來，每一幀只貼圖；直接畫向量圖在手機上很慢
   const raw=G.x.drawImage.bind(G.x); G.x.drawImage=(m,x,y,w,h,...r)=>{ if(!(m instanceof HTMLImageElement)){ raw(m,x,y,w,h,...r); return; } if(!m.complete||!m.naturalWidth) return; const z=Math.min(640,Math.max(32,Math.ceil(w*G.k1*1.15/48)*48)), B=m._b||(m._b={}); let b=B[z]; if(!b){ b=B[z]=document.createElement('canvas'); b.width=z; b.height=Math.round(z*h/w); b.getContext('2d').drawImage(m,0,0,b.width,b.height); } raw(b,x,y,w,h); };
   const P=petRaw(), s=petSvg(P,{icon:1,mood:'joy'}).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="300" height="306" '); G.im=new Image(); G.im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
@@ -5087,7 +5099,7 @@ async function mjDue(){ const n=me(), base=MJP+'due/'+authKey(n); try{ const v=a
 const mjClr=id=>{ const p=`${MJP}due/${authKey(me())}/${id}`; setTimeout(()=>fb('DELETE',p).catch(()=>{}),6000); };
 let mjOn={who:'',at:0,s:''}, mjAsk=null;
 const mjCan=()=>{ const p=!MANAGE&&me()&&petOK===me()&&petRaw(); return !!(p&&p.h&&!p.pv); };
-const mjBusy=()=>G&&(G.k==='un'&&(G.S||G.room)||G.k==='o2'&&(G.wait||G.st==='play'))?'p':pgLock()||(fvs&&!fvs.pet)||(G&&G.st==='play')?'b':'y';
+const mjBusy=()=>G&&(G.k==='un'&&(G.S||G.room)||G.k==='mj'&&(G.S||G.wait)||G.k==='o2'&&(G.wait||G.st==='play'))?'p':pgLock()||(fvs&&!fvs.pet)||(G&&G.st==='play')?'b':'y';
 function mjBeat(){ if(MANAGE) return; const n=mjCan()?me():'', w=me()||'';
   if(shOn.who!==w){ if(shOn.live) shOn.live.close(); shOn={who:w,live:null,v:null}; if(w) shOn.live=mjLive(MJP+'inv',shGot); }
   if(mjOn.who!==n){ if(mjOn.who) fb('DELETE',MJP+'on/'+authKey(mjOn.who)).catch(()=>{}); mjHide(); mjOn={who:n,at:0,s:''}; if(n&&shOn.v) mjGot(shOn.v[authKey(n)]); }
@@ -5095,10 +5107,10 @@ function mjBeat(){ if(MANAGE) return; const n=mjCan()?me():'', w=me()||'';
   if(document.hidden) return; if(shOn.live&&shOn.live.old>70e3) shOn.live.kick(); if(!n) return; if(mjAsk&&Date.now()-mjAsk.t>MJ_INV*1000) mjHide();
   const s=mjBusy(); if(s===mjOn.s&&Date.now()-mjOn.at<45e3) return; mjOn.s=s; mjOn.at=Date.now(); fb('PUT',MJP+'on/'+authKey(n),{n,k:petRaw().k,s,t:Date.now(),v:MJV,o:1}).catch(()=>{ mjOn.at=0; }); }
 function mjHide(){ mjAsk=null; const e=$('mj-ask'); if(e) e.remove(); }
-function mjGot(v){ if(!v||!v.id||v.v!==MJV||!/^(un|oc)$/.test(v.gm)||Date.now()-v.t>MJ_INV*1000||(G&&(G.k==='un'&&(G.S&&!G.bot||G.room)||G.k==='o2'&&G.st==='play'))){ mjHide(); return; } if(mjAsk&&mjAsk.id===v.id) return; mjHide(); mjAsk=v;
-  const e=document.createElement('div'); e.id='mj-ask'; e.setAttribute('role','alertdialog'); e.innerHTML=`<span class="mjf">${petSvg({k:mjKind(v.k)},{icon:1,mood:'joy'})}</span><b>${esc(v.n)}<small>${v.gm==='oc'?'找你一起玩手忙腳亂（雙人）':`找你玩寵物優諾・${v.b?`賭 ${unBn(v.b)}`:'不賭'}`}</small></b><button class="btn mini outline" data-y="0">不方便</button><button class="btn mini" data-y="1">${v.gm==='oc'?'一起玩':'來打'}</button>`;
+function mjGot(v){ if(!v||!v.id||v.v!==MJV||!/^(un|oc|mj)$/.test(v.gm)||Date.now()-v.t>MJ_INV*1000||(G&&(/^(un|mj)$/.test(G.k)&&(G.S&&!G.bot||G.room)||G.k==='o2'&&G.st==='play'))){ mjHide(); return; } if(mjAsk&&mjAsk.id===v.id) return; mjHide(); mjAsk=v;
+  const e=document.createElement('div'); e.id='mj-ask'; e.setAttribute('role','alertdialog'); e.innerHTML=`<span class="mjf">${petSvg({k:mjKind(v.k)},{icon:1,mood:'joy'})}</span><b>${esc(v.n)}<small>${v.gm==='oc'?'找你一起玩手忙腳亂（雙人）':v.gm==='mj'?`找你打麻將・${v.b?`賭 1 分 ${+v.b} 點`:'不賭'}`:`找你玩寵物優諾・${v.b?`賭 ${unBn(v.b)}`:'不賭'}`}</small></b><button class="btn mini outline" data-y="0">不方便</button><button class="btn mini" data-y="1">${v.gm==='oc'?'一起玩':'來打'}</button>`;
   e.addEventListener('click',x=>{ x.stopPropagation(); const b=x.target.closest('button'); if(b) mjAns(b.dataset.y==='1'); }); document.body.appendChild(e); }
-async function mjAns(ok){ const v=mjAsk, n=me(); if(!v) return; if(ok&&fvs&&!fvs.pet){ toast('先把這張單點完再打'); return; } if(ok&&pgLock()){ toast('這一班還有單子沒點，點完再來玩'); return; } if(v.gm==='oc'){ mjHide(); if(ok) toast('連線中…'); ocLib().then(()=>PGR.oc.ans(v,ok)).catch(()=>toast('連不上網路，等一下再試')); return; } unAns(v,ok); }
+async function mjAns(ok){ const v=mjAsk, n=me(); if(!v) return; if(ok&&fvs&&!fvs.pet){ toast('先把這張單點完再打'); return; } if(ok&&pgLock()){ toast('這一班還有單子沒點，點完再來玩'); return; } if(v.gm==='mj'){ plLib('mj').then(()=>PGR.mj.ans(v,ok)).catch(()=>toast('連不上網路，等一下再試')); return; } if(v.gm==='oc'){ mjHide(); if(ok) toast('連線中…'); ocLib().then(()=>PGR.oc.ans(v,ok)).catch(()=>toast('連不上網路，等一下再試')); return; } unAns(v,ok); }
 
 const mjCard=h=>{ $('pg-o').innerHTML=`<div class="pgc">${h}</div>`; $('pg-o').hidden=false; };
 async function mjWho(g){ try{ const v=await fb('GET',MJP+'on')||{}; if(G!==g) return; const k0=authKey(me()); g.off=0; g.L=Object.keys(v).map(key=>Object.assign({key},v[key])).filter(u=>u.key!==k0&&u.n&&u.v===MJV&&Math.abs(Date.now()-u.t)<100e3).sort((a,b)=>(a.s==='y'?0:1)-(b.s==='y'?0:1)||String(a.n).localeCompare(b.n,'zh-Hant')); }catch(e){ g.off=1; } if(G!==g||g.st!=='lobby') return; if(g.k==='un') unList(); else if(g.k==='o2'&&PGR.oc) PGR.oc.list(); }
