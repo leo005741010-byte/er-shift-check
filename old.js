@@ -1,8 +1,7 @@
 // 以前做過、後來換掉的小遊戲，照原來的程式放回來輪流（2026-12-30 主任：加上之前設計的）。第一次玩才載入。
-// 接零食、急救車、記憶挑戰、寵物彈珠；翻牌配對、寵物合體、夾娃娃機、寵物大亨 12/31 主任拿掉；兩人麻將在 mj.js。ko＝結束的小劇場
+// 急救車、記憶挑戰、寵物彈珠；翻牌配對、寵物合體、夾娃娃機、寵物大亨 12/31 主任拿掉；兩人麻將在 mj.js、接零食重做後在 play.js。ko＝結束的小劇場
 (()=>{
 const PG_THINGS=[['🩺','聽診器'],['💉','空針'],['😷','口罩'],['🧤','無菌手套'],['🔋','備用電池'],['🔦','手電筒'],['🌡️','溫度計'],['🩸','血糖機'],['🧯','滅火器'],['🦽','輪椅'],['🧊','冰枕'],['🧴','乾洗手'],['⚖️','磅秤'],['🛏️','病床'],['🔑','鑰匙'],['📢','大聲公'],['🦺','背心'],['📱','手機'],['🔌','延長線'],['🥽','護目鏡']];
-const PG_SNK=['🍪','🍎','🍙','🍡','🍓'];
 const CSS=`.pgq{height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:14px;background:rgba(242,246,247,.86)}
 .pgq h3{margin:0;text-align:center;font-size:19px;color:var(--navy-dark);line-height:1.45}
 .pg2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
@@ -13,16 +12,6 @@ const CSS=`.pgq{height:100%;overflow:auto;display:flex;flex-direction:column;jus
 .pgq button.ok{background:var(--okbg);border-color:var(--ok)}.pgq button.no{background:var(--badbg);border-color:var(--bad)}`;
 { const e=document.createElement('style'); e.textContent=CSS; document.head.appendChild(e); }
 const L={
-snack:{
-  init(){ pgCanvas((k,x)=>{ if(k!=='up') G.tx=x; }); Object.assign(G,{time:45,px:180,tx:180,L:[],nx:.3,co:0,fv:0,mg:0}); },
-  tick(dt){ const g=G, f=g.H-26, lv=Math.min(1,g.t/45); g.fv=Math.max(0,g.fv-dt); g.mg=Math.max(0,g.mg-dt); if(g.dir) g.tx=Math.max(24,Math.min(336,g.px+g.dir*40)); const d=g.tx-g.px, m=620*dt; if(Math.abs(d)>1) g.fc=d; g.px+=Math.abs(d)<m?d:Math.sign(d)*m; g.px=Math.max(26,Math.min(334,g.px));
-    if((g.nx-=dt)<=0){ const r=Math.random(), k=g.fv?'k':r<.24+lv*.1?'b':r>.965?'t':r>.93?'g':r>.87?'*':'k'; g.L.push({x:26+Math.random()*308,y:-20,v:175+lv*190+Math.random()*60,k,w:lv>.4&&Math.random()<.4?1:0,p:Math.random()*6,e:k==='b'?'💉':k==='t'?'⏰':k==='g'?'🧲':k==='*'?'⭐':pgPick(PG_SNK)}); g.nx=g.fv?.13:.62-lv*.36; }
-    g.L=g.L.filter(o=>{ o.y+=o.v*dt; if(o.w) o.x=Math.max(20,Math.min(340,o.x+Math.sin(g.t*4+o.p)*110*dt)); if(g.mg&&o.k!=='b'&&o.y>g.H*.35) o.x+=(g.px-o.x)*Math.min(1,5*dt);
-      if(o.y>f-58&&o.y<f-4&&Math.abs(o.x-g.px)<34){ if(o.k==='b'){ g.sc=Math.max(0,g.sc-3); g.co=0; pgPop('−3',o.x,f-66,'#c0392b'); pgShake(.25); }
-        else { g.co++; let n=(o.k==='*'?5:1)*(g.fv?2:1)+(g.co>=10?1:0); if(o.k==='t'){ g.time+=5; pgPop('+5 秒',o.x,f-90,'#2b78ab'); } if(o.k==='g'){ g.mg=6; pgPop('吸吸吸',o.x,f-90,'#2b78ab'); } g.sc+=n; pgPop('+'+n,o.x,f-66); pgBoom(o.x,f-50,PG_GOLD,5); if(g.co%15===0){ g.fv=5; } } return false; }
-      if(o.y>g.H+20){ if(o.k==='k'&&!g.fv) g.co=0; return false; } return true; });
-    pgClr(); if(g.fv){ g.x.fillStyle='rgba(255,210,62,.28)'; g.x.fillRect(-20,-20,400,g.H+40); pgTxt('零食大放送！分數加倍',180,70,24,'#a85800'); } else if(g.co>2) pgTxt(`連接 ${g.co}`,180,40,18);
-    g.L.forEach(o=>{ if(o.k==='b'){ g.x.fillStyle='#fdd9d5'; g.x.beginPath(); g.x.arc(o.x,o.y,19,0,7); g.x.fill(); } pgE(o.e,o.x,o.y,28); }); if(g.mg) pgBub(g.px,f-36,50); pgPet(g.px,f,76,g.fc>0); pgFx(dt); } },
 cart:{
   init(){ let I=activeForms().filter(f=>/^cart\d*$/.test(f.id)).flatMap(f=>f.items); const by={}; I.forEach(it=>{ (by[it.s]=by[it.s]||[]).push(it); }); if(Object.keys(by).length<3){ I=CART_SRC.items; Object.keys(by).forEach(k=>delete by[k]); I.forEach(it=>{ (by[it.s]=by[it.s]||[]).push(it); }); }
     Object.assign(G,{time:60,by,all:I}); this.next(); },
@@ -74,7 +63,6 @@ peg:{
     pgTxt(`還有 ${last.length} 隻`,304,22,16,'#6a52b3'); if(near&&!g.slow) pgTxt('最後一隻！',180,H*.2,28,'#c0392b'); else if(g.bt>0) pgTxt(g.big,180,H*.2,25,'#a85800'); else if(g.t<6&&!g.B.length) pgTxt('按住瞄準，放開發射',180,H*.2,20); pgFx(dt); } }
 };
 const E={
-  snack:g=>({k:'time',t:'時間到！',s:g.say||'',x:.5,y:.4}),
   cart:g=>({k:'time',t:'時間到！',s:g.sc?`答對 ${g.sc} 題`:'',x:.5,y:.4}),
   miss:g=>({k:'give',t:'想不起來了',s:g.say||''}),
   peg:g=>({k:'drain',t:'球用完了！',s:g.say||'',x:.5,y:.95})
