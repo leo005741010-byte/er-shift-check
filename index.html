@@ -1096,7 +1096,7 @@ button.pgl{width:100%;background:none;border:0;padding:4px 0;font-family:inherit
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='4.19.0';
+const VERSION='4.20.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4908,7 +4908,7 @@ const PG={o2:{n:'手忙腳亂雙人',e:'🚑',u:'分',hid:1,d:'找一位線上�
   jump:{n:'急診三級跳',e:'🦘',u:'分',d:'狂按助跑，然後單腳跳、跨步、大跳，一口氣跳進沙坑！一共跳三次。',t:['手機橫著拿，左右兩邊輪流按，越快越好','快到白線時按住「跳」，轉到 45 度左右放開；踩過線就犯規','前兩跳：腳快碰到地、黃圈縮到剛好的時候按一下，踩得越準飛得越遠','最後一跳：左邊踢腿（三下）、碰氣球會再彈起來，快落地時按右邊伸腿']},
   drum:{n:'咚咚大鼓',e:'🥁',u:'分',d:'新年打鼓！紅色打鼓的中間「咚」，藍色打鼓的邊邊「喀」。不會沒命，一定可以打完。',t:['音符滑到圈圈就打，越準分數越高','大的音符用兩隻手指一起打，分數兩倍','黃色長條一路狂打；大紅包要在時間內打破','連續打中會放煙火，分數變多']},
   skate:{n:'滑板特技',e:'🛹',u:'分',d:'在 U 型池裡越盪越高，飛出去就做招！70 秒看你多會玩。',t:['往下滑的時候按住，往上衝之前放開，就會越盪越高','飛起來以後：左右滑是空翻、往上滑翻板、往下滑不放抓板、點一下轉圈，斜著滑還有兩招','招式要在落地前做完，沒做完會摔車','不一樣的招式接越多，倍數越高；一直做同一招分數會變少','突然慢動作的時候，照箭頭滑或狂點，就會放大絕招！']},
-  chase:{n:'漏點怪大追殺',e:'👾',u:'分',d:'巨大的漏點怪在後面追，快跑！危險來的時候會變慢動作，馬上照提示反應。',t:['平常左右滑換位置，吃愛心','慢動作的時候照箭頭滑：左右閃、往上跳、往下滑過去','還有狂點掙脫、抓準時機、按住躲起來；出現叉叉就千萬別動','上面是跟怪物的距離，失誤就拉近，被追上就會被吃掉','反應越快分數越高，連續成功再加倍；每一區最後都有大場面']},
+  chase:{n:'漏點怪大追殺',e:'👾',u:'分',d:'巨大的漏點怪在後面追，快跑！危險來的時候會變慢動作，馬上照提示反應。',t:['平常左右滑換位置，吃愛心','慢動作的時候照箭頭滑，常常是一整串，像「下下上上左」','「記住順序」只給你看一眼；還有狂點、按住躲起來；出現叉叉就別動','上面是跟怪物的距離，一串滑錯兩次就算失誤，被追上會被吃掉','反應越快分數越高，連續成功再加倍；每一區最後都有大場面']},
   v2:{n:'排球對戰',e:'🏐',u:'勝',hid:1,d:'找一位線上的同事，兩個人連線打排球。先拿 5 分贏。',t:['操作跟自己玩一樣，每種寵物有自己的大絕','打到氣球：對方腳滑，或自己大絕集滿','有人先去忙，這場就不算；領先過半的算贏'],},
   n2:{n:'網球對戰',e:'🎾',u:'勝',hid:1,d:'找一位線上的同事，兩個人連線打網球。先拿 4 分贏。',t:['圈圈縮到球上的時候，往想打的方向劃','寵物跑步有速度，把對方調開就搆不到','打到肥皂，對方會跑不快；打到閃電，電擊球集滿','有人先去忙，這場就不算；領先過半的算贏'],},
   mj:{n:'兩人麻將',e:'🀄',u:'勝',t:['台灣 16 張，可以吃碰槓；只有萬、筒、字、花，沒有條','點一下牌選起來，再點一下打出去','先湊成 5 組加一對的人胡牌','胡了得 3 分，加上台數','賭點數：輸的人給贏的人「分數×賭注」，一局最多 100 點','賭點數時中途離開算輸 3 分','手機關掉再打開，可以接著打']},
@@ -4921,7 +4921,7 @@ const PG={o2:{n:'手忙腳亂雙人',e:'🚑',u:'分',hid:1,d:'找一位線上�
 // 抽法像抽籤筒：抽出來的先不放回去，抽完才整筒重來，所以每個遊戲都輪得到，不會連續好幾天都沒有。PG_D0 那天（含以前）＝PG_ROT 的前 10 個。
 // 新遊戲加在 PG 以後，PG_ROT 也要加；加了以後全部會重抽，所以要把 PG_D0 改成當天，並把當天已經上場的 10 個排在最前面。
 // 12/31 主任：夾娃娃機、寵物合體、翻牌配對永久拿掉，加快打磚塊、貪食蛇；俄羅斯方塊取代寵物大亨；再加打網球、急診蓋大樓、細菌大戰、急診鋼琴、平衡球、急診KTV、急診跳舞機。
-const PG_N=10, PG_D0='2026-12-31', PG_ROT=['snk','twr','germ','dnc','sing','ten','vb','tet','pno','bal','mj','miss','frun','jump','drum','skate','chase','worm','snack','cart','oc','stair','dash','pin','run','bell','sling','un','ball','kl','brk','peg'];
+const PG_N=10, PG_D0='2026-12-31', PG_ROT=['snk','twr','germ','dnc','sing','ten','vb','tet','pno','bal','mj','chase','miss','frun','jump','drum','skate','worm','snack','cart','oc','stair','dash','pin','run','bell','sling','un','ball','kl','brk','peg'];
 const _pgD=[PG_ROT.slice(0,PG_N)], _pgBag={L:PG_ROT.slice(PG_N),n:0};
 const pgDraw=d=>{ const i=Math.min(4000,Math.max(0,Math.round((parseD(d||ymd(new Date()))-parseD(PG_D0))/864e5))), B=_pgBag; while(_pgD.length<=i){ const T=[]; while(T.length<PG_N){ let j=B.L.findIndex(k=>!T.includes(k)); if(j<0){ let x=(20261231+(++B.n)*7919)>>>0; const R=()=>{ x=(x+0x6D2B79F5)>>>0; let t=Math.imul(x^x>>>15,1|x); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }, D=[...PG_ROT]; for(let k=D.length-1;k>0;k--){ const m=Math.floor(R()*(k+1)); [D[k],D[m]]=[D[m],D[k]]; } B.L.push(...D); j=B.L.findIndex(k=>!T.includes(k)); } T.push(B.L.splice(j,1)[0]); } _pgD.push(T); } return _pgD[i]; };
 const pgDays=d=>{ const L=pgDraw(d); return Object.keys(PG).filter(k=>L.includes(k)); };
@@ -4929,7 +4929,7 @@ const pgDays=d=>{ const L=pgDraw(d); return Object.keys(PG).filter(k=>L.includes
 const PG_EARLY={d:'2027-01-01',w:['1vw1tys'],k:['frun','jump','drum','skate','chase']}, pgTry=k=>{ const E=PG_EARLY; return ymd(new Date())<E.d&&E.w.includes(petHash(String(me()).trim()))&&(!k||E.k.includes(k)); };
 const PG_OLD=[['ball2','打棒球'],['claw2','夾娃娃機'],['merge3','寵物合體'],['memo2','翻牌配對'],['rich2','寵物大亨'],['tet2','俄羅斯方塊'],['tet3','俄羅斯方塊'],['ten2','打網球']];   // 改掉、拿掉的遊戲：那天的前三名隔天照樣領獎勵
 const pgNmOf=k=>PG[k]?PG[k].n:(PG_OLD.find(x=>x[0]===k)||[])[1]||(PG[k.replace(/2$/,'')]||{}).n||'';
-const pgKey=k=>k+(/^(stair|tet)$/.test(k)?4:/^(run|dash|pin|ball|pno|snack|ten)$/.test(k)?3:2);   // 改玩法、難度時加一號：排行榜和個人紀錄重新算
+const pgKey=k=>k+(/^(stair|tet)$/.test(k)?4:/^(run|dash|pin|ball|pno|snack|ten|chase)$/.test(k)?3:2);   // 改玩法、難度時加一號：排行榜和個人紀錄重新算
 const pgWeek=()=>{ const t=ymd(new Date()); return addDays(t,-((parseD(t).getDay()+6)%7)); };
 const pgShuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const pgPick=a=>a[Math.floor(Math.random()*a.length)];
