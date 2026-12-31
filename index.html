@@ -1098,7 +1098,7 @@ button.pgl{width:100%;background:none;border:0;padding:4px 0;font-family:inherit
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='4.23.1';
+const VERSION='4.24.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4914,7 +4914,7 @@ const PG={o2:{n:'手忙腳亂雙人',e:'🚑',u:'分',hid:1,d:'找一位線上�
   snk:{n:'滷味切切',e:'🍢',u:'分',d:'大夜的滷味攤開張！料從鍋裡跳出來，手指劃過去切，照客人的單子出餐。有三顆心。',t:['單子上要什麼就先切什麼，等太久客人會走，少一顆心','混在裡面、發紫光的漏點怪不要切','一刀切到 3 塊以上有加分','辣椒：大火爆香，什麼料都能出餐；珍奶：時間變慢','大雞腿出來就快剁，剁越多刀分越多','撐到早上 8 點交班 +100，之後算加班']},
   vb:{n:'頂樓排球',e:'🏐',u:'分',d:'在醫院頂樓拿床單當球網，跟同事的寵物打排球。先拿 3 分贏一場，有兩顆心。',t:['左邊滑動跑位置，右邊按鈕跳，空中再按一次殺球','往前推殺平的、不推殺斜的、往後拉放小球','碰球會集氣，滿了殺球就是大絕；每種寵物不一樣','打到氣球：球變大、對手腳滑、大絕集滿','來回越久球越快；還有颳風、下雨、直升機，第 5 場是漏點怪']},
   brk:{n:'快打磚塊',e:'🧱',u:'分',d:'病人躺滿了！推著病床接住寵物球，打一下降一級檢傷，全部送出院就過關。有三顆心。',t:['床上的數字是檢傷級數，1 級要打最多下','接到「同事支援」，同事家的寵物會跳進來一起打','救 12 個人電擊器充飽，按右下角電擊整排','氧氣筒會爆，旁邊的人一起好','鳳梨接到會「旺來」，多一整排病人','第 5 關是漏點怪，牠會丟漏點單；還有大量傷患、停電']},
-  worm:{n:'貪食蛇',e:'🐍',u:'分',d:'帶病人去做檢查！碰到病人就會排到後面，人數夠了門才會開。隊伍越長分數越多。有三顆心。',t:['往哪裡滑就往哪裡走，手指不用放開','撞牆、撞到自己的隊伍，隊伍會散掉','紅圈的 1 級病人要快去接，太久會轉院','喇叭叫號：在等的人全部跟上來','救護車：撞什麼都不怕，還能撞飛漏點怪','每 3 趟換一區；主任來巡房時分數加倍']},
+  worm:{n:'貪食蛇',e:'🐍',u:'分',d:'跟同事的隊伍大亂鬥！撿藥丸越變越長，兩分鐘看誰最長。有三顆心。',t:['手指拖到哪就往哪裡游，撞到自己沒關係','頭撞到別人的身體就爆開；別人撞到你，他會散成一堆藥丸','用身體繞一圈，圈裡的藥丸和漏點怪通通抓走','按住右下角加速，會變短一點','撞倒別隊、抓到漏點怪可以多幾秒']},
   tet:{n:'俄羅斯方塊',e:'🧩',u:'分',d:'排滿一整排，病人就一起出院，衝去打怪物！打倒牠可以選一個升級。有兩顆心。',t:['左右滑移動、點一下轉、往下撥放到底、往上撥先留觀','一次消越多排、連續消，打得越痛','怪物也會反擊：丟漏點單、送病人、狂按鈴、關電燈、塞怪床','方塊裡的道具消掉就引爆：💣炸周圍、⚡整直行、🌀全部掉下來、❄️變慢','攢滿就能「加開病房」，清掉最下面三排']},
   ten:{n:'打網球',e:'🎾',u:'分',d:'跟同事的寵物打網球！圈圈縮到球上的時候，往想打的方向劃。先拿 4 分贏一場，有三顆心。',t:['看準再劃：揮空過的球，再打就很難打到','打太早太晚會變軟球，對手會殺回來','往下劃是放小球，點一下是打中間','對手有絕招：停頓、隱形、分身、連發、箭頭球…破解 +5','正中會集氣，滿了就是電擊球；出界的球不要打','每 4 場遇到漏點怪，牠丟的漏點單不要打'] },
   twr:{n:'急診蓋大樓',e:'🏗️',u:'分',d:'急診要加蓋！直升機吊著病房飛來飛去，對準了點一下放下去。有三顆心。',t:['放得超準分數加倍，連續 5 次整棟扶正','放歪了大樓會晃，越高越難','每 10 層完工，補一顆心','漏點怪爬上來就放一間壓扁牠','旺來房：後面 4 間會很趕，分數加倍']},
@@ -4946,9 +4946,9 @@ const pgDraw=d=>{ const i=Math.min(4000,Math.max(0,Math.round((parseD(d||ymd(new
 const pgDays=d=>{ const L=pgDraw(d); return Object.keys(PG).filter(k=>L.includes(k)); };
 // 搶先玩（2026-12-31 主任：新遊戲先開給一個人用）：d 那天以前只有 w 的人（名字代碼，算法同 petHash）看得到 k 的遊戲；不上排行榜、不算接力。d 那天起就跟大家一樣
 const PG_EARLY={d:'2027-01-01',w:['1vw1tys'],k:['frun','jump','drum','skate','chase']}, pgTry=k=>{ const E=PG_EARLY; return ymd(new Date())<E.d&&E.w.includes(petHash(String(me()).trim()))&&(!k||E.k.includes(k)); };
-const PG_OLD=[['ball2','打棒球'],['claw2','夾娃娃機'],['merge3','寵物合體'],['memo2','翻牌配對'],['rich2','寵物大亨'],['tet2','俄羅斯方塊'],['tet3','俄羅斯方塊'],['ten2','打網球'],['miss2','記憶挑戰'],['cart2','急救車'],['jump2','急診三級跳']];   // 改掉、拿掉的遊戲：那天的前三名隔天照樣領獎勵
+const PG_OLD=[['ball2','打棒球'],['claw2','夾娃娃機'],['merge3','寵物合體'],['memo2','翻牌配對'],['rich2','寵物大亨'],['tet2','俄羅斯方塊'],['tet3','俄羅斯方塊'],['ten2','打網球'],['miss2','記憶挑戰'],['cart2','急救車'],['jump2','急診三級跳'],['worm2','貪食蛇']];   // 改掉、拿掉的遊戲：那天的前三名隔天照樣領獎勵
 const pgNmOf=k=>PG[k]?PG[k].n:(PG_OLD.find(x=>x[0]===k)||[])[1]||(PG[k.replace(/2$/,'')]||{}).n||'';
-const pgKey=k=>k+(/^(stair|tet)$/.test(k)?4:/^(run|dash|pin|ball|pno|snack|ten|chase|miss|cart|jump)$/.test(k)?3:2);   // 改玩法、難度時加一號：排行榜和個人紀錄重新算
+const pgKey=k=>k+(/^(stair|tet)$/.test(k)?4:/^(run|dash|pin|ball|pno|snack|ten|chase|miss|cart|jump|worm)$/.test(k)?3:2);   // 改玩法、難度時加一號：排行榜和個人紀錄重新算
 const pgWeek=()=>{ const t=ymd(new Date()); return addDays(t,-((parseD(t).getDay()+6)%7)); };
 const pgShuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const pgPick=a=>a[Math.floor(Math.random()*a.length)];
@@ -4967,14 +4967,15 @@ function pgHit(ot){ const [,d,k]=String(ot).split('|'); if(!d||d<PG_FROM) return
 // 每天從當天上場的遊戲隨機一個（主任 12/31：隨機就好，不用設定），大夜、白班、小夜的分數加起來到目標，全員每人 +PG_RPT 點，自己的手機各自領。
 // 雲端 petg/rly/<日期>/：<遊戲>/<班>/<名字>＝那一班的最高分、t/<遊戲>＝那天的目標（第一個打開的人算好存起來，大家看到的才會一樣）、ok＝達標的遊戲。
 // 2027-01-01 起調高（主任 12/31：難度定太低了。舊的一個大夜班 3 個人就達標）：× 2.5 → × 6；每人每班最多算四成 → 兩成；每一班最多算四成，所以三班都要有人打。
-// 新規則的目標和達標記在 t2、ok2，還沒更新的舊版 App 寫的 t、ok 才不會混進來。
+// 1/1 00:59 主任：還是太容易，再調高：× 6 → × 12；每人每班最多算兩成 → 一成（至少要 10 人次）；玩過的不到 9 個人時，目標不會低於 PG_RT × 4.8（剛上線的遊戲大家分數還很低，中位數會太小）。
+// 新規則的目標和達標記在 t3、ok3，還沒更新的舊版 App 寫的 t、ok 才不會混進來。
 // 每個遊戲的分數差很多：目標＝最近兩週大家最高分的中位數 × 2.5；玩過的不到 4 個人就用 PG_RT。每人每班最多算目標的四成，一個人玩再多也要靠大家。日期用日曆日，跟每天換的遊戲一致。
-const PG_RPT=10, PG_RFROM='2026-12-31', PG_RV2='2027-01-01', PG_RCAP=.4, pgRv=d=>d>=PG_RV2?'2':'', PG_RS=['N','D','E'], PG_RT={oc:600,stair:500,sling:2500,run:2000,bell:300,ball:150,dash:2000,pin:100000,snk:3000,vb:150,brk:2500,worm:2500,tet:3500,ten:2000,twr:1200,germ:900,pno:2200,bal:1500,sing:2200,dnc:2200,frun:1500,jump:1500,drum:2200,skate:10000,chase:3500,peg:5000,snack:2500,miss:600,cart:1500,kl:1000};
+const PG_RPT=10, PG_RFROM='2026-12-31', PG_RV2='2027-01-01', PG_RCAP=.4, pgRv=d=>d>=PG_RV2?'3':'', PG_RS=['N','D','E'], PG_RT={oc:600,stair:500,sling:2500,run:2000,bell:300,ball:150,dash:2000,pin:100000,snk:3000,vb:150,brk:2500,worm:1500,tet:3500,ten:2000,twr:1200,germ:900,pno:2200,bal:1500,sing:2200,dnc:2200,frun:1500,jump:1500,drum:2200,skate:10000,chase:7500,peg:5000,snack:2500,miss:600,cart:1500,kl:1000};
 function pgRlK(d){ const o=getAt(`petg/rly/${d}/ok${pgRv(d)}`); if(o&&PG[o]) return o; return pgDraw(d).find(k=>PG[k].u!=='勝'); }
-function pgRl(d){ const v2=pgRv(d), k=pgRlK(d), t=+getAt(`petg/rly/${d}/t${v2}/${pgKey(k)}`)||0, R=getAt(`petg/rly/${d}/${pgKey(k)}`)||{}, cap=Math.ceil(t*(v2?.2:PG_RCAP)), sc=v2&&t?Math.ceil(t*.4):Infinity, S=PG_RS.map(s=>Math.min(sc,Object.values(R[s]||{}).reduce((a,v)=>a+(t?Math.min(cap,+v||0):+v||0),0))), sum=S.reduce((a,b)=>a+b,0); return {k,t,S,sum,full:S.map(v=>v>=sc),done:!!getAt(`petg/rly/${d}/ok${v2}`)||t>0&&sum>=t}; }
+function pgRl(d){ const v2=pgRv(d), k=pgRlK(d), t=+getAt(`petg/rly/${d}/t${v2}/${pgKey(k)}`)||0, R=getAt(`petg/rly/${d}/${pgKey(k)}`)||{}, cap=Math.ceil(t*(v2?.1:PG_RCAP)), sc=v2&&t?Math.ceil(t*.4):Infinity, S=PG_RS.map(s=>Math.min(sc,Object.values(R[s]||{}).reduce((a,v)=>a+(t?Math.min(cap,+v||0):+v||0),0))), sum=S.reduce((a,b)=>a+b,0); return {k,t,S,sum,full:S.map(v=>v>=sc),done:!!getAt(`petg/rly/${d}/ok${v2}`)||t>0&&sum>=t}; }
 function pgRlPut(k,sc){ if(PG[k].u==='勝'||pgTry(k)) return; const tp=`petg/rly/${ymd(new Date())}/${pgKey(k)}/${nowShift().s}/${authKey(me())}`; if(sc>(+getAt(tp)||0)) write('PUT',tp,sc); }
 const pgR2=v=>{ const p=Math.pow(10,Math.max(0,Math.floor(Math.log10(v))-1)); return Math.max(10,Math.round(v/p)*p); };
-async function pgRlGoal(d){ const k=pgRlK(d), gk=pgKey(k), v2=pgRv(d), tp=`petg/rly/${d}/t${v2}/${gk}`; if(+getAt(tp)) return; const wk=pgWeek(), pw=addDays(wk,-7), A=await fb('GET',`petg/top/${pw}/${gk}`)||{}, B=getAt(`petg/top/${wk}/${gk}`)||{}, M={}; [A,B].forEach(T=>Object.keys(T).forEach(n=>{ if(+T[n]>0) M[n]=Math.max(M[n]||0,+T[n]); })); const V=Object.values(M).sort((a,b)=>a-b); if(!+getAt(tp)) write('PUT',tp,pgR2(V.length>3?V[V.length>>1]*(v2?6:2.5):(PG_RT[k]||500)*(v2?2.4:1))); }
+async function pgRlGoal(d){ const k=pgRlK(d), gk=pgKey(k), v2=pgRv(d), tp=`petg/rly/${d}/t${v2}/${gk}`; if(+getAt(tp)) return; const wk=pgWeek(), pw=addDays(wk,-7), A=await fb('GET',`petg/top/${pw}/${gk}`)||{}, B=getAt(`petg/top/${wk}/${gk}`)||{}, M={}; [A,B].forEach(T=>Object.keys(T).forEach(n=>{ if(+T[n]>0) M[n]=Math.max(M[n]||0,+T[n]); })); const V=Object.values(M).sort((a,b)=>a-b); if(!+getAt(tp)) write('PUT',tp,pgR2(v2?Math.max(V.length>3?V[V.length>>1]*12:0,V.length>8?0:(PG_RT[k]||500)*4.8):V.length>3?V[V.length>>1]*2.5:PG_RT[k]||500)); }
 function pgRlPay(d){ const p=petRaw(); if(!p||!p.h||petOK!==me()||d<PG_RFROM||toArr(p.rl).includes(d)) return 0; petSave({fd:Math.min(9999,(+p.fd||0)+PG_RPT),rl:[...toArr(p.rl),d].slice(-12)}); return PG_RPT; }
 // 今天達標了沒（每次打開遊戲頁、玩完一局都看一次）
 async function pgRlNow(n){ const d=ymd(new Date()); try{ await pgRlGoal(d); }catch(e){ return; } if(me()!==n||petOK!==n) return; const r=pgRl(d); if(!r.done) return; const ok=`petg/rly/${d}/ok${pgRv(d)}`; if(!getAt(ok)) write('PUT',ok,r.k); if(pgRlPay(d)) toast(`🎉 三班接力達標了！每人 +${PG_RPT} 點`); }
@@ -5072,7 +5073,7 @@ function pgDaily(k,win){ const p=petRaw(); if(!p||petOK!==me()) return 0; const 
 let _ssP=0; const ssLib=()=>{ if(window.PCF||_ssP) return; _ssP=1; const e=document.createElement('script'); e.src='ssr.js?v='+VERSION; e.onerror=()=>{ _ssP=0; e.remove(); }; document.head.appendChild(e); };   // SSR、傳說卡登場短片：打開卡包或看卡片才載
 let _ocP=null; const ocLib=()=>PGR.oc?Promise.resolve():_ocP||(_ocP=new Promise((ok,no)=>{ const e=document.createElement('script'); e.src='cook.js?v='+VERSION; e.onload=()=>PGR.oc?ok():no(); e.onerror=()=>{ _ocP=null; e.remove(); no(); }; document.head.appendChild(e); }));
 // 其他另外放的遊戲：k＝在哪個檔案
-const PG_JS={snk:'play',vb:'play',brk:'play',worm:'play',tet:'play',ten:'play',v2:'play',n2:'play',twr:'play',germ:'play',pno:'play',bal:'play',sing:'play',dnc:'play',frun:'sport',jump:'sport',drum:'sport',skate:'sport',chase:'sport',snack:'play',miss:'sport',cart:'sport',peg:'old',mj:'mj'}, _plP={};
+const PG_JS={snk:'play',vb:'play',brk:'play',worm:'sport',tet:'play',ten:'play',v2:'play',n2:'play',twr:'play',germ:'play',pno:'play',bal:'play',sing:'play',dnc:'play',frun:'sport',jump:'sport',drum:'sport',skate:'sport',chase:'sport',snack:'play',miss:'sport',cart:'sport',peg:'old',mj:'mj'}, _plP={};
 const plLib=k=>{ const f=PG_JS[k]; return !f||PGR[k]?Promise.resolve():_plP[f]||(_plP[f]=(f==='sport'?plLib('snk'):Promise.resolve()).then(()=>new Promise((ok,no)=>{ const e=document.createElement('script'); e.src=f+'.js?v='+VERSION; e.onload=()=>PGR[k]?ok():no(); e.onerror=()=>{ e.remove(); no(); }; document.head.appendChild(e); })).catch(e=>{ _plP[f]=null; throw e||new Error('load'); })); };   // sport.js 要用 play.js 的畫筆，先載 play
 // 咚咚大鼓：選歌
 const DR_S=[['新年好',1],['夜市祭典',2],['藍色多瑙河',3],['山魔王的宮殿',4],['威廉泰爾',5]], drL=()=>Math.min(4,Math.max(0,+lsGet('erCheck_drum',0)||0)), drPick=()=>`<div class="pnl" id="pnl">${DR_S.map(([n,s],i)=>`<button data-act="pg-dr" data-s="${i}"${i===drL()?' class="on"':''}><b>${i+1}</b><span>${n}</span><i>${'★'.repeat(s)}</i></button>`).join('')}</div>`;
