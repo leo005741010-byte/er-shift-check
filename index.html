@@ -1095,7 +1095,7 @@ button.pgl{width:100%;background:none;border:0;padding:4px 0;font-family:inherit
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='4.13.2';
+const VERSION='4.14.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3522,7 +3522,7 @@ const petBeen=(p,k)=>toArr(p.g).includes(`v|${ymd(new Date())}|${k}`);
 // 點數說明：數字都讀上面的設定，改了設定說明會跟著改
 function petHelpHtml(){
   const T=R=>`<table class="phl">${R.map(([a,b,c])=>`<tr><td>${a}${c?`<small>${c}</small>`:''}</td><td>${b}</td></tr>`).join('')}</table>`, rng=o=>{ const v=Object.values(o).map(x=>x.$).filter(Boolean); return `${Math.min(...v)}～${Math.max(...v)} 點`; };
-  const hp=petUI.hp||0, C=[`<div class="card"><b>怎麼拿到點數</b>${T([['第一次領養寵物','+'+PET_BASE,'每人一次'],['每天第一次登入','+'+PET_DAY,'密碼登入後自動給'],...PET_BON.filter(b=>{ const d=ymd(new Date()); return d>=b.d&&d<=b.to; }).map(b=>[b.e+' '+b.b,'+'+b.$,'每人一次，'+(+b.to.slice(5,7))+'/'+(+b.to.slice(8))+' 以前登入都有']),['送出一張點班單','+'+PET_ONE,`✓ 或 ✗ 都一樣，每天最多算 ${PET_SHEETS} 張`],['準時點班','+'+PET_OT,`每班一次，上班前 2 小時內送出第一張`],['去同事家串門','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['留言鼓勵同事','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['同事來我家串門','+'+PET_VPT,`每天前 ${PET_VHOST} 位`],['收到同事送的點心','+'+PET_VGIFT,'送的人不扣點數，下次打開時自動入帳'],['抽到重複的卡',`+${PC_G.C.r}～+${PC_G.SSR.r}`,'每天可以開一包急診同仁卡，一包 3 張'],['玩小遊戲','+'+PG_PT,`每天前 ${PG_FREE} 局，這一班點完才能玩`],['小遊戲當天前三名',PG_TOP.map(x=>'+'+x).join('／'),'每個遊戲各算，隔天登入自動入帳'],['三班接力達標','+'+PG_RPT,'每天一次，三班都要有人玩當天的遊戲，達標全員都有'],['全科打倒魔王','+'+PG_BOSS,'每月一次，準時點班就打牠一下']])}</div>`,`<div class="card"><b>點數可以做什麼</b>${T([['餵點心','1 點','飽足 +30，也會長大'],['衣服、鞋子',rng(Object.assign({},PET_CL,{_:PET_SH.sock},PET_SH)),'一件只能一位穿，想一起穿要再買一件'],['配件',rng(PET_ACC),'也是一件只能一位戴，不同地方可以一起戴'],['背景',rng(PET_BG),''],['背景動畫',rng(PET_AN),'可以跟任何背景一起搭'],['家具',rng(PET_FUR),'買過的可以隨時搬到別間'],['加蓋房間',`${PET_LVP[1]}～${PET_LVP[PET_ROOMS-1]} 點`,`最多 ${PET_ROOMS} 間，越蓋越貴`],['添加家人',PET_FAM+' 點',`第 2 間以後，每多一間可以多一位`]])}</div>`,`<div class="card"><b>這些情況沒有點數</b><ul class="phq"><li>過了那一班才補點的單子</li><li>修改紀錄，或取消以後重點同一張</li><li>別人已經點過的單子，再蓋過去</li></ul></div>
+  const hp=petUI.hp||0, C=[`<div class="card"><b>怎麼拿到點數</b>${T([['第一次領養寵物','+'+PET_BASE,'每人一次'],['每天第一次登入','+'+PET_DAY,'密碼登入後自動給'],...PET_BON.filter(b=>{ const d=ymd(new Date()); return d>=b.d&&d<=b.to; }).map(b=>[b.e+' '+b.b,'+'+b.$,'每人一次，'+(+b.to.slice(5,7))+'/'+(+b.to.slice(8))+' 以前登入都有']),['送出一張點班單','+'+PET_ONE,`✓ 或 ✗ 都一樣，每天最多算 ${PET_SHEETS} 張`],['準時點班','+'+PET_OT,`每班一次，上班前 2 小時內送出第一張`],['去同事家串門','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['留言鼓勵同事','+'+PET_VPT,`每天前 ${PET_VMAX} 家`],['同事來我家串門','+'+PET_VPT,`每天前 ${PET_VHOST} 位`],['收到同事送的點心','+'+PET_VGIFT,'送的人不扣點數，下次打開時自動入帳'],['抽到重複的卡',`+${PC_G.C.r}～+${PC_G.SSR.r}`,'每天可以開一包急診同仁卡，一包 3 張'],['玩小遊戲','+'+PG_PT,`每天前 ${PG_FREE} 局，這一班點完才能玩`],['小遊戲當天前三名',PG_TOP.map(x=>'+'+x).join('／'),'每個遊戲各算，隔天登入自動入帳'],['三班接力達標','+'+PG_RPT,'每天一次，三班都要有人玩當天的遊戲，達標全員都有'],['全科打倒魔王','+'+PG_BOSS,'每週一換一隻新的，準時點班就打牠一下']])}</div>`,`<div class="card"><b>點數可以做什麼</b>${T([['餵點心','1 點','飽足 +30，也會長大'],['衣服、鞋子',rng(Object.assign({},PET_CL,{_:PET_SH.sock},PET_SH)),'一件只能一位穿，想一起穿要再買一件'],['配件',rng(PET_ACC),'也是一件只能一位戴，不同地方可以一起戴'],['背景',rng(PET_BG),''],['背景動畫',rng(PET_AN),'可以跟任何背景一起搭'],['家具',rng(PET_FUR),'買過的可以隨時搬到別間'],['加蓋房間',`${PET_LVP[1]}～${PET_LVP[PET_ROOMS-1]} 點`,`最多 ${PET_ROOMS} 間，越蓋越貴`],['添加家人',PET_FAM+' 點',`第 2 間以後，每多一間可以多一位`]])}</div>`,`<div class="card"><b>這些情況沒有點數</b><ul class="phq"><li>過了那一班才補點的單子</li><li>修改紀錄，或取消以後重點同一張</li><li>別人已經點過的單子，再蓋過去</li></ul></div>
   <div class="card"><b>小提醒</b><ul class="phq"><li>請照實點班。打 ✗ 不會少拿點數。</li><li>助理上班時間不固定，有點班就算準時。</li><li>玩球、洗澡、摸摸、跳舞不用點數。</li><li>留言會顯示你的名字，請不要寫病人資料。</li><li>休假沒來看牠也沒關係，寵物不會生病。</li><li>沒有網路時點班，點數會在連上網路後補給你。</li><li>點數和寵物存在雲端，換手機登入也在。</li><li>背景會跟著時間和天氣變。天氣資料：Open-Meteo.com（CC BY 4.0）</li></ul></div>`];
   return `<div class="chips" style="margin-bottom:10px">${['怎麼拿','怎麼用','注意事項'].map((n,i)=>`<button class="chip${hp===i?' on':''}" data-act="pet-hp" data-i="${i}">${n}</button>`).join('')}</div>${C[hp]}`;
 }
@@ -4876,11 +4876,11 @@ function pcSum(){ const v=$('pcv'), S=pcS; if(!v||!S||!S.L||S.st==='sum') return
 function pcConf(v,n){ if(petStill()) return; const C=['#ffd23e','#ff8fab','#7fe0ff','#8d74d6','#6fdc9a','#fff']; let h=''; for(let i=0;i<n;i++) h+=`<i class="cf" style="left:${(Math.random()*100).toFixed(1)}%;background:${C[i%6]};animation-delay:${(Math.random()*.9).toFixed(2)}s;animation-duration:${(1.8+Math.random()*1.6).toFixed(2)}s;--r:${Math.floor(Math.random()*720-360)}deg"></i>`; const d=document.createElement('div'); d.className='cfs'; d.innerHTML=h; v.appendChild(d); }
 
 // ---------- 寵物小遊戲（2026-12-25 主任：下樓梯、夾娃娃機（12/27 改成寵物彈弓）、推床衝刺、按鈴、打棒球、急診快跑、彈珠台、兩人麻將（12/29 改成手忙腳亂）、寵物優諾、寵物接龍、滷味切切、頂樓排球（12/30）、快打磚塊、貪食蛇、俄羅斯方塊、打網球、急診蓋大樓、細菌大戰、急診鋼琴（12/31；同一天夾娃娃機、寵物合體、翻牌配對、寵物大亨拿掉）、打魔王、三班接力）----------
-// 雲端 petg/：top/<週一日期>/<遊戲>/<名字>＝這週最高分；rly/<日期>/<遊戲>/<班>/<名字>＝三班接力的分數（在下面）；boss/<月>/<名字>/<日班>＝準時點班打魔王一下。
+// 雲端 petg/：top/<週一日期>/<遊戲>/<名字>＝這週最高分；rly/<日期>/<遊戲>/<班>/<名字>＝三班接力的分數（在下面）；boss/<那一期第一天>/<名字>/<日班>＝準時點班打魔王一下。
 // day/<日期>/<遊戲>/<名字>＝當天最高分（優諾＝當天贏同事幾次）：每個遊戲當天前三名隔天登入時自己領 30／20／10 點（主任 12/26），同分算同名次；10 天前的清掉。
 // 每人只寫自己的那一格，不會互相蓋掉。畫面只列前三名、魔王只顯示全科進度，不列出誰沒點班。
 // 這一班的單子還沒點完不能玩；點數每天只算前 3 局、比準時點班少（不要本末倒置）。全程無聲（只有急診鋼琴可以自己打開聲音，預設關），離開畫面自動暫停。
-const PG_PT=2, PG_FREE=3, PG_BOSS=30, PG_HPD=8, PG_FROM='2026-12-26', PG_TOP=[30,20,10], PG_DFROM='2026-12-27';   // PG_HPD＝魔王每天的血量（準時點班一人一班打一下）
+const PG_PT=2, PG_FREE=3, PG_BOSS=10, PG_HPD=7, PG_FROM='2026-12-26', PG_TOP=[30,20,10], PG_DFROM='2026-12-27';   // PG_HPD＝魔王每天的血量（準時點班一人一班打一下）
 const PG={o2:{n:'手忙腳亂雙人',e:'🚑',u:'分',hid:1,d:'找一位線上的同事，兩個人一起顧同一間急診。',t:['病人比較多、也比較急，三顆心一起用','分工最快：一個備藥、一個顧床，東西放檯面上就能交給對方','過關時兩個人各挑一個升級'],},
   oc:{n:'手忙腳亂',e:'🚑',u:'分',d:'急診版的合作廚房！看病人頭上要什麼，拿材料、做好、送過去。一關一分鐘，有三顆心。',t:['點哪裡，寵物就走過去自己做；可以連點 3 個排隊','手上一次拿 2 樣，拿不下先放在空檯面','加溫箱太久會燒起來，冰枕和石膏放太久會壞掉','病人等太久會轉院，少一顆心','每過一關換一個地方，還可以挑一個升級','11 種場景：停電、漲潮、轉彎、漏點怪來偷東西…','可以找線上的同事兩個人一起玩']},
   stair:{n:'下樓梯',e:'🐾',u:'分',d:'按住畫面左邊或右邊往下走，越深越快。碰到天花板或尖刺少一顆心，掉到底就結束。',t:['手指不用放開，往反方向滑一下就轉向','橘色會彈、黃色會滑、灰色會動','咖啡色有裂痕：站一下就垮','吃到愛心補一顆心，最多 5 顆','餅乾 +3，盾牌可以擋一次','每 20 層 +10 分']},
@@ -4928,10 +4928,14 @@ const pgPick=a=>a[Math.floor(Math.random()*a.length)];
 // 這一班選了位置、還有單子沒點＝先去點班
 function pgLock(){ const c=nowShift(); if(view.d!==c.d||view.s!==c.s||!curPos()||curPos()==='*') return 0; const st=shiftStat(c.d,c.s); return Math.max(0,st.n-st.done); }
 const pgLeft=p=>Math.max(0,PG_FREE-(p.gd===ymd(new Date())?+p.gn||0:0));
-// 魔王：血量＝每天 PG_HPD × 這個月的天數（第一個月從上線那天算起）
-function pgBossOf(mk){ const from=mk===mkey(PG_FROM)?+PG_FROM.slice(8):1, hp=PG_HPD*(dim(mk)-from+1), B=getAt('petg/boss/'+mk)||{}; let hit=0, mine=0;
-  Object.keys(B).forEach(n=>{ const c=Object.keys(B[n]||{}).length; hit+=c; if(n===authKey(me())) mine=c; }); return {hp,hit,mine,left:Math.max(0,hp-hit),dead:hit>=hp}; }
-function pgHit(ot){ const [,d,k]=String(ot).split('|'); if(!d||d<PG_FROM) return; const p=`petg/boss/${mkey(d)}/${authKey(me())}/${dkey(d)+k}`; if(!getAt(p)) write('PUT',p,1); }
+// 魔王：2027-01-01 起每週一換一隻新的（主任 12/31：魔王倒了要定期換新）。打倒了就休息到下週一；沒打倒也一樣換新的。血量＝PG_HPD × 那一期的天數，每隻全員 +PG_BOSS 點。
+// 代號 id＝那一期第一天的日期（存在 petg/boss/<id>）；2026 年 12 月那隻是整個月的，代號 '2026-12'、血 48、+30 點，照舊結算。1/1～1/3 是第一期，只有三天。
+const PG_BW='2027-01-01', PG_BN=[['漏點怪','#8d74d6','#6a52b3',''],['爆床怪','#e8695a','#b33f36','<g stroke="#7c4a2a" stroke-width="3" stroke-linejoin="round"><path d="M50 30V8M110 30V16" stroke-linecap="round"/><rect x="50" y="16" width="60" height="9" rx="3" fill="#fff"/><rect x="54" y="8" width="17" height="9" rx="4" fill="#bfe0ee"/></g>'],['鈴聲怪','#f0b93a','#c08a16','<g stroke="#9a5a10" stroke-width="3" stroke-linejoin="round"><path d="M64 26Q67 22 67 14 67 4 80 4 93 4 93 14 93 22 96 26Z" fill="#ffe07a"/><circle cx="80" cy="29" r="4" fill="#e2574c"/></g><path d="M54 8q-5 7 0 14M106 8q5 7 0 14" fill="none" stroke="#e2574c" stroke-width="3" stroke-linecap="round"/>'],['瞌睡怪','#5f9fd8','#3b73a8','<g fill="none" stroke="#3b73a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M70 10H84L70 26H84M92 3H101L92 13H101"/></g>'],['加班怪','#5bb87a','#35875a','<circle cx="80" cy="15" r="13" fill="#fff" stroke="#35875a" stroke-width="3.5"/><path d="M80 7V15L86 19" fill="none" stroke="#e2574c" stroke-width="3" stroke-linecap="round"/>']];
+function pgBk(d){ if(d<PG_BW) return mkey(d); const w=addDays(d,-((parseD(d).getDay()+6)%7)); return w<PG_BW?PG_BW:w; }
+const pgBv=id=>id.length<8?PG_BN[0]:PG_BN[(id===PG_BW?1:2+Math.round((parseD(id)-parseD('2027-01-04'))/6048e5))%PG_BN.length];
+function pgBossOf(id){ const M=id.length<8, hp=M?48:PG_HPD*(id===PG_BW?3:7), B=getAt('petg/boss/'+id)||{}; let hit=0, mine=0;
+  Object.keys(B).forEach(n=>{ const c=Object.keys(B[n]||{}).length; hit+=c; if(n===authKey(me())) mine=c; }); return {hp,hit,mine,left:Math.max(0,hp-hit),dead:hit>=hp,n:pgBv(id)[0],pt:M?30:PG_BOSS}; }
+function pgHit(ot){ const [,d,k]=String(ot).split('|'); if(!d||d<PG_FROM) return; const p=`petg/boss/${pgBk(d)}/${authKey(me())}/${dkey(d)+k}`; if(!getAt(p)) write('PUT',p,1); }
 // ---------- 三班接力（2026-12-31 主任：每天不同遊戲，達標每人多 10 點）----------
 // 每天從當天上場的遊戲隨機一個（主任 12/31：隨機就好，不用設定），大夜、白班、小夜的分數加起來到目標，全員每人 +PG_RPT 點，自己的手機各自領。
 // 雲端 petg/rly/<日期>/：<遊戲>/<班>/<名字>＝那一班的最高分、t/<遊戲>＝那天的目標（第一個打開的人算好存起來，大家看到的才會一樣）、ok＝達標的遊戲。
@@ -4956,20 +4960,19 @@ function pgRlHtml(){ const d=ymd(new Date()), r=pgRl(d), D=PG[r.k], C=['#6a5bb5'
     <button class="pgrg" data-act="pg-open" data-k="${r.k}"${lock?' disabled':''}><b>${D.e}</b><span>${D.n}</span><em>${r.done?`每人 +${PG_RPT} 點，入帳了`:`達標每人 +${PG_RPT} 點`}</em></button>
     <div class="pgr3">${r.S.map((v,i)=>`<i style="width:${v/Math.max(r.t,r.sum,1)*100}%;background:${C[i]}"></i>`).join('')}</div><div class="pgl3">${PG_RS.map((s,i)=>`<span><i style="background:${C[i]}"></i>${SHIFT[s].name} ${fmt(r.S[i],0)}${r.full[i]&&!r.done?' 滿了':''}</span>`).join('')}</div></div>`; }
 async function pgLoad(){
-  const n=me(), wk=pgWeek(), mk=mkey(ymd(new Date())), pm=shiftMonth(mk,-1), day=ymd(new Date()), G=getAt('petg');
-  if(G){ [['top',[wk]],['day',[ymd(new Date())]],['run',[]],['rly',[day]],['boss',[mk,pm]]].forEach(([k,keep])=>{ if(G[k]) Object.keys(G[k]).forEach(x=>{ if(!keep.includes(x)) delete G[k][x]; }); }); }   // 手機上只留現在用得到的
-  const months=pm>=mkey(PG_FROM)?[mk,pm]:mk>=mkey(PG_FROM)?[mk]:[];
+  const n=me(), wk=pgWeek(), day=ymd(new Date()), months=[pgBk(day)], G=getAt('petg'); while(months.length<3){ const a=months[months.length-1]; if(a.length<8) break; months.push(pgBk(addDays(a,-1))); }
+  if(G){ [['top',[wk]],['day',[ymd(new Date())]],['run',[]],['rly',[day]],['boss',months]].forEach(([k,keep])=>{ if(G[k]) Object.keys(G[k]).forEach(x=>{ if(!keep.includes(x)) delete G[k][x]; }); }); }   // 手機上只留現在用得到的
   const ok=await Promise.all([pull('petg/top/'+wk),pull('petg/rly/'+day),pull('petg/day/'+day),true,...months.map(m=>pull('petg/boss/'+m))]);
   if(me()!==n||petOK!==n) return;
-  months.forEach((m,i)=>{ const p=petRaw(); if(!p||!p.h||!ok[4+i]||!pgBossOf(m).dead||toArr(p.bk).includes(m)) return;
-    petSave({fd:Math.min(9999,(+p.fd||0)+PG_BOSS),bk:[...toArr(p.bk),m].slice(-6)}); toast(`🎉 大家打倒 ${+m.slice(5)} 月的漏點怪了！+${PG_BOSS} 點`); });
+  months.forEach((m,i)=>{ const p=petRaw(), b=pgBossOf(m); if(!p||!p.h||!ok[4+i]||!b.dead||toArr(p.bk).includes(m)) return;
+    petSave({fd:Math.min(9999,(+p.fd||0)+b.pt),bk:[...toArr(p.bk),m].slice(-6)}); toast(`🎉 大家打倒${b.n}了！+${b.pt} 點`); });
   if(ok[0]&&ok[1]&&ok[3]) await pgRlNow(n).catch(()=>{}); if(me()!==n) return;
   if(fvs&&fvs.pet&&petUI.tab==='game'&&!typing()) renderPet();
 }
-const pgMonster=dead=>`<svg viewBox="0 0 160 130" aria-hidden="true"><ellipse cx="80" cy="122" rx="50" ry="6" fill="#0002"/><path d="M28 116Q20 40 80 30 140 40 132 116L117 104 104 118 92 104 80 118 68 104 56 118 43 104Z" fill="${dead?'#b9c4c9':'#8d74d6'}"/><path d="M50 42L38 14 66 34ZM110 42L122 14 94 34Z" fill="${dead?'#98a5ab':'#6a52b3'}"/>${dead?'<g stroke="#46525a" stroke-width="5" stroke-linecap="round"><path d="M52 60l14 14M66 60l-14 14M94 60l14 14M108 60l-14 14"/></g><path d="M66 94q14 -10 28 0" fill="none" stroke="#46525a" stroke-width="4" stroke-linecap="round"/>':'<circle cx="60" cy="67" r="12" fill="#fff"/><circle cx="100" cy="67" r="12" fill="#fff"/><circle cx="62" cy="69" r="6" fill="#2b2147"/><circle cx="98" cy="69" r="6" fill="#2b2147"/><path d="M45 52l22 6M115 52l-22 6" stroke="#4a3786" stroke-width="5" stroke-linecap="round"/><path d="M60 88Q80 104 100 88Z" fill="#2b2147"/><path d="M68 90l4 7 5 -5ZM92 90l-4 7 -5 -5Z" fill="#fff"/>'}</svg>`;
+const pgMonster=(dead,v)=>`<svg viewBox="0 0 160 130" aria-hidden="true"><ellipse cx="80" cy="122" rx="50" ry="6" fill="#0002"/><path d="M28 116Q20 40 80 30 140 40 132 116L117 104 104 118 92 104 80 118 68 104 56 118 43 104Z" fill="${dead?'#b9c4c9':v?v[1]:'#8d74d6'}"/><path d="M50 42L38 14 66 34ZM110 42L122 14 94 34Z" fill="${dead?'#98a5ab':v?v[2]:'#6a52b3'}"/>${v?v[3]:''}${dead?'<g stroke="#46525a" stroke-width="5" stroke-linecap="round"><path d="M52 60l14 14M66 60l-14 14M94 60l14 14M108 60l-14 14"/></g><path d="M66 94q14 -10 28 0" fill="none" stroke="#46525a" stroke-width="4" stroke-linecap="round"/>':'<circle cx="60" cy="67" r="12" fill="#fff"/><circle cx="100" cy="67" r="12" fill="#fff"/><circle cx="62" cy="69" r="6" fill="#2b2147"/><circle cx="98" cy="69" r="6" fill="#2b2147"/><path d="M45 52l22 6M115 52l-22 6" stroke="#4a3786" stroke-width="5" stroke-linecap="round"/><path d="M60 88Q80 104 100 88Z" fill="#2b2147"/><path d="M68 90l4 7 5 -5ZM92 90l-4 7 -5 -5Z" fill="#fff"/>'}</svg>`;
 function pgHubHtml(p){
-  const lock=pgLock(), left=pgLeft(p), mk=mkey(ymd(new Date())), on=mk>=mkey(PG_FROM), B=pgBossOf(mk);
-  return `${on?`<div class="card pgw pgb"><div class="pgrow"><b>${+mk.slice(5)} 月魔王：漏點怪</b><span>${B.dead?`打倒了！全員 +${PG_BOSS} 點`:`剩 ${B.left}／${B.hp}`}</span></div><div class="pgm">${pgMonster(B.dead)}</div><div class="bar pghp"><i style="width:${B.left/B.hp*100}%"></i></div><div class="hint" style="margin:6px 0 0">${B.dead?'謝謝大家準時點班，下個月再來！':`準時點班就打牠一下，月底前打倒全員 +${PG_BOSS} 點${B.mine?`。你打了 ${B.mine} 下`:''}`}</div></div>`:''}
+  const lock=pgLock(), left=pgLeft(p), bid=pgBk(ymd(new Date())), wb=bid.length>7, B=pgBossOf(bid);
+  return `<div class="card pgw pgb"><div class="pgrow"><b>${wb?'這週':+bid.slice(5)+' 月'}魔王：${B.n}</b><span>${B.dead?`打倒了！全員 +${B.pt} 點`:`剩 ${B.left}／${B.hp}`}</span></div><div class="pgm">${pgMonster(B.dead,pgBv(bid))}</div><div class="bar pghp"><i style="width:${B.left/B.hp*100}%"></i></div><div class="hint" style="margin:6px 0 0">${B.dead?(wb?'謝謝大家準時點班，下週一再來一隻！':'謝謝大家準時點班，1/1 再來一隻！'):`準時點班就打牠一下，${wb?'週日前':'月底前'}打倒全員 +${B.pt} 點${B.mine?`。你打了 ${B.mine} 下`:''}`}</div></div>
   <div class="card"><div class="pgrow"><b>小遊戲</b><span>${left?`今天還有 ${left} 局有點數（+${PG_PT}）`:'今天的點數拿完了，還是可以玩'}</span></div>${lock?`<div class="note warn" style="margin:8px 0 0">這一班還有 ${lock} 張沒點，點完再來玩</div>`:''}${pgWon(p)}
     <div class="pgg">${pgDays().map(k=>`<button data-act="pg-open" data-k="${k}"${lock?' disabled':''}><b>${PG[k].e}</b>${PG[k].n}</button>`).join('')}</div></div>
   ${pgRlHtml()}`;
