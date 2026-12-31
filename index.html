@@ -1096,7 +1096,7 @@ button.pgl{width:100%;background:none;border:0;padding:4px 0;font-family:inherit
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='4.15.0';
+const VERSION='4.15.1';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4924,6 +4924,8 @@ const PG_N=10, PG_D0='2026-12-31', PG_ROT=['snk','twr','germ','dnc','sing','ten'
 const _pgD=[PG_ROT.slice(0,PG_N)], _pgBag={L:PG_ROT.slice(PG_N),n:0};
 const pgDraw=d=>{ const i=Math.min(4000,Math.max(0,Math.round((parseD(d||ymd(new Date()))-parseD(PG_D0))/864e5))), B=_pgBag; while(_pgD.length<=i){ const T=[]; while(T.length<PG_N){ let j=B.L.findIndex(k=>!T.includes(k)); if(j<0){ let x=(20261231+(++B.n)*7919)>>>0; const R=()=>{ x=(x+0x6D2B79F5)>>>0; let t=Math.imul(x^x>>>15,1|x); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }, D=[...PG_ROT]; for(let k=D.length-1;k>0;k--){ const m=Math.floor(R()*(k+1)); [D[k],D[m]]=[D[m],D[k]]; } B.L.push(...D); j=B.L.findIndex(k=>!T.includes(k)); } T.push(B.L.splice(j,1)[0]); } _pgD.push(T); } return _pgD[i]; };
 const pgDays=d=>{ const L=pgDraw(d); return Object.keys(PG).filter(k=>L.includes(k)); };
+// 搶先玩（2026-12-31 主任：新遊戲先開給一個人用）：d 那天以前只有 w 的人（名字代碼，算法同 petHash）看得到 k 的遊戲；不上排行榜、不算接力。d 那天起就跟大家一樣
+const PG_EARLY={d:'2027-01-01',w:['1vw1tys'],k:['frun','jump','drum','skate']}, pgTry=k=>{ const E=PG_EARLY; return ymd(new Date())<E.d&&E.w.includes(petHash(String(me()).trim()))&&(!k||E.k.includes(k)); };
 const PG_OLD=[['ball2','打棒球'],['claw2','夾娃娃機'],['merge3','寵物合體'],['memo2','翻牌配對'],['rich2','寵物大亨'],['tet2','俄羅斯方塊'],['ten2','打網球']];   // 改掉、拿掉的遊戲：那天的前三名隔天照樣領獎勵
 const pgNmOf=k=>PG[k]?PG[k].n:(PG_OLD.find(x=>x[0]===k)||[])[1]||(PG[k.replace(/2$/,'')]||{}).n||'';
 const pgKey=k=>k+(k==='stair'?4:/^(stair|run|dash|pin|ball|tet|pno|snack|ten)$/.test(k)?3:2);   // 改玩法、難度時加一號：排行榜和個人紀錄重新算
@@ -4950,7 +4952,7 @@ function pgHit(ot){ const [,d,k]=String(ot).split('|'); if(!d||d<PG_FROM) return
 const PG_RPT=10, PG_RFROM='2026-12-31', PG_RV2='2027-01-01', PG_RCAP=.4, pgRv=d=>d>=PG_RV2?'2':'', PG_RS=['N','D','E'], PG_RT={oc:600,stair:500,sling:2500,run:2000,bell:300,ball:150,dash:2000,pin:100000,snk:3000,vb:150,brk:2500,worm:2500,tet:1500,ten:2000,twr:1200,germ:900,pno:2200,bal:1500,sing:2200,dnc:2200,frun:1500,jump:1500,drum:2200,skate:7000,peg:5000,snack:2500,miss:50,cart:50,kl:1000};
 function pgRlK(d){ const o=getAt(`petg/rly/${d}/ok${pgRv(d)}`); if(o&&PG[o]) return o; return pgDraw(d).find(k=>PG[k].u!=='勝'); }
 function pgRl(d){ const v2=pgRv(d), k=pgRlK(d), t=+getAt(`petg/rly/${d}/t${v2}/${pgKey(k)}`)||0, R=getAt(`petg/rly/${d}/${pgKey(k)}`)||{}, cap=Math.ceil(t*(v2?.2:PG_RCAP)), sc=v2&&t?Math.ceil(t*.4):Infinity, S=PG_RS.map(s=>Math.min(sc,Object.values(R[s]||{}).reduce((a,v)=>a+(t?Math.min(cap,+v||0):+v||0),0))), sum=S.reduce((a,b)=>a+b,0); return {k,t,S,sum,full:S.map(v=>v>=sc),done:!!getAt(`petg/rly/${d}/ok${v2}`)||t>0&&sum>=t}; }
-function pgRlPut(k,sc){ if(PG[k].u==='勝') return; const tp=`petg/rly/${ymd(new Date())}/${pgKey(k)}/${nowShift().s}/${authKey(me())}`; if(sc>(+getAt(tp)||0)) write('PUT',tp,sc); }
+function pgRlPut(k,sc){ if(PG[k].u==='勝'||pgTry(k)) return; const tp=`petg/rly/${ymd(new Date())}/${pgKey(k)}/${nowShift().s}/${authKey(me())}`; if(sc>(+getAt(tp)||0)) write('PUT',tp,sc); }
 const pgR2=v=>{ const p=Math.pow(10,Math.max(0,Math.floor(Math.log10(v))-1)); return Math.max(10,Math.round(v/p)*p); };
 async function pgRlGoal(d){ const k=pgRlK(d), gk=pgKey(k), v2=pgRv(d), tp=`petg/rly/${d}/t${v2}/${gk}`; if(+getAt(tp)) return; const wk=pgWeek(), pw=addDays(wk,-7), A=await fb('GET',`petg/top/${pw}/${gk}`)||{}, B=getAt(`petg/top/${wk}/${gk}`)||{}, M={}; [A,B].forEach(T=>Object.keys(T).forEach(n=>{ if(+T[n]>0) M[n]=Math.max(M[n]||0,+T[n]); })); const V=Object.values(M).sort((a,b)=>a-b); if(!+getAt(tp)) write('PUT',tp,pgR2(V.length>3?V[V.length>>1]*(v2?6:2.5):(PG_RT[k]||500)*(v2?2.4:1))); }
 function pgRlPay(d){ const p=petRaw(); if(!p||!p.h||petOK!==me()||d<PG_RFROM||toArr(p.rl).includes(d)) return 0; petSave({fd:Math.min(9999,(+p.fd||0)+PG_RPT),rl:[...toArr(p.rl),d].slice(-12)}); return PG_RPT; }
@@ -4979,7 +4981,7 @@ function pgHubHtml(p){
   const lock=pgLock(), left=pgLeft(p), bid=pgBk(ymd(new Date())), wb=bid.length>7, B=pgBossOf(bid);
   return `<div class="card pgw pgb"><div class="pgrow"><b>${wb?'這週':+bid.slice(5)+' 月'}魔王：${B.n}</b><span>${B.dead?`打倒了！全員 +${B.pt} 點`:`剩 ${B.left}／${B.hp}`}</span></div><div class="pgm">${pgMonster(B.dead,pgBv(bid))}</div><div class="bar pghp"><i style="width:${B.left/B.hp*100}%"></i></div><div class="hint" style="margin:6px 0 0">${B.dead?(wb?'謝謝大家準時點班，下週一再來一隻！':'謝謝大家準時點班，1/1 再來一隻！'):`準時點班就打牠一下，${wb?'週日前':'月底前'}打倒全員 +${B.pt} 點${B.mine?`。你打了 ${B.mine} 下`:''}`}</div></div>
   <div class="card"><div class="pgrow"><b>小遊戲</b><span>${left?`今天還有 ${left} 局有點數（+${PG_PT}）`:'今天的點數拿完了，還是可以玩'}</span></div>${lock?`<div class="note warn" style="margin:8px 0 0">這一班還有 ${lock} 張沒點，點完再來玩</div>`:''}${pgWon(p)}
-    <div class="pgg">${pgDays().map(k=>`<button data-act="pg-open" data-k="${k}"${lock?' disabled':''}><b>${PG[k].e}</b>${PG[k].n}</button>`).join('')}</div></div>
+    <div class="pgg">${[...pgDays(),...(pgTry()?PG_EARLY.k:[])].map(k=>`<button data-act="pg-open" data-k="${k}"${lock?' disabled':''}><b>${PG[k].e}</b>${PG[k].n}</button>`).join('')}</div></div>
   ${pgRlHtml()}`;
 }
 
@@ -4990,9 +4992,9 @@ function pgOpen(k){ if(!PG[k]||petOK!==me()||pgLock()) return; pgStop(); G={k,wh
 // 名次＝有幾個人比他高；只留前三名（同分同名次）
 const pgRank=T=>{ T=T||{}; const L=Object.keys(T).filter(n=>+T[n]>0).sort((a,b)=>T[b]-T[a]); return L.map(n=>({n,v:+T[n],r:L.filter(m=>+T[m]>+T[n]).length})).filter(x=>x.r<3); };
 const PG_MD=['🥇','🥈','🥉'], pgDayP=k=>`petg/day/${ymd(new Date())}/${pgKey(k)}`;
-const pgBoard=k=>{ const D=pgRank(getAt(pgDayP(k))).slice(0,5), W=pgRank(getAt(`petg/top/${pgWeek()}/${pgKey(k)}`)).slice(0,3), R=L=>L.map(x=>`<li><span>${PG_MD[x.r]} ${esc(x.n)}</span><b>${x.v}</b><i>${PG[k].u}</i></li>`).join(''); return `<div class="pgt"><small>今天前三名<em>明天領 🪙 ${PG_TOP.join('／')}</em></small>${D.length?`<ul>${R(D)}</ul>`:'<p>今天還沒有人上榜，來當第一個</p>'}${W.length?`<small class="pgw8">這週前三名</small><ul class="pgw7">${R(W)}</ul>`:''}</div>`; };
+const pgBoard=k=>{ if(pgTry(k)) return '<p class="pgn">搶先玩，1/1 起才算排行榜</p>'; const D=pgRank(getAt(pgDayP(k))).slice(0,5), W=pgRank(getAt(`petg/top/${pgWeek()}/${pgKey(k)}`)).slice(0,3), R=L=>L.map(x=>`<li><span>${PG_MD[x.r]} ${esc(x.n)}</span><b>${x.v}</b><i>${PG[k].u}</i></li>`).join(''); return `<div class="pgt"><small>今天前三名<em>明天領 🪙 ${PG_TOP.join('／')}</em></small>${D.length?`<ul>${R(D)}</ul>`:'<p>今天還沒有人上榜，來當第一個</p>'}${W.length?`<small class="pgw8">這週前三名</small><ul class="pgw7">${R(W)}</ul>`:''}</div>`; };
 // 上榜：這週一份、今天一份。win＝累計勝場，不然記最高分
-function pgPut(k,sc,win){ [`petg/top/${pgWeek()}/${pgKey(k)}`,pgDayP(k)].forEach(b=>{ const tp=b+'/'+authKey(me()); if(win) pull(tp).then(ok=>{ if(ok) write('PUT',tp,(+getAt(tp)||0)+1); }); else if(sc>(+getAt(tp)||0)) write('PUT',tp,sc); }); }
+function pgPut(k,sc,win){ if(pgTry(k)) return; [`petg/top/${pgWeek()}/${pgKey(k)}`,pgDayP(k)].forEach(b=>{ const tp=b+'/'+authKey(me()); if(win) pull(tp).then(ok=>{ if(ok) write('PUT',tp,(+getAt(tp)||0)+1); }); else if(sc>(+getAt(tp)||0)) write('PUT',tp,sc); }); }
 // 隔天登入時領前幾天的名次獎勵（gr＝領到哪一天；最多往回算 7 天）
 async function pgSettle(){ const n=me(), t=ymd(new Date()), yd=addDays(t,-1), p0=petRaw(); if(!p0||!p0.h) return; const from=[PG_DFROM,addDays(t,-7),p0.gr?addDays(p0.gr,1):''].sort().pop(); if(from>=t) return;
   const have=Object.keys(await fb('GET','petg/day',undefined,undefined,'&shallow=true')||{}).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).sort(); have.filter(d=>d<addDays(t,-10)).forEach(d=>write('PUT','petg/day/'+d,null));
