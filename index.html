@@ -19,7 +19,8 @@ html,body,*{touch-action:manipulation}   /* 手指連點不會放大頁面；兩
   --ok:#1f8a4c;--okbg:#e6f5ec;--warn:#a85800;--warnbg:#fff4e0;--bad:#c0392b;--badbg:#fdecea}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--txt);font-size:15px;line-height:1.55}
+/* -apple-system 要放第一個：蘋方的數字寬度不一（1 比較瘦），而且不理 tabular-nums；系統字型才會等寬，中文一樣會用蘋方。全 App 的數字都等寬（主任 12/31：所有數字都要對齊） */
+body{margin:0;font-variant-numeric:tabular-nums;font-family:-apple-system,"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--txt);font-size:15px;line-height:1.55}
 button{font:inherit}
 .wrap{max-width:860px;margin:0 auto;padding:0 16px}
 header.top{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -636,7 +637,7 @@ body.pgon .fv,body.pgon>main,body.pgon>header,body.pgon>#fest-layer,body.pgon>#f
 .pgc h3{margin:0 0 6px;font-size:21px;color:var(--navy-dark)}.pgc p{margin:6px 0}.pgc .btn{margin-top:10px}
 .pgi{text-align:left;margin:8px 0;padding-left:22px;font-size:14px}.pgn{font-size:14px;color:var(--mut)}
 .pgsc{font-size:46px;font-weight:700;color:var(--navy);line-height:1.2}.pgsc small{font-size:18px}
-.pgt{background:#f2f8f9;border-radius:12px;padding:8px 14px;margin-top:8px}.pgt small{color:var(--mut)}.pgt p{font-size:14px;margin:2px 0}.pgt ul{list-style:none;margin:2px 0 0;padding:0}.pgt li,.pgmy{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;align-items:baseline;line-height:1.55}.pgt li span,.pgmy span{text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.pgt li b,.pgmy b{text-align:right;font-variant-numeric:tabular-nums}.pgt li i,.pgmy i{font-style:normal;font-weight:700;text-align:right}.pgmy{padding:0 14px;margin-top:8px;font-size:14px;color:var(--mut)}   /* 名字｜數字｜單位三欄，每一列的數字都對齊（主任 12/31） */
+.pgt{background:#f2f8f9;border-radius:12px;padding:8px 14px;margin-top:8px}.pgt small{color:var(--mut)}.pgt p{font-size:14px;margin:2px 0}.pgt ul{list-style:none;margin:2px 0 0;padding:0}.pgt li,.pgmy{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;align-items:baseline;line-height:1.55}.pgt li span,.pgmy span{text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.pgt li b,.pgmy b{text-align:right;font-variant-numeric:tabular-nums}.pgt li i,.pgmy i{font-style:normal;font-weight:700;text-align:right}.pgmy{padding:0 14px;margin-top:8px;color:var(--mut)}.pgt li,.pgmy{font-size:15px;font-kerning:none}   /* 名字｜數字｜單位三欄，每一列的數字都對齊（主任 12/31） */
 /* 遊戲結束的演出 */
 #pg-s.kstop #pg-c{animation:kohit .62s linear both}#pg-s.kstop:after,#pg-s.kstopw:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;animation:kofl .62s ease-out both;background:radial-gradient(circle,#ff3b3b22,#b3121288)}#pg-s.kstopw:after{background:#fff6cf;animation-duration:.3s}
 @keyframes kohit{0%{transform:none}10%{transform:translate(-9px,6px) scale(1.03)}22%{transform:translate(8px,-7px) scale(1.04)}34%{transform:translate(-6px,-4px) scale(1.05)}48%{transform:translate(4px,4px) scale(1.06)}62%,100%{transform:scale(1.07)}}
@@ -859,7 +860,7 @@ body.pgon .fv,body.pgon>main,body.pgon>header,body.pgon>#fest-layer,body.pgon>#f
 .ly{overflow:hidden;border-radius:8.3%/6%}.ly img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ly img:nth-child(1){transform:scale(1.07) translate(calc(var(--x,0)*-5%),calc(var(--y,0)*-4%))}.ly img:nth-child(2){animation:lyf 1.9s ease-in-out infinite alternate}.ly.mv img:nth-child(2){animation:none;transform:translate(calc(var(--x,0)*9%),calc(var(--y,0)*7%)) scale(1.03)}@keyframes lyf{from{transform:translate(-1.2%,1.4%) rotate(-1.6deg)}to{transform:translate(1.4%,-2.2%) rotate(1.6deg)}}
 .ly .hl2{transform:translate(calc(var(--x,0)*30%),0) scale(1.5)}.ly u{position:absolute;width:26px;height:26px;margin:-13px;background:radial-gradient(closest-side,#fff,#fff0 34%),linear-gradient(#fff0,#fff,#fff0) center/2.5px 100% no-repeat,linear-gradient(90deg,#fff0,#fff,#fff0) center/100% 2.5px no-repeat;pointer-events:none;animation:lyt 1.8s ease-in-out infinite}@keyframes lyt{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
 .pshop>button .peye,.pegg .peye{animation:none}
-.pgt>small{display:block;text-align:left}.pgt small em{font-style:normal;float:right;color:#a5570f;font-weight:700}.pgt .pgw7{font-size:14px;color:var(--mut)}.pgt .pgw7 b,.pgt .pgw7 i{font-weight:600}.pgt small.pgw8{border-top:1px solid #d9e6e9;padding-top:6px}
+.pgt>small{display:block;text-align:left}.pgt small em{font-style:normal;float:right;color:#a5570f;font-weight:700}.pgt .pgw7{color:var(--mut)}.pgt small.pgw8{border-top:1px solid #d9e6e9;padding-top:6px}
 .pcl em.i3{grid-template-columns:repeat(3,1fr)}.pcl .nob{display:block}.pcl .nob .no .pcv{display:block}.pcf.it3{grid-template-columns:1fr 1fr}.pcf.it3>*,.pcf.it3>:nth-child(-n+2){grid-column:auto}.pcf.it3>:first-child{grid-column:1/-1;justify-self:center;width:62%}.pcf.it3 .no b{font-size:18px;height:34px;top:auto;bottom:6%;transform:translateX(-50%)}.pcd2{font-weight:700;margin:12px 0 7px;color:var(--navy-dark)}.pcd2 small{margin-left:6px;font-weight:400;color:var(--mut)}.pcl.np{grid-template-columns:repeat(4,1fr)}
 /* 線上牌桌（寵物優諾）、邀請 */
 body.pgon #toast{top:34%;bottom:auto;pointer-events:none}
@@ -1095,7 +1096,7 @@ button.pgl{width:100%;background:none;border:0;padding:4px 0;font-family:inherit
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='4.14.0';
+const VERSION='4.14.1';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
