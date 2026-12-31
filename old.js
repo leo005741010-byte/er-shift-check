@@ -1,5 +1,5 @@
 // 以前做過、後來換掉的小遊戲，照原來的程式放回來輪流（2026-12-30 主任：加上之前設計的）。第一次玩才載入。
-// 急救車、寵物彈珠；記憶挑戰 2027-01-01 重做，搬到 sport.js；翻牌配對、寵物合體、夾娃娃機、寵物大亨 12/31 主任拿掉；兩人麻將在 mj.js、接零食重做後在 play.js。ko＝結束的小劇場
+// 寵物彈珠；急救車、記憶挑戰 2027-01-01 重做，搬到 sport.js；翻牌配對、寵物合體、夾娃娃機、寵物大亨 12/31 主任拿掉；兩人麻將在 mj.js、接零食重做後在 play.js。ko＝結束的小劇場
 (()=>{
 const CSS=`.pgq{height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:14px;background:rgba(242,246,247,.86)}
 .pgq h3{margin:0;text-align:center;font-size:19px;color:var(--navy-dark);line-height:1.45}
@@ -11,16 +11,6 @@ const CSS=`.pgq{height:100%;overflow:auto;display:flex;flex-direction:column;jus
 .pgq button.ok{background:var(--okbg);border-color:var(--ok)}.pgq button.no{background:var(--badbg);border-color:var(--bad)}`;
 { const e=document.createElement('style'); e.textContent=CSS; document.head.appendChild(e); }
 const L={
-cart:{
-  init(){ let I=activeForms().filter(f=>/^cart\d*$/.test(f.id)).flatMap(f=>f.items); const by={}; I.forEach(it=>{ (by[it.s]=by[it.s]||[]).push(it); }); if(Object.keys(by).length<3){ I=CART_SRC.items; Object.keys(by).forEach(k=>delete by[k]); I.forEach(it=>{ (by[it.s]=by[it.s]||[]).push(it); }); }
-    Object.assign(G,{time:60,by,all:I}); this.next(); },
-  // 名稱有共同的字（通條、Bite、喉頭鏡…好幾層都有）就不拿來當錯的選項，免得兩個都對
-  keys(n){ const o=new Set(); (String(n).toLowerCase().match(/[a-z]{3,}/g)||[]).forEach(w=>{ if(!/^(amp|vial|tab|cuff|meq|有|無)$/.test(w)) o.add(w); }); (String(n).replace(/（亮度正常）|小兒|急救/g,' ').match(/[\u4e00-\u9fff]+/g)||[]).forEach(w=>{ for(let i=0;i<w.length-1;i++) o.add(w.slice(i,i+2)); }); return o; },
-  next(){ const g=G, S=Object.keys(g.by); let s; do{ s=pgPick(S); }while(s===g.s&&S.length>1); g.s=s; const mine=new Set(g.by[s].flatMap(it=>[...this.keys(it.name)])), ok=pgPick(g.by[s]), bad=pgShuf(g.all.filter(it=>it.s!==s&&![...this.keys(it.name)].some(k=>mine.has(k)))).slice(0,5);
-    g.O=pgShuf([ok,...bad]); g.ok=g.O.indexOf(ok); g.wait=0; this.draw(); },
-  draw(p){ $('pg-c').innerHTML=`<div class="pgq"><h3>急救車<br>「${esc(G.s.replace(/（.*?）/g,''))}」要有哪一樣？</h3><div class="pg2">${G.O.map((it,i)=>`<button data-act="pg-a" data-i="${i}" class="${p==null?'':i===G.ok?'ok':i===p?'no':''}">${esc(it.name.replace(/^\*/,''))}</button>`).join('')}</div></div>`; },
-  pick(i){ if(G.wait) return; const r=i===G.ok; G.wait=r?.45:1.6; if(r) G.sc++; else G.time=Math.max(.1,G.time-3); this.draw(i); },
-  tick(dt){ if(G.wait&&(G.wait-=dt)<=0) this.next(); } },
 peg:{
   LV:[['#12355b','#2f7fa8'],['#3b1f63','#9a5bb8'],['#0f4a45','#45a88a'],['#6a2740','#e07a6a'],['#1d2a5e','#5f7fd8'],['#5a3a10','#e0a040']],
   init(){ const g=G, p=petRaw(); pgCanvas((k,x,y)=>{ if(k==='up'){ if(g.am&&!g.B.length&&!g.nxl) PGR.peg.fire(); g.am=0; } else { if(k==='down') g.am=1; if(g.am){ const a=Math.atan2(Math.max(8,y-46),x-180); g.an=Math.max(.12,Math.min(Math.PI-.12,a)); } } }); g.hd=PGR.bell.img(p,'joy',1); const mk=d=>{ const m=new Image(); m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pgMonster(d).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="320" height="260" ')); return m; }; g.m1=mk(false); g.m2=mk(true); Object.assign(g,{lvl:0,left:8,B:[],an:Math.PI/2,am:0,bx:180,n:0,big:'第 1 關',bt:1.2,nxl:0,sp:0,kill:0}); this.deal(); },
@@ -54,7 +44,6 @@ peg:{
     pgTxt(`還有 ${last.length} 隻`,304,22,16,'#6a52b3'); if(near&&!g.slow) pgTxt('最後一隻！',180,H*.2,28,'#c0392b'); else if(g.bt>0) pgTxt(g.big,180,H*.2,25,'#a85800'); else if(g.t<6&&!g.B.length) pgTxt('按住瞄準，放開發射',180,H*.2,20); pgFx(dt); } }
 };
 const E={
-  cart:g=>({k:'time',t:'時間到！',s:g.sc?`答對 ${g.sc} 題`:'',x:.5,y:.4}),
   peg:g=>({k:'drain',t:'球用完了！',s:g.say||'',x:.5,y:.95})
 };
 Object.keys(L).forEach(k=>{ L[k].ko=E[k]; PGR[k]=L[k]; });
