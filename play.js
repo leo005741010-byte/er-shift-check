@@ -1384,4 +1384,5 @@ const dnc={
 
 
 PGR.snk=snk; PGR.vb=vb; PGR.brk=brk; PGR.worm=worm; PGR.tet=tet; PGR.ten=ten; PGR.v2=v2; PGR.n2=n2; PGR.twr=twr; PGR.germ=germ; PGR.pno=pno; PGR.bal=bal; PGR.snack=snack; PGR.sing=sing; PGR.dnc=dnc;
+window.PGH={TAU,rnd,clamp,bk,look,petI,PF,MON,others,rr,ci,el,txt,cv,cut5,ban,drawBan,ok,pn,pnT,SONG,dnc,bsp};   // 給 sport.js 用
 })();
