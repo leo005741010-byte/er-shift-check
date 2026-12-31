@@ -1095,7 +1095,7 @@ button.pgl{width:100%;background:none;border:0;padding:4px 0;font-family:inherit
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='4.11.1';
+const VERSION='4.11.2';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3736,7 +3736,7 @@ function pcAll(){ const st=[...staffNames(),...petOnlyNames()], hd=hiddenStaff()
 const pcVa=(p,g)=>{ const v=PC_VA[p.h]; return g==='R'&&v?{n:v[0],x:v[1]}:g==='N'&&v?{n:v[2],x:v[3]}:{n:p.a,x:p.x}; };
 const pcCard=(p,g)=>({id:p.h+'_'+g,g,p,a:p.it?pcVa(p,g):pcAct0(p,g)}), pcOf=id=>{ const [h0,g]=String(id).split('_'), it=PC_IK.includes(g)?PC_IT.find(x=>x.h===h0):g==='X'?PC_LM.find(x=>x.h===h0):0; if(it) return pcCard(it,g); if(g==='X'||PC_IK.includes(g)) return null; const L=pcAll(), h=_pcA[h0]||h0, p=L.find(x=>x.h===h); return p&&PC_G[g]?pcCard(p,g):null; };
 // 主任加碼：那一天每個人多開一包（12/27）。用掉了記在 p.cer；當天的第一包照常另外算
-const PC_MORE=['2026-12-27'], pcMoreD=p=>{ const d=ymd(new Date()); return PC_MORE.includes(d)&&p.cer!==d; };
+const PC_MORE=['2026-12-27','2026-12-31','2027-01-01'], pcMoreD=p=>{ const d=ymd(new Date()); return PC_MORE.includes(d)&&p.cer!==d; };
 // 送給某個人的卡包（主任 12/29：壽星當天多抽兩包，12/31 前都有效）：名字的代碼 → 幾包、哪幾天；當天的一包先開，再開送的；用掉幾包記在 p.cgf[id]
 const PC_GIFT={exomli:[{id:'me261230',from:'2026-12-30',to:'2027-01-05',n:1,e:'🎁',a:'',me:1}],vrm2bn:[{id:'bd261229',from:'2026-12-29',to:'2026-12-31',n:2,e:'🎂',a:'生日快樂！'}]};
 const pcGift=(p,who)=>{ const n=who||me(), d=ymd(new Date()); if(!n) return null; for(const g of PC_GIFT[petHash(pcKey(n))]||PC_GIFT[petHash(n)]||[]){ if(g.me&&pcOwn0(p)[petHash(pcKey(n))+'_SSR']) continue; const u=+((p&&p.cgf||{})[g.id])||0; if(d>=g.from&&d<=g.to&&u<g.n) return {g,u,left:g.n-u}; } return null; };
