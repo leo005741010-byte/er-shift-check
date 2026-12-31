@@ -1,5 +1,5 @@
 // 以前做過、後來換掉的小遊戲，照原來的程式放回來輪流（2026-12-30 主任：加上之前設計的）。第一次玩才載入。
-// 寵物彈珠；急救車、記憶挑戰 2027-01-01 重做，搬到 sport.js；翻牌配對、寵物合體、夾娃娃機、寵物大亨 12/31 主任拿掉；兩人麻將在 mj.js、接零食重做後在 play.js。ko＝結束的小劇場
+// 寵物彈珠；急救車、記憶挑戰 2027-01-01 重做，搬到 sport.js；翻牌配對、寵物合體、夾娃娃機、寵物大亨 12/31 主任拿掉，2027-01-01 重做，在 redo.js；兩人麻將在 mj.js、接零食重做後在 play.js。ko＝結束的小劇場
 (()=>{
 const CSS=`.pgq{height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:14px;background:rgba(242,246,247,.86)}
 .pgq h3{margin:0;text-align:center;font-size:19px;color:var(--navy-dark);line-height:1.45}
