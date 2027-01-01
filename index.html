@@ -190,6 +190,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid #8fc4cb;outline-offset
 .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .chip.pm{border-color:#f0b98a;background:#fff4ea;color:#a85800;font-weight:700}
 .chip.pm.on{background:#e8912d;border-color:#e8912d;color:#fff}
+/* 儀器保養（2027-01-01） */
+.eqi{padding:10px 12px;border-bottom:1px solid #edf1f3}.eqi:last-child{border-bottom:none}.eqi.chg{background:#fffdf0}
+.eqi .nm{display:flex;align-items:baseline;gap:8px;font-size:15.5px;line-height:1.4}.eqi .nm b{flex:1;min-width:0;font-weight:600;word-break:break-word}.eqi .nm small{color:var(--mut);font-size:12.5px;white-space:nowrap}
+.eqb{display:flex;gap:8px;margin-top:7px}.eqb button{flex:1;height:44px;border:1.5px solid #cfdade;border-radius:10px;background:#fff;color:var(--mut);font-size:15px;cursor:pointer;white-space:nowrap}
+.eqb button b{font-size:18px;margin-right:3px}.eqb button:disabled{cursor:default}.eqb button:disabled:not(.on){opacity:.4}
+.eqb .on{color:#fff;font-weight:700}.eqb .s1.on{background:#e2574c;border-color:#e2574c}.eqb .s2.on{background:#e8912d;border-color:#e8912d}.eqb .s3.on{background:#2eb872;border-color:#2eb872}
+.eqmv{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 10px}.eqmv b{font-size:17px;color:var(--navy-dark);min-width:96px;text-align:center}
+.mhead .eqau{margin-left:auto;display:flex;align-items:center;gap:8px}
+.eqs1{color:var(--bad);font-weight:700}.eqs2{color:var(--warn);font-weight:700}.eqs3{color:var(--ok)}
+table.mt td.eqc1{color:var(--bad);font-weight:700;background:#fff3f1}table.mt td.eqc2{color:var(--warn);font-weight:700;background:#fff4e0}table.mt td.eqc3{color:var(--ok)}table.mt td.eqc0{background:#f4f6f7}
+.eqe{display:grid;grid-template-columns:minmax(0,1fr) 104px 34px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #edf1f3}
+.eqe input,.eqe select{width:100%;font-size:15px;padding:6px 7px}.eqe select.no{border-color:#f2a541;background:#fff8ea}.eqe button{border:1px solid var(--line);background:#fff;border-radius:7px;height:36px;color:var(--mut);cursor:pointer}
 /* 使用滿意度問卷 */
 .svq{padding:12px;border-bottom:1px solid var(--line)}.svq:last-child{border-bottom:none}.svq p{margin:0 0 8px;line-height:1.55}.svq.miss{background:#fff4f2}
 .lik{display:flex;gap:6px}.lik button{flex:1;height:42px;border:1px solid #c4dade;background:#f2f8f9;color:var(--navy-dark);border-radius:9px;font-size:16px;font-weight:700;cursor:pointer}.lik button.on{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -1098,7 +1110,7 @@ button.pgl{width:100%;background:none;border:0;padding:4px 0;font-family:inherit
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='4.26.0';
+const VERSION='4.27.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1317,6 +1329,7 @@ function saveCache(){
     Object.keys(o).forEach(dk=>{ if(/^d\d\d$/.test(dk)&&`${mk}-${dk.slice(1)}`<lim&&(!view||`${mk}-${dk.slice(1)}`!==view.d)) delete o[dk]; });
     if(!keepM.has(mk)&&!Object.keys(o).some(k=>k!=='_m')) delete db.rec[mk]; });
   Object.keys(db.soak||{}).forEach(mk=>{ if(!keepM.has(mk)) delete db.soak[mk]; });
+  Object.keys(db.eq||{}).forEach(mk=>{ if(!keepM.has(mk)&&!(fvs&&fvs.eq&&fvs.mk===mk)) delete db.eq[mk]; });
   lsSet(LS.cache,db);
 }
 async function pull(path){
@@ -1623,14 +1636,14 @@ function renderNurse(){
 const shiftStatOne=(d,x)=>!!recOf(d,x.f,x.k);
 // 只能玩寵物的人：登入後只有寵物，沒有點班單、位置、登錄、換班
 function renderPetHome(){ $('main').innerHTML=cloudAlert()+`<div class="card who"><h2>${esc(me())}，你好</h2><div class="hint">你的帳號可以玩點班寵物，不用點班</div></div>`+petStrip()+`<div class="foot">現在是：<b>${esc(me())}</b> <button class="lk" data-act="who">換人</button>・v${VERSION}</div>`; }
-const PET_ONLY_NO=/^(step|tklate|pick|pksh|pknow|open|setpos|pos|supuse|supinv|sv|sv-send|restock|submit|soak|ster|rep|pushon|pushon2)$/;   // 這些按鈕他們不能用
+const PET_ONLY_NO=/^(step|tklate|pick|pksh|pknow|open|setpos|pos|supuse|supinv|sv|sv-send|restock|submit|soak|ster|rep|eq|eq-s|eq-mk|eq-save|pushon|pushon2)$/;   // 這些按鈕他們不能用
 // 先問今天上哪個位置（同一班選一次就好；換班會再問）
 function renderPosPick(){
   const {d,s}=view, last=posSel.last||'';
   let h=cloudAlert()+`<div class="card who"><h2>你今天上哪個位置？</h2>
     <div class="names">${posOn(s).map(p=>`<button class="${p===last?'duty':''}" data-act="setpos" data-p="${esc(p)}">${esc(posLab(p,s))}</button>`).join('')}</div>
     <div class="edrow"><button class="btn ghost mini" data-act="setpos" data-p="*">先看全部的單子</button></div></div>`;
-  if(supAcc().includes(me())) h+=`<div class="flist">${supInvRow()}</div>`;
+  const ac=(supAcc().includes(me())?supInvRow():'')+(eqAcc().includes(me())?eqRow():''); if(ac) h+=`<div class="flist">${ac}</div>`;
   h+=petStrip();
   h+=pushRow();
   h+=`<div class="foot">點班者：<b>${esc(me())}</b> <button class="lk" data-act="who">換人</button></div>`;
@@ -2577,7 +2590,7 @@ const supInvRow=()=>{ const s=supSum(), bad=s&&(s.ex||s.low), txt=s?[s.ex?`過�
 // 首頁「登錄」：高貴衛材使用（每個人）。衛材點班放在選位置的畫面（主任 11/11：輸入密碼後、選位置下面，不用先選位置）；沒有分位置時才放這裡
 function supRows(){
   return `<button class="frow" data-act="supuse"><span class="dot"></span><span class="fn">高貴衛材使用</span><span class="fs"></span><span class="chev">›</span></button>`+
-    (!hasPos()&&supAcc().includes(me())?supInvRow():'');
+    (!hasPos()&&supAcc().includes(me())?supInvRow():'')+(!hasPos()&&eqAcc().includes(me())?eqRow():'');
 }
 function openSup(m){
   const t=m==='use'?'高貴衛材使用':'衛材點班';
@@ -2603,6 +2616,66 @@ function supBg(){
 }
 function supBgOff(){ const f=$('supbg'); if(f) f.remove(); }
 window.addEventListener('message',e=>{ const f=$('supbg'), d=e.data; if(f&&d&&d.supbg&&e.source===f.contentWindow&&!d.left) supBgOff(); });
+
+// ---------- 儀器保養（2027-01-01 主任：116 年儀器保養品項及負責人、儀器保養清單及檢核表）----------
+// 每個月每一項儀器打一次分數（1 不佳、2 尚可、3 乾淨）。有權限的人（管理頁「儀器保養」勾選）才看得到入口；先列自己負責的，別人負責的收在下面（可以代做）。
+// 雲端：cfg/eq＝{L:[{id,n:儀器,w:負責人,on:從哪個月開始,off:從哪個月起不用}],at}、cfg/eqAcc＝[名字…]（姓名只放雲端，不寫在這個公開檔裡）
+//   eq/<YYYY-MM>/<id>＝{s:分數,by,at,dev,w:當時的負責人,h:[改之前的 {s,by,at}]}、eqrev/<YYYY-MM>＝{by,at} 稽核（稽核後那個月不能再改）
+const EQ_S={1:'不佳',2:'尚可',3:'乾淨'};
+const eqNow=()=>mkey(ymd(new Date()));
+const eqAcc=()=>toArr(getAt('cfg/eqAcc')).map(x=>String(x||'').trim()).filter(Boolean);
+const eqAll=()=>{ const c=getAt('cfg/eq'); return toArr(c&&c.L).filter(x=>x&&x.id); };
+const eqFirst=()=>eqAll().reduce((a,x)=>x.on&&(!a||x.on<a)?x.on:a,'')||eqNow();
+const eqItems=mk=>eqAll().filter(x=>(!x.on||x.on<=mk)&&(!x.off||mk<x.off));
+const eqRec=(mk,id)=>{ const r=getAt(`eq/${mk}/${id}`); return r&&EQ_S[r.s]?r:null; };
+const eqWho=(mk,x)=>{ const r=eqRec(mk,x.id); return (r&&r.w!=null?r.w:x.w)||''; };   // 做過的照當時的負責人，之後換人不影響以前的月份
+const eqDone=(mk,L)=>L.filter(x=>eqRec(mk,x.id)).length;
+const eqRev=mk=>{ const r=getAt('eqrev/'+mk); return r&&r.by?r:null; };
+const eqMon=mk=>`${+mk.slice(5)}月`;
+const eqDay=(mk,r)=>{ const d=new Date(r.at); return `${d.getMonth()+1}/${d.getDate()}${mkey(ymd(d))>mk?' 補登':''}`; };
+async function eqPull(ms){ const ok=await Promise.all([pull('cfg/eq'),pull('cfg/eqAcc'),...[...new Set(ms)].flatMap(m=>[pull('eq/'+m),pull('eqrev/'+m)])]); return ok.every(Boolean); }
+// 入口：自己負責的做了幾項（沒有負責品項的人看全部）；上個月還沒做完的先提醒
+let _eqAt=0, _eqOk=false;
+const eqMine=mk=>{ const L=eqItems(mk), M=L.filter(x=>eqWho(mk,x)===me()); return M.length?M:L; };
+function eqRow(){
+  const mk=eqNow(), pm=shiftMonth(mk,-1), L=eqMine(mk), n=eqDone(mk,L), rd=_eqOk||getAt('eq/'+mk)!==undefined;
+  if(Date.now()-_eqAt>55e3){ _eqAt=Date.now(); const was=JSON.stringify([getAt('cfg/eq'),getAt('eq'),getAt('eqrev')]);
+    eqPull([mk,pm]).then(ok=>{ const nw=ok&&!_eqOk; if(ok) _eqOk=true; if(!fvs&&!typing()&&me()&&(nw||was!==JSON.stringify([getAt('cfg/eq'),getAt('eq'),getAt('eqrev')]))) renderNurse(); }); }
+  const P=pm>=eqFirst()&&!eqRev(pm)?eqMine(pm):[], pl=P.length-eqDone(pm,P), ok=L.length&&n===L.length;
+  return `<button class="frow${pl?' bad':ok?' ok':n?' part':''}" data-act="eq"><span class="dot"></span><span class="fn">儀器保養</span><span class="fs">${!rd||!L.length?'':`${pl?`${eqMon(pm)}還有 ${pl} 項・`:''}${ok?'✓ ':''}${eqMon(mk)} ${n}／${L.length}`}</span><span class="chev">›</span></button>`;
+}
+function openEq(){ fvs={eq:1,mk:eqNow(),dr:{}}; mOpen.eqoth=false; $('fv').classList.add('on'); document.body.style.overflow='hidden'; renderEq(); eqLoad(); }
+function eqLoad(){ const mk=fvs.mk; return eqPull([mk]).then(()=>{ if(fvs&&fvs.eq&&fvs.mk===mk) renderEq(true); }); }
+function closeEq(){ if(Object.keys(fvs.dr).length&&!confirm('還沒儲存，確定要離開？')) return;
+  fvs=null; $('fv').classList.remove('on'); $('fv').innerHTML=''; document.body.style.overflow=''; renderNurse(); }
+function renderEq(keep){
+  if(!eqAcc().includes(me())){ fvs=null; $('fv').classList.remove('on'); $('fv').innerHTML=''; document.body.style.overflow=''; renderNurse(); toast('你沒有儀器保養的權限'); return; }
+  const old=$('fv').querySelector('.fb'), sc=old?old.scrollTop:0, {mk,dr}=fvs, rv=eqRev(mk), L=eqItems(mk), now=eqNow(), first=eqFirst();
+  const item=x=>{ const r=eqRec(mk,x.id), s=dr[x.id]||(r&&r.s), chg=!!dr[x.id];
+    return `<div class="eqi${chg?' chg':''}"><div class="nm"><b>${esc(x.n)}</b><small>${chg?'還沒儲存':r?`${esc(r.by)} ${eqDay(mk,r)}`:''}</small></div><div class="eqb">${[1,2,3].map(k=>`<button class="s${k}${s===k?' on':''}" data-act="eq-s" data-id="${esc(x.id)}" data-v="${k}"${rv?' disabled':''}><b>${k}</b>${EQ_S[k]}</button>`).join('')}</div></div>`; };
+  const sec=(t,X)=>`<div class="secb"><div class="sh2"><b>${t}</b><small>${eqDone(mk,X)}／${X.length}</small></div>${X.map(item).join('')}</div>`;
+  const mine=L.filter(x=>eqWho(mk,x)===me()), oth=L.filter(x=>eqWho(mk,x)!==me()), G=[...new Set(oth.map(x=>eqWho(mk,x)))].map(w=>sec(w?`${esc(w)} 負責`:'還沒有負責人',oth.filter(x=>eqWho(mk,x)===w))).join('');
+  let h=`<div class="fh"><button class="back" data-act="back" aria-label="返回">‹</button><div class="ft"><b>儀器保養</b><small>${monLabel(mk)}・${esc(me())}</small></div></div><div class="fb"><div class="in">`;
+  if(first<now) h+=`<div class="eqmv"><button class="mb-nav" data-act="eq-mk" data-d="-1" aria-label="上個月"${mk>first?'':' disabled'}>‹</button><b>${monLabel(mk)}</b><button class="mb-nav" data-act="eq-mk" data-d="1" aria-label="下個月"${mk<now?'':' disabled'}>›</button></div>`;
+  if(rv) h+=`<div class="done"><b>✓ 已稽核</b>${esc(rv.by)} ${whenLabel(rv.at)}</div>`;
+  if(mine.length) h+=sec('我負責的',mine);
+  if(G) h+=mine.length?`<details class="oth" data-tg="eqoth"${mOpen.eqoth?' open':''}><summary>其他人負責的（${eqDone(mk,oth)}／${oth.length}）</summary>${G}</details>`:G;
+  if(!L.length) h+='<div class="empty">還沒有儀器品項</div>';
+  const n=Object.keys(dr).length, M=mine.length?mine:L;
+  h+=`</div></div>${rv||!L.length?'':`<div class="fs2"><div class="in"><span class="cnt">已保養 <b>${eqDone(mk,M)}</b>／${M.length}</span><button class="btn" data-act="eq-save"${n?'':' disabled'}>儲存${n?`（${n} 項）`:''}</button></div></div>`}`;
+  $('fv').innerHTML=h;
+  const nb=$('fv').querySelector('.fb'); if(nb) nb.scrollTop=keep?sc:0;
+}
+function eqPick(id,v){ const {mk,dr}=fvs, r=eqRec(mk,id); if(eqRev(mk)) return;
+  if(dr[id]===v||(r&&r.s===v)) delete dr[id]; else dr[id]=v;   // 再按一次＝取消；按回原本的分數＝沒有改
+  renderEq(true); }
+function eqSave(){
+  const {mk,dr}=fvs, X=eqAll().filter(x=>dr[x.id]); if(!X.length||eqRev(mk)) return;
+  const line=x=>{ const r=eqRec(mk,x.id), w=eqWho(mk,x); return `・${x.n}：${r?`${r.s} → `:''}${dr[x.id]} 分 ${EQ_S[dr[x.id]]}${w&&w!==me()?`（${w} 負責）`:''}`; };
+  if(!confirm(`確定儲存 ${monLabel(mk)} 儀器保養？共 ${X.length} 項\n${X.slice(0,20).map(line).join('\n')}${X.length>20?`\n…還有 ${X.length-20} 項`:''}\n保養人：${me()}`)) return;
+  const now=Date.now(), b={}; X.forEach(x=>{ const r=eqRec(mk,x.id); b[x.id]={s:dr[x.id],by:me(),at:now,dev,w:eqWho(mk,x)}; if(r) b[x.id].h=[...toArr(r.h),{s:r.s,by:r.by,at:r.at}]; });
+  write('PATCH','eq/'+mk,b); fvs.dr={}; renderEq(true); toast(`已儲存 ${X.length} 項`);
+}
 
 // ---------- 推播通知（主任 11/11：上班超過 1 小時還有單子沒點，通知那一班有上班的人）----------
 // 這支手機開了通知 → 雲端 push/dev/<dev>＝{n:登入的人,sub,at,ua}；換人登入就改成新的人。
@@ -5910,7 +5983,7 @@ async function refreshView(){
     const {d,s}=view, t=ymd(new Date());
     if(await pull('cfg/wipeAt')) applyWipe();
     if(Date.now()-_cfgAt>10*60e3||cloud.st!=='ok'){   // 點班單內容十分鐘讀一次就好
-      if(await pull('cfg/fver')){ await Promise.all([pull('cfg/staff'),pull('cfg/staffHide'),pull('cfg/petOnly'),pull('cfg/supAcc'),pull('cfg/survey'),(+getAt('cfg/fver')||0)!==fver||!_cfgAt?pull('cfg/forms'):null,authLoad()]); _cfgAt=Date.now(); }
+      if(await pull('cfg/fver')){ await Promise.all([pull('cfg/staff'),pull('cfg/staffHide'),pull('cfg/petOnly'),pull('cfg/supAcc'),pull('cfg/eq'),pull('cfg/eqAcc'),pull('cfg/survey'),(+getAt('cfg/fver')||0)!==fver||!_cfgAt?pull('cfg/forms'):null,authLoad()]); _cfgAt=Date.now(); }
       applyCfg();
     }
     const ps=prevShift(d,s);
@@ -5924,6 +5997,7 @@ async function refreshView(){
   if(fvs&&fvs.sup) return;   // 衛材那一頁自己會更新
   if(fvs&&fvs.pet) return;   // 寵物畫面自己會更新
   if(fvs&&fvs.sv) return;    // 問卷填到一半不重畫
+  if(fvs&&fvs.eq){ eqLoad(); return; }   // 儀器保養：選到一半的分數留著
   if(fvs&&fvs.soak) renderSoak(true); else if(fvs&&fvs.ster) renderSter(true); else if(fvs&&fvs.rep) renderRep(true); else if(fvs&&fvs.restock) renderRestock(true); else if(fvs) renderForm(); else renderNurse();
 }
 
@@ -5936,7 +6010,7 @@ let mcur=mkey(ymd(new Date())), mOpen={}, edF=null, edSel=null, pjSel=null, edDi
 let mTab='chk';
 const SUP_URL=window.SUP_URL||'supplies.html?mg=1';
 const mTabs=()=>{ const s=supSum(), n=s?s.ex+s.low:0;
-  return `<div class="mtabs"><button class="${mTab==='chk'?'on':''}" data-act="mtab" data-t="chk">急診點班</button><button class="${mTab==='sup'?'on':''}" data-act="mtab" data-t="sup">衛材管理${n?` <b class="mtb" title="過期 ${s.ex}・不足 ${s.low}">${n}</b>`:''}</button></div>`; };
+  return `<div class="mtabs"><button class="${mTab==='chk'?'on':''}" data-act="mtab" data-t="chk">急診點班</button><button class="${mTab==='sup'?'on':''}" data-act="mtab" data-t="sup">衛材管理${n?` <b class="mtb" title="過期 ${s.ex}・不足 ${s.low}">${n}</b>`:''}</button><button class="${mTab==='eq'?'on':''}" data-act="mtab" data-t="eq">儀器保養</button></div>`; };
 // 管理頁：衛材的過期＋不足數字掛在「衛材管理」分頁上（5 分鐘讀一次，有變才換分頁那一列）
 function supTabSum(){ supSumLoad().then(ch=>{ if(!ch) return; const t=document.querySelector('.mtabs'); if(t) t.outerHTML=mTabs(); }); }
 function renderSupTab(){
@@ -6086,6 +6160,7 @@ function vsPrev(m,S,P){
 function renderManage(){
   supTabSum();
   if(mTab==='sup') return renderSupTab();
+  if(mTab==='eq') return renderEqTab();
   const pk=shiftMonth(mcur,-1);
   if(!mLoaded.has(mcur)&&!loading[mcur]&&Date.now()-(mTry[mcur]||0)>30000) loadMonth(mcur,true);
   if(!mLoaded.has(pk)&&!loading[pk]&&Date.now()-(mTry[pk]||0)>30000) loadMonth(pk,true);
@@ -6426,7 +6501,7 @@ function repModel(mk,title){
   if(!L.length) rows.push({cells:[C('這個月沒有紀錄',{cs:8})]});
   return [{t:'h',text:`${title}　送修簽收表`,sub:monLabel(mk)},{t:'tbl',widths:[26,46,12,44,46,26,26,26],rows}];
 }
-const printModels=(mk,list,title)=>list.map(f=>f==='soak'?soakModel(mk,title):f==='ster'?sterModel(mk,title):f==='rep'?repModel(mk,title):formModel(f,mk,title));
+const printModels=(mk,list,title)=>list.map(f=>f==='soak'?soakModel(mk,title):f==='ster'?sterModel(mk,title):f==='rep'?repModel(mk,title):f==='eq'?eqModel(mk,title):formModel(f,mk,title));
 // ---- 列印用網頁 ----
 const PFONT="'標楷體','DFKai-SB','BiauKai','Kaiti TC',serif";   // 單引號：會放進 style="…" 裡
 const OKFONT="'Segoe UI Symbol','Apple Symbols','Arial Unicode MS','MS Gothic',sans-serif";
@@ -6528,7 +6603,7 @@ async function doDoc(mk,list){
   const title=($('pr-title')||{}).value||printTitle();
   toast('產生 Word 檔中…');
   const blob=await docxBlob(printModels(mk,list,title));
-  const name=`急診點班_${monLabel(mk)}_${list.length===1?(list[0]==='soak'?'泡消登錄':list[0]==='ster'?'送消登記':list[0]==='rep'?'送修簽收':list[0].name):'全部'}.docx`.replace(/[\\/:*?"<>|（）()\s]/g,'');
+  const name=list[0]==='eq'?`急診儀器保養檢核表_${+mk.slice(0,4)-1911}年.docx`:`急診點班_${monLabel(mk)}_${list.length===1?(list[0]==='soak'?'泡消登錄':list[0]==='ster'?'送消登記':list[0]==='rep'?'送修簽收':list[0].name):'全部'}.docx`.replace(/[\\/:*?"<>|（）()\s]/g,'');
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
   document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },3000);
   toast('已下載 '+name);
@@ -6573,6 +6648,99 @@ function histHtml(r,F){
     if(F.kind==='narc'&&(a.x||{})._giver!==(b.x||{})._giver) L.push(`<li>交班者：${esc((a.x||{})._giver||'—')} → ${esc((b.x||{})._giver||'—')}</li>`);
     return `<div class="t">${head}${L.length?`<ul style="margin:4px 0 6px;padding-left:20px">${L.join('')}</ul>`:'（內容沒有變，只是重新送出）'}</div>`; });
   return `<details class="notes" style="margin:6px 0"><summary>修改紀錄（${H.length} 次）</summary>${rows.join('')}</details>`;
+}
+// ---------- 管理頁：儀器保養（每月進度、稽核、整年檢核表、品項與負責人、權限）----------
+let eqD=null, eqAD=null, _eqMAt=0, _eqMOk=false;   // eqD＝品項與負責人改到一半、eqAD＝權限改到一半（按儲存才生效）
+const eqDirty=()=>!!eqD||!!eqAD;
+function eqPersons(mk){ const L=eqItems(mk), g={}; L.forEach(x=>{ const w=eqWho(mk,x); (g[w]||(g[w]=[])).push(x); });
+  return Object.keys(g).map(w=>({w,L:g[w],n:eqDone(mk,g[w]),bad:g[w].filter(x=>(eqRec(mk,x.id)||{}).s===1).length})).sort((a,b)=>(b.L.length-b.n)-(a.L.length-a.n)||b.L.length-a.L.length); }
+const eqMonths=()=>{ const o=[], now=eqNow(); let m=eqFirst(); while(m<=now&&o.length<36){ o.push(m); m=shiftMonth(m,1); } return o; };
+// day＝只算到那個月的幾號（這個月還沒過完，要跟上個月同一天比）
+const eqRate=(mk,day)=>{ const L=eqItems(mk), lim=day?new Date(+mk.slice(0,4),+mk.slice(5)-1,Math.min(day,dim(mk))+1).getTime():0; if(!L.length) return null;
+  return L.filter(x=>{ const r=eqRec(mk,x.id); return r&&(!lim||(toArr(r.h)[0]||r).at<lim); }).length/L.length*100; };
+const eqBad=mk=>eqItems(mk).filter(x=>(eqRec(mk,x.id)||{}).s===1);
+const eqYear=y=>{ const ms=[...Array(12)].map((_,i)=>`${y}-${pad(i+1)}`), has=new Set(ms.flatMap(m=>eqItems(m).map(x=>x.id)));   // 這一年列得到的品項：有用到的、或已經停用但那年做過的
+  return {ms,L:eqAll().filter(x=>has.has(x.id)||ms.some(m=>eqRec(m,x.id)))}; };
+function renderEqTab(){
+  renderMBar();
+  if(Date.now()-_eqMAt>50e3){ _eqMAt=Date.now(); Promise.all([pull('eq'),pull('eqrev'),eqDirty()?null:pull('cfg/eq'),eqDirty()?null:pull('cfg/eqAcc')]).then(r=>{ if(r[0]) _eqMOk=true; if(mTab==='eq'&&!typing()&&!$('mask').classList.contains('on')) renderManage(); }); }
+  const mk=mcur, L=eqItems(mk), n=eqDone(mk,L), rt=eqRate(mk), bad=eqBad(mk), rv=eqRev(mk), y=+mk.slice(0,4), P=eqPersons(mk), pm=shiftMonth(mk,-1), pr=pm<eqFirst()?null:eqRate(pm,mk===eqNow()?new Date().getDate():0);
+  let h=mTabs()+cloudAlert();
+  h+=`<div class="mhead"><h2>${monLabel(mk)}</h2>${!L.length?'':`<span class="eqau">${rv?`<span class="tag ok">✓ 已稽核 ${esc(rv.by)} ${whenLabel(rv.at)}</span><button class="btn mini ghost" data-act="equnrev">取消稽核</button>`:'<button class="btn outline" data-act="eqrev">稽核</button>'}</span>`}</div>`;
+  if(!_eqMOk) h+='<div class="empty">讀取中…</div>';
+  else if(!L.length) h+=`<div class="empty">${eqAll().length?`${monLabel(eqFirst())}開始`:'還沒有儀器品項'}</div>`;
+  else {
+    h+=`<div class="tiles"><button class="tile big" data-act="eqtrend" data-m="rate"><span class="tg">📈</span><div class="l">保養完成率</div><div class="v">${fmt(rt,0)}<small>%</small></div><div class="pbar"><span style="width:${rt}%"></span></div><div class="s">已保養 ${n}／${L.length} 項</div><div class="s">${pr==null?'':(mk===eqNow()?'較上月同期 ':'較上月 ')+ppHtml(rt-pr)}</div></button>
+      <button class="tile big" data-act="eqtrend" data-m="bad"><span class="tg">📈</span><div class="l">不佳（1 分）</div><div class="v">${bad.length}<small> 項</small></div><div class="s">${bad.length?esc(bad.slice(0,3).map(x=>x.n).join('、'))+(bad.length>3?'…':''):''}</div></button></div>`;
+    const left=P.filter(p=>p.n<p.L.length).length;
+    h+=card('eqp','各負責人',left?`${left} 位還沒完成`:'全部完成',P.map(p=>`<details class="dayrow"${mOpen['eqp'+p.w]?' open':''} data-tg="eqp${esc(p.w)}"><summary><span class="d">${p.w?esc(p.w):'沒有負責人'}</span>${p.bad?`<span class="tag no">不佳 ${p.bad}</span>`:''}<span class="r">${p.n===p.L.length?'<span class="tag ok">✓ 完成</span>':`<span class="tag w">還有 ${p.L.length-p.n} 項</span>`}<span class="mut">${p.n}／${p.L.length}</span></span></summary><div class="body">${p.L.map(x=>{ const r=eqRec(mk,x.id);
+      return `<div class="pr"><span class="pl">${esc(x.n)}</span>${r?`<span class="pv">${r.by!==p.w?esc(r.by)+' ':''}${eqDay(mk,r)}</span><span class="pp eqs${r.s}">${r.s} ${EQ_S[r.s]}</span>`:'<span class="pv">未保養</span>'}</div>`; }).join('')}</div></details>`).join(''));
+  }
+  if(_eqMOk&&eqAll().length){ const Y=eqYear(y);
+    if(Y.L.length) h+=card('eqy',`${y-1911} 年檢核表`,'',`<div class="edrow"><button class="btn" data-act="eqprint">列印／存成 PDF</button><button class="btn outline" data-act="eqdoc">下載 Word</button></div>
+      <div class="tw"><table class="mt"><tr><th class="l">儀器名稱</th>${Y.ms.map(m=>`<th>${eqMon(m)}</th>`).join('')}</tr>${Y.L.map(x=>`<tr><td class="l">${esc(x.n)}</td>${Y.ms.map(m=>{ const r=eqRec(m,x.id); return r?`<td class="eqc${r.s}" title="${esc(`${r.by} ${whenLabel(r.at)}　${r.s} 分 ${EQ_S[r.s]}`+toArr(r.h).map(o=>`\n改之前：${o.s} 分 ${o.by} ${whenLabel(o.at)}`).join(''))}">${r.s}</td>`:`<td${(x.on&&m<x.on)||(x.off&&m>=x.off)?' class="eqc0"':''}></td>`; }).join('')}</tr>`).join('')}
+      <tr><td class="l">稽核者</td>${Y.ms.map(m=>`<td class="vn">${esc((eqRev(m)||{}).by||'')}</td>`).join('')}</tr></table></div>`); }
+  if(_eqMOk){ h+=eqEditor(); h+=eqAccCard(); }
+  h+=`<div class="foot"><span id="cloudst">${cloudLine()}</span>・v${VERSION}</div>`;
+  $('main').innerHTML=h;
+}
+const eqNames=more=>[...new Set([...staffNames(),...(more||[])])].filter(Boolean).sort((a,b)=>a.localeCompare(b,'zh-Hant'));
+function eqEditor(){
+  const L=(eqD||eqAll()).map((x,i)=>({x,i})).filter(o=>!o.x.off&&!o.x._del), names=eqNames(L.map(o=>o.x.w)), no=L.filter(o=>!o.x.w).length;
+  return card('eqi','設定：品項與負責人',eqD?'<span class="tag w">有未儲存的修改</span>':`${L.length} 項${no?`・<b class="eqs2">${no} 項沒有負責人</b>`:''}`,
+    L.map(({x,i})=>`<div class="eqe"><input type="text" data-eq="n" data-i="${i}" value="${esc(x.n)}" placeholder="儀器名稱"><select data-eq="w" data-i="${i}" class="${x.w?'':'no'}"><option value="">負責人</option>${names.map(n=>`<option value="${esc(n)}"${x.w===n?' selected':''}>${esc(n)}</option>`).join('')}</select><button data-act="eqdel" data-i="${i}" title="移除">✕</button></div>`).join('')+
+    `<div class="edrow"><button class="btn outline mini" data-act="eqadd">＋ 新增品項</button></div><div class="edrow"><button class="btn" data-act="eqisave"${eqD?'':' disabled'}>儲存</button><button class="btn ghost" data-act="eqicancel"${eqD?'':' disabled'}>放棄修改</button></div>`);
+}
+function eqAccCard(){
+  const cur=eqAcc(), sel=eqAD||cur, own={}; eqAll().forEach(x=>{ if(!x.off&&x.w) own[x.w]=(own[x.w]||0)+1; });
+  return card('eqa','設定：儀器保養權限',eqAD?'<span class="tag w">有未儲存的修改</span>':`${cur.length} 人`,
+    `<div class="chips" style="margin:6px 0">${eqNames([...cur,...sel]).map(n=>`<button class="chip${sel.includes(n)?' on':''}" data-act="eqacct" data-n="${esc(n)}">${esc(n)}${own[n]?`・${own[n]} 項`:''}</button>`).join('')}</div>
+    <div class="edrow"><button class="btn" data-act="eqasave"${eqAD?'':' disabled'}>儲存</button><button class="btn ghost" data-act="eqacancel"${eqAD?'':' disabled'}>放棄修改</button></div>`);
+}
+function eqEdit(){ if(!eqD) eqD=clone(eqAll()); return eqD; }
+// 打字時不重畫整頁（免得游標跑掉），只把儲存鈕打開
+function eqMark(){ document.querySelectorAll('[data-act=eqisave],[data-act=eqicancel]').forEach(b=>{ b.disabled=false; }); const r=document.querySelector('[data-tg=eqi]>summary .r'); if(r) r.innerHTML='<span class="tag w">有未儲存的修改</span>'; }
+async function eqAct(a,ds){
+  const mk=mcur;
+  if(a==='eqtrend'){ eqTrend(ds.m); return; }
+  if(a==='eqprint'){ doPrint(mk,['eq']); return; }
+  if(a==='eqdoc'){ doDoc(mk,['eq']); return; }
+  if(a==='eqrev'){ const nm=await mgrName(); if(!nm) return; await Promise.all([pull('eq/'+mk),pull('eqrev/'+mk)]); if(eqRev(mk)){ renderManage(); toast('已經稽核過了'); return; }
+    const L=eqItems(mk), left=L.filter(x=>!eqRec(mk,x.id)), bad=eqBad(mk);
+    if(!confirm(`確定稽核 ${monLabel(mk)} 儀器保養？\n已保養 ${L.length-left.length}／${L.length} 項${left.length?`\n⚠ 還有 ${left.length} 項沒保養：${left.slice(0,8).map(x=>x.n).join('、')}${left.length>8?'…':''}`:''}${bad.length?`\n不佳 ${bad.length} 項：${bad.map(x=>x.n).join('、')}`:''}\n稽核後這個月的分數不能再改。\n稽核者：${nm}`)) return;
+    write('PUT','eqrev/'+mk,{by:nm,at:Date.now(),dev}); renderManage(); toast(`${monLabel(mk)} 已稽核`); return; }
+  if(a==='equnrev'){ const rv=eqRev(mk); if(!rv||!confirm(`取消 ${monLabel(mk)} 的稽核？\n${rv.by} ${whenLabel(rv.at)} 稽核的。取消後可以再改分數。`)) return;
+    write('PUT','eqrev/'+mk,null); renderManage(); toast('已取消稽核'); return; }
+  if(a==='eqadd'){ const D=eqEdit(); D.push({id:'q'+Date.now().toString(36),n:'',w:'',on:eqNow()}); renderManage(); const el=document.querySelector(`input[data-eq=n][data-i="${D.length-1}"]`); if(el) el.focus(); return; }
+  if(a==='eqdel'){ const i=+ds.i, x=(eqD||eqAll())[i]; if(!x) return; if(x.n&&!confirm(`移除「${x.n}」？（按儲存才生效）\n以前的紀錄會留著。`)) return; const D=eqEdit(); if(eqAll().some(o=>o.id===x.id)) D[i]._del=1; else D.splice(i,1); renderManage(); return; }
+  if(a==='eqicancel'){ if(!confirm('放棄還沒儲存的修改？')) return; eqD=null; renderManage(); return; }
+  if(a==='eqisave'){ if(!eqD) return; const old=eqAll(), D=eqD, use=D.filter(x=>!x._del&&!x.off); D.forEach(x=>{ x.n=String(x.n||'').trim(); });
+    if(use.some(x=>!x.n)){ toast('有品項沒寫名稱'); return; }
+    const dup=use.find((x,i)=>use.findIndex(o=>o.n===x.n)!==i); if(dup){ toast(`「${dup.n}」重複了`); return; }
+    const add=use.filter(x=>!old.some(o=>o.id===x.id)), rm=D.filter(x=>x._del), ren=use.map(x=>[old.find(o=>o.id===x.id),x]).filter(([o,x])=>o&&o.n!==x.n), chw=use.map(x=>[old.find(o=>o.id===x.id),x]).filter(([o,x])=>o&&(o.w||'')!==(x.w||''));
+    if(!add.length&&!rm.length&&!ren.length&&!chw.length){ eqD=null; renderManage(); toast('沒有修改'); return; }
+    const acc=eqAcc(), na=[...new Set(use.map(x=>x.w).filter(w=>w&&!acc.includes(w)))], cut=L=>L.slice(0,12).join('\n')+(L.length>12?`\n…還有 ${L.length-12} 項`:'');
+    if(!confirm('確定儲存品項與負責人？'+(add.length?'\n\n新增：\n'+cut(add.map(x=>`・${x.n}（${x.w||'沒有負責人'}）`)):'')+(rm.length?'\n\n移除（以前的紀錄留著）：\n'+cut(rm.map(x=>'・'+x.n)):'')+(ren.length?'\n\n改名稱：\n'+cut(ren.map(([o,x])=>`・${o.n} → ${x.n}`)):'')+(chw.length?'\n\n改負責人：\n'+cut(chw.map(([o,x])=>`・${x.n}：${o.w||'沒有'} → ${x.w||'沒有'}`)):'')+(na.length?`\n\n同時開放權限：${na.join('、')}`:''))) return;
+    const now=eqNow(), L=D.map(x=>{ const o=Object.assign({},x); delete o._del; if(!x._del) return o; if(!Object.keys(getAt('eq')||{}).some(m=>eqRec(m,x.id))) return null; o.off=now; return o; }).filter(Boolean);   // 有紀錄的只標「從這個月起不用」，沒做過的直接拿掉
+    write('PUT','cfg/eq',{L,at:Date.now()}); if(na.length) write('PUT','cfg/eqAcc',[...acc,...na]); eqD=null; renderManage(); toast('已儲存'); return; }
+  if(a==='eqacct'){ const S=eqAD||eqAcc().slice(), i=S.indexOf(ds.n), cur=eqAcc(); if(i>=0) S.splice(i,1); else S.push(ds.n); eqAD=S.length===cur.length&&S.every(n=>cur.includes(n))?null:S; renderManage(); return; }
+  if(a==='eqacancel'){ if(!confirm('放棄還沒儲存的修改？')) return; eqAD=null; renderManage(); return; }
+  if(a==='eqasave'){ if(!eqAD) return; const cur=eqAcc(), add=eqAD.filter(n=>!cur.includes(n)), rm=cur.filter(n=>!eqAD.includes(n)), own=rm.filter(n=>eqAll().some(x=>!x.off&&x.w===n));
+    if(!confirm(`儲存儀器保養權限？\n\n可以進入：${eqAD.length?eqAD.join('、'):'（沒有人）'}${add.length?'\n新增：'+add.join('、'):''}${rm.length?'\n移除：'+rm.join('、'):''}${own.length?`\n⚠ ${own.join('、')} 還有負責的儀器，移除後就看不到了`:''}`)) return;
+    write('PUT','cfg/eqAcc',eqAD.length?eqAD.slice():null); eqAD=null; renderManage(); toast('已儲存'); return; }
+}
+function eqTrend(m){ const R=m==='rate', t=R?'保養完成率':'不佳（1 分）', u=R?'%':'項', pts=eqMonths().map(k=>({k,v:R?eqRate(k)||0:eqBad(k).length}));
+  let h=`<h2>${t}<button class="btn mini ghost" data-act="close">關閉</button></h2>`;
+  if(R){ const P=eqPersons(mcur); if(P.length) h+=`<div class="cumh">${monLabel(mcur)}・各負責人</div>${P.map(p=>`<div class="pr"><span class="pl">${p.w?esc(p.w):'沒有負責人'}</span><span class="pv">${p.n}／${p.L.length}</span><span class="pb"><span style="width:${p.n/p.L.length*100}%"></span></span><span class="pp">${fmt(p.n/p.L.length*100,0)}%</span></div>`).join('')}`; }
+  else { const B=eqBad(mcur); if(B.length) h+=`<div class="cumh">${monLabel(mcur)}</div>${B.map(x=>`<div class="pr"><span class="pl">${esc(x.n)}</span><span class="pv">${esc(eqRec(mcur,x.id).by)} ${eqDay(mcur,eqRec(mcur,x.id))}</span></div>`).join('')}`; }
+  h+=`<div class="cumh">逐月趨勢</div>${lineSvg(pts,mcur,0,u)}<table class="tt"><tr><th class="l">月份</th><th>${t}</th><th>較上月</th></tr>${pts.map((p,i)=>`<tr><td class="l">${monLabel(p.k)}</td><td>${fmt(p.v,0)}${R?'%':' 項'}</td><td>${!i?'':p.k===eqNow()?'<span class="mut">進行中</span>':R?ppHtml(p.v-pts[i-1].v):p.v===pts[i-1].v?'—':`<span class="${p.v<pts[i-1].v?'up':'dn'}">${p.v>pts[i-1].v?'▲ +':'▼ −'}${Math.abs(p.v-pts[i-1].v)}</span>`}</td></tr>`).reverse().join('')}</table>`;
+  openDlg(h); }
+// 列印：同紙本「儀器保養清單及檢核表」（一年一張、每月一欄、最下面稽核者）
+function eqModel(mk,title){ const y=+mk.slice(0,4), Y=eqYear(y), H={b:1,sh:1};
+  const rows=[{h:1,cells:['項目','保管單位','儀器名稱',...Y.ms.map(eqMon)].map((v,i)=>C(v,{...H,al:i===2?'l':''}))}];
+  Y.L.forEach((x,i)=>rows.push({cells:[C(i+1),C('急診'),C(x.n,{al:'l'}),...Y.ms.map(m=>{ const r=eqRec(m,x.id); return C(r?r.s:'',{b:!!r&&r.s===1}); })]}));
+  rows.push({cells:[C('稽核者',{cs:3,b:1}),...Y.ms.map(m=>C((eqRev(m)||{}).by||''))]});
+  return [{t:'h',text:`${y-1911}年　${title}　儀器保養清單及檢核表`,sub:''},{t:'p',text:'1 分＝不佳　2 分＝尚可　3 分＝乾淨'},{t:'tbl',widths:[12,18,67,...Array(12).fill(15)],rows}];
 }
 // 逐日累進 → 逐日 → 逐月
 async function showTrend(m){
@@ -6842,6 +7010,9 @@ document.addEventListener('click',async e=>{
     if(!confirm(`結束「點班系統使用滿意度問卷」？\n護理師首頁不再出現問卷；已收到的 ${n} 份會保留。\n結束者：${nm}`)) return;
     write('PATCH','cfg/survey',{on:false,endAt:Date.now(),endBy:nm}); renderManage(); toast('問卷已結束'); return; }
   if(a==='back'&&fvs&&fvs.sup){ closeSup(); return; }
+  if(a==='back'&&fvs&&fvs.eq){ closeEq(); return; }
+  if(a==='eq'){ openEq(); return; }
+  if(a.startsWith('eq-')&&fvs&&fvs.eq){ if(a==='eq-s') eqPick(ds.id,+ds.v); else if(a==='eq-save') eqSave(); else if(a==='eq-mk'){ if(Object.keys(fvs.dr).length&&!confirm('還沒儲存，確定要換月份？')) return; fvs.mk=shiftMonth(fvs.mk,+ds.d); fvs.dr={}; renderEq(); eqLoad(); } return; }
   if(a==='back'&&fvs&&fvs.rep){ fvs=null; $('fv').classList.remove('on'); $('fv').innerHTML=''; document.body.style.overflow=''; renderNurse(); return; }
   if(a==='back'&&fvs&&fvs.ster){ fvs=null; $('fv').classList.remove('on'); $('fv').innerHTML=''; document.body.style.overflow=''; renderNurse(); return; }
   if(a==='back'){ if(fvs&&fvs.restock){ fvs=null; $('fv').classList.remove('on'); $('fv').innerHTML=''; document.body.style.overflow=''; renderNurse(); return; }
@@ -6986,7 +7157,9 @@ document.addEventListener('click',async e=>{
     write('PATCH',`soak/${ds.mk}/${ds.id}`,{outBy:me(),outAt:at,outDev:dev}); delete soakOut[ds.id]; renderSoak(true); toast(`已登錄 ${hm(at)} 取出`); return; }
   // ---- 管理頁 ----
   if(a==='mtab'){ if(ds.t===mTab) return; if(edDirty){ toast('點班項目有還沒儲存的修改，請先儲存或放棄'); return; }   // 切過去會把畫面換掉，改到一半的不能丟
+    if(eqDirty()){ toast('儀器保養的設定還沒儲存，請先儲存或放棄'); return; }
     mTab=ds.t; renderManage(); window.scrollTo({top:0}); return; }
+  if(MANAGE&&a.startsWith('eq')){ eqAct(a,ds); return; }
   if(a==='close'){ closeDlg(); return; }
   if(a==='backup'){ const nm=await mgrName(); if(!nm) return; if(!confirm('下載全部資料備份？\n會下載一個 .json 檔，請存在電腦或雲端硬碟。')) return;
     try{ toast('備份中…'); await backupAll(nm); toast('已下載備份'); renderManage(); }catch(e){ toast('備份失敗：'+e.message); } return; }
@@ -7161,6 +7334,7 @@ document.addEventListener('input',e=>{
     refreshCnt(); saveDraft(); return;
   }
   if(t.id==='who-in'){ uiOther.whoText=t.value; return; }
+  if(ds.eq&&MANAGE){ const x=eqEdit()[+ds.i]; if(x){ x[ds.eq]=t.value; if(ds.eq==='w') t.classList.toggle('no',!t.value); eqMark(); } return; }   // 儀器保養：品項與負責人
   if(ds.in==='sk-other'){ soakForm.other=t.value; return; }
   if(ds.in==='sk-time'){ soakForm.time=t.value; return; }
   if(ds.in==='sk-otime'){ soakOut[ds.id]=t.value; return; }
@@ -7207,7 +7381,7 @@ function markDirty(){ if(!edDirty){ edDirty=true; document.querySelectorAll('[da
   document.querySelectorAll('[data-tg=forms]>summary .r,[data-tg=pos]>summary .r').forEach(s=>{ s.innerHTML='<span class="tag w">有未儲存的修改</span>'; }); } }
 // 卡片收合狀態只記在記憶體（每次打開都是收起來的）
 document.addEventListener('toggle',e=>{ const t=e.target; if(t.dataset&&t.dataset.tg) mOpen[t.dataset.tg]=t.open; },true);
-window.addEventListener('beforeunload',e=>{ if(MANAGE&&edDirty){ e.preventDefault(); e.returnValue=''; } });
+window.addEventListener('beforeunload',e=>{ if(MANAGE&&(edDirty||eqDirty())){ e.preventDefault(); e.returnValue=''; } });
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'){ if(e.target.id==='tk-in'||e.target.id==='tk-time') document.querySelector('[data-act="tkok"]')?.click(); if(e.target.id==='who-in') document.querySelector('[data-act="setme-in"]')?.click(); if(e.target.id==='pet-msg'&&!e.isComposing) document.querySelector('[data-act="pet-vmt"]')?.click(); if(e.target.id==='pet-fnm') document.querySelector('[data-act="pet-fok"]')?.click(); if(e.target.id==='pet-nm') document.querySelector('[data-act="pet-nm"]')?.click(); if(e.target.id==='pk-in') document.querySelector('[data-act="pkok"]')?.click(); if(e.target.id==='fx-in') document.querySelector('[data-act="fxok"]')?.click(); } });
 
 // ---------- 節日彩蛋（2026-12-21 主任：讓大家覺得點班系統很好玩）----------
