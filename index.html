@@ -1110,7 +1110,7 @@ button.pgl{width:100%;background:none;border:0;padding:4px 0;font-family:inherit
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='4.27.0';
+const VERSION='4.27.1';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6672,8 +6672,8 @@ function renderEqTab(){
   else {
     h+=`<div class="tiles"><button class="tile big" data-act="eqtrend" data-m="rate"><span class="tg">📈</span><div class="l">保養完成率</div><div class="v">${fmt(rt,0)}<small>%</small></div><div class="pbar"><span style="width:${rt}%"></span></div><div class="s">已保養 ${n}／${L.length} 項</div><div class="s">${pr==null?'':(mk===eqNow()?'較上月同期 ':'較上月 ')+ppHtml(rt-pr)}</div></button>
       <button class="tile big" data-act="eqtrend" data-m="bad"><span class="tg">📈</span><div class="l">不佳（1 分）</div><div class="v">${bad.length}<small> 項</small></div><div class="s">${bad.length?esc(bad.slice(0,3).map(x=>x.n).join('、'))+(bad.length>3?'…':''):''}</div></button></div>`;
-    const left=P.filter(p=>p.n<p.L.length).length;
-    h+=card('eqp','各負責人',left?`${left} 位還沒完成`:'全部完成',P.map(p=>`<details class="dayrow"${mOpen['eqp'+p.w]?' open':''} data-tg="eqp${esc(p.w)}"><summary><span class="d">${p.w?esc(p.w):'沒有負責人'}</span>${p.bad?`<span class="tag no">不佳 ${p.bad}</span>`:''}<span class="r">${p.n===p.L.length?'<span class="tag ok">✓ 完成</span>':`<span class="tag w">還有 ${p.L.length-p.n} 項</span>`}<span class="mut">${p.n}／${p.L.length}</span></span></summary><div class="body">${p.L.map(x=>{ const r=eqRec(mk,x.id);
+    const und=P.filter(p=>p.n<p.L.length), left=und.filter(p=>p.w).length;
+    h+=card('eqp','各負責人',left?`${left} 位還沒完成`:und.length?'沒有負責人的還沒完成':'全部完成',P.map(p=>`<details class="dayrow"${mOpen['eqp'+p.w]?' open':''} data-tg="eqp${esc(p.w)}"><summary><span class="d">${p.w?esc(p.w):'沒有負責人'}</span>${p.bad?`<span class="tag no">不佳 ${p.bad}</span>`:''}<span class="r">${p.n===p.L.length?'<span class="tag ok">✓ 完成</span>':`<span class="tag w">還有 ${p.L.length-p.n} 項</span>`}<span class="mut">${p.n}／${p.L.length}</span></span></summary><div class="body">${p.L.map(x=>{ const r=eqRec(mk,x.id);
       return `<div class="pr"><span class="pl">${esc(x.n)}</span>${r?`<span class="pv">${r.by!==p.w?esc(r.by)+' ':''}${eqDay(mk,r)}</span><span class="pp eqs${r.s}">${r.s} ${EQ_S[r.s]}</span>`:'<span class="pv">未保養</span>'}</div>`; }).join('')}</div></details>`).join(''));
   }
   if(_eqMOk&&eqAll().length){ const Y=eqYear(y);
