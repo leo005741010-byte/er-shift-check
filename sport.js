@@ -825,4 +825,5 @@ async function wInv(key){ const g=G, u=(g.L||[]).find(x=>x.key===key), id=mjId()
 function nOv(q,H){ const g=G, N=g.nw, el=nEl(); if(!N.ok) txt(q,'連線中…',180,H*.4,26,'#fff','#4a2f7c'); else if(!N.go){ txt(q,String(Math.ceil(-el)),180,H*.3,96,'#fff','#d2286a'); txt(q,`場上 ${1+Object.keys(N.us).length} 個人`,180,H*.3+72,22,'#fff','#4a2f7c'); } else if(!g.end&&Date.now()-N.gd>4000) txt(q,'網路不穩，正在重新連線',180,H*.62,17,'#fff','#c0392b'); }
 
 Object.assign(PGR,{frun,jump,drum,skate,chase,miss:mem,cart,worm:swarm,w2});
+Object.assign(PGH,{land,lview,lhud,lban,scnDraw,SCN,tree,palm,lantern});   // 給 jam.js 用
 })();
