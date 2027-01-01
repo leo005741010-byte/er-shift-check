@@ -41,7 +41,6 @@ input{width:100%;min-height:52px;border:2px solid #a9b9c0;border-radius:12px;pad
 .c .btn{width:100%}
 .pass{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}.pass:first-child{border-top:0}.pass b{flex:1}
 .tag{display:inline-block;border-radius:6px;padding:1px 9px;font-size:14px;font-weight:700}.tag.ok{background:var(--okbg);color:var(--ok)}.tag.no{background:var(--badbg);color:var(--bad)}
-.up{margin-top:10px;font-size:15px}.up.w{color:var(--bad);font-weight:700}
 .qzp{display:flex;gap:5px;margin:0 0 10px}.qzp i{flex:1;height:7px;border-radius:4px;background:#d6e1e5}.qzp i.d{background:#8fc4cb}.qzp i.c{background:var(--navy);border:0;padding:0;margin:0}
 .qzh{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);font-weight:700;margin-bottom:5px}
 .qzt{font-size:19px;font-weight:700;color:var(--navy-dark);line-height:1.45;margin:0 0 12px;text-wrap:pretty}
@@ -68,8 +67,8 @@ input{width:100%;min-height:52px;border:2px solid #a9b9c0;border-radius:12px;pad
 <script>
 'use strict';
 // 微波爐安全測驗：給其他單位用的獨立連結（2027-01-01）。題目、圖、詳解和點班裡那一份相同，只有情境改成各單位通用；改題目兩邊都要改。
-// 雲端 quiz/mwx/<單位>/<姓名>/<id>＝{u:單位,n:姓名,at,s:答對幾題,t:共幾題,w:[答錯的題目],dev}；有一次全對＝通過。這頁只寫入，不讀別人的成績。
-const VERSION='1.0.0';
+// 只填姓名，成績不上傳、管理頁看不到（主任 2027-01-01 指定）；通過紀錄只留在這支手機。
+const VERSION='1.1.0';
 const QZ_DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="qzgBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfefe"/><stop offset="1" stop-color="#cfd9de"/></linearGradient>
   <linearGradient id="qzgSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e9ba3"/><stop offset=".22" stop-color="#eef3f5"/><stop offset=".5" stop-color="#aab6bd"/><stop offset=".78" stop-color="#f4f7f8"/><stop offset="1" stop-color="#87949c"/></linearGradient>
@@ -212,95 +211,65 @@ const QZ=[
   ops:[{t:'門繼續關著',ok:1},{t:'打開門，看火熄了沒'},{t:'大聲叫同事，通報火警',ok:1},{t:'把微波爐搬到外面'},{t:'拿滅火器過來準備',ok:1}],
   why:'門繼續關著，叫人、通報、拿滅火器。火變大滅不掉時，關上這個房間的門，帶病人和同事離開。'}
 ];
-const FB_DB='https://tenchener-488d2-default-rtdb.firebaseio.com', FB_API_KEY='AIzaSyB6w2D8gaqSBHoDmtWsWGWGY-DQtDEcyFY', NODE='erShiftCheckData/quiz/mwx';   // Firebase Web API key 本來就設計成公開內嵌，不是密碼
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=(k,d)=>{ try{ const v=localStorage.getItem('mwq_'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } };
 const set=(k,v)=>{ try{ v==null?localStorage.removeItem('mwq_'+k):localStorage.setItem('mwq_'+k,JSON.stringify(v)); }catch(e){} };
-const dev=get('dev','')||(()=>{ const d=Math.random().toString(36).slice(2,10); set('dev',d); return d; })();
 const clean=s=>String(s||'').normalize('NFKC').replace(/\s+/g,' ').trim();
-const key=s=>clean(s).replace(/[.#$\[\]\/\\%?&+\s]/g,'_')||'_';
-const ukey=u=>{ const x=clean(u).toUpperCase().replace(/\s/g,''); return key(x.replace(/(護理站|病房)$/,'')||x); };   // 「5a 病房」「5A」算同一個單位
 const when=t=>{ const d=new Date(t); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
 const mix=L=>{ const a=L.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 
-// ---- 雲端（只寫入；沒網路先存在手機，連上自動補傳）----
-let _tok=null,_exp=0,_p=null;
-async function idToken(force){
-  if(!force&&_tok&&Date.now()<_exp) return _tok; if(_p&&!force) return _p;
-  _p=(async()=>{
-    const keep=d=>{ _tok=d.idToken||d.id_token; _exp=Date.now()+(Number(d.expiresIn||d.expires_in||3600)-60)*1000; const rt=d.refreshToken||d.refresh_token; if(rt) set('rt',rt); return _tok; };
-    const rt=get('rt',null);
-    if(rt){ const r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${FB_API_KEY}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(rt)}); if(r.ok) return keep(await r.json()); }
-    const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FB_API_KEY}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})});
-    if(!r.ok) throw new Error('HTTP '+r.status); return keep(await r.json());
-  })();
-  try{ return await _p; } finally{ _p=null; }
-}
-let out=get('out',[]), busy=false;
-async function flush(){
-  if(busy||!out.length) return; busy=true;
-  try{ while(out.length){ const o=out[0]; let ok=false;
-      for(let i=0;i<2&&!ok;i++){ const r=await fetch(`${FB_DB}/${NODE}/${o.p.split('/').map(encodeURIComponent).join('/')}.json?auth=${encodeURIComponent(await idToken(i>0))}`,{method:'PUT',cache:'no-store',body:JSON.stringify(o.b)}); ok=r.ok; if(!ok&&r.status!==401&&r.status!==403) break; }
-      if(!ok) throw new Error('not sent'); out.shift(); set('out',out); } }catch(e){}
-  busy=false; upMark();
-}
-const upHtml=()=>out.length?'<div class="up w" id="up">⚠ 成績還沒送出，連上網路會自動補傳</div>':'<div class="up" id="up">成績已送出</div>';
-const upMark=()=>{ const e=$('up'); if(e) e.outerHTML=upHtml(); };
-window.addEventListener('online',flush); setInterval(flush,15000);
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden) flush(); });
-
 // ---- 畫面 ----
-let S=get('s',null), view='home';   // S：考到一半的卷子 {u,n,no:[題目順序],ord:[選項順序],ans:[勾了哪些],k:第幾題,at}；手機把頁面關掉也接得回來
+let S=get('s',null), view='home';   // S：考到一半的卷子 {n,no:[題目順序],ord:[選項順序],ans:[勾了哪些],k:第幾題,at}；手機把頁面關掉也接得回來
 if(S&&(!S.no||S.no.length!==QZ.length||Date.now()-S.at>12*36e5)) S=null;
 $('defs').innerHTML=QZ_DEFS;
 const head=(sub,back)=>{ $('hd').innerHTML=(back?'<button data-a="home" aria-label="返回">‹</button>':'')+`<b>微波爐安全測驗${sub?`<small>${esc(sub)}</small>`:''}</b>`; };
 const foot=h=>{ $('bar').hidden=!h; $('bar').firstElementChild.innerHTML=h||''; document.body.classList.toggle('ex',!!h); };
 const right=(q,a)=>q.ops.every((o,i)=>!!o.ok===a.includes(i));
 function home(){
-  view='home'; head(''); foot(''); const me=get('me',{u:'',n:''}), P=get('pass',[]);
-  $('main').innerHTML=(P.length?`<div class="c">${P.map(p=>`<div class="pass"><b>${esc(p.u)}・${esc(p.n)}</b><span class="tag ok">✓ 通過</span><span>${when(p.at)}</span></div>`).join('')}</div>`:'')+
-    `<form class="c" id="f" autocomplete="off">${QZ_ART.sHome.replace('class="scene"','class="qzs"')}<label><span>單位</span><input id="u" maxlength="20" placeholder="例如 5A 病房" value="${esc(me.u)}"></label><label><span>姓名</span><input id="n" maxlength="20" value="${esc(me.n)}"></label><button class="btn" id="go">${S?'繼續考':'開始考'}</button></form>`;
-  const chk=()=>{ const u=clean($('u').value), n=clean($('n').value); $('go').disabled=!(u&&n.length>1); $('go').textContent=S&&key(S.n)===key(n)&&ukey(S.u)===ukey(u)?'繼續考':'開始考'; };
+  view='home'; head(''); foot(''); const me=get('me',{n:''}), P=get('pass',[]);
+  $('main').innerHTML=(P.length?`<div class="c">${P.map(p=>`<div class="pass"><b>${esc(p.n)}</b><span class="tag ok">✓ 通過</span><span>${when(p.at)}</span></div>`).join('')}</div>`:'')+
+    `<form class="c" id="f" autocomplete="off">${QZ_ART.sHome.replace('class="scene"','class="qzs"')}<label><span>姓名</span><input id="n" maxlength="20" value="${esc(me.n)}"></label><button class="btn" id="go">${S?'繼續考':'開始考'}</button></form>`;
+  const chk=()=>{ const n=clean($('n').value); $('go').disabled=n.length<2; $('go').textContent=S&&S.n===n?'繼續考':'開始考'; };
   $('f').oninput=chk; chk();
-  $('f').onsubmit=e=>{ e.preventDefault(); const u=clean($('u').value), n=clean($('n').value); if(!u||n.length<2) return;
-    if(!(S&&key(S.n)===key(n)&&ukey(S.u)===ukey(u))){ if(!confirm(`單位：${u}\n姓名：${n}\n\n正確嗎？`)) return; fresh(u,n); }
-    set('me',{u,n}); ask(); };
+  $('f').onsubmit=e=>{ e.preventDefault(); const n=clean($('n').value); if(n.length<2) return;
+    if(!(S&&S.n===n)) fresh(n);
+    set('me',{n}); ask(); };
   window.scrollTo(0,0);
 }
-function fresh(u,n){ S={u,n,no:mix(QZ.map((_,i)=>i)),ord:QZ.map(q=>mix(q.ops.map((_,i)=>i))),ans:QZ.map(()=>[]),k:0,at:Date.now()}; set('s',S); }
+function fresh(n){ S={n,no:mix(QZ.map((_,i)=>i)),ord:QZ.map(q=>mix(q.ops.map((_,i)=>i))),ans:QZ.map(()=>[]),k:0,at:Date.now()}; set('s',S); }
 function ask(){
-  view='ask'; const x=S.no[S.k], q=QZ[x], a=S.ans[x], pics=!!q.ops[0].p; head(`${S.u}・${S.n}`,1);
+  view='ask'; const x=S.no[S.k], q=QZ[x], a=S.ans[x], pics=!!q.ops[0].p; head(S.n,1);
   $('main').innerHTML=`<div class="qzp">${S.no.map((y,i)=>`<i class="${i===S.k?'c':S.ans[y].length?'d':''}"></i>`).join('')}</div>
     <div class="c"><div class="qzh">第 ${S.k+1} 題，共 ${QZ.length} 題</div><h2 class="qzt">${q.q}</h2>${q.scene?QZ_ART[q.scene].replace('class="scene"','class="qzs"'):''}
     <div class="${pics?'qzg n'+q.ops.length:'qzl'}">${S.ord[x].map(i=>`<button class="qzo${a.includes(i)?' on':''}" data-a="o" data-i="${i}" aria-pressed="${a.includes(i)}">${pics?QZ_ART[q.ops[i].p]:''}<span class="ck">✓</span><span class="lb">${q.ops[i].t}</span></button>`).join('')}</div></div>`;
   foot(`<button class="btn o" data-a="p"${S.k?'':' disabled'}>上一題</button><button class="btn" data-a="n"${a.length?'':' disabled'}>${S.k===QZ.length-1?'交卷':'下一題'}</button>`); window.scrollTo(0,0);
 }
 function done(T,at){   // 考完一次就列出全部詳解，答錯的排前面
-  view='done'; const bad=T.no.filter(x=>!right(QZ[x],T.ans[x])), good=T.no.filter(x=>!bad.includes(x)), ok=!bad.length; head(`${T.u}・${T.n}`,1);
+  view='done'; const bad=T.no.filter(x=>!right(QZ[x],T.ans[x])), good=T.no.filter(x=>!bad.includes(x)), ok=!bad.length; head(T.n,1);
   const one=x=>{ const q=QZ[x], w=bad.includes(x); return `<div class="c"><div class="qzh">第 ${T.no.indexOf(x)+1} 題<span class="tag ${w?'no':'ok'}">${w?'答錯':'答對'}</span></div><h2 class="qzt">${q.q}</h2>${w?`<div class="qzx">你選的：${T.ord[x].filter(i=>T.ans[x].includes(i)).map(i=>q.ops[i].t).join('；')}</div>`:''}
     <div class="qza">正確答案</div><div class="qzy">${q.ops.filter(o=>o.ok).map(o=>`<div>${o.p?QZ_ART[o.p]:'<b>✓</b>'}<span>${o.t}</span></div>`).join('')}</div><div class="qzw">${q.why}</div></div>`; };
-  $('main').innerHTML=`<div class="c qzr ${ok?'ok':'no'}"><b>${ok?'全部答對，通過':'還沒通過'}</b><span>答對 ${good.length} 題，共 ${QZ.length} 題</span><div class="who">${esc(T.u)}・${esc(T.n)}</div><div>${when(at)}</div>${upHtml()}</div>${bad.map(one).join('')}${good.map(one).join('')}`;
+  $('main').innerHTML=`<div class="c qzr ${ok?'ok':'no'}"><b>${ok?'全部答對，通過':'還沒通過'}</b><span>答對 ${good.length} 題，共 ${QZ.length} 題</span><div class="who">${esc(T.n)}</div><div>${when(at)}</div></div>${bad.map(one).join('')}${good.map(one).join('')}`;
   foot(ok?'<button class="btn" data-a="home">完成</button>':'<button class="btn" data-a="re">重考</button>'); window.scrollTo(0,0);
 }
 let last=null;
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-a]'); if(!t||t.disabled) return; const a=t.dataset.a;
   if(a==='home'){ home(); return; }
-  if(a==='re'&&last){ fresh(last.u,last.n); ask(); return; }
+  if(a==='re'&&last){ fresh(last.n); ask(); return; }
   if(view!=='ask'||!S) return; const x=S.no[S.k], A=S.ans[x];
   if(a==='o'){ const i=+t.dataset.i, p=A.indexOf(i); if(p>=0) A.splice(p,1); else A.push(i); t.classList.toggle('on',p<0); t.setAttribute('aria-pressed',p<0); document.querySelector('#bar [data-a=n]').disabled=!A.length; set('s',S); }
   else if(a==='p'){ if(S.k){ S.k--; set('s',S); ask(); } }
   else if(a==='n'&&A.length){
     if(S.k<QZ.length-1){ S.k++; set('s',S); ask(); return; }
-    if(!confirm(`確定交卷？\n${S.u}・${S.n}`)) return;
-    const w=S.no.filter(y=>!right(QZ[y],S.ans[y])).map(y=>QZ[y].id), at=Date.now(), T=S;
-    out.push({p:`${ukey(T.u)}/${key(T.n)}/${at.toString(36)+Math.random().toString(36).slice(2,5)}`,b:Object.assign({u:T.u,n:T.n,at,s:QZ.length-w.length,t:QZ.length,dev},w.length?{w}:{})}); set('out',out);
-    if(!w.length) set('pass',get('pass',[]).filter(p=>!(ukey(p.u)===ukey(T.u)&&key(p.n)===key(T.n))).concat({u:T.u,n:T.n,at}));
-    last=T; S=null; set('s',null); done(T,at); flush();
+    if(!confirm(`確定交卷？\n${S.n}`)) return;
+    const at=Date.now(), T=S, ok=S.no.every(y=>right(QZ[y],S.ans[y]));
+    if(ok) set('pass',get('pass',[]).filter(p=>p.n!==T.n).concat({n:T.n,at}));
+    last=T; S=null; set('s',null); done(T,at);
   }
 });
-home(); flush();
+['out','rt','dev'].forEach(k=>set(k,null));   // 1.0.0 留下的上傳資料，已不用
+home();
 if(window.A2HS) A2HS.init({name:'微波爐測驗',color:'#13606e',manifest:'manifest.json'});
 </script>
 </body>
