@@ -202,6 +202,24 @@ input:focus,select:focus,textarea:focus{outline:2px solid #8fc4cb;outline-offset
 table.mt td.eqc1{color:var(--bad);font-weight:700;background:#fff3f1}table.mt td.eqc2{color:var(--warn);font-weight:700;background:#fff4e0}table.mt td.eqc3{color:var(--ok)}table.mt td.eqc0{background:#f4f6f7}
 .eqe{display:grid;grid-template-columns:minmax(0,1fr) 104px 34px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #edf1f3}
 .eqe input,.eqe select{width:100%;font-size:15px;padding:6px 7px}.eqe select.no{border-color:#f2a541;background:#fff8ea}.eqe button{border:1px solid var(--line);background:#fff;border-radius:7px;height:36px;color:var(--mut);cursor:pointer}
+/* 微波爐安全測驗（2027-01-01） */
+.qzp{display:flex;gap:5px;margin:0 0 10px}.qzp i{flex:1;height:7px;border-radius:4px;background:#d6e1e5}.qzp i.d{background:#8fc4cb}.qzp i.c{background:var(--navy)}
+.qzc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.qzh{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);font-weight:700;margin-bottom:5px}
+.qzt{font-size:19px;font-weight:700;color:var(--navy-dark);line-height:1.45;margin:0 0 12px;text-wrap:pretty}
+.qzs{display:block;width:100%;border-radius:12px;margin-bottom:12px;background:#e6eff2}
+.qzg{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:640px){.qzg.n6{grid-template-columns:1fr 1fr 1fr}}
+.qzo{display:block;width:100%;padding:0;text-align:left;background:#fff;color:var(--txt);border:2px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;font-weight:600;line-height:1.4;-webkit-user-select:none;user-select:none}
+.qzo svg{display:block;width:100%;height:auto;background:#e6eff2}
+.qzo .ck{width:26px;height:26px;border-radius:7px;border:2px solid #a9b9c0;background:#fff;color:transparent;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1}
+.qzo.on{border-color:var(--navy);box-shadow:0 0 0 2px rgba(19,96,110,.18)}.qzo.on .ck{background:var(--navy);border-color:var(--navy);color:#fff}
+.qzg .qzo{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;align-items:start}.qzg .qzo svg{grid-column:1/-1}.qzg .qzo .ck{margin:8px 0 8px 9px}.qzg .qzo .lb{padding:10px 9px 11px 8px;font-size:15.5px;text-wrap:balance}
+.qzl{display:flex;flex-direction:column;gap:9px}.qzl .qzo{display:flex;align-items:center;gap:10px;padding:11px 12px}.qzl .qzo .ck{flex:none}.qzl .qzo .lb{font-size:17px}
+.qzr{text-align:center;padding:22px 14px}.qzr b{display:block;font-size:28px;line-height:1.3}.qzr.ok b{color:var(--ok)}.qzr.no b{color:var(--bad)}.qzr span{font-size:17px}
+.qzx{color:var(--bad);margin-bottom:8px}.qza{font-size:14px;color:var(--mut);font-weight:700;margin-bottom:5px}
+.qzy{display:flex;flex-direction:column;gap:6px}.qzy>div{display:flex;align-items:center;gap:10px;font-weight:600}.qzy svg{width:84px;height:auto;flex:none;border-radius:8px;background:#e6eff2}.qzy b{color:var(--ok)}
+.qzw{margin-top:10px;background:var(--okbg);border-radius:10px;padding:10px 12px;text-wrap:pretty}
+.fv .fs2 .btn.qzb{flex:0 0 auto}
 /* 使用滿意度問卷 */
 .svq{padding:12px;border-bottom:1px solid var(--line)}.svq:last-child{border-bottom:none}.svq p{margin:0 0 8px;line-height:1.55}.svq.miss{background:#fff4f2}
 .lik{display:flex;gap:6px}.lik button{flex:1;height:42px;border:1px solid #c4dade;background:#f2f8f9;color:var(--navy-dark);border-radius:9px;font-size:16px;font-weight:700;cursor:pointer}.lik button.on{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -1110,7 +1128,7 @@ button.pgl{width:100%;background:none;border:0;padding:4px 0;font-family:inherit
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='4.27.1';
+const VERSION='4.28.0';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1596,6 +1614,7 @@ function renderNurse(){
   let h=cloudAlert();
   h+=`<div class="prog"><div class="bar"><span style="width:${st.n?Math.round(st.done/st.n*100):0}%"></span></div><b>${st.done}／${st.n}</b> 張已點${st.bad?`・<span style="color:var(--warn);font-weight:700">${st.bad} 張有異常</span>`:''}</div>`;
   h+=svBanner();
+  h+=qzBanner();
   const RS=restockList(), RSme=RS.filter(x=>x.who===name);
   const EX=expAlerts(new Set([...VP.mine,...VP.cover].map(x=>x.f.id)));
   if(EX.length){ const ex=EX.filter(x=>x.dd<0).length, soon=EX.length-ex;
@@ -1635,12 +1654,12 @@ function renderNurse(){
 }
 const shiftStatOne=(d,x)=>!!recOf(d,x.f,x.k);
 // 只能玩寵物的人：登入後只有寵物，沒有點班單、位置、登錄、換班
-function renderPetHome(){ $('main').innerHTML=cloudAlert()+`<div class="card who"><h2>${esc(me())}，你好</h2><div class="hint">你的帳號可以玩點班寵物，不用點班</div></div>`+petStrip()+`<div class="foot">現在是：<b>${esc(me())}</b> <button class="lk" data-act="who">換人</button>・v${VERSION}</div>`; }
+function renderPetHome(){ $('main').innerHTML=cloudAlert()+qzBanner()+`<div class="card who"><h2>${esc(me())}，你好</h2><div class="hint">你的帳號可以玩點班寵物，不用點班</div></div>`+petStrip()+`<div class="foot">現在是：<b>${esc(me())}</b> <button class="lk" data-act="who">換人</button>・v${VERSION}</div>`; }
 const PET_ONLY_NO=/^(step|tklate|pick|pksh|pknow|open|setpos|pos|supuse|supinv|sv|sv-send|restock|submit|soak|ster|rep|eq|eq-s|eq-mk|eq-save|pushon|pushon2)$/;   // 這些按鈕他們不能用
 // 先問今天上哪個位置（同一班選一次就好；換班會再問）
 function renderPosPick(){
   const {d,s}=view, last=posSel.last||'';
-  let h=cloudAlert()+`<div class="card who"><h2>你今天上哪個位置？</h2>
+  let h=cloudAlert()+qzBanner()+`<div class="card who"><h2>你今天上哪個位置？</h2>
     <div class="names">${posOn(s).map(p=>`<button class="${p===last?'duty':''}" data-act="setpos" data-p="${esc(p)}">${esc(posLab(p,s))}</button>`).join('')}</div>
     <div class="edrow"><button class="btn ghost mini" data-act="setpos" data-p="*">先看全部的單子</button></div></div>`;
   const ac=(supAcc().includes(me())?supInvRow():'')+(eqAcc().includes(me())?eqRow():''); if(ac) h+=`<div class="flist">${ac}</div>`;
@@ -2675,6 +2694,205 @@ function eqSave(){
   if(!confirm(`確定儲存 ${monLabel(mk)} 儀器保養？共 ${X.length} 項\n${X.slice(0,20).map(line).join('\n')}${X.length>20?`\n…還有 ${X.length-20} 項`:''}\n保養人：${me()}`)) return;
   const now=Date.now(), b={}; X.forEach(x=>{ const r=eqRec(mk,x.id); b[x.id]={s:dr[x.id],by:me(),at:now,dev,w:eqWho(mk,x)}; if(r) b[x.id].h=[...toArr(r.h),{s:r.s,by:r.by,at:r.at}]; });
   write('PATCH','eq/'+mk,b); fvs.dr={}; renderEq(true); toast(`已儲存 ${X.length} 項`);
+}
+
+// ---------- 微波爐安全測驗（2027-01-01 主任：單位要買微波爐，全部的人都要考；每個人考到全部答對為止）----------
+// 每次考題目和選項都換順序；不提示單選或多選，勾得剛剛好才算對；考完一次（不管有沒有通過）列出全部詳解。
+// 雲端 quiz/mw/<名字>/<id>＝{n:名字,at,s:答對幾題,t:共幾題,w:[答錯的題目],dev}；有一次全對＝通過，首頁的提醒才會消失。
+// 改題目：改 QZ（ok:1＝正確選項、p＝圖、why＝詳解）；圖在 QZ_ART（向量圖，沒有外部檔案）
+const QZ_DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="qzgBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfefe"/><stop offset="1" stop-color="#cfd9de"/></linearGradient>
+  <linearGradient id="qzgSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e9ba3"/><stop offset=".22" stop-color="#eef3f5"/><stop offset=".5" stop-color="#aab6bd"/><stop offset=".78" stop-color="#f4f7f8"/><stop offset="1" stop-color="#87949c"/></linearGradient>
+  <linearGradient id="qzgFoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fafb"/><stop offset=".5" stop-color="#b6c1c8"/><stop offset="1" stop-color="#8b98a1"/></linearGradient>
+  <radialGradient id="qzgLit" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#ffe9ae"/><stop offset="1" stop-color="#e2a64a"/></radialGradient>
+  <radialGradient id="qzgEgg" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fdeedd"/><stop offset=".6" stop-color="#ecc59d"/><stop offset="1" stop-color="#cf9a6a"/></radialGradient>
+  <linearGradient id="qzgPot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8476a"/><stop offset="1" stop-color="#74294a"/></linearGradient>
+  <linearGradient id="qzgBag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4ebf5"/><stop offset=".4" stop-color="#f4fbfe"/><stop offset="1" stop-color="#b9dcea"/></linearGradient>
+  <linearGradient id="qzgO2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2d2d30"/><stop offset=".35" stop-color="#6b6c72"/><stop offset="1" stop-color="#1f1f22"/></linearGradient>
+</defs></svg>`;
+const QZ_ART=(()=>{
+  var F='font-family="Microsoft JhengHei,PingFang TC,Noto Sans TC,sans-serif"';
+  function g(x,y,s,c){ return '<g transform="translate('+x+' '+y+') scale('+s+')">'+c+'</g>'; }
+  function pic(c){ return '<svg viewBox="0 0 240 170" aria-hidden="true">'+table()+c+'</svg>'; }
+  function table(){ return '<rect y="128" width="240" height="42" fill="#d3c2ab"/><rect y="128" width="240" height="4" fill="#bfab90"/>'; }
+  function sh(cx,cy,rx){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+(rx*.1+2)+'" fill="#3b2f20" opacity=".2"/>'; }
+  var PANEL=function(t,col){ var b='';
+    for(var r=0;r<3;r++) for(var c=0;c<3;c++) b+='<rect x="'+(153+c*13)+'" y="'+(42+r*11)+'" width="10" height="8" rx="2" fill="#b4c1c7"/>';
+    return '<rect x="151" y="15" width="41" height="20" rx="3" fill="#0e211b"/><text x="171.5" y="30.5" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-weight="700" font-size="'+(t.length>4?12.5:15)+'" fill="'+(col||'#63f0a4')+'">'+t+'</text>'+b+
+      '<rect x="153" y="78" width="16.5" height="12" rx="3" fill="#d8483b"/><rect x="173.5" y="78" width="16.5" height="12" rx="3" fill="#2f9e5b"/>'; };
+  /* 微波爐：200×116。o.in＝爐內內容（座標同外殼，轉盤中心 76,82） */
+  function mw(o){ o=o||{}; var lit=o.lit!==false, win=o.win||(lit?'url(#qzgLit)':'#40555f');
+    var id='qzc'+(mw.n=(mw.n||0)+1);
+    return '<ellipse cx="100" cy="121" rx="100" ry="7" fill="#3b2f20" opacity=".22"/><rect x="16" y="112" width="18" height="8" rx="2" fill="#4a5860"/><rect x="166" y="112" width="18" height="8" rx="2" fill="#4a5860"/>'+
+      '<rect width="200" height="115" rx="10" fill="url(#qzgBody)" stroke="#a5b3ba" stroke-width="1.5"/>'+PANEL(o.t==null?'0:00':o.t,o.tc)+
+      (o.door||('<rect x="8" y="9" width="137" height="97" rx="7" fill="#24333b"/><clipPath id="'+id+'"><rect x="18" y="19" width="112" height="77" rx="4"/></clipPath><g clip-path="url(#'+id+')"><rect x="18" y="19" width="112" height="77" fill="'+win+'"/>'+
+      '<ellipse cx="75" cy="86" rx="48" ry="7" fill="#fff" opacity=".4"/><ellipse cx="75" cy="85" rx="48" ry="6.5" fill="none" stroke="#fff" stroke-opacity=".65"/>'+(o.in||'')+'<path d="M26 19h20l-34 77h-20z" fill="#fff" opacity=".13"/></g>'+
+      '<rect x="134.5" y="24" width="5.5" height="67" rx="2.7" fill="#dfe7ea"/>'))+(o.over||''); }
+  function smoke(x,y,s,c,op){ c=c||'#7e878c'; return '<g transform="translate('+x+' '+y+') scale('+s+')" fill="'+c+'" opacity="'+(op||.85)+'"><circle cx="0" cy="0" r="12"/><circle cx="13" cy="-9" r="14"/><circle cx="-10" cy="-15" r="12"/><circle cx="6" cy="-26" r="15"/><circle cx="-7" cy="-38" r="11"/><circle cx="13" cy="-44" r="12"/></g>'; }
+  function flame(x,y,s){ return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0c-20 0-26-16-19-31 3 7 6 8 9 8-4-16 4-30 14-38-1 13 6 17 11 25 3-3 4-7 3-11 9 10 12 21 9 30C23-6 13 0 0 0z" fill="#ef5a24"/><path d="M1 0c-11 0-15-9-11-18 3 4 5 4 7 3-1-9 3-15 8-20 0 8 9 14 9 23C14-5 9 0 1 0z" fill="#ffc53a"/></g>'; }
+
+  /* ---- 食物與物品（中心 0,0 在底部中央） ---- */
+  var T={
+    foil:'<path d="M-44 0c-9 0-12-8-8-16L-12-76c5-10 19-10 24 0L52-16c4 8 1 16-8 16z" fill="url(#qzgFoil)" stroke="#7b8890" stroke-width="1.5"/><path d="M0-80-16-44-40-30-46-4M0-80 10-50 34-34 44-6M-16-44 10-50 4-22-16-44M4-22l-18 20M4-22 26-2M-40-30l26 28M34-34 4-22" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/><path d="M-16-44-40-30-14-2zM10-50 34-34 4-22z" fill="#6e7c85" opacity=".25"/>',
+    sealed:'<path d="M-58-46h116l-7 40c-1 4-4 6-8 6h-86c-4 0-7-2-8-6z" fill="#dff1f6" opacity=".95" stroke="#8db6c3" stroke-width="1.5"/><path d="M-54-30h108l-4 23c-1 3-3 4-6 4h-88c-3 0-5-1-6-4z" fill="#e8a24a"/><circle cx="-26" cy="-17" r="7" fill="#d5532f"/><circle cx="8" cy="-20" r="6" fill="#6aa84f"/><circle cx="30" cy="-13" r="6" fill="#d5532f"/><circle cx="-8" cy="-11" r="5" fill="#6aa84f"/><rect x="-65" y="-58" width="130" height="14" rx="5" fill="#2f7fb5"/><rect x="-65" y="-58" width="130" height="5" rx="2.5" fill="#5aa3d3"/><rect x="-71" y="-55" width="11" height="26" rx="3" fill="#1f5f8b"/><rect x="60" y="-55" width="11" height="26" rx="3" fill="#1f5f8b"/><rect x="-18" y="-55" width="36" height="21" rx="3" fill="#1f5f8b"/>',
+    okbox:'<g transform="translate(18 -44) rotate(-14)"><rect x="-62" y="-48" width="124" height="48" rx="7" fill="#eef8fb" opacity=".85" stroke="#9cc0cb" stroke-width="1.5"/><path d="M-50-38h60" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g><path d="M-64-36H64l-7 30c-1 4-4 6-8 6h-98c-4 0-7-2-8-6z" fill="#31424b"/><rect x="-68" y="-42" width="136" height="8" rx="4" fill="#465a64"/><path d="M-58-42c6-13 30-16 46-8 4 2 6 5 7 8z" fill="#fffdf5"/><path d="M-2-42c6-12 24-14 34-7 6 3 20-1 24 7z" fill="#b5692f"/><path d="M-6-42c2-9 12-12 18-6 2 2 2 4 2 6z" fill="#5aa04e"/><g><rect x="-35" y="-29" width="70" height="22" rx="5" fill="#fff"/><path d="M-29-21c3-4 6 4 9 0M-29-15c3-4 6 4 9 0" fill="none" stroke="#1f8a4c" stroke-width="2" stroke-linecap="round"/><text x="7" y="-13" text-anchor="middle" '+F+' font-size="14" font-weight="700" fill="#1f8a4c">可微波</text></g>',
+    glass:'<path d="M-58-50c1 32 16 50 40 50h36c24 0 39-18 40-50z" fill="#cfe9f1" opacity=".8" stroke="#86b6c6" stroke-width="2"/><path d="M-52-36c4 21 15 31 34 31h36c19 0 30-10 34-31z" fill="#e9b04b"/><ellipse cx="0" cy="-50" rx="58" ry="12" fill="#e7f5f9" stroke="#86b6c6" stroke-width="2"/><ellipse cx="0" cy="-48" rx="50" ry="8.5" fill="#f0c063"/><path d="M-40-48c10-7 18 5 28-1s20 5 30-1 14 1 20 1M-32-44c12-5 20 4 32 0s18 2 26-1" fill="none" stroke="#fff3c9" stroke-width="3" stroke-linecap="round"/><path d="M-6-53c5-4 12-3 15 1" stroke="#4e9a46" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-44-32c3 12 8 19 15 22" stroke="#fff" stroke-width="4" fill="none" opacity=".8" stroke-linecap="round"/>',
+    saline:'<path d="M-6-112h12v8H-6z" fill="#8fb9c8"/><path d="M-33-102c0-4 3-6 7-6h52c4 0 7 2 7 6v76c0 9-6 14-14 14h-38c-8 0-14-5-14-14z" fill="url(#qzgBag)" stroke="#82b2c4" stroke-width="1.8"/><path d="M-30-82h60v56c0 7-4 11-11 11h-38c-7 0-11-4-11-11z" fill="#bfe3f0" opacity=".65"/><circle cx="0" cy="-103" r="3" fill="#82b2c4"/><rect x="-29" y="-76" width="58" height="42" rx="3" fill="#fff" opacity=".95"/><text x="0" y="-58" text-anchor="middle" '+F+' font-size="10.5" font-weight="700" fill="#1a5f8a">生理食鹽水</text><text x="0" y="-43" text-anchor="middle" '+F+' font-size="10" font-weight="700" fill="#1a5f8a">500 mL</text><rect x="-12" y="-13" width="7" height="13" rx="2" fill="#4d93b5"/><rect x="5" y="-13" width="7" height="13" rx="2" fill="#e5a33c"/>',
+    towel:'<ellipse cx="4" cy="-1" rx="74" ry="9" fill="#8fc7e2" opacity=".75"/><path d="M-58-58H44c14 0 20 8 20 15s-6 15-20 15H-58z" fill="#f2b8a0"/><path d="M-58-32H46c13 0 19 7 19 14S59-4 46-4H-58z" fill="#e79f84"/><path d="M-58-58H44c14 0 20 8 20 15H-58z" fill="#f8cbb8"/><path d="M-58-32H46c13 0 19 7 19 14H-58z" fill="#efae95"/><path d="M26-58h9v54h-9zM12-58h5v54h-5z" fill="#fff" opacity=".75"/><path d="M-58-58v54M-58-58l-7 3 7 5-7 4 7 5-7 4 7 5M-58-32l-7 3 7 5-7 4 7 5-7 4 7 5" fill="none" stroke="#d98a6d" stroke-width="2.4" stroke-linejoin="round"/><g fill="#3d93c9"><path d="M-40-29c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13z"/><path d="M-6-20c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13z"/><path d="M54-22c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13z"/></g>',
+    pad:'<rect x="-64" y="-70" width="128" height="68" rx="15" fill="#d2695a"/><rect x="-64" y="-70" width="128" height="61" rx="15" fill="#e58475"/><path d="M-32-69v58M32-69v58M-62-40H62" stroke="#c25a4c" stroke-width="2.5" stroke-dasharray="5 4"/><rect x="-36" y="-54" width="72" height="28" rx="6" fill="#fff"/><text x="0" y="-34" text-anchor="middle" '+F+' font-size="18" font-weight="700" fill="#b8402f">熱敷墊</text>',
+    rice:'<path d="M-46-46c2-30 26-41 46-41s44 11 46 41z" fill="#fffef8" stroke="#dcd8c8" stroke-width="1.2"/><g fill="#e9e5d4"><ellipse cx="-16" cy="-66" rx="5" ry="2.4" transform="rotate(-25 -16 -66)"/><ellipse cx="8" cy="-73" rx="5" ry="2.4" transform="rotate(15 8 -73)"/><ellipse cx="22" cy="-58" rx="5" ry="2.4" transform="rotate(40 22 -58)"/><ellipse cx="-4" cy="-56" rx="5" ry="2.4"/><ellipse cx="-29" cy="-54" rx="5" ry="2.4" transform="rotate(30 -29 -54)"/></g><path d="M-56-50H56c0 28-14 44-34 46v4h-44v-4c-20-2-34-18-34-46z" fill="#fff" stroke="#b9c6cc" stroke-width="1.6"/><path d="M-52-34c20 7 84 7 104 0" fill="none" stroke="#6b9cc4" stroke-width="4"/>',
+    pp:'<path d="M-58-44H58l-8 38c-1 4-4 6-8 6h-84c-4 0-7-2-8-6z" fill="#fdfefe" stroke="#a9bac1" stroke-width="1.6"/><path d="M-58-44H58l-1.4 7H-56.6z" fill="#d9e4e8"/><ellipse cx="0" cy="-44" rx="60" ry="12" fill="#eef4f6" stroke="#a9bac1" stroke-width="1.6"/><ellipse cx="0" cy="-44" rx="52" ry="8.5" fill="#fffdf5"/><path d="M-34-46c8-7 22-7 30-1 6-6 20-7 32 0-6 6-50 8-62 1z" fill="#c77b3a"/><path d="M6-49c6-5 16-4 20 1-5 4-15 4-20-1z" fill="#5aa04e"/><g transform="translate(-32 -16) scale(0.95)"><path d="M0-12 12 9H-12z" fill="none" stroke="#1f8a4c" stroke-width="3" stroke-linejoin="round"/><text y="6.5" text-anchor="middle" '+F+' font-size="12" font-weight="700" fill="#1f8a4c">5</text></g><text x="14" y="-10" text-anchor="middle" '+F+' font-size="20" font-weight="700" fill="#1f8a4c">可微波</text>',
+    pet:'<path d="M-30-92h60l-8 88c0 3-2 4-5 4h-34c-3 0-5-1-5-4z" fill="#e8f5f9" opacity=".9" stroke="#93bccb" stroke-width="1.6"/><path d="M-28-76h56l-6.5 71c0 2-2 3-4 3h-35c-2 0-4-1-4-3z" fill="#c58a55"/><path d="M-28-76h56l-1.5 16h-53z" fill="#d9a878"/><g fill="#3a2317"><circle cx="-12" cy="-9" r="4.5"/><circle cx="-1" cy="-8" r="4.5"/><circle cx="10" cy="-9" r="4.5"/><circle cx="-7" cy="-17" r="4.5"/><circle cx="5" cy="-17" r="4.5"/></g><rect x="-34" y="-98" width="68" height="8" rx="4" fill="#fff" stroke="#93bccb" stroke-width="1.4"/><path d="M8-98l9-24" stroke="#e0564a" stroke-width="6" stroke-linecap="round"/><path d="M-20-84l5 60" stroke="#fff" stroke-width="4" opacity=".7" stroke-linecap="round"/><circle cx="1" cy="-42" r="16" fill="#fff" opacity=".95"/><g transform="translate(1 -41) scale(0.9)"><path d="M0-12 12 9H-12z" fill="none" stroke="#37618a" stroke-width="3" stroke-linejoin="round"/><text y="6.5" text-anchor="middle" '+F+' font-size="12" font-weight="700" fill="#37618a">1</text></g>',
+    foam:'<path d="M-56-50H56L36-4c-1 3-3 4-6 4h-60c-3 0-5-1-6-4z" fill="#fbfcfc" stroke="#c3cdd1" stroke-width="1.6"/><g fill="#dfe6e9"><circle cx="-40" cy="-36" r="2.6"/><circle cx="-30" cy="-22" r="2.6"/><circle cx="-26" cy="-38" r="2.6"/><circle cx="-20" cy="-9" r="2.6"/><circle cx="26" cy="-10" r="2.6"/><circle cx="34" cy="-24" r="2.6"/><circle cx="40" cy="-37" r="2.6"/><circle cx="27" cy="-36" r="2.6"/></g><ellipse cx="0" cy="-50" rx="58" ry="11" fill="#fff" stroke="#c3cdd1" stroke-width="1.6"/><ellipse cx="0" cy="-48.5" rx="49" ry="7.5" fill="#b9652f"/><path d="M-34-49c10-6 18 4 28-1s20 5 36-1" fill="none" stroke="#f2d9a0" stroke-width="3" stroke-linecap="round"/><g transform="translate(0 -20) scale(1.05)"><path d="M0-12 12 9H-12z" fill="none" stroke="#7a8a92" stroke-width="3" stroke-linejoin="round"/><text y="6.5" text-anchor="middle" '+F+' font-size="12" font-weight="700" fill="#7a8a92">6</text></g>',
+    staple:'<path d="M-62-34h124l-8 30c-1 3-3 4-6 4h-96c-3 0-5-1-6-4z" fill="#d9b685" stroke="#a98250" stroke-width="1.6"/><path d="M-62-34l10-22H52l10 22z" fill="#ecd0a4" stroke="#a98250" stroke-width="1.6"/><path d="M-26-34h52v15c0 3-2 5-5 5h-42c-3 0-5-2-5-5z" fill="#f3dfbd" stroke="#a98250" stroke-width="1.4"/><g fill="none" stroke="#5f6e77" stroke-width="4.6" stroke-linecap="round"><path d="M-17-24h13M4-24h13"/></g><g fill="none" stroke="#eef3f5" stroke-width="1.5" stroke-linecap="round"><path d="M-16-25h11M5-25h11"/></g>',
+    spoon:'<path d="M-64-36H64l-7 30c-1 4-4 6-8 6h-98c-4 0-7-2-8-6z" fill="#31424b"/><rect x="-68" y="-42" width="136" height="8" rx="4" fill="#465a64"/><path d="M-58-42c6-13 30-16 46-8 4 2 6 5 7 8z" fill="#fffdf5"/><path d="M-2-42c6-12 24-14 34-7 6 3 20-1 24 7z" fill="#b5692f"/><path d="M-6-42c2-9 12-12 18-6 2 2 2 4 2 6z" fill="#5aa04e"/><g transform="translate(-26 -46) rotate(38)"><rect x="-4" y="-70" width="8" height="62" rx="4" fill="url(#qzgSteel)" stroke="#6d7b83" stroke-width="1.2"/><ellipse cx="0" cy="-2" rx="11" ry="15" fill="url(#qzgFoil)" stroke="#6d7b83" stroke-width="1.2"/><path d="M-5-9c-2 4-2 9 0 12" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>',
+    thermos:'<path d="M-25-88c0-5 4-8 8-8h34c4 0 8 3 8 8V-7c0 4-3 7-7 7h-36c-4 0-7-3-7-7z" fill="url(#qzgSteel)" stroke="#76848c" stroke-width="1.5"/><rect x="-27" y="-116" width="54" height="24" rx="6" fill="#33454e"/><path d="M-27-104h54" stroke="#51666f" stroke-width="2"/><rect x="-25" y="-90" width="50" height="5" fill="#6d7b83"/><rect x="-25" y="-20" width="50" height="4" fill="#8e9ba3"/><text x="0" y="-45" text-anchor="middle" '+F+' font-size="14" font-weight="700" fill="#33454e">保溫杯</text>',
+    filmcup:'<path d="M-36-78h72l-9 72c0 4-3 6-7 6h-40c-4 0-7-2-7-6z" fill="#f6efe0" stroke="#c9b88f" stroke-width="1.6"/><path d="M-33-56h66l-4 30h-58z" fill="#d8733a"/><text x="0" y="-35" text-anchor="middle" '+F+' font-size="17" font-weight="700" fill="#fff">濃湯</text><ellipse cx="0" cy="-78" rx="40" ry="10" fill="url(#qzgFoil)" stroke="#8b98a1" stroke-width="1.5"/><path d="M36-76l18 6-8 9-14-8z" fill="#c9d3d8" stroke="#8b98a1" stroke-width="1.2"/><path d="M-26-80c12-6 34-6 48-2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>',
+    tetra:'<path d="M-32-92h50v92h-50z" fill="#f4e9cf" stroke="#c4b48a" stroke-width="1.5"/><path d="M18-92l16-10v92L18 0z" fill="#d9c9a0" stroke="#c4b48a" stroke-width="1.5"/><path d="M-32-92l16-10h50l-16 10z" fill="#fff8e6" stroke="#c4b48a" stroke-width="1.5"/><rect x="-32" y="-66" width="50" height="40" fill="#8a5a2b"/><text x="-7" y="-40" text-anchor="middle" '+F+' font-size="18" font-weight="700" fill="#fff">豆漿</text><circle cx="4" cy="-97" r="3.2" fill="#aeb9bf"/><path d="M4-97v-20l14-9" fill="none" stroke="#e0564a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+    teaegg:'<g transform="translate(27 0) rotate(12)"><path d="M0 0c-19 0-30-13-30-31S-14-74 0-74s30 25 30 43S19 0 0 0z" fill="#a9713f" stroke="#6f4522" stroke-width="1.3"/><path d="M-20-50l12 7-4 13 14 6 9-12 14 5M-8-43l10-12 12 6M2-24l-4 13-14 4" fill="none" stroke="#5c3617" stroke-width="2"/></g><g transform="translate(-26 2) rotate(-7)"><path d="M0 0c-20 0-32-14-32-33S-15-79 0-79s32 27 32 46S20 0 0 0z" fill="#b87d48" stroke="#6f4522" stroke-width="1.3"/><path d="M-22-54l14 8 11-13 14 9M-8-46l-3 15-17 2M-11-31l14 9 15-9 11 6M3-22l-4 15" fill="none" stroke="#5c3617" stroke-width="2.1"/><ellipse cx="-12" cy="-62" rx="5" ry="8" fill="#fff" opacity=".35" transform="rotate(18 -12 -62)"/></g>',
+    peeled:'<path d="M-64-38H64l-7 32c-1 4-4 6-8 6h-98c-4 0-7-2-8-6z" fill="#31424b"/><path d="M-60-40c8-14 34-15 52-6 12-10 48-10 66 6z" fill="#fffdf5"/><path d="M-2-40c6-11 24-13 34-7 8 3 20 0 24 7z" fill="#b5692f"/><path d="M-68-42H42l-14 8h-96z" fill="#dcebf0" opacity=".85"/><rect x="-68" y="-43" width="136" height="7" rx="3.5" fill="#465a64"/><path d="M68-42c-8-20-24-27-44-25 8 8 12 17 14 25z" fill="#eef8fb" stroke="#8db6c3" stroke-width="1.6"/><path d="M62-45c-7-11-15-16-26-18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="-44" y="-30" width="88" height="22" rx="5" fill="#fff"/><text x="0" y="-13.5" text-anchor="middle" '+F+' font-size="15" font-weight="700" fill="#1f8a4c">可微波</text>',
+    soup:'<path d="M-56-50H56c0 28-14 44-34 46v4h-44v-4c-20-2-34-18-34-46z" fill="#fff" stroke="#b9c6cc" stroke-width="1.6"/><path d="M-52-33c20 7 84 7 104 0" fill="none" stroke="#d98a5b" stroke-width="4"/><ellipse cx="0" cy="-50" rx="56" ry="12" fill="#fdfefe" stroke="#b9c6cc" stroke-width="1.6"/><ellipse cx="0" cy="-49" rx="48" ry="8.5" fill="#f0c063"/><ellipse cx="-16" cy="-50" rx="9" ry="3.4" fill="#e8803c"/><ellipse cx="12" cy="-47" rx="10" ry="3.4" fill="#e8803c"/><path d="M-2-53c5-4 12-3 15 1M-32-47c4-3 8-2 10 1" stroke="#4e9a46" stroke-width="3.6" fill="none" stroke-linecap="round"/>',
+    can:'<path d="M-34-84v76c0 5 15 9 34 9s34-4 34-9v-76z" fill="url(#qzgSteel)" stroke="#76848c" stroke-width="1.5"/><path d="M-34-72v56c0 5 15 9 34 9s34-4 34-9v-56c0 5-15 9-34 9s-34-4-34-9z" fill="#2f7fb5"/><ellipse cx="0" cy="-84" rx="34" ry="9" fill="#e6ecef" stroke="#76848c" stroke-width="1.5"/><ellipse cx="0" cy="-84" rx="27" ry="6.5" fill="#c3ced3"/><path d="M-4-86c8-3 15-1 16 2s-8 4-14 2z" fill="#f4f7f8" stroke="#76848c" stroke-width="1.2"/><text x="0" y="-38" text-anchor="middle" '+F+' font-size="17" font-weight="700" fill="#fff">管灌</text><text x="0" y="-20" text-anchor="middle" '+F+' font-size="14" font-weight="700" fill="#fff">營養品</text>',
+    mask:'<path d="M-50-62c-26 2-30 44-4 46M50-62c26 2 30 44 4 46" fill="none" stroke="#b9cbd2" stroke-width="5"/><path d="M-52-66c34-10 70-10 104 0v46C36-4-36-4-52-20z" fill="#9fd0e6" stroke="#6ba9c5" stroke-width="1.6"/><path d="M-52-50c34-7 70-7 104 0M-52-36c34-3 70-3 104 0" fill="none" stroke="#7bb6d0" stroke-width="2.4"/><path d="M-27-67c18-4 36-4 54 0" fill="none" stroke="#5f6e77" stroke-width="5.5" stroke-linecap="round"/><path d="M-25-68c17-4 33-4 50 0" fill="none" stroke="#dfe6e9" stroke-width="1.8" stroke-linecap="round"/>',
+    gold:'<path d="M-56-50H56c0 28-14 44-34 46v4h-44v-4c-20-2-34-18-34-46z" fill="#fff" stroke="#b9c6cc" stroke-width="1.6"/><path d="M-46-28c18 8 74 8 92 0" fill="none" stroke="#d6a31e" stroke-width="4"/><path d="M-22-3h44" stroke="#d6a31e" stroke-width="3.4"/><ellipse cx="0" cy="-50" rx="56" ry="12" fill="#fdfefe" stroke="#d6a31e" stroke-width="5"/><ellipse cx="0" cy="-50" rx="56" ry="12" fill="none" stroke="#ffe08a" stroke-width="1.5"/><ellipse cx="0" cy="-49" rx="46" ry="7.5" fill="#f3ead2"/><g fill="#d6a31e"><path d="M0-24l3 5 5 1-4 4 1 6-5-3-5 3 1-6-4-4 5-1z"/></g>',
+    yolk:'<ellipse cx="0" cy="-7" rx="68" ry="11" fill="#fdfefe" stroke="#b9c6cc" stroke-width="1.6"/><ellipse cx="0" cy="-9" rx="50" ry="7" fill="#eef3f5"/><path d="M-46-12c-4-28 16-44 34-44s34 16 32 44c-8 7-56 8-66 0z" fill="#e2a244" stroke="#b3772a" stroke-width="1.4"/><path d="M-40-30c6-16 18-22 28-22s20 6 26 18" fill="none" stroke="#f6cf85" stroke-width="5" stroke-linecap="round" opacity=".8"/><g fill="#33261a"><ellipse cx="-20" cy="-46" rx="2.4" ry="1.5"/><ellipse cx="-10" cy="-49" rx="2.4" ry="1.5"/><ellipse cx="-2" cy="-45" rx="2.4" ry="1.5"/><ellipse cx="-13" cy="-42" rx="2.4" ry="1.5"/></g><path d="M12-10c-2-22 12-34 26-34s26 12 24 34c-8 6-42 6-50 0z" fill="#e9ad50" stroke="#b3772a" stroke-width="1.4"/><g fill="#33261a"><ellipse cx="34" cy="-36" rx="2.2" ry="1.4"/><ellipse cx="42" cy="-37" rx="2.2" ry="1.4"/><ellipse cx="38" cy="-32" rx="2.2" ry="1.4"/></g>',
+    sausage:'<ellipse cx="0" cy="-7" rx="68" ry="11" fill="#fdfefe" stroke="#b9c6cc" stroke-width="1.6"/><ellipse cx="0" cy="-9" rx="50" ry="7" fill="#eef3f5"/><g stroke="#8e2f22" stroke-width="1.6"><rect x="-52" y="-46" width="96" height="21" rx="10.5" fill="#c9503a" transform="rotate(-7 0 -36)"/><rect x="-46" y="-27" width="98" height="22" rx="11" fill="#d55c44"/></g><path d="M-40-38l70-9M-34-21h72" stroke="#f2a08c" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M52-16l8-3M-46-16l-8 3M44-43l8-5M-52-32l-7 3" stroke="#8e2f22" stroke-width="3" stroke-linecap="round"/>',
+    tomato:'<ellipse cx="0" cy="-7" rx="68" ry="11" fill="#fdfefe" stroke="#b9c6cc" stroke-width="1.6"/><ellipse cx="0" cy="-9" rx="50" ry="7" fill="#eef3f5"/><g stroke="#a82318" stroke-width="1.3"><circle cx="-28" cy="-27" r="19" fill="#e03d2c"/><circle cx="28" cy="-27" r="19" fill="#e03d2c"/><circle cx="0" cy="-23" r="20" fill="#ec4b38"/><circle cx="2" cy="-53" r="18" fill="#e6432f"/></g><g fill="#3f9142"><path d="M2-72l3 7 8 0-6 4 2 7-7-4-7 4 2-7-6-4 8 0z"/><path d="M-30-46l2 5 6 0-4 3 1 5-5-3-5 3 1-5-4-3 6 0z"/><path d="M30-46l2 5 6 0-4 3 1 5-5-3-5 3 1-5-4-3 6 0z"/></g><g fill="#fff" opacity=".65"><ellipse cx="-7" cy="-31" rx="4" ry="6"/><ellipse cx="-4" cy="-60" rx="3.4" ry="5"/></g>',
+    greens:'<ellipse cx="0" cy="-7" rx="68" ry="11" fill="#fdfefe" stroke="#b9c6cc" stroke-width="1.6"/><ellipse cx="0" cy="-9" rx="50" ry="7" fill="#eef3f5"/><path d="M-44-12c-8-16 4-26 16-22 2-16 24-18 30-6 10-10 30-4 30 10 14 0 18 14 8 20-16 6-70 6-84-2z" fill="#4f9d4b"/><path d="M-34-14c2-10 10-16 18-14M-8-12c0-12 6-20 16-20M20-12c0-8 6-14 14-14" fill="none" stroke="#a9d79a" stroke-width="4" stroke-linecap="round"/><path d="M-20-12c-4-6-2-12 2-16M10-11c-2-7 2-12 6-15" fill="none" stroke="#2f7233" stroke-width="2.4" stroke-linecap="round"/>',
+    bun:'<path d="M-44-8c-10-26 14-50 44-50s54 24 44 50c-6 10-82 10-88 0z" fill="#fdf8ec" stroke="#d3c6a6" stroke-width="1.6"/><path d="M0-56c-4 8-16 10-26 22M0-56c-1 9-5 12-7 26M0-56c4 8 16 10 26 22M0-56c1 9 5 12 7 26" fill="none" stroke="#d3c6a6" stroke-width="2.6" stroke-linecap="round"/><circle cx="0" cy="-56" r="5" fill="#efe4c8" stroke="#d3c6a6" stroke-width="1.4"/>',
+    toast:'<path d="M-36-4v-38c-12-4-10-22 6-22h60c16 0 18 18 6 22v38c0 4-3 6-6 6h-60c-3 0-6-2-6-6z" fill="#c98a45" stroke="#9a6328" stroke-width="1.6"/><path d="M-29-8v-36c-10-4-8-13 2-13h54c10 0 12 9 2 13v36c0 3-2 4-4 4h-50c-2 0-4-1-4-4z" fill="#f7e3b8"/><g fill="#e6c98d"><circle cx="-14" cy="-38" r="3"/><circle cx="8" cy="-28" r="3.4"/><circle cx="-8" cy="-18" r="2.6"/><circle cx="17" cy="-44" r="2.4"/></g>',
+    mug:'<path d="M26-46c26-4 28 32 0 30" fill="none" stroke="#3f7fa6" stroke-width="8"/><path d="M-32-58h62v50c0 5-4 8-9 8h-44c-5 0-9-3-9-8z" fill="#5b9fc8" stroke="#35708f" stroke-width="1.4"/><ellipse cx="-1" cy="-58" rx="31" ry="8" fill="#eaf6fb" stroke="#35708f" stroke-width="1.4"/><ellipse cx="-1" cy="-57" rx="25" ry="5" fill="#bfe0ef"/><text x="-1" y="-22" text-anchor="middle" '+F+' font-size="22" font-weight="700" fill="#fff">水</text>',
+    soupbag:'<path d="M-14-84c-8-10-18-14-26-26 12 2 20 8 28 8s-2-14 4-20c4 8 2 14 8 18s8-10 16-16c2 10-4 18-2 22s16-6 26-4c-8 8-20 10-26 18z" fill="#eef8fb" stroke="#9cc0cb" stroke-width="1.6"/><path d="M-14-84h28c10 12 42 30 42 56C56-8 44 0 30 0h-60c-14 0-26-8-26-28 0-26 32-44 42-56z" fill="#eef8fb" opacity=".92" stroke="#9cc0cb" stroke-width="1.8"/><path d="M-50-42c16 6 84 6 100 0 4 6 6 10 6 16C56-8 44-2 30-2h-60c-14 0-26-6-26-24 0-6 2-10 6-16z" fill="#d98b3c"/><circle cx="-22" cy="-20" r="8" fill="#f3e3c0"/><circle cx="8" cy="-15" r="8" fill="#f3e3c0"/><path d="M20-30l16 4M-6-32l10-3" stroke="#4e9a46" stroke-width="4" stroke-linecap="round"/><rect x="-17" y="-90" width="34" height="9" rx="4.5" fill="#e0564a"/><path d="M-32-62c-10 9-16 18-17 28" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+    potato:'<path d="M-36-6c-12-7-9-21 5-26 18-7 46-6 62 1 12 6 10 19-2 24-18 8-50 8-65 1z" fill="url(#qzgPot)"/><path d="M-22-21l8-1M2-25l7 1M14-12l9-1M-12-11l6 1" stroke="#561b35" stroke-width="2" stroke-linecap="round"/>'
+  };
+  function item(k,s,y){ return pic(sh(120,(y||148),62*(s||1))+g(120,y||148,s||1,T[k])); }
+  function bowlIn(x,y,s){ return g(x,y,s,T.rice); }
+
+  /* ---- 打開門的微波爐（髒） ---- */
+  var dirty='<ellipse cx="120" cy="121" rx="100" ry="7" fill="#3b2f20" opacity=".22"/><rect x="36" y="112" width="18" height="8" rx="2" fill="#4a5860"/><rect x="186" y="112" width="18" height="8" rx="2" fill="#4a5860"/><g transform="translate(20 0)"><rect width="200" height="115" rx="10" fill="url(#qzgBody)" stroke="#a5b3ba" stroke-width="1.5"/>'+PANEL('0:00')+
+    '<rect x="10" y="10" width="134" height="95" rx="6" fill="#8d9aa1"/><path d="M26 22h102v62H26z" fill="#f3ead2"/><path d="M10 10l16 12v62L10 105z" fill="#dccfae"/><path d="M144 10l-16 12v62l16 21z" fill="#d2c4a1"/><path d="M10 105l16-21h102l16 21z" fill="#c7b78f"/><ellipse cx="77" cy="94" rx="46" ry="7" fill="#e9f3f5" stroke="#9db4bc"/>'+
+    '<g fill="#7a4a1c"><path d="M36 30c8-6 16 2 23-2s14 3 10 9-10 2-15 6-20-3-18-13z" opacity=".75"/><path d="M88 38c6-5 20-3 24 3s-4 11-11 9-20-3-13-12z" opacity=".8"/><circle cx="48" cy="58" r="4"/><circle cx="76" cy="62" r="3"/><circle cx="66" cy="52" r="2.4"/><circle cx="106" cy="64" r="5" opacity=".85"/><circle cx="36" cy="72" r="3"/><path d="M62 30l2 20M96 46l1 17M44 42l1 11" stroke="#7a4a1c" stroke-width="2.6" stroke-linecap="round"/></g>'+
+    '<g fill="#2b1c10"><path d="M48 94c6-6 17-5 21-1s15-3 21 2-5 5-16 5-34 0-26-6z"/><circle cx="102" cy="93" r="3"/><circle cx="40" cy="97" r="2.5"/><circle cx="116" cy="98" r="2.6"/></g></g>'+
+    '<path d="M30 9 4 20v104l26-18z" fill="#24333b"/><path d="M25 22 9 29v82l16-11z" fill="#40555f"/><path d="M22 40l-9 5M20 58l-7 4M23 74l-8 5" stroke="#7a4a1c" stroke-width="3" stroke-linecap="round"/>';
+
+  /* 門歪掉關不緊 */
+  var bent='<rect x="8" y="9" width="137" height="97" rx="7" fill="#ffdf96"/><rect x="14" y="15" width="125" height="85" fill="#f7c565"/><g transform="rotate(-7 8 106)"><rect x="5" y="12" width="137" height="97" rx="7" fill="#24333b"/><rect x="15" y="22" width="112" height="77" rx="4" fill="#40555f"/><path d="M26 22h20L12 99H15V50z" fill="#fff" opacity=".13"/><rect x="131.5" y="27" width="5.5" height="67" rx="2.7" fill="#dfe7ea"/><path d="M96 22l-9 17 12 9-14 18 9 11-7 22" fill="none" stroke="#dff1f6" stroke-width="2.2" stroke-linejoin="round"/></g>';
+
+  function outlet(x,y){ return '<g transform="translate('+x+' '+y+')"><rect x="-13" y="-17" width="26" height="34" rx="4" fill="#fff" stroke="#b7c4ca" stroke-width="1.5"/><path d="M-4-9v6M4-9v6M-4 5v6M4 5v6" stroke="#5d6c74" stroke-width="2.4" stroke-linecap="round"/></g>'; }
+  function plugIn(x,y){ return '<rect x="'+(x-8)+'" y="'+(y-9)+'" width="16" height="15" rx="4" fill="#37474f"/>'; }
+  var A={};
+  A.foil=item('foil',1.15); A.sealed=item('sealed',1.12);
+  A.okbox=item('okbox',1.2); A.glass=item('glass',1.3);
+  A.saline=item('saline',1.12,154); A.towel=item('towel',1.15); A.pad=item('pad',1.25); A.rice=item('rice',1.2);
+
+  A.spoon=item('spoon',1.2); A.thermos=item('thermos',1.1,154); A.filmcup=item('filmcup',1.25); A.tetra=item('tetra',1.1,152); A.teaegg=item('teaegg',1.05); A.peeled=item('peeled',1.25); A.soup=item('soup',1.3);
+  A.can=item('can',1.2); A.mask=item('mask',1.3); A.gold=item('gold',1.3);
+  A.pp=item('pp',1.25); A.pet=item('pet',1.12,154); A.foam=item('foam',1.25); A.staple=item('staple',1.25);
+
+  A.yolk=item('yolk',1.25); A.sausage=item('sausage',1.25); A.tomato=item('tomato',1.2); A.greens=item('greens',1.25); A.soupbag=item('soupbag',1.05,152);
+  function cook(t,k,z,hot){ return pic(g(20,26,1,mw({t:t,tc:hot?'#ffcf4a':'',in:g(75,90,z,T[k])}))); }
+  A.bun=cook('10:00','bun',.9,1); A.toast=cook('10:00','toast',.9,1); A.water=cook('10:00','mug',.9,1); A.noodle=cook('2:00','glass',.75); A.ready=pic(g(20,26,1,mw({lit:false,in:g(75,90,.66,T.okbox)})));
+  A.empty=pic(g(20,26,1,mw({t:'2:00'})));
+  A.long=pic(g(20,26,1,mw({t:'20:00',tc:'#ffcf4a',in:g(75,90,1.05,T.potato)})));
+  A.dirty=pic(g(3,26,.98,dirty));
+  A.pack=pic(g(4,40,.86,mw({t:'1:00',in:g(75,89,.62,T.okbox)}))+'<g transform="translate(206 88) rotate(5)"><rect x="-27" y="-37" width="54" height="74" rx="4" fill="#fff" stroke="#b7c4ca" stroke-width="1.5"/><rect x="-27" y="-37" width="54" height="17" rx="4" fill="#1f8a4c"/><text y="-24" text-anchor="middle" '+F+' font-size="11.5" font-weight="700" fill="#fff">可微波</text><text y="0" text-anchor="middle" '+F+' font-size="13" font-weight="700" fill="#1f2d3d">加熱</text><text y="20" text-anchor="middle" '+F+' font-size="15" font-weight="700" fill="#c0392b">1 分鐘</text></g>');
+
+  A.bent=pic(g(20,28,1,mw({door:bent})));
+  A.plug=pic('<path d="M-4 118c40 6 46-34 84-34h34" fill="none" stroke="#2c3a41" stroke-width="13"/><path d="M39 99c8-5 13-11 20-14" fill="none" stroke="#e6eff2" stroke-width="14"/><path d="M36 103c9-5 15-14 25-17" fill="none" stroke="#d2762c" stroke-width="3.4"/><path d="M34 98c10-4 14-13 24-17" fill="none" stroke="#e9b184" stroke-width="2.6"/><path d="M39 108c9-6 15-13 24-17" fill="none" stroke="#3d86c6" stroke-width="3.4"/><path d="M46 84l-5-9M56 78l-1-10M62 100l7 7" stroke="#d2762c" stroke-width="2.4" stroke-linecap="round"/><path d="M112 62h40c9 0 15 6 15 14v16c0 8-6 14-15 14h-40c-6 0-8-4-8-9V71c0-5 2-9 8-9z" fill="#34434b"/><path d="M134 62h18c9 0 15 6 15 14v16c0 8-6 14-15 14h-24c8-8-3-14 5-22s-4-14 1-22z" fill="#120d0a"/><path d="M130 66c6 4 1 9 6 13s-2 9 3 14-3 7 0 11" fill="none" stroke="#8a4a1e" stroke-width="2.5"/><rect x="167" y="70" width="36" height="8" rx="2" fill="#6a5238"/><rect x="167" y="90" width="36" height="8" rx="2" fill="#6a5238"/><path d="M167 70h17l-5 8h-12zM167 90h20l-6 8h-14z" fill="#17100c"/>'+smoke(160,54,.55,'#8b9499',.55));
+  A.smoked=pic(g(20,32,1,mw({lit:false,over:'<path d="M14 9c16-13 26-5 40-13s34-4 48-6 26 8 38 12c6 3 4 7 4 7z" fill="#2c2420" opacity=".62"/><path d="M20 24c20-10 34 4 52-3s34-3 54 2c8 16-8 15-16 22s-30-4-44 2-50-4-46-23z" fill="#1d1713" opacity=".55"/><g transform="translate(76 66) rotate(-4)"><rect x="-47" y="-17" width="94" height="34" rx="3" fill="#ffe46b" stroke="#d9b92f"/><text y="7" text-anchor="middle" '+F+' font-size="19" font-weight="700" fill="#5b4300">昨天冒煙</text></g>'})));
+
+  function scene(c){ return '<svg class="scene" viewBox="0 0 480 210" aria-hidden="true"><rect y="162" width="480" height="48" fill="#d3c2ab"/><rect y="162" width="480" height="5" fill="#bfab90"/>'+c+'</svg>'; }
+  var wallplug=function(out){ return outlet(330,70)+(out?'<path d="M252 158c30 20 62 10 84 22 8 5 18 6 30 4" fill="none" stroke="#37474f" stroke-width="5"/><g transform="translate(366 184) rotate(-6)"><rect x="0" y="-9" width="26" height="18" rx="5" fill="#37474f"/><path d="M26-4h13M26 4h13" stroke="#b9a15a" stroke-width="3.4"/></g>':'<path d="M330 72c4 34 12 60-12 76-16 10-42 8-64 8" fill="none" stroke="#37474f" stroke-width="5"/>'+plugIn(330,64)); };
+  A.sAmb=scene(g(30,40,1.13,mw({t:'3:00',in:g(75,88,.66,T.okbox)}))+
+    '<g transform="translate(286 62)"><ellipse cx="88" cy="122" rx="92" ry="6" fill="#3b2f20" opacity=".22"/><path d="M0 14c0-5 4-9 9-9h106c5 0 8 3 8 8v90H0z" fill="#fff" stroke="#b7c4ca" stroke-width="1.5"/><path d="M123 30h26c5 0 8 2 11 6l16 27c2 3 3 6 3 10v30h-56z" fill="#fff" stroke="#b7c4ca" stroke-width="1.5"/><path d="M132 39h16c3 0 5 1 6 3l12 21h-34z" fill="#8cc4dc"/><path d="M0 70h179v13H0z" fill="#d8392c"/><path d="M52 20h16v13h13v16H68v13H52V49H39V33h13z" fill="#d8392c"/><rect x="92" y="-6" width="24" height="11" rx="5" fill="#e5483b"/><g stroke="#ff8a70" stroke-width="4" stroke-linecap="round"><path d="M86-12l-9-7M104-15v-11M122-12l9-7"/></g><circle cx="36" cy="106" r="16" fill="#2b363c"/><circle cx="36" cy="106" r="6.5" fill="#cfd8dc"/><circle cx="142" cy="106" r="16" fill="#2b363c"/><circle cx="142" cy="106" r="6.5" fill="#cfd8dc"/></g>');
+  A.sSmoke=scene(wallplug(false)+g(34,40,1.13,mw({t:'2:36',win:'#b98b4a',in:g(75,90,.9,T.potato)+smoke(50,88,1.05,'#5d666b',.8)+smoke(92,84,1.15,'#737c81',.85)+smoke(70,58,.9,'#8f989c',.85),over:''}))+smoke(64,38,.5,'#8f989c',.75)+smoke(120,37,.58,'#7e878c',.75)+smoke(176,38,.46,'#9aa3a7',.75));
+  A.sFire=scene(wallplug(true)+g(34,40,1.13,mw({t:'',win:'#4a2a18',in:smoke(36,54,.9,'#3a3431',.9)+smoke(112,50,.9,'#3a3431',.9)+flame(56,91,.85)+flame(92,91,1)+flame(74,92,.7)}))+smoke(78,37,.52,'#6b7478',.8)+smoke(146,37,.58,'#7e878c',.75));
+  return A;
+})();
+const QZ=[
+ {id:'m1',q:'值班熱便當，哪些東西常不小心一起放進去，其實不可以？',
+  ops:[{p:'spoon',t:'忘了拿出來的鐵湯匙',ok:1},{p:'foil',t:'鋁箔紙包的飯糰',ok:1},{p:'okbox',t:'標示「可微波」的餐盒，蓋子打開'},{p:'staple',t:'釘了訂書針的紙便當盒',ok:1},{p:'glass',t:'耐熱玻璃碗裝的湯麵'},{p:'thermos',t:'不鏽鋼保溫杯',ok:1}],
+  why:'鐵湯匙、鋁箔、訂書針、不鏽鋼都是金屬，會打出火花、起火。按開始之前，先看一眼裡面有沒有金屬。'},
+ {id:'m2',q:'這些外帶和超商的食物，哪些不可以直接放進去熱？',
+  ops:[{p:'soupbag',t:'塑膠袋綁緊的熱湯',ok:1},{p:'filmcup',t:'封膜沒撕開的杯裝濃湯',ok:1},{p:'peeled',t:'照說明撕開一角的超商便當'},{p:'sealed',t:'蓋子扣緊、沒打開的餐盒',ok:1},{p:'soup',t:'倒進瓷碗裡的湯'},{p:'tetra',t:'鋁箔包豆漿',ok:1}],
+  why:'綁緊的袋子、沒撕開的封膜、扣緊的盒子都是密封的，加熱後會爆開。鋁箔包裡面有一層鋁，會打火花。湯和豆漿要先倒進碗裡。'},
+ {id:'m3',q:'哪些食物直接放進去熱，會爆開？',
+  ops:[{p:'teaegg',t:'帶殼的茶葉蛋',ok:1},{p:'rice',t:'一碗白飯'},{p:'yolk',t:'沒切開的蛋黃酥',ok:1},{p:'sausage',t:'沒劃刀的香腸',ok:1},{p:'greens',t:'燙青菜'},{p:'tomato',t:'整顆的小番茄',ok:1}],
+  why:'有殼、有皮、有膜的食物，裡面的熱氣出不來就會爆開。蛋不要微波。蛋黃酥先切開，香腸先劃幾刀，番茄先切。'},
+ {id:'m4',q:'大夜班肚子餓，哪些熱法會燒焦冒煙，或是突然噴出來燙到人？',
+  ops:[{p:'bun',t:'一顆包子按 10 分鐘',ok:1},{p:'long',t:'一條地瓜按 20 分鐘',ok:1},{p:'noodle',t:'一碗湯麵熱 2 分鐘'},{p:'toast',t:'一片吐司按 10 分鐘',ok:1},{p:'pack',t:'照包裝寫的時間加熱'},{p:'water',t:'一杯水按 10 分鐘',ok:1}],
+  why:'包子、地瓜、吐司熱太久會燒焦起火。消防實驗裡，一顆包子熱 5 分多鐘就起火了。水熱太久，拿的時候會突然噴出來。先熱 1 到 2 分鐘，看一下再加。'},
+ {id:'m5',q:'同事買消夜回來，哪些容器可以直接拿去微波？',
+  ops:[{p:'pet',t:'手搖飲的塑膠杯'},{p:'foam',t:'保麗龍碗'},{p:'pp',t:'標示「可微波」的塑膠盒',ok:1},{p:'gold',t:'有金邊的瓷碗'}],
+  why:'外帶容器要看到「可微波」才可以放進去。手搖杯和保麗龍受熱會變形。金邊是金屬，會打火花。'},
+ {id:'m6',q:'急診裡的這些東西，哪些不可以拿去微波？',
+  ops:[{p:'saline',t:'點滴（生理食鹽水）',ok:1},{p:'towel',t:'濕毛巾、濕衣服',ok:1},{p:'pad',t:'熱敷墊',ok:1},{p:'rice',t:'瓷碗裝的白飯'},{p:'can',t:'鐵罐裝的管灌營養品',ok:1},{p:'mask',t:'口罩（鼻樑有鐵絲）',ok:1}],
+  why:'單位的微波爐只熱食物。毛巾、熱敷墊烤乾後會起火。點滴微波後可能太燙，有病人因此燙傷過。鐵罐和口罩的鐵絲是金屬。'},
+ {id:'m7',q:'便當還要再熱 3 分鐘，這時救護車到了，要你去幫忙。哪些做法是對的？',scene:'sAmb',
+  ops:[{t:'讓它繼續轉，忙完再回來拿'},{t:'先按停止，再去幫忙',ok:1},{t:'多按 5 分鐘，回來才不會冷掉'},{t:'改成弱微波，讓它慢慢熱'}],
+  why:'微波爐在轉，旁邊就要有人看著。要離開，先按停止。'},
+ {id:'m8',q:'要熱便當時，看到哪些狀況不可以按開始？',
+  ops:[{p:'empty',t:'裡面沒有放東西',ok:1},{p:'dirty',t:'裡面都是油垢、焦渣',ok:1},{p:'ready',t:'便當放好、門關緊了'},{p:'bent',t:'門歪了、關不緊',ok:1},{p:'plug',t:'電線破皮、插頭燒黑',ok:1},{p:'smoked',t:'昨天冒過煙，還沒檢查',ok:1}],
+  why:'沒放東西會傷機器。油垢和焦渣要先擦乾淨，不然會冒煙。門壞、電線壞、冒過煙，要貼「停用」、告訴主管並報修，不要自己拆。'},
+ {id:'m9',q:'你在急診休息室熱地瓜，微波爐還在轉，裡面開始冒煙。哪些做法是對的？',scene:'sSmoke',
+  ops:[{t:'馬上開門，把食物拿出來'},{t:'對著微波爐潑水'},{t:'不要開門，按停止、拔插頭',ok:1},{t:'等時間到，讓它自己停'}],
+  why:'一開門，空氣跑進去，火會變大。門關著、先斷電，火比較容易自己熄掉。'},
+ {id:'m10',q:'已經按停止、拔掉插頭，但裡面的火還沒熄，外面還有病人。哪些做法是對的？',scene:'sFire',
+  ops:[{t:'門繼續關著',ok:1},{t:'打開門，看火熄了沒'},{t:'大聲叫同事，通報火警',ok:1},{t:'把微波爐搬到外面'},{t:'拿滅火器過來準備',ok:1}],
+  why:'門繼續關著，叫人、通報、拿滅火器。火變大滅不掉時，關上這個房間的門，帶病人和同事離開。'}
+];
+const qzKey=n=>'quiz/mw/'+authKey(n);
+const qzRecs=n=>Object.values(getAt(qzKey(n))||{}).filter(r=>r&&r.at&&r.t).sort((a,b)=>a.at-b.at);
+const qzPass=n=>qzRecs(n).find(r=>r.s>=r.t)||null;
+const qzRight=(q,a)=>q.ops.every((o,i)=>!!o.ok===a.includes(i));
+const qzMix=L=>{ const a=L.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+// 首頁、選位置、只玩寵物的首頁都會出現，通過才消失；先讀到雲端才顯示（免得換手機的人通過了還看到）
+const _qzAt={}, _qzOk=new Set();   // 每個名字各自記：什麼時候讀過、有沒有讀成功
+function qzBanner(){
+  const n=me(); if(!n||qzPass(n)) return '';
+  if(Date.now()-(_qzAt[n]||0)>(_qzOk.has(n)?55e3:5e3)){ _qzAt[n]=Date.now();
+    pull(qzKey(n)).then(ok=>{ const nw=ok&&!_qzOk.has(n); if(ok) _qzOk.add(n); if(me()===n&&!fvs&&!typing()&&(nw||qzPass(n))) renderNurse(); }); }
+  if(!_qzOk.has(n)&&!qzRecs(n).length) return '';
+  return '<button class="note warn" data-act="qz" style="display:block;width:100%;text-align:left;font:inherit;font-size:15px;cursor:pointer">📝 <b>微波爐安全測驗還沒通過</b>　開始考 ›</button>';
+}
+let qzS=null;   // 考到一半：{n,no:[題目順序],ord:[選項順序],ans:[勾了哪些],k:第幾題,done}；離開再進來接著考（只記在這次打開的畫面）
+function qzNew(){ qzS={n:me(),no:qzMix(QZ.map((_,i)=>i)),ord:QZ.map(q=>qzMix(q.ops.map((_,i)=>i))),ans:QZ.map(()=>[]),k:0,done:false}; }
+function openQz(){ if(!me()) return; if(!qzS||qzS.n!==me()||qzS.done) qzNew(); fvs={qz:1}; $('fv').classList.add('on'); document.body.style.overflow='hidden'; renderQz(); }
+function closeQz(){ fvs=null; $('fv').classList.remove('on'); $('fv').innerHTML=''; document.body.style.overflow=''; renderNurse(); }
+const qzFrame=(body,foot)=>`<div class="fh"><button class="back" data-act="back" aria-label="返回">‹</button><div class="ft"><b>微波爐安全測驗</b><small>${esc(me())}</small></div></div><div class="fb"><div class="in">${QZ_DEFS}${body}</div></div><div class="fs2"><div class="in">${foot}</div></div>`;
+function renderQz(){
+  const S=qzS; if(S.done){ renderQzDone(); return; }
+  const x=S.no[S.k], q=QZ[x], a=S.ans[x], pics=!!q.ops[0].p;
+  $('fv').innerHTML=qzFrame(`<div class="qzp">${S.no.map((y,i)=>`<i class="${i===S.k?'c':S.ans[y].length?'d':''}"></i>`).join('')}</div>
+    <div class="qzc"><div class="qzh">第 ${S.k+1} 題，共 ${QZ.length} 題</div><h2 class="qzt">${q.q}</h2>${q.scene?QZ_ART[q.scene].replace('class="scene"','class="qzs"'):''}
+    <div class="${pics?'qzg n'+q.ops.length:'qzl'}">${S.ord[x].map(i=>`<button class="qzo${a.includes(i)?' on':''}" data-act="qz-o" data-i="${i}" aria-pressed="${a.includes(i)}">${pics?QZ_ART[q.ops[i].p]:''}<span class="ck">✓</span><span class="lb">${q.ops[i].t}</span></button>`).join('')}</div></div>`,
+    `<button class="btn outline qzb" data-act="qz-p"${S.k?'':' disabled'}>上一題</button><button class="btn" data-act="qz-n"${a.length?'':' disabled'}>${S.k===QZ.length-1?'交卷':'下一題'}</button>`);
+}
+function renderQzDone(){
+  const S=qzS, bad=S.no.filter(x=>!qzRight(QZ[x],S.ans[x])), good=S.no.filter(x=>!bad.includes(x)), ok=!bad.length;
+  const one=x=>{ const q=QZ[x], w=bad.includes(x); return `<div class="qzc"><div class="qzh">第 ${S.no.indexOf(x)+1} 題<span class="tag ${w?'no':'ok'}">${w?'答錯':'答對'}</span></div><h2 class="qzt">${q.q}</h2>${w?`<div class="qzx">你選的：${S.ord[x].filter(i=>S.ans[x].includes(i)).map(i=>q.ops[i].t).join('；')}</div>`:''}
+    <div class="qza">正確答案</div><div class="qzy">${q.ops.filter(o=>o.ok).map(o=>`<div>${o.p?QZ_ART[o.p]:'<b>✓</b>'}<span>${o.t}</span></div>`).join('')}</div><div class="qzw">${q.why}</div></div>`; };
+  $('fv').innerHTML=qzFrame(`<div class="qzc qzr ${ok?'ok':'no'}"><b>${ok?'全部答對，通過':'還沒通過'}</b><span>答對 ${good.length} 題，共 ${QZ.length} 題</span></div>${bad.map(one).join('')}${good.map(one).join('')}`,
+    `<button class="btn" data-act="${ok?'back':'qz-r'}">${ok?'完成':'重考'}</button>`);
+}
+function qzAct(a,ds,t){
+  const S=qzS; if(a==='qz-r'){ qzNew(); renderQz(); return; } if(!S||S.done) return;
+  const x=S.no[S.k], A=S.ans[x];
+  if(a==='qz-o'){ const i=+ds.i, p=A.indexOf(i); if(p>=0) A.splice(p,1); else A.push(i); t.classList.toggle('on',p<0); t.setAttribute('aria-pressed',p<0); const b=$('fv').querySelector('[data-act=qz-n]'); if(b) b.disabled=!A.length; return; }
+  if(a==='qz-p'){ if(S.k){ S.k--; renderQz(); } return; }
+  if(a==='qz-n'){ if(!A.length) return; if(S.k<QZ.length-1){ S.k++; renderQz(); return; }
+    if(!confirm(`確定交卷？\n微波爐安全測驗・${me()}`)) return;
+    const w=S.no.filter(y=>!qzRight(QZ[y],S.ans[y])).map(y=>QZ[y].id), now=Date.now(); S.done=true;
+    write('PUT',`${qzKey(me())}/${now.toString(36)+Math.random().toString(36).slice(2,5)}`,Object.assign({n:me(),at:now,s:QZ.length-w.length,t:QZ.length,dev},w.length?{w}:{})); renderQz(); }
+}
+// 管理頁：誰還沒通過、誰通過了（點班名單＋只玩寵物的人；名單外考過的也列）
+function qzCard(){
+  const hd=hiddenStaff(), N=[...new Set([...staffNames(),...petOnlyNames(),...Object.values(getAt('quiz/mw')||{}).map(R=>(Object.values(R||{})[0]||{}).n)])].filter(n=>n&&!hd.has(n)).sort((a,b)=>a.localeCompare(b,'zh-Hant'));
+  const P=N.filter(qzPass).sort((a,b)=>qzPass(b).at-qzPass(a).at), L=N.filter(n=>!qzPass(n));
+  const row=(n,tag,t)=>`<div class="arow"><span class="nm">${esc(n)}</span>${tag}<span class="mut">${t}</span></div>`;
+  return card('qz','微波爐安全測驗',getAt('quiz')===undefined&&!mLoaded.has(mcur)?'':`通過 ${P.length}／${N.length} 人`,
+    `<div class="grp">還沒通過 ${L.length} 人</div>${L.map(n=>{ const R=qzRecs(n); return row(n,R.length?'<span class="tag w">還沒通過</span>':'<span class="tag no">還沒考</span>',R.length?`考了 ${R.length} 次，最多答對 ${Math.max(...R.map(r=>r.s))} 題`:''); }).join('')||'<div class="mut">沒有</div>'}`+
+    `<div class="grp">已通過 ${P.length} 人</div>${P.map(n=>{ const p=qzPass(n); return row(n,'<span class="tag ok">✓ 通過</span>',`${whenLabel(p.at)}，考 ${qzRecs(n).indexOf(p)+1} 次`); }).join('')||'<div class="mut">沒有</div>'}`);
 }
 
 // ---------- 推播通知（主任 11/11：上班超過 1 小時還有單子沒點，通知那一班有上班的人）----------
@@ -5997,6 +6215,7 @@ async function refreshView(){
   if(fvs&&fvs.sup) return;   // 衛材那一頁自己會更新
   if(fvs&&fvs.pet) return;   // 寵物畫面自己會更新
   if(fvs&&fvs.sv) return;    // 問卷填到一半不重畫
+  if(fvs&&fvs.qz) return;    // 測驗考到一半不重畫
   if(fvs&&fvs.eq){ eqLoad(); return; }   // 儀器保養：選到一半的分數留著
   if(fvs&&fvs.soak) renderSoak(true); else if(fvs&&fvs.ster) renderSter(true); else if(fvs&&fvs.rep) renderRep(true); else if(fvs&&fvs.restock) renderRestock(true); else if(fvs) renderForm(); else renderNurse();
 }
@@ -6043,7 +6262,7 @@ async function findStart(){
 const loading={}, mLoaded=new Set(), mTry={};   // 讀過的月份（空的月份在副本裡也是空的，所以另外記）
 async function loadMonth(mk,render){
   if(loading[mk]) return; loading[mk]=1; mTry[mk]=Date.now();
-  const ok=await Promise.all([pull('rec/'+mk),pull('rev/'+mk),pull('soak/'+mk),pull('ster/'+mk),pull('rep'),pull('chg/'+mk),pull('tk/'+mk),pull('seen/'+mk),pull('virus'),pull('cfg/survey'),pull('survey')]);
+  const ok=await Promise.all([pull('rec/'+mk),pull('rev/'+mk),pull('soak/'+mk),pull('ster/'+mk),pull('rep'),pull('chg/'+mk),pull('tk/'+mk),pull('seen/'+mk),pull('virus'),pull('cfg/survey'),pull('survey'),pull('quiz')]);
   const qf=activeForms().filter(isQ), pm=qMonthsTo(mk).filter(m=>m!==mk);
   if(qf.length&&pm.length){ await Promise.all(pm.map(m=>getAt(`rec/${m}/_m`)===undefined?pull(`rec/${m}/_m`):null));
     const need=[]; pm.forEach(m=>{ const M=getAt(`rec/${m}/_m`)||{}; Object.keys(M).forEach(key=>{ const fid=key.split('~')[0], x=M[key];
@@ -6246,6 +6465,8 @@ function renderManage(){
   h+=card('days','每日紀錄與核簽',`已核簽 ${nrev}／${useDays.length} 天`,useDays.length?[...useDays].reverse().map(dayHtml).join(''):'<div class="mut">這個月還沒有點班紀錄</div>');
   // 月表
   h+=card('mt','點班單月表與列印','',monthTable(S));
+  // 微波爐安全測驗
+  h+=qzCard();
   // 使用滿意度問卷
   h+=svCard();
   // 設定
@@ -6999,6 +7220,9 @@ document.addEventListener('click',async e=>{
   if(a==='pet-lim'&&+ds.w<2){ petLimAct(ds.k,+ds.w); return; }
   if(a.startsWith('pet-')&&fvs&&fvs.pet){ petAct(a,ds); return; }
   if(a==='back'&&fvs&&fvs.sv){ closeSv(); return; }
+  if(a==='back'&&fvs&&fvs.qz){ closeQz(); return; }
+  if(a==='qz'){ openQz(); return; }
+  if(a.startsWith('qz-')&&fvs&&fvs.qz){ qzAct(a,ds,t); return; }
   if(a==='sv'){ openSv(); return; }
   if(a==='sv-a'&&svF){ svF[ds.g][+ds.i]=+ds.v; renderSv(true); return; }
   if(a==='sv-yrs'&&svF){ svF.yrs=svF.yrs===ds.y?'':ds.y; renderSv(true); return; }
