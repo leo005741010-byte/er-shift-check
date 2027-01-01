@@ -3,15 +3,15 @@
 // 座標：x＝車道（一個車道寬 1，路中間 0，四個車道中心 ±0.5、±1.5，再外面是路肩）；z＝公尺；高度也用車道寬當單位。
 (()=>{
 'use strict';
-const {TAU,rnd,clamp,bk,look,petI,MON,others,rr,ci,el,txt,cv,ban,ok,land,lview,lhud,lban,scnDraw,SCN,tree,palm,lantern}=PGH;
+const {TAU,rnd,clamp,bk,look,petI,MON,others,rr,ci,el,txt,cv,cut5,ban,ok,land,lview,lhud,lban,scnDraw,SCN,tree,palm,lantern}=PGH;
 const ZP=9, ZN=2.6, ZF=170, SEG=3, RAIL=2.95, PW=.62, PL=5.2, FULL=24*Math.PI/180;   // ZP＝自己的車離鏡頭多遠；FULL＝手機轉幾度算打到底
 const lerp=(a,b,u)=>a+(b-a)*u, hash=i=>{ const s=Math.sin(i*127.1+311.7)*43758.5453; return s-Math.floor(s); };
 const shade=(c,k)=>{ const n=parseInt(c.slice(1),16), f=v=>Math.round(clamp(k<0?v*(1+k):v+(255-v)*k,0,255)); return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`; };
 
 // ---- 每一趟：場景、這一趟的特色（sc 機車、big 大車、wall 整排塞死、wide 超寬車、chg 突然換車道）----
 const TRIP=[
-  {k:'city',n:'上班車潮',s:'轉動手機，鑽過去！',g:['#93c97d','#86bd70'],r:['#6d7683','#727c89'],h:'#dcecf2',sc:.1,big:.15,wall:0,wide:0,chg:0},
-  {k:'park',n:'機車大軍',s:'小心從旁邊冒出來的機車',g:['#bccb7c','#aebf6e'],r:['#77757f','#7d7b86'],h:'#ffe3d2',sc:.75,big:.12,wall:.05,wide:0,chg:.1},
+  {k:'city',n:'上班車潮',s:'轉動手機，鑽過去！',g:['#93c97d','#86bd70'],r:['#6d7683','#727c89'],h:'#dcecf2',sc:.25,big:.18,wall:0,wide:0,chg:.08},
+  {k:'park',n:'機車大軍',s:'小心從旁邊冒出來的機車',g:['#bccb7c','#aebf6e'],r:['#77757f','#7d7b86'],h:'#ffe3d2',sc:.75,big:.12,wall:.07,wide:0,chg:.16},
   {k:'sea',n:'連假車陣',s:'整排塞死就開警笛，或走路肩',g:['#f2dfae','#e9d29a'],r:['#727c88','#78838f'],h:'#dff3f4',sc:.15,big:.5,wall:.16,wide:0,chg:.12},
   {k:'dusk',n:'超寬載重',s:'有人載著很大的東西…',g:['#57447c','#4d3b70'],r:['#4a4664','#504c6b'],h:'#e58a86',sc:.2,big:.25,wall:.08,wide:.24,chg:.16,d:1},
   {k:'night',n:'夜市散場',s:'大家都在亂換車道',g:['#463a6c','#3d3260'],r:['#3b3956','#413f5e'],h:'#8a4a78',sc:.45,big:.25,wall:.12,wide:.1,chg:.34,d:1}];
@@ -51,11 +51,11 @@ const ITM={clk:['⏰','+4 秒','#c9730a'],sir:['🚨','警笛 +35%','#3f6fc4'],b
 
 const jam={
   init(){ const g=G; TILT.ask(); try{ slPets(); }catch(e){} land((k,x,y,id)=>this.touch(k,x,y,id)); const V=others();
-    Object.assign(g,{hp:3,lv:0,tl:52,pos:0,v:0,px:-.5,cam:-.4,st2:0,sv:0,C:[],O:[],It:[],nz:95,gap:1,vt:10,sir:0,gs:.6,inv:0,co:0,ct:0,bco:0,nm:0,brk:0,ks:{},bp:{},dr:null,sh:0,shw:0,cr:0,kx:0,V,Tk:[],tz:0,tk:0,bgx:0,sp:[],wl:0,ph:'ask',wa:0,fin:0,s0:0,dl:0,md:'joy',mt:0,fl:0,X:new Float32Array(Math.ceil(ZF/2.5)+3),Y:new Float32Array(Math.ceil(ZF/2.5)+3)});
+    Object.assign(g,{hp:3,lv:0,tl:48,pos:0,v:0,px:-.5,cam:-.4,st2:0,sv:0,C:[],O:[],It:[],nz:95,gap:1,vt:10,sir:0,gs:.6,inv:0,co:0,ct:0,bco:0,nm:0,brk:0,ks:{},bp:{},dr:null,sh:0,shw:0,cr:0,kx:0,V,Tk:[],tz:0,tk:0,bgx:0,sp:[],wl:0,ph:'ask',wa:0,fin:0,s0:0,dl:0,md:'joy',mt:0,fl:0,X:new Float32Array(Math.ceil(ZF/2.5)+3),Y:new Float32Array(Math.ceil(ZF/2.5)+3)});
     g.me=look(petRaw()); ['joy','wah','love'].forEach(m=>petI(g.me,m)); V.slice(0,12).forEach(v=>petI(v.q,'joy')); MON(); this.trip(1);
     g.onpz=on=>{ if(on){ TILT.lock(0); g.dr=null; g.bp={}; } else { TILT.lock(1); g.inv=Math.max(g.inv,1.2); } }; g.bye=()=>TILT.off(); TILT.lock(1); },
   T(){ return TRIP[(G.lv-1)%TRIP.length]; },
-  trip(first){ const g=G; g.lv++; g.s0=g.pos; g.D=Math.round((700+Math.min(7,g.lv)*100)/10)*10; g.fin=g.pos+ZP+g.D; g.pa=g.V.length?g.V[(g.lv*3)%g.V.length].q:{k:'dog'}; ['wah','love','low','joy'].forEach(m=>petI(g.pa,m)); g.vm=Math.min(42,25.5+g.lv*2.1); const T=this.T(); if(!first){ g.tb=1.1; } g.wl=0; return T; },
+  trip(first){ const g=G; g.lv++; if(!g.V.some(v=>v.n)) g.V=others(); g.s0=g.pos; g.D=Math.round((700+Math.min(7,g.lv)*100)/10)*10; g.fin=g.pos+ZP+g.D; g.pa=g.V.length?g.V[(g.lv*3)%g.V.length].q:{k:'dog'}; ['wah','love','low','joy'].forEach(m=>petI(g.pa,m)); g.vm=Math.min(44,27+g.lv*2.2); const T=this.T(); if(!first){ g.tb=1.1; } g.wl=0; return T; },
 
   // ---- 方向盤：手機橫著轉。只看「畫面的橫邊」斜了幾度，所以手機立著拿、半躺著拿都準 ----
   roll(){ const {b,g}=TILT, ux=-Math.cos(b)*Math.sin(g), uy=Math.sin(b), o=(((screen.orientation&&screen.orientation.angle)!=null?screen.orientation.angle:window.orientation||0)+360)%360, pt=innerHeight>innerWidth;
@@ -76,14 +76,14 @@ const jam={
   P(x,h,z){ const g=G, s=g.K/z; return [g.W/2+(x+this.ox(z,g.X)-g.cam)*s,g.hz+(g.ch-h-this.ox(z,g.Y))*s]; },
 
   // ---- 車陣：一排一排出，每一排一定留一個洞，下一排的洞就在旁邊 ----
-  mk(t,x,z,o){ const g=G, v=Object.assign({t,x,bx:x,tx:x,z,w:VT[t].w,l:VT[t].l,c:t==='taxi'?'#ffc62e':pgPick(COL),vz:0,ph:rnd(0,9)},o); if(t==='bus') v.ad=pgPick(AD); if(t==='truck') v.ad=pgPick(TAD); if(t==='car'||t==='van') v.ad=pgPick(['新手','慢慢來','讓一讓','趕上班']); if(t!=='truck'&&t!=='wide'&&g.V.length) v.pet=pgPick(g.V).q; if(t==='bus'&&g.V.length) v.pe2=pgPick(g.V).q; g.C.push(v); return v; },
+  mk(t,x,z,o){ const g=G, v=Object.assign({t,x,bx:x,tx:x,z,w:VT[t].w,l:VT[t].l,c:t==='taxi'?'#ffc62e':pgPick(COL),vz:0,ph:rnd(0,9)},o); if(t==='bus') v.ad=pgPick(AD); if(t==='truck') v.ad=pgPick(TAD); if(t==='car'||t==='van') v.ad=pgPick(['新手','慢慢來','讓一讓','趕上班']); if(g.V.length){ const u=new Set(g.C.map(c=>c.nm)), F=g.V.filter(e=>!u.has(e.n)), d=pgPick(F.length?F:g.V); v.nm=d.n; v.pet=d.q; if(t==='bus') v.pe2=pgPick(g.V).q; } g.C.push(v); return v; },
   kind(T){ const r=Math.random(); return r<T.big?pgPick(['bus','truck']):r<T.big+.14?'taxi':r<T.big+.34?'van':'car'; },
-  row(){ const g=G, T=this.T(), z=g.nz, L=i=>i-1.5, lv=g.lv, left=g.fin-z; let sp=Math.max(22,50-lv*4.5)+rnd(0,7); const old=g.gap;
+  row(){ const g=G, T=this.T(), z=g.nz, L=i=>i-1.5, lv=g.lv, left=g.fin-z; let sp=Math.max(20,45-lv*4.5)+rnd(0,6); const old=g.gap;
     if(left<45&&left>-45){ g.nz+=30; return; }   // 終點前後空出來
     if(Math.random()<T.wall&&g.wl>5&&lv>1){ g.wl=0; for(let i=0;i<4;i++) this.mk(Math.random()<.5?'car':'van',L(i),z+rnd(-.6,.6),{wall:1}); g.nz+=sp+20; g.wn=1; return; }
     g.wl++; let big=0; const o=[...Array(4).keys()].filter(i=>i!==old);
     if(Math.random()<T.wide){ const s=old>=2?-1:1, m=this.mk('wide',s,z,{}); big=m.l; g.gap=old; const e=old>=2?(old===2?3:2):(old===1?0:1); if(Math.random()<.5) this.mk('car',L(e),z+rnd(0,3),{}); }
-    else { const pr=clamp(.3+lv*.1,0,.9), R=[]; o.forEach(i=>{ if(Math.random()<pr) R.push(i); }); if(!R.length) R.push(pgPick(o)); const M={}; R.forEach(i=>{ M[i]=this.mk(this.kind(T),L(i),z+rnd(-1,1.5),{ln:i}); });
+    else { const pr=clamp(.4+lv*.1,0,.94), R=[]; o.forEach(i=>{ if(Math.random()<pr) R.push(i); }); if(!R.length) R.push(pgPick(o)); const M={}; R.forEach(i=>{ M[i]=this.mk(this.kind(T),L(i),z+rnd(-1,1.5),{ln:i}); });
       // 下一排的洞
       g.gap=clamp(old+pgPick([-1,0,1,1,-1]),0,3); if(M[g.gap]) big=M[g.gap].l;
       // 會換車道的車：先打方向燈，再切進洞裡
@@ -94,7 +94,7 @@ const jam={
   traffic(dt){ const g=G; g.vt=10+Math.sin(g.t*.35)*1.2; g.nz+=g.vt*dt; while(g.nz<g.pos+ZF-4) this.row(); const P=g.pos+ZP;
     g.C.forEach(c=>{ const s=c.sta?0:g.vt+c.vz; c.z+=s*dt; if(c.kz){ c.z+=c.kz*dt; c.kz*=Math.exp(-dt*2.2); } const d=c.z-P;
       if(g.sir>0&&!c.yl&&!c.sta&&d>-2&&d<72){ c.yl=1; const s=c.x>=0?1:-1; c.tx=c.t==='wide'?s*2.02:c.t==='moto'?s*(Math.abs(c.x)+1.25):s*(Math.abs(c.x)+.92); c.chg=0; c.say=Math.random()<.3?pgPick(['請過！','快快快','讓讓讓']):''; c.st=1.2; g.sn++; g.sc+=3; }
-      if(c.chg===1&&d<62){ c.chg=2; c.cw=.95; } else if(c.chg===2&&(c.cw-=dt)<=0){ c.chg=3; c.tx=c.to; c.cw=.6; } else if(c.chg===3&&(c.cw-=dt)<=0) c.chg=0;
+      if(c.chg===1&&d<62){ c.chg=2; c.cw=Math.max(.6,1-g.lv*.06); } else if(c.chg===2&&(c.cw-=dt)<=0){ c.chg=3; c.tx=c.to; c.cw=.6; } else if(c.chg===3&&(c.cw-=dt)<=0) c.chg=0;
       c.bx+=(c.tx-c.bx)*(1-Math.exp(-dt*(c.yl?6:5))); c.x=c.bx+(c.wb&&!c.yl?Math.sin(g.t*2.3+c.ph)*.05:0); if(c.st>0) c.st-=dt; if(c.sp) c.sp*=Math.exp(-dt*3); });
     g.C=g.C.filter(c=>c.z+c.l>g.pos+ZN&&c.z<g.pos+ZF+70); g.It=g.It.filter(i=>{ i.z+=g.vt*dt; return i.z>g.pos+ZN; });
     // 一直賴在路肩：前面會有故障車
@@ -116,9 +116,9 @@ const jam={
       if(gapx<-.08&&d<PL*.45&&d>-Math.min(c.l-.6,2.2)){ if(g.inv>0) continue; this.crash(c,d); return; }
       if(!c.ps&&d<.2){ c.ps=1; const m=Math.abs(c.x-g.px)-(c.w+PW)/2; c.mr=m; if(m<.3&&g.inv<=0&&g.v>g.vt+6){ const o=g.C.find(e=>e!==c&&e.ps&&e.mr<.42&&(e.x-g.px)*(c.x-g.px)<0&&Math.abs(e.z-c.z)<4&&!e.dq); g.co=g.ct>0?Math.min(9,g.co+1):1; g.ct=3; g.nm++; g.bco=Math.max(g.bco,g.co); let p=5+5*Math.min(5,g.co), s='擦過！'; if(o){ c.dq=o.dq=1; p*=2; s='鑽車縫！'; } g.sc+=p; if(g.sir<=0){ const was=g.gs; g.gs=Math.min(1,g.gs+(o?.14:.085)); if(was<1&&g.gs>=1) pgPop('警笛充飽了！',g.W-g.sr-90,g.LH-g.sb-130,'#2f6fd0'); } const e=Math.sign(c.x-g.px)||1, a=S(g.px+e*.45,.4); pgPop(`${s}+${p}`,clamp(a[0]+e*70,90,g.W-90),a[1]-10,o?'#c9730a':'#1f8a4c'); pgBoom(a[0],a[1]+30,[...PG_GOLD,'#fff'],o?10:5); g.md='love'; g.mt=.7; } } }
     g.It=g.It.filter(i=>{ const d=i.z-P; if(d>1.4||d<-2||Math.abs(i.x-g.px)>.62) return true; const [,s,c]=ITM[i.k], a=S(g.px,.9); if(i.k==='clk') g.tl+=4; else if(i.k==='sir') g.gs=Math.min(1,g.gs+.35); else if(i.k==='hp') g.hp=Math.min(3,g.hp+1); else g.sc+=50; pgPop(s,a[0],a[1]-20,c); pgBoom(a[0],a[1],[...PG_GOLD,'#7fe0ff'],14); return false; }); },
-  crash(c,d){ const g=G, s=Math.sign(g.px-c.x)||1; g.hp--; g.co=0; g.ct=0; g.inv=1.9; g.cr=.5; g.v=c.sta?8:Math.max(8,g.vt*.8); c.hit=1; if(!c.sta){ c.kz=c.t==='bus'||c.t==='truck'||c.t==='wide'?7:15; } c.sp=-s*.5; c.say=pgPick(['叭──！','吼～','我的車！','看路啦！']); c.st=1.6; g.kx=s*(Math.abs(g.px-c.x)>.3?2.6:.8); g.md='wah'; g.mt=1.3; pgShake(.4); const a=this.P(g.px,.5,ZP); pgBoom(a[0]-s*40,a[1],['#fff','#ffd23e','#ff8a5f','#cfd8de'],22); pgPop('撞到了！',clamp(a[0],100,g.W-100),a[1]-90,'#c0392b'); if(!petStill()) for(let i=0;i<8;i++) g.sp.push({x:g.px-s*.3,h:.4,z:ZP+.5,vx:rnd(-2,2),vh:rnd(1,3),t:.6});
+  crash(c,d){ const g=G, s=Math.sign(g.px-c.x)||1; g.hp--; g.co=0; g.ct=0; g.inv=1.9; g.cr=.5; g.v=c.sta?8:Math.max(8,g.vt*.8); c.hit=1; if(!c.sta){ c.kz=c.t==='bus'||c.t==='truck'||c.t==='wide'?7:15; } c.sp=-s*.5; c.say=pgPick(['叭──！','吼～','我的車！','看路啦！']); c.st=1.6; g.kx=s*(Math.abs(g.px-c.x)>.3?2.6:.8); g.md='wah'; g.mt=1.3; pgShake(.4); const a=this.P(g.px,.5,ZP); pgBoom(a[0]-s*40,a[1],['#fff','#ffd23e','#ff8a5f','#cfd8de'],22); pgPop(c.nm?`撞到${cut5(c.nm)}了！`:'撞到了！',clamp(a[0],120,g.W-120),a[1]-138,'#c0392b'); if(!petStill()) for(let i=0;i<8;i++) g.sp.push({x:g.px-s*.3,h:.4,z:ZP+.5,vx:rnd(-2,2),vh:rnd(1,3),t:.6});
     if(g.hp<=0){ g.ph='over'; g.w=1.15; g.why='hit'; } },
-  arrive(){ const g=G, b=Math.round(150+g.lv*50+g.tl*3); g.sc+=b; g.dl++; g.tl=Math.min(75,g.tl+27); if(g.hp<3) g.hp++; ban(g,`送到急診了！+${b}`,`+27 秒　下一位病人上車`,'#1f8a4c'); g.bn.d=1.9; for(let i=0;i<6;i++) pgBoom(g.W*(.1+i*.16),g.LH*.28,[...PG_GOLD,'#ff8fab','#7fe0ff'],11); g.pk=g.T0=this.T().k; g.md='love'; g.mt=1; this.trip(); g.nt=2.1; },
+  arrive(){ const g=G, b=Math.round(150+g.lv*50+g.tl*3); g.sc+=b; g.dl++; g.tl=Math.min(70,g.tl+24); if(g.hp<3) g.hp++; ban(g,`送到急診了！+${b}`,`+24 秒　下一位病人上車`,'#1f8a4c'); g.bn.d=1.9; for(let i=0;i<6;i++) pgBoom(g.W*(.1+i*.16),g.LH*.28,[...PG_GOLD,'#ff8fab','#7fe0ff'],11); g.pk=g.T0=this.T().k; g.md='love'; g.mt=1; this.trip(); g.nt=2.1; },
   ko:g=>({k:g.why==='time'?'time':'hit',ob:'cart',t:g.why==='time'?'塞在路上了！':'車子撞壞了！',s:`送到 ${g.dl} 位病人，擦車而過 ${g.nm} 次`,x:.5,y:.7}),
 
   // ==================== 畫面 ====================
@@ -144,7 +144,9 @@ const jam={
     if(c.t==='wide'&&z>ZN){ const I=MON(), [X,Y]=this.P(x,T.b,z+3), s=g.K/(z+3)*1.75; if(ok(I)){ const b=still?0:Math.sin(g.t*2.4+c.ph)*.03; q.save(); q.translate(X,Y); q.scale(1+b,1-b); q.drawImage(I,-s/2,-s*.79,s,s*.8125); q.restore(); q.strokeStyle='#fff'; q.lineWidth=Math.max(1,s*.012); q.beginPath(); q.moveTo(X-s*.46,Y); q.lineTo(X-s*.2,Y-s*.5); q.moveTo(X+s*.46,Y); q.lineTo(X+s*.2,Y-s*.5); q.stroke(); } }
     if(c.sta&&z>ZN+1){ const [X,Y]=this.P(x,0,z-1.6>ZN?z-1.6:z), s=g.K/z*.34; q.lineWidth=Math.max(1.5,s*.16); q.lineJoin='round'; q.strokeStyle='#e2323f'; q.fillStyle='#fff'; q.beginPath(); q.moveTo(X-s/2,Y); q.lineTo(X,Y-s*.9); q.lineTo(X+s/2,Y); q.closePath(); q.fill(); q.stroke(); }
     this.say(q,c,z,(T.c||T.b)+.12); },
-  say(q,c,z,h){ if(!(c.st>0&&c.say)||z>70||z<ZN+1) return; const [X,Y]=this.P(c.x,h,z), s=clamp(G.K/z*.17,12,24), w=c.say.length*s+s*.9; q.globalAlpha=clamp(c.st*3,0,1); rr(q,X-w/2,Y-s*1.7,w,s*1.55,s*.6,'#fff'); q.beginPath(); q.moveTo(X-s*.3,Y-s*.2); q.lineTo(X,Y+s*.25); q.lineTo(X+s*.3,Y-s*.2); q.fill(); txt(q,c.say,X,Y-s*.88,s,'#c0392b'); q.globalAlpha=1; },
+  // 車頂上的名牌：誰在開（同事的名字從雲端的寵物來，讀不到就不寫）。太遠的會疊在一起，靠近才浮出來
+  tag(q,c,z,h){ const g=G; if(!c.nm||z>40||z<ZN+1.5) return; const [X,Y]=this.P(c.x,h,z), s=clamp(g.K/z*.17,10.5,17), n=cut5(c.nm), b=c.t==='moto', t=(b?'🛵':'')+n; q.font=`800 ${s}px system-ui,sans-serif`; const w=q.measureText(t).width+s*.9; q.globalAlpha=clamp((40-z)/7,0,1); rr(q,X-w/2,Y-s*1.5,w,s*1.45,s*.5,c.hit?'#c0392b':'rgba(18,38,54,.86)'); txt(q,t,X,Y-s*.76,s,'#fff'); q.globalAlpha=1; },
+  say(q,c,z,h){ if(!(c.st>0&&c.say)||z>70||z<ZN+1){ this.tag(q,c,z,c.t==='wide'?1.75:h); return; } const [X,Y]=this.P(c.x,h,z), s=clamp(G.K/z*.17,12,24), w=c.say.length*s+s*.9; q.globalAlpha=clamp(c.st*3,0,1); rr(q,X-w/2,Y-s*1.7,w,s*1.55,s*.6,'#fff'); q.beginPath(); q.moveTo(X-s*.3,Y-s*.2); q.lineTo(X,Y+s*.25); q.lineTo(X+s*.3,Y-s*.2); q.fill(); txt(q,c.say,X,Y-s*.88,s,'#c0392b'); q.globalAlpha=1; },
   me(q){ const g=G, still=petStill(), x=g.px, a=.1, b=.73, yw=g.st2*.42; if(g.inv>0&&g.ph==='go'&&!still&&g.cr<=0&&Math.sin(g.t*26)>.35) q.globalAlpha=.45; this.shadow(q,x,ZP,PW,PL); const jp=still?0:Math.sin(g.t*31)*.0045*Math.min(1,g.v/20); q.save(); { const c=this.P(x,0,ZP); q.translate(c[0],c[1]); q.rotate(g.st2*.035+(g.cr>0?Math.sin(g.cr*40)*.06:0)); q.translate(-c[0],-c[1]); } this.box(q,x,ZP,PW,PL,a,b+jp,'#f2f5f7',yw);
     { // 車頂警示燈
       const on=g.sir>0, f=still?1:Math.sin(g.t*(on?15:5))>0, z=ZP+1.2, w=.42, A=this.P(x-w/2+yw*.2,b+.1,z), B=this.P(x+w/2+yw*.2,b,z), W=B[0]-A[0], h=B[1]-A[1]; if(on){ [[0,'#ff3b4a',f],[1,'#3f8fff',!f]].forEach(([i,c,o])=>{ if(!o) return; const X=A[0]+W*(i?.8:.2), r=W*1.15, k=q.createRadialGradient(X,A[1],2,X,A[1],r); k.addColorStop(0,c+'cc'); k.addColorStop(1,c+'00'); q.fillStyle=k; q.fillRect(X-r,A[1]-r,r*2,r*2); }); } rr(q,A[0],A[1],W,h,h*.35,'#39434d'); rr(q,A[0]+2,A[1]+1,W*.4,h-2,h*.3,f?'#ff5a66':'#8f1f2a'); rr(q,A[0]+W*.6-2,A[1]+1,W*.4,h-2,h*.3,f?'#27508f':'#5fa8ff'); }
