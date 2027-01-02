@@ -1,7 +1,7 @@
 // 急診點班 Service Worker
 // 改版後手機還看到舊畫面：把 CACHE 版本號 +1 再推；cook.js、play.js、sport.js、redo.js、extra.js、jam.js、old.js、mj.js、ssr.js 的 ?v= 後面要跟 index.html 的 VERSION 一樣
-const CACHE='er-shift-check-v232';
-const CORE=['./','./index.html','./manage.html','./supplies.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./matter.min.js','./fire.woff2','./cook.js?v=4.30.0','./play.js?v=4.30.0','./sport.js?v=4.30.0','./redo.js?v=4.30.0','./extra.js?v=4.30.0','./old.js?v=4.30.0','./jam.js?v=4.30.0','./mj.js?v=4.30.0','./ssr.js?v=4.30.0','./cards/lim2026-b.webp','./cards/lim2026-c.webp','./cards/lim2026-f.webp','./cards/lim2026-s.webp','./cards/ty2027-b.webp','./cards/ty2027-c.webp','./cards/ty2027-f.webp','./cards/ty2027-s.webp'];
+const CACHE='er-shift-check-v233';
+const CORE=['./','./index.html','./manage.html','./supplies.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./matter.min.js','./fire.woff2','./cook.js?v=4.30.1','./play.js?v=4.30.1','./sport.js?v=4.30.1','./redo.js?v=4.30.1','./extra.js?v=4.30.1','./old.js?v=4.30.1','./jam.js?v=4.30.1','./mj.js?v=4.30.1','./ssr.js?v=4.30.1','./cards/lim2026-b.webp','./cards/lim2026-c.webp','./cards/lim2026-f.webp','./cards/lim2026-s.webp','./cards/ty2027-b.webp','./cards/ty2027-c.webp','./cards/ty2027-f.webp','./cards/ty2027-s.webp'];
 
 self.addEventListener('install', e=>{
   self.skipWaiting();
