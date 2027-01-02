@@ -145,5 +145,6 @@ const deck={
 };
 KO_T.deck=.9; KO.deck={bg:'linear-gradient(#1c2a55,#4a5a99 52%,#dff0ef 52%,#b9d8d8)',dk:1,s:()=>`<rect x="-300" y="150" width="900" height="12" fill="#33566a"/><g class="ka">${[[62,112,.62],[150,92,.9],[238,112,.62]].map(([x,y,s],i)=>`<g class="kjp" style="animation-delay:${-i*.15}s"><g transform="translate(${x-60*s} ${y-46*s}) scale(${s})">${pgMonster(false,PG_BN[i%PG_BN.length]).replace('<svg ','<svg x="0" y="0" width="120" height="97" ')}</g></g>`).join('')}</g><g transform="translate(0 4)">${koBody()}</g>${[['#e0479e','SSR',26,196,-20],['#e0a015','S',236,188,16],['#2f9e6e','C',10,256,12],['#8a55c9','A',250,252,-14]].map(([c,s,x,y,r],i)=>`<g class="kjp" style="animation-delay:${-i*.17}s"><g transform="rotate(${r} ${x+18} ${y+25})"><rect x="${x}" y="${y}" width="36" height="50" rx="5" fill="#fff" stroke="${c}" stroke-width="4"/><text x="${x+18}" y="${y+32}" font-size="${s.length>1?14:22}" font-weight="900" text-anchor="middle" fill="${c}" font-family="Arial,sans-serif">${s}</text></g></g>`).join('')}${koPuff(150,292)}`};
 
+window.PGD={PW,STAR,CONF,JB,IK,LK,EK,tabOf,kindOf,jobOf,huOf,thOf,put,em,inset,bgOf,mimg,lerp,sm,CSS,Deck};   // 給 tower.js（卡牌塔防）用
 Object.assign(PGR,{deck});
 })();
