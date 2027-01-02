@@ -1137,7 +1137,7 @@ button.pgl{width:100%;background:none;border:0;padding:4px 0;font-family:inherit
 // 急診點班：護理師用自己的手機點班，取代手寫點班單。
 // index.html＝護理師點班；manage.html 載入同一份程式並設 window.MANAGE＝管理頁（護理長／主任，不用密碼，網址不公開給護理師）。
 // 公開網頁檔：不放院名、不放人名。名單讀急診護理班表（唯讀），點班紀錄存在雲端節點 erShiftCheckData。
-const VERSION='4.33.0';
+const VERSION='4.33.1';
 const MANAGE=!!window.MANAGE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3749,9 +3749,11 @@ const PET_WP=[[14,14,'<path d="M7 2q4 4 0 9-4-5 0-9Z" fill="#e8b98e"/><circle cx
 const PET_FLR=[['#c98f58','#bd824c','#d39b64','#b5793f'],['#d9b184','#cfa576','#e1bb90','#c79b6a'],['#b98250','#ad7644','#c48e5c','#a56d3b'],['#dcae86','#d2a279','#e5ba94','#c8966c'],['#94603a','#885531','#9f6b44','#7c4b29'],['#d6a25e','#cb9650','#e0ae6c','#bf8a44'],['#7a5a48','#6f503f','#866553','#644637']];
 // ---------- 後院（2027-01-02 主任：種菜種花的庭院遊戲，點數買種子）：畫面和玩法在 yard.js，這裡只放種子表，首頁要算有幾格熟了、幾格缺水 ----------
 // $ 種子幾點、v 賣幾點、h 幾小時熟、lv 幾級開放、fl 是花
-const YD_C={pak:{n:'小白菜',$:2,v:3,h:2,lv:1},car:{n:'紅蘿蔔',$:3,v:5,h:3,lv:1},tom:{n:'番茄',$:4,v:6,h:5,lv:2},cor:{n:'玉米',$:5,v:7,h:8,lv:3},str:{n:'草莓',$:7,v:10,h:10,lv:4},pum:{n:'南瓜',$:9,v:13,h:16,lv:5},wat:{n:'西瓜',$:12,v:17,h:24,lv:6},pin:{n:'鳳梨',$:16,v:22,h:36,lv:7},
-  sun:{fl:1,n:'向日葵',$:4,v:6,h:4,lv:1},tul:{fl:1,n:'鬱金香',$:5,v:7,h:6,lv:2},lav:{fl:1,n:'薰衣草',$:6,v:9,h:8,lv:3},ros:{fl:1,n:'玫瑰',$:8,v:11,h:12,lv:4},hyd:{fl:1,n:'繡球花',$:10,v:14,h:18,lv:5},orc:{fl:1,n:'蝴蝶蘭',$:15,v:20,h:30,lv:6},rai:{fl:1,n:'彩虹玫瑰',$:30,v:40,h:48,lv:7}};
-const ydDur=(b,de)=>YD_C[b.k].h*36e5*(YD_C[b.k].fl&&de&&de.bee?.8:1), ydProg=(b,de,now)=>Math.max(0,Math.min(1,((now||Date.now())-(+b.t||0)+(+b.b||0))/ydDur(b,de))), ydDry=(b,de,now)=>{ now=now||Date.now(); return ydProg(b,de,now)<1&&(!b.w||now-b.w>=ydDur(b,de)*.2); };
+const YD_C={pak:{n:'小白菜',$:2,v:3,h:8,lv:1},car:{n:'紅蘿蔔',$:3,v:5,h:12,lv:1},tom:{n:'番茄',$:4,v:6,h:18,lv:2},cor:{n:'玉米',$:5,v:7,h:24,lv:3},str:{n:'草莓',$:7,v:10,h:30,lv:4},pum:{n:'南瓜',$:9,v:13,h:48,lv:5},wat:{n:'西瓜',$:12,v:17,h:72,lv:6},pin:{n:'鳳梨',$:16,v:22,h:96,lv:7},
+  sun:{fl:1,n:'向日葵',$:4,v:6,h:12,lv:1},tul:{fl:1,n:'鬱金香',$:5,v:7,h:18,lv:2},lav:{fl:1,n:'薰衣草',$:6,v:9,h:24,lv:3},ros:{fl:1,n:'玫瑰',$:8,v:11,h:36,lv:4},hyd:{fl:1,n:'繡球花',$:10,v:14,h:48,lv:5},orc:{fl:1,n:'蝴蝶蘭',$:15,v:20,h:72,lv:6},rai:{fl:1,n:'彩虹玫瑰',$:30,v:40,h:120,lv:7}};
+// 2027-01-02 晚上主任說太快成熟，時間拉長成三四倍；每棵種下去時記住自己要幾小時（h），在那之前種的沒有記，照舊的時間長，不會從熟的變回沒熟
+const YD_OH={pak:2,car:3,tom:5,cor:8,str:10,pum:16,wat:24,pin:36,sun:4,tul:6,lav:8,ros:12,hyd:18,orc:30,rai:48};
+const ydDur=(b,de)=>(+b.h||YD_OH[b.k])*36e5*(YD_C[b.k].fl&&de&&de.bee?.8:1), ydProg=(b,de,now)=>Math.max(0,Math.min(1,((now||Date.now())-(+b.t||0)+(+b.b||0))/ydDur(b,de))), ydDry=(b,de,now)=>{ now=now||Date.now(); return ydProg(b,de,now)<1&&(!b.w||now-b.w>=ydDur(b,de)*.2); };
 const ydCnt=p=>{ const y=p&&p.yd, r=[0,0,0]; if(!y||typeof y!=='object') return r; for(let i=0;i<12;i++){ const b=y['b'+i]; if(!b||!YD_C[b.k]) continue; r[2]++; if(ydProg(b,y.de)>=1) r[0]++; else if(ydDry(b,y.de)) r[1]++; } return r; };
 function ydOpen(q){ const n=pgLock(); if(n){ toast(`這一班還有 ${n} 張單子沒點，點完再去後院`); return; } window.YDV=q||null; pgOpen('yard'); }
 // ---------- 房子外型（2027-01-02 主任：城堡、公寓、地堡、太空艙、露營……大概 10 種可以選，用點數買）----------
